@@ -28,7 +28,7 @@ theorems. The checks do not establish the general classification necessity,
 stochastic no-arbitrage or replication admissibility, general global
 equilibrium, empirical validity or priority. See manuscript proofs.
 
-## Reproducing Section 4.5
+## Reproducing Section 3.5 (formerly 4.5)
 
 The added table uses the one-year rows of `call_gap.csv` with `alpha >= 0.001`.
 The full grid covers three maturities and four positive values of
@@ -73,7 +73,7 @@ $|h|\le 18w/(w+v+c)$. A second run uses 40 by 120 nodes and a cutoff
 factor of 16. The cutoff is a numerical approximation. Both the grid
 comparison and the value-difference check use absolute tolerance 2e-10.
 Blank ATM fields denote off-strike rows. The comparison assumes an endowed
-initial hedge under the execution convention of Section 4.4.
+initial hedge under the execution convention of Section 3.4 (formerly 4.4).
 
 ## Recorded results
 

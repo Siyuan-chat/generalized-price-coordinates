@@ -112,3 +112,8 @@ The initial [review guide](review/REVIEW_GUIDE.md) and [computational companion]
 Section 4.5 adds the covered value and delta when the spot equals the strike and both contributions to impact are equal there. It derives the first-order correction with an explicit remainder bound. The comparison first prices the lifted payoff under frictionless dynamics and then integrates the feedback term under an auxiliary lognormal diffusion. At fixed positive maturity the first step contributes only at second order as both coefficients shrink together.
 
 The new table uses the same one-share convention as the original illustration. It reports a sensitivity exercise. A cash-only opening trade, empirical calibration and priority of the mixed formula remain outside the result. The extended suite produced 587 records and seven CSV tables. All original checks and the six earlier tables were unchanged in a same-environment comparison.
+
+
+### Methodology revision (15 December 2026)
+
+The preceding status entries describe the mathematical baseline 012dc47 and its original six-section numbering. The methodology revision merges the former Sections 1–2, retains all three benchmarks, and organizes the remaining results as forward pricing (new Section 3) and inverse equilibrium (new Section 4), followed by scope and obstructions (new Section 5). Full build, independent mathematical audit and priority assessment remain release gates. See review/METHODOLOGY_REVISION.md.

@@ -4,7 +4,7 @@
 
 A mathematical-finance research project on impact-adapted price coordinates, their microstructural foundations, and their applications to optimal execution, derivative pricing, and endogenous strategic market equilibrium.
 
-The private English working draft compiles in full, including the equilibrium proofs in Appendix A. Independent proof review and priority assessment remain pending.
+The private English methodology draft retains all mathematical results of the compiled baseline 012dc47. It reorganizes the exposition into five numbered sections and Appendix A. The revised draft requires a fresh full build and independent proof and priority review.
 
 ## Motivation
 
@@ -50,11 +50,11 @@ The integrated working draft is at [manuscript/main.tex](manuscript/main.tex).
 1. **Foundation:** independent derivation of the two coordinates from the least-resistance motivation and exact pure-impact law.
 2. **Microstructure:** finite-order matching, scalar closure, and the exact AFS correspondence.
 3. **Classical benchmarks:** Schneider–Lillo, Lorenz–Schied, and Loeper; specified comparisons rather than claims of full replacement of every original theorem.
-4. **Pricing** covers exact linearization in a specified class, global reconstruction and the covered call. [Section 4.5](manuscript/sections/04b-call-and-verification.tex#L349) derives the symmetric at-the-money value, its Black–Scholes limit and the contribution of hedging feedback.
+4. **Pricing** covers exact linearization in a specified class, global reconstruction and the covered call. [Section 3.5](manuscript/sections/04b-call-and-verification.tex#L349) derives the symmetric at-the-money value, its Black–Scholes limit and the contribution of hedging feedback.
 5. **Nonlinear market equilibrium:** endogenous reciprocal-depth coordinates, an aggregate normal form, exact integral response, comparison bounds and critical exponents for heterogeneous one-sided strategic clearing.
 6. **Discussion and conclusion:** levels of structure, suitability criteria, potential applications, and limitations.
 
-Appendix A verifies global-in-band optimality and proves boundary uniqueness and local existence under stated hypotheses. Section 5 does not establish unrestricted heterogeneous global equilibrium or information revelation.
+Appendix A verifies global-in-band optimality and proves boundary uniqueness and local existence under stated hypotheses. Section 4 does not establish unrestricted heterogeneous global equilibrium or information revelation.
 
 Earlier sharp-friction research is preserved in [05-sharp-thresholds.tex](manuscript/sections/05-sharp-thresholds.tex) and associated repository files, but it is no longer part of the main manuscript. Its transient square-root sharp threshold remains open.
 
@@ -80,10 +80,10 @@ Intended eventual GitHub release and preprint. Publication timing and licensing 
 
 ## Author-review and computational companion (2026-12-15)
 
-See the [review guide](review/REVIEW_GUIDE.md) for the contribution matrix, literature comparisons and proof checklist. The [reproduction suite](reproduce/README.md) covers Sections 1–5 and Appendix A. Its call comparison uses synthetic parameters and starts with the prescribed hedge at the impacted quote.
+See the [review guide](review/REVIEW_GUIDE.md) for the contribution matrix, literature comparisons and proof checklist. The [reproduction suite](reproduce/README.md) covers the mathematical content of Sections 1–4 and Appendix A. Its call comparison uses synthetic parameters and starts with the prescribed hedge at the impacted quote.
 
 From the repository root, build the manuscript with pdfLaTeX and BibTeX
-(including Latin Modern and microtype) and reproduce the calculations with Python.
+(including Latin Modern, microtype, tabularx, booktabs and TikZ) and reproduce the calculations with Python.
 
     cd manuscript
     pdflatex -halt-on-error main.tex
@@ -94,5 +94,9 @@ From the repository root, build the manuscript with pdfLaTeX and BibTeX
     python -m pip install -r reproduce/requirements.txt
     python reproduce/run.py --output results
 
-The manuscript is in `manuscript/main.pdf`. Table 1 uses the one-year
+The manuscript is in `manuscript/main.pdf`. The call-comparison table uses the one-year
 rows of `results/call_gap.csv` with `alpha >= 0.001`.
+
+## Methodology revision
+
+The organizing protocol is rectification, potentialization/duality, and normal-form separation, with closure, integrability and admissibility diagnostics. The new section numbering is: 1 framework and microstructural closure (formerly 1–2); 2 classical benchmarks (formerly 3); 3 exact pricing (formerly 4); 4 endogenous response (formerly 5); 5 scope and obstructions (formerly 6). All classical derivations, the ATM call corollary and Appendix A are retained. The manuscript schematic is editable monochrome TikZ; no raster assets are required. See [methodology revision notes](review/METHODOLOGY_REVISION.md).

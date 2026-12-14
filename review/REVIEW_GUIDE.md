@@ -1,5 +1,7 @@
 # Author review guide — 2026-12-15
 
+**Numbering note:** The checks below use the original six-section numbering of the mathematical baseline `012dc47`. In the methodology revision, old Sections 1–2 become new Section 1, and old Sections 3–6 become new Sections 2–5. The theorem counter sequence and labels are retained; the first two theorems are restyled as propositions. The call-comparison table is now Table 2. The recorded 41-page build refers to the baseline, not the revised manuscript. See `METHODOLOGY_REVISION.md` for the editorial changes and unresolved technical review.
+
 The six-section structure follows revision 578c2e5. Section 4.5 now adds
 the symmetric at-the-money corollary, the small-impact expansion and
 an integral decomposition of the difference from Black–Scholes.
