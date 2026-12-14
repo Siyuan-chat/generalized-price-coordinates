@@ -125,3 +125,7 @@ The constitutive foundations are condensed, trading-flow invariants and noise co
 ### Editorial close and mathematical audit baseline (15 December 2026)
 
 The title is fixed as Generalized Price Coordinates. Heading levels, call-comparison table, byline and date are normalized. Recent-preprint metadata was checked against available arXiv and SSRN records. The next phase is mathematical review; see review/MATHEMATICAL_AUDIT_BASELINE.md. No publication or submission is authorized by these editorial changes.
+
+### Section 1 audit and integration (15 December 2026)
+
+The author accepted the initial audit of Propositions 1–6 and requested integration after the AFS correspondence check. The revised full manuscript applies these conclusions and retains all later mathematical statements and proofs. Subsequent mathematical auditing starts with the classical benchmarks. The full build and priority assessment remain separate release gates. See review/SECTION_1_AUDIT.md.

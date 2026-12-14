@@ -106,3 +106,7 @@ The refined manuscript names trading-flow invariants, relative-noise compatibili
 ## Mathematical audit baseline
 
 The manuscript title is **Generalized Price Coordinates**, without a subtitle. The final editorial pass standardizes heading levels and booktabs styling, sets the author byline, and updates recent preprint metadata. Mathematical statements, proofs and numerical values are unchanged by that pass. See [audit baseline notes](review/MATHEMATICAL_AUDIT_BASELINE.md). The manuscript remains private and unpublished pending mathematical and originality audit and a full build.
+
+## Section 1 mathematical and economic audit
+
+Propositions 1–6 and the AFS identification have received the first mathematical/financial audit. The revised foundations make the execution-price, signed settlement, dual potential, gross resource metrics, response/input-set closure and AFS domain distinctions explicit. The remaining benchmarks, pricing, strategic clearing and Appendix A are awaiting their own detailed audit. See [Section 1 audit record](review/SECTION_1_AUDIT.md).

@@ -7,27 +7,38 @@ The line-of-least-resistance intuition associated with Livermore
 \cite[Chapter X, pp.~120--121]{lefevre1923} and generalized coordinates
 in analytical mechanics \cite[Sec.~2]{tong2015} motivate a financial
 normalization by transaction resources. Let $I\subset(0,\infty)$
-be an open price interval, $S_*\in I$, and $g:I\to(0,\infty)$
-continuous. In the reversible scalar pure-impact model, price $S$,
-signed aggressive share quantity $Q$ and signed marginal-execution
-notional $X$ are continuous finite-variation paths satisfying
+be a nonempty open price interval, $S_*\in I$, and
+$g:I\to(0,\infty)$ continuous. In the reversible scalar
+pure-impact model, $S$ is the marginal execution price,
+$Q$ the cumulative signed quantity of the modeled aggressive
+executions, and $X$ their cumulative signed execution notional.
+For $T>0$, consider continuous finite-variation paths on $[0,T]$
+with $S(t)\in I$, satisfying
 \begin{equation}
  dS=g(S)\,dQ,\qquad dX=S\,dQ .
  \label{eq:pure-impact}
 \end{equation}
-These are Lebesgue--Stieltjes identities. Positive $Q$ increments
-denote buyer-initiated trades; $X$ is signed execution notional.
-The local quantity and notional resistances are
-$\zeta_Q(S)=1/g(S)$ and $\zeta_X(S)=S/g(S)$, respectively.
-The reference $S_*$ fixes normalization, and the same $g$
-governs both signs of pure-impact increments.
+These are Lebesgue--Stieltjes identities. Positive (negative)
+$Q$ increments denote aggressive purchases (sales); $Q$ excludes
+unexecuted order submissions and cancellations. The signed
+notional $X$ is a settlement flow, positive for purchases;
+it is not aggregate capital inflow. For a single active trader,
+when $Q$ records that trader's own trades and fees and other
+cash flows are absent, inventory and cash increments satisfy
+$d\theta=dQ$ and $dB=-dX$. The response $g=dS/dQ$ has units
+of price per share; its reciprocal $\zeta_Q(S)=1/g(S)$ is
+local quantity depth and $\zeta_X(S)=S/g(S)$ is local
+notional depth (currency per unit price). The reference $S_*$
+fixes normalization. The idealized reversible mechanism uses
+the same $g$ for both directions of pure impact.
 
 Define the share and notional coordinates by
 \begin{align}
  \Psi(S)&=\int_{S_*}^{S}\frac{du}{g(u)}, \label{eq:share-coordinate}\\
  \Phi(S)&=\int_{S_*}^{S}\frac{u}{g(u)}\,du. \label{eq:cash-coordinate}
 \end{align}
-The target identities are $d\Psi=dQ$ and $d\Phi=dX$.
+Both coordinates vanish at $S_*$. The target identities are
+$d\Psi=dQ$ and $d\Phi=dX$.
 
 \begin{proposition}[Existence, uniqueness and exact rectification]
 \label{thm:coordinates}
@@ -74,6 +85,16 @@ chain rule, with the other transaction input obtained from
 $dX=S\,dQ$ or $dQ=S^{-1}dX$.
 \end{proof}
 
+On the common admissible domain, the pure-impact flow
+$T_q(s)=\Psi^{-1}(\Psi(s)+q)$ satisfies
+$T_{q_2}\circ T_{q_1}=T_{q_1+q_2}$ and $T_q^{-1}=T_{-q}$.
+Quantity and notional inputs are two descriptions of the same
+trajectory, linked by \eqref{eq:exact-increments}. The image
+intervals $J_Q,J_X$ encode distinct resource boundaries:
+a finite limiting quantity displacement need not imply a
+finite limiting notional requirement. Portfolio, funding
+and execution constraints further restrict admissible paths.
+
 \subsection{Convex potential and resource geometry}
 \label{subsec:potential}
 
@@ -113,7 +134,38 @@ convex-potential divergence
  \label{eq:bregman}
 \end{equation}
 with equality exactly when $e_a=e_b$; $\mathcal K(0,e)=G(e)$.
-The image intervals encode resource boundaries. Writing
+This Bregman divergence measures the impact component of
+execution cost relative to the initial marginal quote, for
+both purchases and sales. Unlike the signed settlement
+potential $C$, it is nonnegative. Locally, for $e+q\in J_Q$,
+\[
+ \mathcal K(e,e+q)=\tfrac12 g(P(e))q^2+o(q^2)
+ \qquad(q\to0).
+\]
+This identifies quadratic impact cost as the local curvature
+of the general convex potential. Signed notional increments
+telescope along a reversible pure-impact path; the
+divergences relative to successive initial quotes need not.
+
+\paragraph{Convex duality.}
+Extend $C$ by $+\infty$ off $J_Q$ for the purpose of defining
+its convex conjugate. On $S\in I$, the supremum
+$C^*(S)=\sup_{e\in J_Q}\{Se-C(e)\}$ is attained uniquely at
+$e=\Psi(S)$, by Proposition~\ref{prop:potential}. Thus
+\begin{equation}
+ \mathcal L(S):=C^*(S)=S\Psi(S)-\Phi(S)
+     =\int_{S_*}^{S}\Psi(u)\,du,\qquad
+ \mathcal L'=\Psi,\quad \mathcal L''=1/g .
+ \label{eq:cost-potential-dual}
+\end{equation}
+The integral identity follows by differentiation and
+normalization at $S_*$. Impact and depth are reciprocal
+curvatures in the two dual coordinates. This price-space
+potential will also generate the terminal Gamma constraint
+in Section~\ref{subsec:mixed-call}.
+
+\paragraph{Resource boundaries.}
+Writing
 $S_-=\inf I$, $S_+=\sup I$, one has
 \begin{equation}
  J_X=\left(-\int_{S_-}^{S_*}\frac{u}{g(u)}\,du,\
@@ -126,18 +178,36 @@ limiting resource requirement.
 
 \begin{proposition}[Minimum transaction-resource distance]
 \label{prop:distance}
-The function $d_X(s_a,s_b)=|\Phi(s_b)-\Phi(s_a)|$ is a metric
-on $I$. In the unconstrained pure-impact model it equals the
-minimum gross traded notional connecting $s_a,s_b$ in any
-fixed time $T>0$.
+The functions
+\[
+ d_Q(s_a,s_b)=|\Psi(s_b)-\Psi(s_a)|,\qquad
+ d_X(s_a,s_b)=|\Phi(s_b)-\Phi(s_a)|
+\]
+are metrics on $I$. In the unconstrained reversible
+pure-impact model, they equal the minimum gross traded
+quantity and gross traded notional, respectively, connecting
+$s_a,s_b$ in any fixed time $T>0$.
 \end{proposition}
 \begin{proof}
-Injectivity of $\Phi$ gives the metric axioms.
-Every connecting path satisfies
-$\operatorname{Var}_{[0,T]}X\ge |X(T)-X(0)|=d_X(s_a,s_b)$.
-A linear interpolation in the notional coordinate remains in
-$J_X$ and, by Corollary~\ref{cor:flow}, realizes equality.
+For either pair $(Y,A)=(Q,\Psi)$ or $(X,\Phi)$, injectivity
+of $A$ gives the metric axioms. Every connecting path satisfies
+$\operatorname{Var}_{[0,T]}Y\ge |Y(T)-Y(0)|=|A(s_b)-A(s_a)|$.
+Linear interpolation in the corresponding coordinate remains
+in its image interval and, by Corollary~\ref{cor:flow}, realizes
+equality.
 \end{proof}
+
+These metrics induce liquidity-dependent length structures
+with line elements
+\[
+ d\ell_Q=\frac{|dS|}{g(S)},\qquad
+ d\ell_X=\frac{S|dS|}{g(S)}.
+\]
+Monotone paths attain the resource minima regardless of
+execution schedule. Gross notional measures transaction
+resources, distinct from the benchmark-relative impact cost
+$\mathcal K$ and from funding requirements or investment
+profit and loss.
 
 For $g(S)=kS^p$, $k>0$, the notional coordinate is
 \begin{equation}

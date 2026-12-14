@@ -92,3 +92,7 @@ The revised manuscript adds the exact first-integral interpretation of the adjus
 ## Final editorial pass and reference metadata
 
 See MATHEMATICAL_AUDIT_BASELINE.md for the title-only version, bibliography checks, unchanged mathematical content and remaining release gates. The prior mathematical and originality checks are still required.
+
+## Section 1 integrated audit
+
+See SECTION_1_AUDIT.md for the author-confirmed review of Propositions 1–6 and the comparison against AFS arXiv:0708.1756v3, Sections 2–3 and Appendices A–B. Later proof environments and numerical results are retained; the face-lift introduction now references the foundation's convex conjugate. This pass does not certify the subsequent theorems or a new full build.

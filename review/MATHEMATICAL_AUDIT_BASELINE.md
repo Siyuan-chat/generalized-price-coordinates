@@ -36,3 +36,7 @@ No exhaustive priority assessment is implied by this metadata check.
 6. Cross-paper audit: theorem dependencies, notation and dimensions, original-vs-existing result comparison, examples and reproducibility, full LaTeX/BibTeX build and visual inspection.
 
 Classify each result as verified, conditional, repair required, or open. Record precise evidence and counterexamples; do not silently change mathematical assumptions. No release before author review, independent proof verification, priority assessment and successful build.
+
+## Section 1 audit update
+
+Propositions 1–6 and the AFS correspondence have been reviewed for mathematical and financial consistency. The accepted clarifications and corrections are integrated in the next manuscript revision. See SECTION_1_AUDIT.md. The audit sequence remains unchanged for the subsequent sections.
