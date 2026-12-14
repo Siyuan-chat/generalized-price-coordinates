@@ -12,11 +12,37 @@
 \date{Working draft --- 14 December 2026}
 \begin{document}
 \maketitle
+\begin{abstract}
+We introduce share- and notional-adapted price coordinates by
+rectifying state-dependent transaction impact. Their composition
+defines a convex transaction-cost potential, and their identification
+with cumulative depth and executed notional follows from finite-order
+matching in a fixed-shape limit order book. We use reciprocity,
+potential identities, and paired coordinate transformations to
+revisit established cross-impact, optimal-execution, and nonlinear
+option-pricing results. For constant relative volatility, we classify
+the impact laws admitting exact linearization within a specified
+two-coordinate transformation class: they are precisely the mixed
+linear--quadratic responses. We derive global strict-Gamma-gap
+solutions and an explicit face-lifted call construction in the
+strictly mixed case. Finally, cumulative quantity coordinates yield
+a sharp global comparison for permanent concave power-law impact,
+reducing the critical friction threshold for every rational impact
+exponent to a finite algebraic evaluation. We also evaluate exactly
+an auxiliary envelope-obstruction constant for nonincreasing
+transient kernels. The distinct sharp friction threshold for
+transient square-root impact remains open. The results demonstrate
+how transaction-adapted coordinates can expose integrability,
+convexity, and exact solvability under explicit model assumptions.
+\end{abstract}
+\input{sections/00-introduction}
 \input{sections/01-foundations}
 \input{sections/02-microstructure}
 \input{sections/03-classical-results}
 \input{sections/04-exact-pricing}
 \input{sections/04b-call-and-verification}
+\input{sections/05-sharp-thresholds}
+\input{sections/06-conclusion}
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}
