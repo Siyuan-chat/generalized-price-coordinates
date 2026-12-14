@@ -1,0 +1,51 @@
+\section{Sharp friction thresholds in cumulative transaction coordinates}
+\label{sec:sharp-thresholds}
+
+We now test the coordinate approach on the sharp-constant problem
+studied by Ritter \cite[Sec.~3.4]{ritter2026}. His Theorem 3 reduces
+the no-manipulation threshold for a concave power-law rate response
+to a scale-invariant extremal constant. His Proposition 3 evaluates
+that constant for permanent square-root impact. We derive an exact
+evaluation for permanent impact with every rational exponent in
+$(0,1)$, including an explicit algebraic answer for cube-root impact.
+The transient square-root case with kernel $G(t)=t^{-1/4}$ is explicitly
+left open by Ritter and is not solved by the permanent-family result
+here. Priority beyond the comparison with Ritter requires further
+literature review.
+
+\subsection{The normalized extremal problem}
+Take the unit horizon and normalized impact
+$f(v)=\operatorname{sgn}(v)|v|^p$, $0<p<1$, with permanent kernel
+$G=1$. Put $\epsilon=1-p$. For a round trip $\int_0^1v=0$, define
+\begin{align}
+ Q(t)&=\int_0^t v(s)\,ds,&
+ B&=\int_0^1|v(t)|\,dt,&
+ A&=\int_0^1v(t)^2\,dt,\\
+ K&=-\int_0^1v(t)\int_0^t f(v(s))\,ds\,dt
+   =\int_0^1 Q(t)f(v(t))\,dt .
+ \label{eq:permanent-area}
+\end{align}
+The last equality follows by integration by parts and the round-trip
+endpoints. Define
+\begin{equation}
+ \Xi_p=\sup_{v\ne0,\ \int v=0}\frac{K}{A^pB^\epsilon}.
+ \label{eq:permanent-xi}
+\end{equation}
+The supremum is over continuous rates; our subscript denotes the
+impact exponent, rather than Ritter's complementary exponent.
+For positive friction coefficients $\eta,\zeta$, scaling a fixed
+rate by $c>0$ gives total cost $\eta Ac^2+\zeta Bc-Kc^{1+p}$.
+Minimizing $(\eta Ac^2+\zeta Bc)/c^{1+p}$ in $c$ shows
+\begin{equation}
+ \eta^p\zeta^\epsilon\ge p^p\epsilon^\epsilon\Xi_p
+ \label{eq:sharp-friction-product}
+\end{equation}
+is necessary and sufficient for nonnegative cost on all round trips,
+as in Ritter's Theorem 3. For equal coefficients $\eta=\zeta=s$,
+write $s_p=p^p\epsilon^\epsilon\Xi_p$.
+With impact amplitude $\lambda v_*^\epsilon$, multiply $\Xi_p$
+and $s_p$ by that amplitude.
+
+\input{sections/05a-global-certificate}
+\input{sections/05b-algebraic-threshold}
+\input{sections/05c-transient-boundary}
