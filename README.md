@@ -1,6 +1,6 @@
 # Generalized Price Coordinates (GPC)
 
-**Working subtitle:** From the Line of Least Resistance to Derivative Pricing
+**Working subtitle:** A Structural Reduction Framework for Market Impact, Pricing, and Strategic Clearing
 
 A mathematical-finance research project on impact-adapted price coordinates, their microstructural foundations, and their applications to optimal execution, derivative pricing, and endogenous strategic market equilibrium.
 
@@ -100,3 +100,7 @@ rows of `results/call_gap.csv` with `alpha >= 0.001`.
 ## Methodology revision
 
 The organizing protocol is rectification, potentialization/duality, and normal-form separation, with closure, integrability and admissibility diagnostics. The new section numbering is: 1 framework and microstructural closure (formerly 1–2); 2 classical benchmarks (formerly 3); 3 exact pricing (formerly 4); 4 endogenous response (formerly 5); 5 scope and obstructions (formerly 6). All classical derivations, the ATM call corollary and Appendix A are retained. The manuscript schematic is editable monochrome TikZ; no raster assets are required. See [methodology revision notes](review/METHODOLOGY_REVISION.md).
+
+## Precision revision
+
+The refined manuscript names trading-flow invariants, relative-noise compatibility and scaling resonance. It shortens the constitutive foundations and highlights the distinct ATM premium orders. The covered replication statement now uses C2 terminal regularity with a Gaussian smoothing estimate for maturity integrability. See [precision revision notes](review/PRECISION_REVISION.md). The strengthened proof and revised full build require independent checking.

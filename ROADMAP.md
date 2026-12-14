@@ -117,3 +117,7 @@ The new table uses the same one-share convention as the original illustration. I
 ### Methodology revision (15 December 2026)
 
 The preceding status entries describe the mathematical baseline 012dc47 and its original six-section numbering. The methodology revision merges the former Sections 1–2, retains all three benchmarks, and organizes the remaining results as forward pricing (new Section 3) and inverse equilibrium (new Section 4), followed by scope and obstructions (new Section 5). Full build, independent mathematical audit and priority assessment remain release gates. See review/METHODOLOGY_REVISION.md.
+
+### Precision revision (15 December 2026)
+
+The constitutive foundations are condensed, trading-flow invariants and noise compatibility named, scaling resonance emphasized, and the ATM feedback/lift orders displayed. The C2 terminal regularity extension has an explicit Gaussian smoothing proof requiring independent review. The latest title covers market impact, pricing and strategic clearing. See review/PRECISION_REVISION.md.

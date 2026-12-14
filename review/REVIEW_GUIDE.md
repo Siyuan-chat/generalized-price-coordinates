@@ -84,3 +84,7 @@ results) and seven CSV tables. The full 41-page pdfLaTeX and BibTeX build
 includes the new corollary and Table 1 on pages 26–27. The numerical checks
 test the explicit formula, its inversion and the integrated feedback term.
 The independent proof and priority reviews remain open.
+
+## Additional precision-revision checks
+
+The revised manuscript adds the exact first-integral interpretation of the adjusted share and cash coordinates, the normalized noise-compatibility characterization within the specified class, and an explicit ATM feedback-order display. Verify the new C2 maturity argument: the exponential growth bounds on the transformed terminal second derivative, the local Gaussian-kernel third-derivative bound, local inverse reconstruction, and integrability through expiry. Pathwise square integrability is not a claim of global expectation-level L2. The statement/proof count remains 26/26; nine net labels were removed by eliminating or combining redundant foundational equations and adding the new identities. See PRECISION_REVISION.md. A new full build is pending.
