@@ -1,0 +1,162 @@
+\subsection{Nonlinear option pricing: the two-coordinate transformation}
+\label{sec:pricing-benchmark}
+
+Loeper \cite{loeper2018} derives a nonlinear Black--Scholes
+equation in a model of permanent market impact. We take that
+replication equation as given, rather than inferring its
+stochastic trading conventions from our finite-variation model.
+With constant volatility $\sigma>0$, zero interest rate and
+impact parameter $\lambda>0$, it reads
+\begin{equation}
+ u_t+\frac{\sigma^2}{2}
+      \frac{S^2u_{SS}}{1-\lambda S^2u_{SS}}=0,\qquad S>0 .
+ \label{eq:loeper-nonlinear}
+\end{equation}
+The strict Gamma gap is $D=1-\lambda S^2u_{SS}>0$.
+
+For the corresponding pure-impact response $g(S)=\lambda S^2$,
+our share and notional coordinates are
+\[
+ \Psi(S)=\lambda^{-1}(S_*^{-1}-S^{-1}),\qquad
+ \Phi(S)=\lambda^{-1}\log(S/S_*).
+\]
+Subtracting the delta position $u_S$ from the share coordinate,
+and adding the cash component $u-Su_S$ to the notional coordinate,
+suggests the pair
+\begin{equation}
+ z=\lambda(\Psi-u_S)-S_*^{-1}=-S^{-1}-\lambda u_S,
+ \qquad
+ y=\lambda(\Phi+u-Su_S).
+ \label{eq:loeper-coordinate-pair}
+\end{equation}
+The adjustments are the share and cash components of the
+delta decomposition; the calculation below establishes the
+PDE transformation independently of this motivation.
+
+\begin{proposition}[Coordinate linearization]
+\label{prop:loeper-linearization}
+For smooth $u$ with $D>0$, locally invert $y(t,S)$
+and set $Z(t,y)=z(t,S(t,y))$. Then
+\eqref{eq:loeper-nonlinear} is equivalent to
+\begin{equation}
+ Z_t+\frac{\sigma^2}{2}(Z_{yy}+Z_y)=0 .
+ \label{eq:loeper-linear}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The coordinate derivatives are
+$y_S=D/S$ and $z_S=D/S^2$, so the inverse exists and
+\[
+ Z_y=1/S,\qquad Z_{yy}=-1/(SD),\qquad
+ Z_t=z_t-Z_y y_t=-\lambda u_t/S .
+\]
+Consequently,
+\[
+ Z_t+\frac{\sigma^2}{2}(Z_{yy}+Z_y)
+ =-\frac{\lambda}{S}\left(
+        u_t+\frac{\sigma^2}{2}\frac{S^2u_{SS}}{D}\right).
+\]
+This proves the equivalence.
+\end{proof}
+
+The transformed equation is the known equation (53) in
+\cite{loeper2018}, not a new pricing equation. The two GPC
+variables give a direct route to it without first constructing
+the Legendre duals. For nonconstant local volatility the
+transformed coefficient generally depends on $1/Z_y$;
+we do not assert linearity in that case.
+
+The same construction gives a global solution and Gamma
+estimate on the following strict-gap payoff class.
+
+\begin{theorem}[Strict-gap constant-volatility solution]
+\label{thm:strict-gap-pricing}
+Let the terminal payoff $H\in C^2((0,\infty))$ satisfy
+\[
+ 0<d_-\le 1-\lambda S^2H''(S)\le d_+<\infty
+\]
+uniformly in $S$. Then \eqref{eq:loeper-nonlinear} admits a
+smooth solution before maturity with terminal convergence
+locally in $C^2$ and
+\[
+ d_-\le 1-\lambda S^2u_{SS}(t,S)\le d_+ .
+\]
+It is unique among classical solutions with local $C^2$
+terminal convergence and a uniform positive lower and finite
+upper bound on $1-\lambda S^2u_{SS}$.
+\end{theorem}
+\begin{proof}
+Apply \eqref{eq:loeper-coordinate-pair} to $H$ and write
+the resulting functions as $y_T,z_T$. Because
+$d_-/S\le y_T'(S)\le d_+/S$, the function $y_T$ maps
+$(0,\infty)$ increasingly onto $\mathbb R$.
+Let $Z_T=z_T\circ y_T^{-1}$ and $h_T=Z_T'$. The coordinate
+identities give
+\[
+ h_T>0,\qquad
+ \frac1{d_+}\le-\frac{h_T'}{h_T}\le\frac1{d_-}.
+\]
+In particular $h_T$ and $Z_T$ grow at most exponentially
+in $|y|$, and $h_T$ tends to infinity at the left end
+and to zero at the right end.
+
+For $\tau=T-t$ and a standard normal random variable $\xi$,
+define the Gaussian solution
+\[
+ Z(t,y)=\mathbb E\big[
+ Z_T(y+\tfrac12\sigma^2\tau+\sigma\sqrt{\tau}\,\xi)\big].
+\]
+It is finite, smooth for $\tau>0$, and satisfies
+\eqref{eq:loeper-linear}. Its derivative $h=Z_y$ is the
+same convolution applied to $h_T$. The positivity of the
+kernel preserves the linear inequalities
+$h_T/d_+\le-h_T'\le h_T/d_-$, hence
+\[
+ h>0,\qquad \frac1{d_+}\le-\frac{h_y}{h}\le\frac1{d_-}.
+\]
+Integrating these bounds shows that $S=1/h(t,y)$ is
+increasing from zero to infinity. Denote its inverse
+by $y(t,S)$. Reconstruct
+\begin{equation}
+ u(t,S)=\lambda^{-1}\{
+ y(t,S)-\log(S/S_*)-SZ(t,y(t,S))-1\}.
+ \label{eq:loeper-reconstruction}
+\end{equation}
+Since $Z_y=1/S$, differentiation gives
+\[
+ \lambda u_S=-S^{-1}-Z,\qquad
+ \lambda u_t=-SZ_t,\qquad
+ D=S y_S=-h/h_y.
+\]
+The bounds on $-h_y/h$ yield the stated Gamma bounds.
+The linear equation and these identities establish the
+nonlinear PDE. The reconstruction at maturity is exactly
+$H$. Gaussian approximation to the identity gives local
+convergence of $Z,Z_y,Z_{yy}$ to their terminal values;
+the exponential growth bounds justify the convolution
+limits. The strictly monotone inverse maps converge locally,
+and the reconstruction and derivative identities give
+local $C^2$ convergence of $u$ to $H$.
+
+For uniqueness, any solution in the stated class has a
+global increasing coordinate $y(t,\cdot)$ onto $\mathbb R$.
+Its transformed $Z$ solves the same linear terminal problem.
+The uniform Gamma bounds give uniform logarithmic slope
+bounds for $Z_y$ as above. The values of $y(t,S_*)$ and
+$z(t,S_*)$ are bounded on the compact time interval by
+classical regularity and local terminal convergence.
+Integrating the slope bounds from that reference yields a
+uniform exponential growth bound for $Z$. Uniqueness of
+the heat equation with drift in this growth class implies
+the same $Z$, hence the same reconstruction.
+\end{proof}
+
+This recovers a substantial strict-gap, constant-volatility
+part of the existence, uniqueness and Gamma estimates in
+Loeper's Theorem 5.6. It is not a replacement for the full
+theorem: terminal degeneracy, broader growth conditions,
+higher-derivative estimates, variable volatility and
+replication admissibility require separate arguments.
+In particular the PDE transformation is a benchmark of
+coordinate effectiveness, not a claim of a new option
+pricing model or of new no-arbitrage results.
