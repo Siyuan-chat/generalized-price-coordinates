@@ -1,8 +1,8 @@
 # Author review guide — 2026-12-15
 
-Mathematical baseline: 5a5f1d3cbaf09ce4210e7505286339b66dabe230.
-The six-section narrative is frozen for review; this update adds literature
-positioning and computational checks, not new theoretical claims.
+The six-section structure follows revision 578c2e5. Section 4.5 now adds
+the symmetric at-the-money corollary, the small-impact expansion and
+an integral decomposition of the difference from Black–Scholes.
 
 ## Full-paper synthesis
 
@@ -37,7 +37,12 @@ market-level bounds and scaling even without solving individual schedules.
 3. Section 4: audit the local-jet necessity argument, global inverse and terminal
    convergence, uniform Gamma estimates, the face-lift envelope, Ito convention,
    integrability of covered strategies and the equivalent-measure martingale
-   comparison. Do not infer a flat-inception cash-settled superhedging price.
+   comparison. In Section 4.5 check why the transformed kink maps to the
+   strike for any reference price when both impact terms agree at the strike.
+   Check the Taylor remainder and the limit under the auxiliary diffusion.
+   The first-order attribution holds at fixed positive time to expiry under
+   the stated order of comparison. The hedge starts with the prescribed
+   shares at the impacted quote.
 4. Section 5: distinguish static clearing q from dynamic cumulative volume and
    uniform-price settlement from an execution integral. Check that the forcing
    is endogenous; the normal form does not close the system. Check uniform
@@ -55,6 +60,7 @@ author or preprint records; detailed theorem-by-theorem priority remains open.
 
 | Source / version | Manuscript placement and relation |
 |---|---|
+| [Loeper (2018), Theorem 7.1, Eq. (108), p. 2712](https://www.monash.edu/science/quantitative-finance/media/documents/CQFIS_17_05.pdf#page=50) | Section 4.5 compares the established expansion for pure quadratic impact with the simultaneous small-impact limit of the two mixed terms. The calculation here uses the explicit covered call at the money. |
 | Rostek and Yoon, JEL 63 (2025), 1191–1243, DOI 10.1257/jel.20241340 | Section 5 contemporary survey; do not repeat older open-problem statements without checking subsequent work. |
 | Glebkin, Malamud and Teguia, Strategic Trading with Wealth Effects | https://sglebkin.com/stwe.html and author PDF identify 20 Nov 2023. SSRN 4639843 lists 2023. The previously discussed Nov 2026 revision is not confirmed by this pass; retain the verifiable 2023 version and check again before release. |
 | Philpott and Hoang (2010), Sec. 3.1, https://www.epoc.org.nz/papers/HVDCPaperv3.pdf | Inverse symmetric SFE for inelastic demand and linear marginal costs has the same integrating-factor structure. Symmetric power exponent and resonant example are not independent novelty claims. The displayed equation was located in an indexed copy; screenshot retrieval was unavailable. Check the original page before final proof/priority audit. |
@@ -70,10 +76,9 @@ Keep the previous sharp-friction research excluded from the main manuscript.
 
 ## Reproduction status
 
-See reproduce/README.md. The computational companion ran successfully with
-Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0 and SymPy 1.14.0. There are 420
-recorded results (9 symbolic equalities, 405 numerical tolerance checks and
-6 auxiliary results) and six CSV tables. Additional feasibility assertions
-are evaluated in the code. This is an internal check, not independent proof
-certification, empirical calibration, or a stochastic replication test.
-The full LaTeX compilation and comprehensive novelty audit remain pending.
+The [reproduction instructions](../reproduce/README.md) cover 587 records
+(12 symbolic identities, 569 numerical tolerance checks and 6 auxiliary
+results) and seven CSV tables. The full 41-page pdfLaTeX and BibTeX build
+includes the new corollary and Table 1 on pages 26–27. The numerical checks
+test the explicit formula, its inversion and the integrated feedback term.
+The independent proof and priority reviews remain open.

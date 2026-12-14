@@ -1,6 +1,6 @@
 # GPC research roadmap
 
-Baseline: 2026-12-15. Status: six-section integrated English working draft, with nonlinear heterogeneous strategic equilibrium as Section 5 and supporting proofs in Appendix A. Independent proof review, full LaTeX build, and priority assessment remain pending. Earlier sharp-friction results are retained separately; the transient square-root sharp threshold remains open.
+The six-section English draft of 2026-12-15 compiles with Appendix A. Independent proof review and priority assessment remain pending. Earlier sharp-friction results are retained separately. The transient square-root sharp threshold remains open.
 
 ## Phase 0 — Literature and notation
 
@@ -99,10 +99,16 @@ Acceptance: independent mathematical audit, exact financial interpretation and a
 **Status:** the six-section English working draft is integrated. [Section 6](manuscript/sections/06-conclusion.tex) synthesizes transaction-response geometry, microstructural state closure, integrability and admissibility, exact pricing solvability, and collective strategic clearing. It describes problem characteristics and possible applications (microstructure, execution/no-arbitrage, derivative pricing, strategic market design, stability, empirical modeling). It does not conflate clearing-price formation with information revelation or with dynamic order execution.
 
 - Review the derivations independently, test edge cases, and assess priority against the literature, including inverse supply-function equilibria.
-- Run a complete LaTeX build and resolve compilation or layout issues.
-- Review the integrated manuscript and validate numerical claims in Section 4.
+- The complete pdfLaTeX and BibTeX build passed with 29 cited entries and no unresolved references or overfull boxes.
+- The Section 4 illustration and sensitivity calculations have numerical checks. The integrated manuscript awaits author review.
 - Prepare reproducible GitHub materials and a preprint only with author authorization; the repository remains private. Confirm license, authorship, citation metadata and release timing before publication.
 
 ### Author-review preparation (2026-12-15)
 
-Targeted citation update and paper-wide [review guide](review/REVIEW_GUIDE.md) prepared. The [computational companion](reproduce/run.py) passed its first actual run (420 records and six CSV tables). Section 1--5 mathematics is not expanded. The symmetric inverse-supply integrating-factor precedent is explicitly acknowledged. Comprehensive literature priority, independent proof audit, and full LaTeX build remain required before release.
+The initial [review guide](review/REVIEW_GUIDE.md) and [computational companion](reproduce/run.py) accompanied the targeted citation update (420 records and six CSV tables). The symmetric inverse-supply integrating-factor precedent is explicitly acknowledged.
+
+### At-the-money pricing comparison (2026-12-15)
+
+Section 4.5 adds the covered value and delta when the spot equals the strike and both contributions to impact are equal there. It derives the first-order correction with an explicit remainder bound. The comparison first prices the lifted payoff under frictionless dynamics and then integrates the feedback term under an auxiliary lognormal diffusion. At fixed positive maturity the first step contributes only at second order as both coefficients shrink together.
+
+The new table uses the same one-share convention as the original illustration. It reports a sensitivity exercise. A cash-only opening trade, empirical calibration and priority of the mixed formula remain outside the result. The extended suite produced 587 records and seven CSV tables. All original checks and the six earlier tables were unchanged in a same-environment comparison.

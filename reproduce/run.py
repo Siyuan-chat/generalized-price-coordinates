@@ -12,7 +12,7 @@ import numpy as np
 import scipy
 from scipy.integrate import quad, solve_ivp, solve_bvp
 from scipy.optimize import brentq
-from scipy.special import ndtr, roots_hermitenorm
+from scipy.special import ndtr, roots_hermitenorm, roots_legendre, expit
 import sympy as sp
 
 RESULTS = {}
@@ -129,17 +129,11 @@ def benchmarks():
     symbolic('S3_Loeper_gap',1-lam*S**2*sp.diff(u,S,2)-d)
 
 
-def pricing():
-    a,b,nu,F,K=.1,.001,.2,100.,100.
+def mixed_call_solver(a,b,nu,F,K):
+    """General heat formula and monotone inversion used in the original call test."""
     A=a/(a+b*F);B=b*F/(a+b*F);C=B*np.expm1(a)
-    g=lambda s:s*(a+b*s)
     psi=lambda s:np.log(s*(a+b*F)/(F*(a+b*s)))/a
     phi=lambda s:np.log((a+b*s)/(a+b*F))/b
-    sl=a*(-np.expm1(-b*K))/(b*np.expm1(a));sh=sl*np.exp(a+b*K)
-    check('S4_call_lift_share',psi(sh)-psi(sl)-1,1e-12)
-    check('S4_call_lift_notional',phi(sh)-phi(sl)-K,1e-10)
-    assert sl<K<sh
-    RESULTS['S4_face_lift']={'low':sl,'high':sh}
     # Explicit U, U_x and U_xx; analytic derivatives of the lognormal put.
     def heat(x,tau):
         E=A*np.exp(-x);L=E*(-np.expm1(-b*K));v=nu*np.sqrt(tau)
@@ -156,6 +150,19 @@ def pricing():
     def price(s,tau,heatfun=heat):
         x=brentq(lambda x:recover(x,tau,heatfun)[0]-s,-12,12,xtol=1e-13)
         return recover(x,tau,heatfun)[1:]
+    return heat, price, psi, phi
+
+
+def pricing():
+    a,b,nu,F,K=.1,.001,.2,100.,100.
+    heat,price,psi,phi=mixed_call_solver(a,b,nu,F,K)
+    A=a/(a+b*F);B=b*F/(a+b*F);C=B*np.expm1(a)
+    g=lambda s:s*(a+b*s)
+    sl=a*(-np.expm1(-b*K))/(b*np.expm1(a));sh=sl*np.exp(a+b*K)
+    check('S4_call_lift_share',psi(sh)-psi(sl)-1,1e-12)
+    check('S4_call_lift_notional',phi(sh)-phi(sl)-K,1e-10)
+    assert sl<K<sh
+    RESULTS['S4_face_lift']={'low':sl,'high':sh}
     # Compare against independent Gaussian quadrature (piecewise integration).
     def quad_heat(x,tau):
         shift=x+nu*nu*tau/2;v=nu*np.sqrt(tau)
@@ -203,6 +210,123 @@ def pricing():
     dz=dg*(V*S*eta+gS*eta**2/2)/gS-dg*(V*S+gS*eta)**2/(2*gS**2)
     symbolic('S4_adjusted_share_Ito',dz+dg*V**2*S**2/(2*gS**2))
     symbolic('S4_combined_Ito_drift',L*(-dg*V**2*S**2/(2*gS**2))+B*V**2*S**2/(2*gS)+V**2/2)
+
+
+def atm_feedback(c, K, total, n, cutoff=18.):
+    # Price the expected source integral without subtracting call values.
+    # v = volatility times sqrt(time left), w = volatility times sqrt(time elapsed).
+    q, weights = roots_legendre(n)
+    angle = (q[:,None]+1)*np.pi/4
+    v, w = total*np.sin(angle), total*np.cos(angle)
+    # h=(x-x0)/v.  dz/dh=v+J for z=log(stock/K), so D=v/(v+J).
+    # Rescale h near time zero as the auxiliary Gaussian density concentrates.
+    span = cutoff*w/(w+v+c)
+    nodes, ww = roots_legendre(3*n)
+    h = span*nodes
+    def density(x):
+        return np.exp(-x*x/2)/np.sqrt(2*np.pi)
+    plus, minus = v/2+h, v/2-h
+    b = np.expm1(c)
+    up, down = b*ndtr(plus), b*ndtr(minus)
+    z = v*h+np.log1p(up)-np.log1p(down)
+    J = b*(density(plus)/(1+up)+density(minus)/(1+down))
+    # S^2/g(S) = (K/c)*expit(z). The time Jacobian cancels Gaussian 1/w
+    # and the singular 1/v in the transformed source integral.
+    f = (K/c)*expit(z)*J**2*density(z/w+w/2)
+    return (np.pi/4)*(weights @ ((span*f) @ ww))
+
+
+def call_gap():
+    """Section 4.5. Values are for an endowed initial hedge at an impacted quote."""
+    c, p = sp.symbols('c p', positive=True)
+    f = sp.log(1+p*(sp.exp(c)-1))
+    symbolic('S4_ATM_BS_limit', 2*sp.diff(f,c).subs(c,0)-1-(2*p-1))
+    symbolic('S4_ATM_first_order', sp.diff(f,c,2).subs(c,0)-p*(1-p))
+    r = sp.diff(f,c)
+    symbolic('S4_ATM_third_derivative', sp.diff(f,c,3)-r*(1-r)*(1-2*r))
+
+    K, nu = 100., .2
+    rows = []
+    for tau in (1., .5, .1):
+        v = nu*np.sqrt(tau)
+        p = ndtr(v/2)
+        def bs(s, k):
+            d = np.log(s/k)/v+v/2
+            return s*ndtr(d)-k*ndtr(d-v)
+
+        check(f'S4_ATM_BS_{tau}', K*(2*p-1)-bs(K,K), 1e-12)
+        previous = bs(K,K)
+        for c in (.0001, .001, .01, .1):
+            tag = f'{tau}_{c}'
+            delta = np.log1p(p*np.expm1(c))/c
+            exact = K*(2*delta-1)
+            first = K*p*(1-p)*c
+            remainder = exact-bs(K,K)-first
+            bound = K*c**2/(18*np.sqrt(3))
+            assert exact > previous and abs(remainder) <= bound
+            previous = exact
+
+            # The ATM formula has no numerical inversion or choice of reference.
+            for ref in (K, .7*K, 1.4*K):
+                _, invert, _, _ = mixed_call_solver(c, c/K, nu, ref, K)
+                value, _, hedge = invert(K, tau)
+                check(f'S4_ATM_value_{tag}_{ref}', value-exact, 3e-9)
+                check(f'S4_ATM_delta_{tag}_{ref}', hedge-delta, 3e-11)
+
+            # log(k/K)=c*z gives dk/g(k)=dz/(1+exp(c*z)).
+            def mixture(fun):
+                return quad(lambda z:fun(K*np.exp(c*z))/(1+np.exp(c*z)),
+                            -1, 1, epsabs=1e-12, epsrel=1e-12)[0]
+            check(f'S4_lift_mass_{tag}', mixture(lambda k:1.)-1, 1e-13)
+            check(f'S4_lift_mean_{tag}', mixture(lambda k:k)-K, 1e-11)
+
+            _, invert, psi, _ = mixed_call_solver(c, c/K, nu, K, K)
+            block = K*np.exp(c)/(2-np.exp(c))
+            check(f'S4_unit_sweep_{tag}', psi(block)-psi(K)-1, 5e-12)
+            for s in ((80., K, 120.) if c == .1 else (K,)):
+                value, gap, _ = invert(s, tau)
+                base = bs(s,K)
+                lifted = mixture(lambda k:bs(s,k))
+                atm = s == K
+                covered = exact if atm else value
+                terminal, dynamic = lifted-base, covered-lifted
+                assert min(terminal,dynamic) >= -1e-11
+                source = ''
+                if atm:
+                    # Vary both the integration limits and the quadrature grid.
+                    source = atm_feedback(c,K,v,64)
+                    check(f'S4_feedback_source_{tag}', source-dynamic, 2e-10)
+                    check(f'S4_feedback_grid_{tag}', atm_feedback(c,K,v,40,16.)-source, 2e-10)
+                rows.append(dict(
+                    tau=tau, spot=s, strike=K, alpha=c, beta=c/K, nu=nu,
+                    BS=base, BS_lift=lifted, terminal_adjustment=terminal,
+                    feedback=dynamic, covered=covered, excess_pct=100*(covered/base-1),
+                    feedback_pct=100*dynamic/(covered-base), gap=gap,
+                    initial_spot_vol=nu/gap, unit_sweep_from_K=block, inversion=value,
+                    ATM_source_integral=source,
+                    ATM_first_order=first if atm else '', ATM_remainder=remainder if atm else '',
+                    ATM_bound=bound if atm else ''))
+    ROWS['call_gap'] = rows
+    # Precision displayed in the working draft. Compare before rounding.
+    targets = {
+        (80., .1): (1.18593, .15913, 1.08915, 2.43421, 105.26),
+        (100., .1): (7.96557, .32653, 2.15001, 10.44210, 31.09),
+        (120., .1): (22.14730, .23849, 1.61460, 24.00039, 8.37),
+        (100., .01): (7.96557, .00331, .24504, 8.21391, 3.12),
+        (100., .001): (7.96557, .00003, .02481, 7.99041, .31),
+    }
+    fields = ('BS','terminal_adjustment','feedback','covered','excess_pct')
+    annual = {(d['spot'],d['alpha']):d for d in rows if d['tau']==1.}
+    for key, expected in targets.items():
+        d = annual[key]
+        for field, target in zip(fields,expected):
+            check(f'S4_table_{key[0]}_{key[1]}_{field}',d[field]-target,
+                  .005 if field=='excess_pct' else .000005)
+    at = annual[K,.1]
+    check('S4_ATM_feedback_share',at['feedback_pct']-86.82,.005)
+    check('S4_ATM_initial_spot_vol',100*at['initial_spot_vol']-27.90,.005)
+    check('S4_ATM_gap',at['gap']-.71682,5e-6)
+    check('S4_ATM_block',at['unit_sweep_from_K']-123.5064,5e-5)
 
 
 def equilibrium():
@@ -285,7 +409,7 @@ def equilibrium():
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,default=Path('results'));args=parser.parse_args()
-    for suite in [foundations,benchmarks,pricing,equilibrium]:
+    for suite in [foundations,benchmarks,pricing,call_gap,equilibrium]:
         suite();print(suite.__name__,'PASS')
     args.output.mkdir(parents=True,exist_ok=True)
     for name,rows in ROWS.items():

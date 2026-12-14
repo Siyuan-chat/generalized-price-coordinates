@@ -1,6 +1,6 @@
 # GPC computational companion
 
-Run from the repository root using Python 3.13 (tested 3.13.5):
+Run from the repository root in a Python 3.12 or 3.13 virtual environment.
 
     python -m venv .venv
     # Activate the virtual environment using the command for your shell.
@@ -9,15 +9,16 @@ Run from the repository root using Python 3.13 (tested 3.13.5):
 
 Do not use Python -O because additional assertions check feasibility.
 No input files, network access, random seed, market data or credentials are
-needed. The code is deterministic and uses normalized synthetic parameters,
-not fitted market parameters. Re-running writes checks.json and six CSVs;
-a failed check raises an exception and returns a nonzero exit status.
+needed. The code uses deterministic, synthetic examples. Running it writes
+checks.json and seven CSVs. A failed check raises an exception and returns
+a nonzero exit status.
 
 | Code suite | Manuscript label / checks | Outputs |
 |---|---|---|
 | foundations | thm:coordinates, prop:potential, thm:micro-reduction, prop:micro-closure, eq:afs-model1/2 | Symbolic derivatives; independent ODE integration; continuous and discrete matching; split sweeps; midpoint counterexample; recovery comparison; tick_sweep.csv |
 | benchmarks | thm:cross-reciprocity, thm:quadratic-execution, prop:loeper-linearization, thm:strict-gap-pricing | Direct frozen-kernel integral and reversal; independent KKT linear system in a deterministic drift example; exact cost gap and symbolic constant-Gamma-gap PDE |
 | pricing | thm:mixed-classification, thm:mixed-global, thm:mixed-call, prop:mixed-replication | Principal coefficient, Ito drift cancellation; face-lift tangent equations; explicit heat solution vs independent Gaussian quadrature; scalar inversion; finite-difference PDE residual; smooth payoff Gamma bounds; mixed_call.csv, smooth_gap.csv |
+| call_gap | cor:atm-call, eq:atm-call, eq:atm-expansion, eq:lift-benchmark, eq:call-feedback, tab:call-gap | Exact symmetric call and delta, reference-price invariance, Taylor remainder, strike mixture, direct integration of feedback, displayed table precision and the separate unit sweep in call_gap.csv |
 | equilibrium | prop:eq-aggregation, thm:eq-normal, thm:eq-integral, thm:eq-scaling, thm:eq-primitive, thm:eq-unique, thm:eq-regular-exist, thm:eq-two-exist | Exact heterogeneous power-law branches; symmetric subcritical/critical/supercritical checks; independent log-domain integral quadrature; finite-cutoff nonlinear BVPs; uniqueness matrix identity; scaling.csv, heterogeneous_bvp.csv, duopoly_bvp.csv |
 
 The finite-cutoff equilibrium BVPs approximate singular-endpoint solutions;
@@ -27,9 +28,65 @@ theorems. The checks do not establish the general classification necessity,
 stochastic no-arbitrage or replication admissibility, general global
 equilibrium, empirical validity or priority. See manuscript proofs.
 
-Recorded baseline (Python 3.13.5):
-- 420 records: 9 symbolic identities, 405 numerical tolerance checks, and
-  6 auxiliary results; six CSV tables. All suites passed.
+## Reproducing Section 4.5
+
+The added table uses the one-year rows of `call_gap.csv` with `alpha >= 0.001`.
+The full grid covers three maturities and four positive values of
+$c=\alpha=\beta K$. The extra 0.0001 point checks the small-impact limit.
+The test compares the value and delta with the general heat-equation
+inversion at reference prices 70, 100 and 140. The closed form uses
+`log1p` and `expm1` to retain accuracy as the impact coefficients shrink.
+
+The column `BS_lift` integrates calls over the lifted interval. In the
+variable $z=\log(k/K)/c$ the mixing weight is $dz/(1+e^{cz})$ on
+$[-1,1]$. Subtracting `BS` gives `terminal_adjustment`, then subtracting
+`BS_lift` from `covered` gives `feedback`. The field `feedback_pct` uses
+the entire covered-minus-BS gap as denominator. The field `excess_pct`
+uses the frictionless call value as denominator. The one-share sweep
+starts from the strike and only illustrates scale.
+
+The at-the-money rows also contain `ATM_source_integral`, computed directly
+from the nonnegative integrand in the feedback identity. The following
+change of variables removes endpoint singularities. Put
+$V=\nu\sqrt{\tau}$, $v=\nu\sqrt{T-r}=V\sin\theta$ and
+$w=\nu\sqrt{r-t}=V\cos\theta$ for $0<\theta<\pi/2$.
+With $h=(x-x_0)/v$, let $M_\pm=1+(e^c-1)\mathcal N(v/2\pm h)$.
+The log price relative to the strike satisfies
+
+$$
+z=\log(S/K)=vh+\log(M_+/M_-),\qquad
+J=\partial_h z-v,\qquad D=v/(v+J).
+$$
+
+The auxiliary Gaussian log-price density is
+$\varphi(z/w+w/2)/w$, with $\varphi$ the standard normal density.
+Substituting $dz=(v+J)\,dh$ and $\nu^2|dr|/2=vw\,d\theta$ yields
+
+$$
+\int_0^{\pi/2}\int_{\mathbb R}
+\frac{K}{c}\frac{e^z}{1+e^z}J^2
+\varphi(z/w+w/2)\,dh\,d\theta.
+$$
+
+The quadrature uses 64 by 192 Gauss–Legendre nodes with
+$|h|\le 18w/(w+v+c)$. A second run uses 40 by 120 nodes and a cutoff
+factor of 16. The cutoff is a numerical approximation. Both the grid
+comparison and the value-difference check use absolute tolerance 2e-10.
+Blank ATM fields denote off-strike rows. The comparison assumes an endowed
+initial hedge under the execution convention of Section 4.4.
+
+## Recorded results
+
+The pinned environment used Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0 and
+SymPy 1.14.0. A second run passed with Python 3.13.5, NumPy 2.2.4, SciPy
+1.15.3 and SymPy 1.13.3.
+
+- All suites passed with 587 records across 12 symbolic identities,
+  569 numerical tolerance checks and 6 auxiliary results, plus seven CSVs.
+- Across 36 reference-price comparisons the maximum absolute difference
+  from inversion was below 4e-10 for the call and 4e-12 for delta.
+  The 12 integrated feedback values agreed with the value differences
+  within 5e-14 in both runs.
 - Call face-lift [90.4837418036, 110.5170918076]; covered values at
   S=80,100,120, tau=1: 2.4342143834, 10.4421008630, 24.0003864938.
 - Across the tested call grid maximum absolute PDE residual 5.87e-6;

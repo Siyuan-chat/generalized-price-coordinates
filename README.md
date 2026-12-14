@@ -4,7 +4,7 @@
 
 A mathematical-finance research project on impact-adapted price coordinates, their microstructural foundations, and their applications to optimal execution, derivative pricing, and endogenous strategic market equilibrium.
 
-**Status:** Integrated English LaTeX working draft, private. The six-section research narrative is complete as a working draft, with supporting equilibrium proofs in Appendix A. Independent review, full compilation, and priority assessment remain pending.
+The private English working draft compiles in full, including the equilibrium proofs in Appendix A. Independent proof review and priority assessment remain pending.
 
 ## Motivation
 
@@ -50,7 +50,7 @@ The integrated working draft is at [manuscript/main.tex](manuscript/main.tex).
 1. **Foundation:** independent derivation of the two coordinates from the least-resistance motivation and exact pure-impact law.
 2. **Microstructure:** finite-order matching, scalar closure, and the exact AFS correspondence.
 3. **Classical benchmarks:** Schneider–Lillo, Lorenz–Schied, and Loeper; specified comparisons rather than claims of full replacement of every original theorem.
-4. **Pricing:** exact linearization within a stated transformation class, mixed-impact global reconstruction and covered call.
+4. **Pricing** covers exact linearization in a specified class, global reconstruction and the covered call. [Section 4.5](manuscript/sections/04b-call-and-verification.tex#L349) derives the symmetric at-the-money value, its Black–Scholes limit and the contribution of hedging feedback.
 5. **Nonlinear market equilibrium:** endogenous reciprocal-depth coordinates, an aggregate normal form, exact integral response, comparison bounds and critical exponents for heterogeneous one-sided strategic clearing.
 6. **Discussion and conclusion:** levels of structure, suitability criteria, potential applications, and limitations.
 
@@ -80,4 +80,19 @@ Intended eventual GitHub release and preprint. Publication timing and licensing 
 
 ## Author-review and computational companion (2026-12-15)
 
-See [review guide](review/REVIEW_GUIDE.md) for the paper-wide contribution matrix, priority boundaries and proof-review checklist. The deterministic [reproduction suite](reproduce/README.md) reproduces synthetic calculations and symbolic identities for Sections 1--5 and Appendix A. The targeted literature update includes 2025--2026 published and preprint comparisons. Full compilation, independent proof verification and comprehensive priority assessment are still pending.
+See the [review guide](review/REVIEW_GUIDE.md) for the contribution matrix, literature comparisons and proof checklist. The [reproduction suite](reproduce/README.md) covers Sections 1–5 and Appendix A. Its call comparison uses synthetic parameters and starts with the prescribed hedge at the impacted quote.
+
+From the repository root, build the manuscript with pdfLaTeX and BibTeX
+(including Latin Modern and microtype) and reproduce the calculations with Python.
+
+    cd manuscript
+    pdflatex -halt-on-error main.tex
+    bibtex main
+    pdflatex -halt-on-error main.tex
+    pdflatex -halt-on-error main.tex
+    cd ..
+    python -m pip install -r reproduce/requirements.txt
+    python reproduce/run.py --output results
+
+The manuscript is in `manuscript/main.pdf`. Table 1 uses the one-year
+rows of `results/call_gap.csv` with `alpha >= 0.001`.

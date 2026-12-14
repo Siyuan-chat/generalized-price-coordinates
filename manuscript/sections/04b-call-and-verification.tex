@@ -345,19 +345,159 @@ contracts and admissibility classes. The round-trip result
 is limited to its explicit zero-position, continuous
 strategy setting.
 
-\paragraph{Illustration.}
-With normalized one-share units, $\alpha=0.1$, $\beta=0.001$,
-$K=S_*=100$, $\nu=0.2$, and one year to maturity,
-the terminal face-lift interval is approximately
-$[90.4837,110.5171]$.
-The mixed-impact covered values at impacted quotes
-$80,100,120$ are approximately $2.4342,10.4421,24.0004$,
-respectively; the frictionless zero-rate Black--Scholes
-call values at the same numerical quotes are
-$1.1859,7.9656,22.1473$.
-This is an illustrative comparison, not a calibration
-or an empirical estimate of impact. The two contract
-values refer to different underlying dynamics.
+\newpage
+\subsection{The at-the-money call and the Black--Scholes limit}
+\label{subsec:atm-limit}
+
+At a strike where the two terms of $g$ contribute equally,
+the inversion in Theorem~\ref{thm:mixed-call} simplifies.
+The strike maps to the kink of the transformed terminal data
+for every $\tau>0$. This gives both an exact benchmark for the
+inversion and a way to measure the effect of hedging on value.
+
+\begin{corollary}[Symmetric at-the-money call]
+\label{cor:atm-call}
+Use the one-share convention of Theorem~\ref{thm:mixed-call}.
+Set $\alpha=\beta K=c>0$, $p=\mathcal N(\nu\sqrt{\tau}/2)$
+and $M(c)=1+p(e^c-1)$. At $S=K$, for any reference $S_*>0$,
+\begin{equation}
+ \boxed{u(t,K)=K\left(\frac{2}{c}\log M(c)-1\right)},
+ \qquad u_S(t,K)=\frac{\log M(c)}{c}.
+ \label{eq:atm-call}
+\end{equation}
+At fixed $K,\nu,\tau>0$ this value increases strictly with $c$.
+Writing $C_{\rm BS}=K(2p-1)$ for the zero-rate Black--Scholes
+value at the money, we have
+\begin{equation}
+ u(t,K)=C_{\rm BS}+Kp(1-p)c+R(c),\qquad
+ |R(c)|\le \frac{Kc^2}{18\sqrt{3}} .
+ \label{eq:atm-expansion}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The contact prices reduce to $s_l=Ke^{-c}$ and $s_h=Ke^c$.
+At $x_0=\log(K/S_*)-c$, we have $L_{x_0}=C_0$,
+$A_0 e^{-x_0}=B_0e^c$ and $d_1=-d_2=\nu\sqrt{\tau}/2$.
+In \eqref{eq:mixed-call-explicit} the normal density terms
+cancel upon differentiation, giving
+\[
+ -U_x=A_0e^{-x}-L_x\mathcal N(-d_1),\qquad
+ U+U_x=B_0+C_0\mathcal N(-d_2).
+\]
+At $x_0$ both expressions equal $B_0 M(c)$. Thus $w=1/2$,
+which selects $S=\alpha/\beta=K$ uniquely by
+\eqref{eq:mixed-reconstruction}. Since
+$e^{-\alpha\Psi(K)}=2B_0$, we obtain $e^{cu_S(t,K)}=M(c)$.
+Substitution in \eqref{eq:mixed-x} at $x_0$ gives
+$u(t,K)=K(2u_S(t,K)-1)$.
+
+Put $f(c)=\log M(c)$ and $r=f'(c)=pe^c/M(c)$.
+Then $f(0)=0$, $f'(0)=p$ and $f''(c)=r(1-r)>0$.
+Strict convexity makes $f(c)/c$ strictly increasing on $c>0$.
+Taylor's formula and
+$|f'''(c)|=|r(1-r)(1-2r)|\le 1/(6\sqrt{3})$
+give \eqref{eq:atm-expansion}.
+\end{proof}
+
+Loeper \cite[Theorem~7.1, Eq.~(108)]{loeper2018} derives a
+small-impact expansion for $g(S)=\lambda S^2$.
+Here $c\downarrow0$ scales both terms of $g(S)=cS(1+S/K)$
+together. The expansion follows from the exact value along
+this particular family.
+
+\paragraph{Separating the terminal adjustment from hedging feedback.}
+For any strictly mixed call, let $C_{\rm BS}(t,S;k)$ denote the
+frictionless call with strike $k$, rate zero and volatility $\nu$.
+First keep the Black--Scholes dynamics and change only the terminal
+function to $\widehat H$. Its value is
+\begin{equation}
+ C_{\rm lift}(t,S)=
+ \int_{s_l}^{s_h} C_{\rm BS}(t,S;k)\,\frac{dk}{g(k)} .
+ \label{eq:lift-benchmark}
+\end{equation}
+Indeed, $\widehat H(s)=\int_{s_l}^{s_h}(s-k)^+\,dk/g(k)$
+by the curvature and tangent conditions. The mixing measure has
+mass one and mean $K$ by the two contact equations.
+Convexity in strike therefore gives $C_{\rm lift}\ge C_{\rm BS}(t,S;K)$.
+
+To isolate the effect of hedging feedback, set $\Gamma=u_{SS}$
+and rearrange \eqref{eq:general-impact-pricing} as
+\[
+ u_t+\tfrac12\nu^2 S^2 u_{SS}
+ =-\tfrac12\nu^2S^2\,g(S)\Gamma^2/D .
+\]
+Along the auxiliary diffusion $d\bar S_r=\nu\bar S_r\,dW_r$
+with $\bar S_t=S$, this gives
+\begin{equation}
+ u(t,S)-C_{\rm lift}(t,S)=
+ \mathbb E\!\int_t^T
+ \frac{\nu^2\bar S_r^2}{2}
+ \frac{g(\bar S_r)\Gamma(r,\bar S_r)^2}{D(r,\bar S_r)}\,dr .
+ \label{eq:call-feedback}
+\end{equation}
+To justify the identity, apply It\^o's formula to $u(r,\bar S_r)$
+up to $T-\varepsilon$. The relation
+$e^{\alpha u_S}=(U+U_x)/B_0=1+(e^\alpha-1)\mathcal N(-d_2)$
+gives $0<u_S<1$. Thus the stochastic integral has mean zero
+and $u(r,s)\le u(t,K)+s$ for $r\ge t$ since $u_t\le0$.
+Local uniform terminal convergence and the integrable running
+maximum of $\bar S$ give convergence of the terminal expectation.
+Monotone convergence applies to the nonnegative integral.
+
+This comparison fixes the terminal adjustment before measuring
+feedback. The auxiliary $\bar S$ serves only to evaluate the two
+terms. Under the actual covered hedge the terminal interval
+$(s_l,s_h)$ is avoided almost surely. For $\alpha=\beta K=c$ at
+fixed $\nu,\tau>0$, Taylor expansion in strike in
+\eqref{eq:lift-benchmark} gives $C_{\rm lift}-C_{\rm BS}(t,S;K)
+=O(Kc^2)$ at $S=K$. The linear term cancels by the mean condition,
+the support is $[Ke^{-c},Ke^c]$, and the second strike derivative
+is bounded near $K$. Hence the first-order term in
+\eqref{eq:atm-expansion} comes entirely from \eqref{eq:call-feedback}.
+
+\paragraph{Scale of the illustration.}
+Take $K=S_*=100$, $\nu=0.2$ and $\tau=1$ year.
+At $c=0.1$ the contact interval is $[90.4837,110.5171]$.
+To gauge the assumed impact, consider a separate one-share
+purchase from $K$ with no external price move. By
+\eqref{eq:mixed-psi-phi}, the final quote is
+$T_1(K)=Ke^c/(2-e^c)\simeq123.5064$ (finite for $c<\log 2$).
+This is a large-impact example in normalized units.
+At the money $D\simeq0.71682$, so the initial instantaneous
+relative volatility of the hedged stock is $\nu/D\simeq27.90\%$.
+The input $\nu$ measures external innovations.
+
+\begin{table}[!ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{rrr rrr r}
+\hline
+$S$ & $c$ & $C_{\rm BS}$ & $C_{\rm lift}-C_{\rm BS}$ &
+ $u-C_{\rm lift}$ & $u$ & Excess (\%) \\
+\hline
+ 80 & 0.100 &  1.18593 & 0.15913 & 1.08915 &  2.43421 & 105.26 \\
+100 & 0.100 &  7.96557 & 0.32653 & 2.15001 & 10.44210 &  31.09 \\
+120 & 0.100 & 22.14730 & 0.23849 & 1.61460 & 24.00039 &   8.37 \\
+\hline
+100 & 0.010 &  7.96557 & 0.00331 & 0.24504 &  8.21391 &   3.12 \\
+100 & 0.001 &  7.96557 & 0.00003 & 0.02481 &  7.99041 &   0.31 \\
+\hline
+\end{tabular}
+\caption{One-year covered call values at $K=100$ and $\nu=20\%$.
+The two middle differences separate the terminal adjustment from
+feedback. Excess is measured relative to Black--Scholes.}
+\label{tab:call-gap}
+\end{table}
+
+In Table~\ref{tab:call-gap}, $C_{\rm BS}=C_{\rm BS}(t,S;K)$ and excess means
+$100(u/C_{\rm BS}-1)$. At $S=100$ and $c=0.1$, feedback accounts
+for $86.82\%$ of the gap under this decomposition. Reducing both
+impact coefficients by a factor of $100$ reduces the relative
+gap to $0.31\%$. The comparison uses the same numerical quote
+under two dynamics and an endowed initial hedge in the impact
+model. It provides a sensitivity test without market calibration.
 
 \paragraph{Position relative to prior work.}
 General permanent-impact replication PDEs, convex
