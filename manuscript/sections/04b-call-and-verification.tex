@@ -141,9 +141,8 @@ precisely $\widehat H$ on the entire domain.
 This is a closed expression in the dual coordinate,
 requiring only the standard normal distribution and
 one monotone scalar inversion in the original price.
-It is not an assertion that the ordinary call terminal
-condition holds pointwise: the Gamma constraint produces
-a nontrivial terminal face-lift. The stochastic verification
+The Gamma constraint replaces the call kink by the terminal
+face-lift $\widehat H$ on $[s_l,s_h]$. The stochastic verification
 below specifies when the constructed solution can actually
 be implemented as a covered hedge.
 
@@ -182,15 +181,13 @@ $\int_0^qT_v(s)dv=sq+g(s)q^2/2+o(q^2)$,
 while marking the newly bought shares at the final
 price contributes $qT_q(s)$. Their difference is
 $g(s)q^2/2+o(q^2)$, yielding \eqref{eq:covered-wealth}.
-The SDEs above define the continuous model; a general
-convergence theorem for discrete stochastic strategies
-is not asserted here. The particular price drift
-convention can differ from those used in earlier
-permanent-impact models. See
-\cite{bouchardloeperzou2016,bouchardloeperzou2017}
-for rigorous continuous trading limits under their
-respective conventions and
-\cite{bechererbilarev2024} for the importance of settlement.
+Equations \eqref{eq:exact-flow-sde}--\eqref{eq:covered-wealth}
+define the continuous execution model. The expansion motivates
+its drift convention; a discrete-to-continuous convergence
+theorem would require additional hypotheses. For continuous
+trading limits under alternative conventions see
+\cite{bouchardloeperzou2016,bouchardloeperzou2017}; for the
+role of settlement see \cite{bechererbilarev2024}.
 
 For an arbitrary strategy, use the trading-flow invariants
 $z=\Psi(S)-\theta$ and $y=\Phi(S)+B$ from
@@ -365,18 +362,15 @@ are equal, since both are true martingales with equal
 initial value. This contradiction proves the claim.
 \end{proof}
 
-The covered replication result starts from an already
-endowed hedge at the impacted quote. It does not identify
-$u$ with the cash cost of building that hedge from zero
-inventory at an unaffected quote; such a block order
-requires the separate exact matching map and cost and
-may fail to be feasible at a finite coordinate endpoint.
-Nor do we claim a general minimal superhedging price
-under a fixed externally prescribed Gamma cap, or for a
-cash-settled call after liquidation. These are different
-contracts and admissibility classes. The round-trip result
-is limited to its explicit zero-position, continuous
-strategy setting.
+The verification applies to an endowed covered hedge at
+the impacted quote, with physical delivery for the call.
+Opening the hedge from zero inventory at an unaffected
+quote requires the exact block matching map, its execution
+cost and its coordinate-domain feasibility. Cash settlement
+after liquidation and minimal superhedging under an exogenous
+Gamma cap are distinct pricing problems. The round-trip
+result concerns continuous strategies with the stated flat
+initial and terminal positions.
 
 \subsection{At-the-money pricing: first-order hedging feedback}
 \label{subsec:atm-limit}
@@ -539,7 +533,11 @@ for $86.82\%$ of the gap under this decomposition. Reducing both
 impact coefficients by a factor of $100$ reduces the relative
 gap to $0.31\%$. The comparison uses the same numerical quote
 under two dynamics and an endowed initial hedge in the impact
-model. It provides a sensitivity test without market calibration.
+model. The comparison is a synthetic sensitivity test. Figure~\ref{fig:atm-feedback-orders}
+visualizes the terminal lift, the transformed kink, and the
+distinct orders in \eqref{eq:atm-feedback-orders}.
+
+\input{figures/atm-feedback}
 
 \paragraph{Position relative to prior work.}
 General permanent-impact replication PDEs, convex

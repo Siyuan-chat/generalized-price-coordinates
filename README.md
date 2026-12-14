@@ -110,3 +110,7 @@ The manuscript title is **Generalized Price Coordinates**, without a subtitle. T
 ## Section 1 mathematical and economic audit
 
 Propositions 1–6 and the AFS identification have received the first mathematical/financial audit. The revised foundations make the execution-price, signed settlement, dual potential, gross resource metrics, response/input-set closure and AFS domain distinctions explicit. The remaining benchmarks, pricing, strategic clearing and Appendix A are awaiting their own detailed audit. See [Section 1 audit record](review/SECTION_1_AUDIT.md).
+
+## Analytical illustrations and editorial revision
+
+The manuscript now contains three vector figures: the original proof-route comparison, the terminal face-lift and ATM order separation, and the collective scaling diagram with heterogeneous finite-cutoff numerical branches. Run `python reproduce/figure_data.py --output results/figure_data.json` to reproduce the numerical coordinates. See [figure and editorial review](review/FIGURES_AND_STYLE.md). The LaTeX preamble now requires PGFPlots 1.18. The title remains Generalized Price Coordinates; the main branch and all formal proofs remain unchanged by this editorial/illustration pass.

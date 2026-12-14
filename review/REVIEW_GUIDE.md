@@ -96,3 +96,7 @@ See MATHEMATICAL_AUDIT_BASELINE.md for the title-only version, bibliography chec
 ## Section 1 integrated audit
 
 See SECTION_1_AUDIT.md for the author-confirmed review of Propositions 1–6 and the comparison against AFS arXiv:0708.1756v3, Sections 2–3 and Appendices A–B. Later proof environments and numerical results are retained; the face-lift introduction now references the foundation's convex conjugate. This pass does not certify the subsequent theorems or a new full build.
+
+## Figures and style pass
+
+See FIGURES_AND_STYLE.md for the new quantitative figures and the eight targeted wording changes. The numerical illustrations are not an independent verification of the remaining proof chain. The shared bibliography retains the historical Ritter entry because an excluded research section uses it; the standalone merged review export omits that unused entry.

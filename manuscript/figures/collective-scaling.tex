@@ -1,0 +1,62 @@
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.92\linewidth,height=5.2cm,xmin=1.7,xmax=5.3,
+ ymin=0,ymax=4.6,xlabel={Active buyers $N$},ylabel={Primitive exponent $r$},
+ xtick={2,3,4,5},ytick={1,2,3,4},axis lines=left,
+ tick label style={font=\scriptsize},label style={font=\small},
+ title={(a) Scaling regimes},title style={font=\small},clip=false]
+ \addplot[black,thin,densely dashed] coordinates {(2,1) (5,4)};
+ \addplot[black,thin,densely dotted] coordinates {(1.7,1) (5.3,1)};
+ \addplot[black,only marks,mark=o,mark size=2pt] coordinates {(2,1) (3,2) (4,3) (5,4)};
+ \addplot[black,only marks,mark=*,mark size=2.2pt] coordinates {(2,1)};
+ \node[font=\scriptsize,align=center] at (axis cs:2.65,3.7) {$r>m$\\$y=\Theta(q^m)$};
+ \node[font=\scriptsize,align=center] at (axis cs:4.4,1.7) {$r<m$\\$y=\Theta(q^r)$};
+ \node[font=\scriptsize,anchor=west] at (axis cs:2.07,.68) {$(2,1)$};
+ \node[font=\scriptsize,anchor=south east,rotate=36] at (axis cs:4.57,3.57) {$r=m$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=depth,width=.92\linewidth,height=5.2cm,
+ xmin=0,xmax=150,ymin=0,ymax=100,xlabel={$\log(q_b/q)$},ylabel={Inverse depth $g$},
+ xtick={0,50,100,150},ytick={0,25,50,75,100},axis lines=left,
+ tick label style={font=\scriptsize},label style={font=\small},
+ title={(b) Heterogeneous clearing},title style={font=\small},
+ legend style={at={(.98,.05)},anchor=south east,draw=none,fill=none,font=\scriptsize,legend cell align=left},
+ clip=false]
+ \addplot[black,thick] coordinates {(0,6.1162265) (1,6.6667703) (2,7.217004) (3,7.7671192) (5,8.8672352) (8,10.517334) (10,11.617382) (15,14.36747) (20,17.117531) (25,19.867575) (30,22.617609) (35,25.367635) (40,28.117656) (45,30.867674) (50,33.617688) (55,36.367701) (60,39.117712) (65,41.867721) (70,44.617729) (75,47.367736) (80,50.117743) (85,52.867748) (90,55.617754) (95,58.367758) (100,61.117763) (105,63.867767) (110,66.61777) (115,69.367774) (120,72.117777) (125,74.867779) (130,77.617782) (135,80.367785) (140,83.117787) (145,85.867789) (150,88.617791)};
+ \addlegendentry{BVP, $N=2$}
+ \addplot[black,densely dashed,domain=0:150,samples=2] {.55*x};
+ \addlegendentry{$0.55\log(q_b/q)$}
+\end{axis}
+\begin{axis}[at={(depth.north west)},anchor=north west,xshift=5mm,yshift=-6mm,
+ width=3.1cm,height=2.6cm,xmin=0,xmax=20,ymin=.35,ymax=.85,
+ axis lines=left,xtick={0,10,20},ytick={.4,.8},
+ tick label style={font=\tiny},label style={font=\tiny},
+ xlabel={$\log(q_b/q)$},title={Regular branches},title style={font=\scriptsize},
+ axis background/.style={fill=white},clip=false]
+ \addplot[black,thick] coordinates {(0,0.74375776) (0.1,0.74621253) (0.25,0.74943188) (0.5,0.75376249) (0.75,0.75706541) (1,0.75958274) (1.5,0.76295894) (2,0.76491137) (3,0.76668263) (4,0.76726203) (6,0.7675054) (8,0.76752746) (10,0.76752886) (12,0.76752882) (15,0.76752878) (20,0.76752877)};
+ \addplot[black,densely dashed,thick] coordinates {(0,0.42133195) (0.1,0.42539406) (0.25,0.43014531) (0.5,0.43545822) (0.75,0.43862815) (1,0.44049378) (1.5,0.44217645) (2,0.44266561) (3,0.44273194) (4,0.44264649) (6,0.4425785) (8,0.44256782) (10,0.44256634) (12,0.44256614) (15,0.44256611) (20,0.44256611)};
+ \node[font=\tiny,anchor=south east] at (axis cs:19,.76753) {$N=3$};
+ \node[font=\tiny,anchor=south east] at (axis cs:19,.44257) {$N=4$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Collective scaling and endogenous inverse depth.
+(a) $m=N-1$; the critical markers at integer $N$ separate the
+power-law regimes of Theorem~\ref{thm:eq-primitive} and carry
+$y=\Theta(q^m\log(q_b/q))$. The filled marker is the smooth-curvature
+duopoly case $r=1$, $N=2$. (b) Finite-cutoff BVP solutions with
+heterogeneous losses $A_i(y,x)=a_i x+b_i x^2$ in normalized units.
+For $N=2$, $(a_1,a_2)=(0.8,1.4)$, the slope on the final plotted
+range $[100,150]$ is $0.550001$ (asymptotic coefficient $0.55$).
+The inset resolves the regular $N=3,4$ branches and their finite
+limits $0.767529$, $0.442566$. Parameters, endpoint approximations
+and cutoff checks are recorded in the computational companion.}
+\label{fig:collective-scaling}
+\end{figure}
