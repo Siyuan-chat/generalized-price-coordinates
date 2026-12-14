@@ -1,6 +1,6 @@
 # GPC research roadmap
 
-Baseline: 2026-12-14. Status: Phases 1 through 4 manuscript drafts committed; independent proof review and full LaTeX build pending. New candidate pricing results derived in Phase 4; independent verification and priority assessment pending.
+Baseline: 2026-12-14. Status: integrated working manuscript through Section 6, including two exact sharp-constant extensions in Section 5. Independent proof review, full LaTeX build and priority assessment remain pending. The explicitly open transient square-root friction threshold has not been evaluated.
 
 ## Phase 0 — Literature and notation
 
@@ -85,7 +85,15 @@ Acceptance: independent mathematical audit, exact financial interpretation and a
 
 ## Phase 5 — Verification and manuscript
 
-**Status:** planned.
+**Status:** initial integration completed; independent verification pending.
+
+Section 5 ([05-sharp-thresholds.tex](manuscript/sections/05-sharp-thresholds.tex)) contains:
+- A global comparison certificate in cumulative quantity and gross-quantity coordinates for permanent nonlinear rate impact.
+- Exact algebraic evaluation of the critical friction threshold for every rational exponent 0 < p < 1. For p=1/3 the threshold is given by a quartic root and an explicit algebraic expression (approximately 0.06762401334 in unit normalization); the permanent p=1/2 result of Ritter (2026) is recovered.
+- Exact auxiliary envelope-obstruction constant for nonnegative nonincreasing integrable kernels, including mu_G = (2/3)(17^(1/4)-1) for G(t)=t^(-1/4).
+- The actual transient square-root sharp threshold s_* for G(t)=t^(-1/4) remains unresolved. Do not substitute the permanent or auxiliary constants for it, and do not promote a preliminary tighter bound without a checked proof. The two exact results extend the computations in Ritter, but priority has not been comprehensively checked.
+
+The abstract, introduction, and conclusion are integrated into manuscript/main.tex. Existing Section 1--4 results retain their model scopes.
 
 - Review all derivations independently, test edge cases and counterexamples.
 - Add reproducible numerical examples only where they support mathematical results.
