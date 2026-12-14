@@ -1,0 +1,68 @@
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+Price is the principal state variable in mathematical finance.
+Yet its numerical displacement does not measure the transaction
+resources required to produce that displacement. In a market with
+state-dependent liquidity, equal quantities or notionals may
+produce very different price changes. This suggests that the
+coordinates used to study price dynamics should be adapted to the
+transaction mechanism, rather than chosen solely by the convention
+in which prices are quoted.
+
+We develop this idea into two generalized price coordinates (GPC).
+The motivation combines the line-of-least-resistance intuition
+associated with Livermore \cite{lefevre1923} and the generalized
+coordinate viewpoint of analytical mechanics \cite{tong2015}.
+The mathematical construction is independent of that analogy:
+it normalizes the vector field of pure transaction impact by
+integrating its reciprocal response. In particular, the two
+coordinates represent share displacement and notional displacement.
+Their composition produces a convex potential whose first derivative
+is the marginal price and whose second derivative is the marginal
+impact coefficient.
+
+The cumulative-depth and execution-cost variables used in
+general-shape limit order books \cite{alfonsi2010} provide the
+microstructural counterpart. Rather than just comparing formulas,
+we derive the price map from price-priority matching and establish
+when the projected microscopic transition closes in a scalar
+coordinate. General order-book price formation may involve more
+state variables, as the queueing and order-flow literature illustrates
+\cite{contdelarrard2013,contkukanovstoikov2014}. The fixed-shape
+reduction should therefore not be confused with a universal model
+of observed market prices.
+
+The paper tests the methodology at three increasingly demanding
+levels. First, it derives the coordinates and their microstructural
+identification. Second, it revisits independent classical results:
+the cross-impact restrictions of Schneider and Lillo
+\cite{schneiderlillo2019}, the transient-impact execution problem of
+Lorenz and Schied \cite{lorenzschied2013}, and the nonlinear pricing
+equation of Loeper \cite{loeper2018}. The derivations clarify the
+roles of reciprocity, convex cost potentials, and impact-adapted
+coordinate transformations. The scope of each comparison is stated
+separately; we do not claim to replace every technical result of
+the original papers.
+
+Third, we study exact solvability. For a covered permanent-impact
+pricing equation with constant relative volatility, the family
+$g(S)=\alpha S+\beta S^2$ is characterized by linearizability
+within a specified two-coordinate transformation class. The
+strictly mixed case admits a global reconstruction from a linear
+parabolic equation and an explicit one-dimensional inversion for
+a face-lifted European call. A compatible continuous execution
+model illustrates the connection to covered replication.
+We then turn to the sharp friction problem of Ritter
+\cite{ritter2026}. Cumulative quantity and gross-quantity coordinates
+yield a global comparison principle and an algebraic evaluation of
+the permanent-impact threshold for all rational concave power
+exponents. A separate oscillation argument gives an exact auxiliary
+constant for decreasing transient kernels, including the fractional
+kernel in Ritter's explicitly open square-root problem. The exact
+square-root transient friction threshold itself remains unresolved.
+
+These results are intended to distinguish the elementary coordinate
+construction from the nontrivial mathematical consequences of
+choosing it. The usefulness of a coordinate is not that it
+changes the underlying financial model, but that it exposes a
+structure in that model that may otherwise be difficult to see.
