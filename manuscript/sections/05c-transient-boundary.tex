@@ -1,0 +1,138 @@
+\subsection{An exact auxiliary constant for transient kernels}
+\label{subsec:sharp-envelope}
+
+Ritter \cite[Eq.~(40), Lemma 2 and Theorem 2]{ritter2026}
+introduces an auxiliary constant governing a necessary ceiling
+on envelope-based no-manipulation criteria. With
+\[
+ (\mathcal P_G h)(t)=\int_0^tG(t-s)h(s)\,ds,\qquad
+ \Gamma_G(t)=\int_0^tG(s)\,ds,\qquad c_G=\Gamma_G(1),
+\]
+the constant is
+\[
+ \mu_G=\sup_{v\ne0,\ \int v=0}
+     \frac{-\int_0^1v(t)(\mathcal P_G\operatorname{sgn}v)(t)\,dt}
+          {\int_0^1|v(t)|\,dt}.
+\]
+The source proves $c_G/2\le\mu_G\le c_G$, evaluating it
+exactly for the permanent kernel. We can evaluate it for every
+nonnegative nonincreasing integrable kernel, and in particular
+for the fractional kernel in the open square-root problem.
+
+\begin{theorem}[Exact envelope-obstruction constant]
+\label{thm:mu-sharp}
+Let $G$ be nonnegative, nonincreasing and integrable on $(0,1)$.
+Then
+\begin{equation}
+ \boxed{\mu_G=\frac12\max_{0\le h\le1}
+    [\Gamma_G(1-h)-\Gamma_G(1)+2\Gamma_G(h)].}
+ \label{eq:mu-kernel}
+\end{equation}
+For $G(t)=t^{-\gamma}$, $0<\gamma<1$, this gives
+\begin{equation}
+ \boxed{\mu_G=\frac{(1+2^{1/\gamma})^\gamma-1}{2(1-\gamma)}.}
+ \label{eq:mu-power}
+\end{equation}
+In particular, for $\gamma=1/4$,
+$\mu_G=\frac23(17^{1/4}-1)$.
+\end{theorem}
+
+\begin{proof}
+For an admissible rate write $H=\mathcal P_G\operatorname{sgn}v$
+and $B=\int|v|$. The round-trip constraint implies
+\[
+ -\int vH\le \frac B2(\max H-\min H),
+\]
+by subtracting the midpoint of the range of $H$.
+For $0\le s<t\le1$, put
+$k_t(u)=\mathbf 1_{u<t}G(t-u)$. Then
+\[
+ |H(t)-H(s)|\le\|k_t-k_s\|_{L^1(0,1)}.
+\]
+Writing $h=t-s$ and using monotonicity of $G$ evaluates
+this distance exactly:
+\[
+ \|k_t-k_s\|_1=\Gamma_G(s)-\Gamma_G(s+h)+2\Gamma_G(h).
+\]
+For fixed $h$, the difference
+$\Gamma_G(s)-\Gamma_G(s+h)=-\int_s^{s+h}G$
+is nondecreasing in $s$, so its maximum occurs at
+$s=1-h$. This gives the upper bound in \eqref{eq:mu-kernel}.
+
+For sharpness, fix $s<t$ and let $h_0$ be the bounded
+step function equal to $-1$ before $s$, $+1$ between
+$s$ and $t$, and zero afterwards. It satisfies
+$\int(k_t-k_s)h_0=\|k_t-k_s\|_1$. Set
+$H_0=\mathcal P_G h_0$. This is continuous, since convolution
+of an integrable kernel with a bounded function is continuous
+under translations of the kernel.
+Construct continuous zero-mean rates by taking a continuous
+background of vanishing amplitude with this sign outside
+vanishing neighborhoods of the step boundaries, and adding
+opposite, nonnegative unit-mass bump profiles (one with a
+minus sign) concentrated at $s$ and $t$, respectively.
+Adjust the mass of the negative bump by the integral of
+the background, which tends to zero, to ensure zero mean
+exactly. The bumps have disjoint supports for sufficiently
+small widths and use one-sided neighborhoods at endpoints.
+These rates converge as signed measures to
+$\delta_s-\delta_t$ and their absolute integrals tend to two.
+Their sign functions coincide with $h_0$ except on sets
+of measure tending to zero. The resulting $H$ converges
+uniformly to $H_0$: the error is bounded by twice the
+supremum of the integral of a translate of $G$ over such
+small sets, tending to zero by absolute continuity of the
+Lebesgue integral. Hence the cost quotient tends to
+$[H_0(t)-H_0(s)]/2=\|k_t-k_s\|_1/2$.
+This proves the reverse inequality and thus exact sharpness
+over continuous round trips.
+
+For the power-law kernel,
+$\Gamma_G(h)=h^{1-\gamma}/(1-\gamma)$.
+The function being maximized is strictly concave on the
+interior and its derivative vanishes precisely when
+$2h^{-\gamma}=(1-h)^{-\gamma}$, namely
+$h=2^{1/\gamma}/(1+2^{1/\gamma})$.
+Evaluation there gives \eqref{eq:mu-power}.
+\end{proof}
+
+For the fractional kernel $\gamma=1/4$, the resulting exact
+ceiling $c_G/\mu_G=2/(17^{1/4}-1)$ can be substituted in
+Ritter's Theorem 2. It is an exact evaluation of the
+auxiliary constant and not an assertion that the ceiling
+itself is an attainable sufficient envelope threshold.
+
+\subsection{The remaining transient square-root problem}
+
+For $G(t)=t^{-1/4}$ and $p=1/2$, Ritter reports
+$0.02100625<s_*<0.3567$ for the actual common friction threshold
+and explicitly leaves its exact value open.
+Neither the permanent-family theorem nor the envelope-obstruction
+constant evaluates this different extremal quantity.
+
+The mathematical obstruction to directly transferring the
+permanent certificate can be seen from the diffusive representation
+\[
+ t^{-1/4}=\frac1{\Gamma(1/4)}
+       \int_0^\infty r^{-3/4}e^{-rt}\,dr .
+\]
+For each mode put $b_r(t)=\int_t^1e^{-r(s-t)}v(s)\,ds$.
+The negative impact cost is exactly
+\[
+ K_G=-\frac1{\Gamma(1/4)}
+       \int_0^\infty r^{-3/4}
+       \int_0^1f(v(t))b_r(t)\,dt\,dr .
+\]
+Fubini is justified for continuous rates by integrability
+of the original kernel on the finite horizon. Integration
+by parts, using the round-trip endpoint, gives
+\[
+ -b_r(t)=Q(t)-r\int_t^1e^{-r(s-t)}Q(s)\,ds .
+\]
+Only the zero mode reduces to the scalar position coordinate.
+The other modes retain nonlocal state information, so the
+pointwise certificate in Proposition~\ref{prop:permanent-certificate}
+does not establish their sharp optimum. A full solution requires
+an upper certificate that matches an attainable or approximable
+extremal value for the coupled memory state. No exact evaluation
+of that transient square-root threshold is claimed here.
