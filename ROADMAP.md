@@ -1,6 +1,6 @@
 # GPC research roadmap
 
-Baseline: 2026-12-14. Status: Phases 1, 2 and 3 manuscript drafts committed; independent proof review and full LaTeX build pending. No completed manuscript or novel theorem claimed.
+Baseline: 2026-12-14. Status: Phases 1 through 4 manuscript drafts committed; independent proof review and full LaTeX build pending. New candidate pricing results derived in Phase 4; independent verification and priority assessment pending.
 
 ## Phase 0 — Literature and notation
 
@@ -71,18 +71,17 @@ The AFS Jensen argument is deferred. No novelty or full equivalence to all origi
 
 ## Phase 4 — Nontrivial asset/derivative pricing result
 
-**Status:** exploratory; deferred until foundations and benchmark are established.
+**Status:** initial theorem and proof drafts committed in [04-exact-pricing.tex](manuscript/sections/04-exact-pricing.tex) and [04b-call-and-verification.tex](manuscript/sections/04b-call-and-verification.tex). Author review, independent proof audit and priority search pending.
 
-Goal: a new, mathematically meaningful result in pricing, preferably options under market impact. Merely restating Black–Scholes in different coordinates is insufficient.
+- Derive a two-coordinate normal form for the established covered permanent-impact replication PDE with general positive state-dependent impact and absolute volatility.
+- Under constant relative volatility, prove a necessary-and-sufficient classification for exact linearization by constant invertible mixing of the adjusted share and notional coordinates plus a scalar dependent-variable transformation: g(S) = alpha S + beta S^2, alpha,beta nonnegative, not both zero. This is a restricted transformation class, not an exhaustive classification of every possible PDE transformation.
+- In the strictly mixed case, obtain a Cole–Hopf heat equation with drift, global inverse price map, classical uniqueness in a specified strict-gap class, and Gamma-gap bounds preserved within the convex hull of the initial bounds and one.
+- For a one-share European call, construct the face-lift and an explicit heat solution involving a standard lognormal put expectation and one scalar inversion; derive positive preterminal Gamma gap and terminal convergence to the face-lift.
+- Define a compatible continuous Ito model with the own-order exact-flow drift correction. Prove a strategy-independent combined coordinate, covered replication for smooth nonnegative convex strict-gap claims and covered physical-delivery call, and exclusion of flat-start/flat-end continuous round-trip cash arbitrage by an equivalent-measure martingale. No general discrete-to-continuous limit theorem, full superhedging minimality, external uniform Gamma-cap compliance, or flat-inception price is claimed.
+- Preliminary numerical illustration: normalized alpha=0.1, beta=0.001, nu=0.2, K=S_*=100, one year; finite-difference PDE residual checked at S=80,100,120 (maximum absolute residual about 1.4e-7 for the chosen steps). This is a spot check, not a proof or calibration.
+- Primary related works: Bouchard–Loeper–Zou (2016, 2017), Loeper (2018), Jonsson–Keppo–Meng (2004), Becherer–Bilarev (2024). The original replication PDE, face-lifting, pure quadratic linearization, and exponential impact are not claimed as new. The mixed classification and solution are candidate research contributions, pending a comprehensive priority comparison, including general contact transformations.
 
-Candidate directions (not frozen):
-- Exact state reduction or linearization of nonlinear impact pricing PDEs.
-- Classification of impact functions that permit such linearization.
-- Explicit relation between liquidity shape and replication cost.
-
-Investigate existing work on permanent/transient impact, nonlinear Black–Scholes equations, stochastic target problems, liquidation coordinates, and related transformations. Candidate quadratic-response/Cole–Hopf algebra must be tested against prior art, self-financing, admissibility, positive-price domain, boundary conditions, replication and no-arbitrage. No pricing theorem is currently claimed.
-
-Acceptance: source-backed originality assessment and a rigorous theorem with financial interpretation, or a documented negative result/counterexample and a revised research direction.
+Acceptance: independent mathematical audit, exact financial interpretation and admissibility review, documented related-work comparison, reproducible numerical validation, and author acceptance before any novelty or release claim.
 
 ## Phase 5 — Verification and manuscript
 
