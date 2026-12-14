@@ -1,6 +1,6 @@
 # GPC research roadmap
 
-Baseline: 2026-12-14. Status: Phase 1 foundation manuscript drafted; independent proof review and full LaTeX build pending. No completed manuscript or novel theorem claimed.
+Baseline: 2026-12-14. Status: Phases 1 and 2 manuscript drafts committed; independent proof review and full LaTeX build pending. No completed manuscript or novel theorem claimed.
 
 ## Phase 0 — Literature and notation
 
@@ -16,7 +16,7 @@ Acceptance: source notes sufficient to support the motivation and the AFS corres
 
 **Status:** initial manuscript draft committed in [manuscript/sections/01-foundations.tex](manuscript/sections/01-foundations.tex); author review and independent verification pending.
 
-The draft includes the overdamped motivation, continuous finite-variation assumptions, existence/uniqueness and rectification theorem, explicit pure-impact solution, convex notional potential, and minimum gross-notional distance proposition. Source metadata is recorded in manuscript/references.bib. The detailed AFS correspondence remains Phase 2.
+The draft includes the overdamped motivation, continuous finite-variation assumptions, existence/uniqueness and rectification theorem, explicit pure-impact solution, convex notional potential, and minimum gross-notional distance proposition. Source metadata is recorded in manuscript/references.bib. The detailed AFS correspondence is now drafted in Phase 2.
 
 Narrative order:
 
@@ -46,7 +46,9 @@ Acceptance: self-contained derivation with explicit hypotheses, domains, units, 
 
 ## Phase 2 — Microstructural foundations
 
-**Status:** planned; initial correspondence identified.
+**Status:** initial manuscript draft committed in [manuscript/sections/02-microstructure.tex](manuscript/sections/02-microstructure.tex); author review and independent verification pending.
+
+The draft begins with quote formation as a projection of order-book state, derives finite-order price and notional updates from price-priority matching, proves the exact fixed-shape micro-to-macro reduction and a necessary/sufficient density criterion for scalar coordinate closure, and gives a specified tick-book approximation with a notional error bound. It establishes the AFS correspondence for matching maps and costs, includes both resilience rules, moving-reference corrections in finite variation, and a two-sided midpoint counterexample. AFS sections 2–3, equations (1)–(12), and the role of its Appendix A are referenced. The classical theorem benchmark is still pending.
 
 - Start from AFS's general-shape order book and cumulative depth E(D).
 - In the fixed-reference single-side pure-impact setting, establish g(S) = 1/f(S-S_*), Psi(S) = E(S-S_*), and Phi(S) = S_* E(S-S_*) + integral from 0 to S-S_* of x f(x) dx.
