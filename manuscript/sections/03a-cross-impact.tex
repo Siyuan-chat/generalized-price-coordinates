@@ -1,0 +1,77 @@
+\subsection{Cross-impact: reciprocity forces linearity}
+\label{sec:cross-impact-benchmark}
+
+Schneider and Lillo \cite{schneiderlillo2019}, Lemmas 3.2, 3.5
+and 3.9, derive oddness, linearity and symmetry restrictions in
+a multivariate transient-impact model with regular decay kernels.
+Here a single short-time reciprocity argument yields the linear
+symmetric response under an explicit channel normalization.
+
+Let $v:[0,T]\to\mathbb R^n$ be a deterministic piecewise constant
+signed share rate. The expected impact cost in their model is
+\begin{equation}
+  J_T(v)=\sum_{i,j=1}^n\int_0^T v_i(t)
+       \int_0^t G_{ij}(t-s)f_{ij}(v_j(s))\,ds\,dt.
+  \label{eq:cross-cost}
+\end{equation}
+Assume $G_{ij}$ is right continuous at zero with $G_{ij}(0)=1$,
+each $f_{ij}$ is finite valued, and $f_{ij}(0)=0$.
+The latter condition means that an inactive channel generates
+no impact. There is no spread or additional execution fee.
+Suppose $J_T(v)\geq0$ for every such round trip
+$\int_0^T v(t)\,dt=0$ and arbitrarily short horizons.
+
+\begin{theorem}[Short-time reciprocity]
+\label{thm:cross-reciprocity}
+Under these hypotheses there exists a constant symmetric matrix
+$H$ such that $f_{ij}(q)=H_{ij}q$ for all $i,j,q$.
+\end{theorem}
+\begin{proof}
+Write $F_i(a)=\sum_j f_{ij}(a_j)$. For a fixed piecewise constant
+round trip $w$ on $[0,1]$, use $v(t)=w(t/T)$.
+The change of variables in \eqref{eq:cross-cost} and uniform
+convergence of the kernels to one on $[0,T]$ give
+\[
+  \lim_{T\downarrow0}T^{-2}J_T(v)
+  =B(w):=\int_0^1 w(t)^\top\int_0^t F(w(s))\,ds\,dt\geq0 .
+\]
+Only finitely many rates occur, so this limit requires no growth
+condition on the rate functions. For the time-reversed rate
+$w^{\rm rev}(t)=w(1-t)$, partitioning the unit square into its
+two time orderings yields
+\[
+ B(w)+B(w^{\rm rev})
+ =\left(\int_0^1w(t)\,dt\right)^\top
+   \left(\int_0^1F(w(t))\,dt\right)=0.
+\]
+Both quantities are nonnegative, hence both vanish.
+Choose three successive equal-duration blocks with rates
+$a,b,-a-b$. Interchanging the first two blocks preserves the
+round trip and changes $B$ only by
+$(b^\top F(a)-a^\top F(b))/9$. Therefore
+\[
+                 b^\top F(a)=a^\top F(b)
+                 \qquad(a,b\in\mathbb R^n).
+\]
+For $b$ equal to the $i$th standard basis vector,
+this identity reads $F_i(a)=a^\top F(b)$, which proves that
+$F$ is linear. Reciprocity makes its matrix $H$ symmetric.
+Finally $F(qb)_i=f_{ij}(q)$ for $b$ the $j$th standard basis
+vector by the channel normalization. This proves the claim.
+\end{proof}
+
+The geometry is particularly transparent in the frozen-kernel
+limit. With cumulative share vector $Q$, the response is
+$dS=H\,dQ$; the impact cost one-form $Q^\top H\,dQ$ is exact,
+with potential $Q^\top H Q/2$. If $H$ is invertible,
+$H^{-1}(S-S_0)$ is the vector analogue of the share coordinate
+constructed in Section~\ref{sec:foundations}.
+Symmetry is the integrability condition. The proof gives
+necessary restrictions only, not sufficient conditions on the
+full transient kernel, and does not imply positive
+semidefiniteness of $H$. Singular $H$ need not admit an
+invertible price coordinate. If $f_{ij}(0)=0$ is omitted, the
+argument identifies the aggregate response $F$ rather than
+each channel separately: constant offsets whose row sums vanish
+are invisible in the frozen limit. Thus the comparison with
+the cited lemmas is restricted to the stated normalization.
