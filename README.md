@@ -1,7 +1,5 @@
 # Generalized Price Coordinates (GPC)
 
-**Working subtitle:** A Structural Reduction Framework for Market Impact, Pricing, and Strategic Clearing
-
 A mathematical-finance research project on impact-adapted price coordinates, their microstructural foundations, and their applications to optimal execution, derivative pricing, and endogenous strategic market equilibrium.
 
 The private English methodology draft retains all mathematical results of the compiled baseline 012dc47. It reorganizes the exposition into five numbered sections and Appendix A. The revised draft requires a fresh full build and independent proof and priority review.
@@ -104,3 +102,7 @@ The organizing protocol is rectification, potentialization/duality, and normal-f
 ## Precision revision
 
 The refined manuscript names trading-flow invariants, relative-noise compatibility and scaling resonance. It shortens the constitutive foundations and highlights the distinct ATM premium orders. The covered replication statement now uses C2 terminal regularity with a Gaussian smoothing estimate for maturity integrability. See [precision revision notes](review/PRECISION_REVISION.md). The strengthened proof and revised full build require independent checking.
+
+## Mathematical audit baseline
+
+The manuscript title is **Generalized Price Coordinates**, without a subtitle. The final editorial pass standardizes heading levels and booktabs styling, sets the author byline, and updates recent preprint metadata. Mathematical statements, proofs and numerical values are unchanged by that pass. See [audit baseline notes](review/MATHEMATICAL_AUDIT_BASELINE.md). The manuscript remains private and unpublished pending mathematical and originality audit and a full build.

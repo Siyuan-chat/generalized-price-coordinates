@@ -121,3 +121,7 @@ The preceding status entries describe the mathematical baseline 012dc47 and its 
 ### Precision revision (15 December 2026)
 
 The constitutive foundations are condensed, trading-flow invariants and noise compatibility named, scaling resonance emphasized, and the ATM feedback/lift orders displayed. The C2 terminal regularity extension has an explicit Gaussian smoothing proof requiring independent review. The latest title covers market impact, pricing and strategic clearing. See review/PRECISION_REVISION.md.
+
+### Editorial close and mathematical audit baseline (15 December 2026)
+
+The title is fixed as Generalized Price Coordinates. Heading levels, call-comparison table, byline and date are normalized. Recent-preprint metadata was checked against available arXiv and SSRN records. The next phase is mathematical review; see review/MATHEMATICAL_AUDIT_BASELINE.md. No publication or submission is authorized by these editorial changes.

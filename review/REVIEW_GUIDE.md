@@ -88,3 +88,7 @@ The independent proof and priority reviews remain open.
 ## Additional precision-revision checks
 
 The revised manuscript adds the exact first-integral interpretation of the adjusted share and cash coordinates, the normalized noise-compatibility characterization within the specified class, and an explicit ATM feedback-order display. Verify the new C2 maturity argument: the exponential growth bounds on the transformed terminal second derivative, the local Gaussian-kernel third-derivative bound, local inverse reconstruction, and integrability through expiry. Pathwise square integrability is not a claim of global expectation-level L2. The statement/proof count remains 26/26; nine net labels were removed by eliminating or combining redundant foundational equations and adding the new identities. See PRECISION_REVISION.md. A new full build is pending.
+
+## Final editorial pass and reference metadata
+
+See MATHEMATICAL_AUDIT_BASELINE.md for the title-only version, bibliography checks, unchanged mathematical content and remaining release gates. The prior mathematical and originality checks are still required.
