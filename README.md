@@ -4,7 +4,7 @@
 
 A mathematical-finance research project on impact-adapted price coordinates, their microstructural foundations, and their applications to optimal execution and asset/derivative pricing.
 
-**Status:** Early-stage theoretical research. Private working repository. No manuscript, novel theorem, empirical validation, or derivative-pricing result is claimed as completed.
+**Status:** Integrated English LaTeX working draft, private. Candidate mathematical results have proofs in the manuscript; independent review, full compilation, and priority assessment remain pending. The explicitly open transient square-root friction threshold is not solved.
 
 ## Motivation
 
@@ -43,11 +43,16 @@ Then Ψ coincides with cumulative depth and Φ with the integrated transaction n
 
 This correspondence must be made precise before extending it to both sides of the book, stochastic reference prices, finite orders, and resilience. The AFS cumulative-depth and cost formulas are prior work.
 
-## Research program
+## Manuscript and research program
 
-1. **Foundation:** derive the coordinates independently from the least-resistance intuition, overdamped approximation and generalized-coordinate methodology; then establish exact correspondence with AFS.
-2. **Benchmark:** simplify the proof of an established important theorem. AFS Theorem 4.1 is the initial candidate, using a convex potential and Jensen's inequality.
-3. **Discovery:** seek a nontrivial asset-pricing result, preferably derivative pricing under market impact. Exact linearization and solvability classification are research hypotheses, not established financial theorems.
+The integrated working draft is at [manuscript/main.tex](manuscript/main.tex).
+
+1. **Foundation:** independent derivation of the two coordinates from the least-resistance motivation and exact pure-impact law.
+2. **Microstructure:** finite-order matching, scalar closure, and the exact AFS correspondence.
+3. **Classical benchmarks:** Schneider–Lillo, Lorenz–Schied, and Loeper; specified comparisons rather than claims of full replacement of every original theorem.
+4. **Pricing:** exact linearization within a stated transformation class, mixed-impact global reconstruction and covered call.
+5. **Sharp constants:** exact permanent power-law thresholds for rational exponents, a closed algebraic cube-root threshold, and an exact transient auxiliary envelope constant. The transient square-root sharp friction threshold itself remains open.
+6. **Discussion and conclusion:** synthesis and scope.
 
 No claim is made that a price follows a mechanical least-action principle or spontaneously moves toward a lower-resistance direction. Impact resistance and price recovery are separate mechanisms. The pure-impact coordinates do not automatically linearize stochastic dynamics, directional asymmetry, rate-dependent impact or history dependence.
 
