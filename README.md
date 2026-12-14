@@ -77,3 +77,7 @@ This is an independent project, distinct from *When Can Markets Crash Without Ne
 ## Publication
 
 Intended eventual GitHub release and preprint. Publication timing and licensing remain undecided.
+
+## Author-review and computational companion (2026-12-15)
+
+See [review guide](review/REVIEW_GUIDE.md) for the paper-wide contribution matrix, priority boundaries and proof-review checklist. The deterministic [reproduction suite](reproduce/README.md) reproduces synthetic calculations and symbolic identities for Sections 1--5 and Appendix A. The targeted literature update includes 2025--2026 published and preprint comparisons. Full compilation, independent proof verification and comprehensive priority assessment are still pending.

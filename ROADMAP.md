@@ -102,3 +102,7 @@ Acceptance: independent mathematical audit, exact financial interpretation and a
 - Run a complete LaTeX build and resolve compilation or layout issues.
 - Review the integrated manuscript and validate numerical claims in Section 4.
 - Prepare reproducible GitHub materials and a preprint only with author authorization; the repository remains private. Confirm license, authorship, citation metadata and release timing before publication.
+
+### Author-review preparation (2026-12-15)
+
+Targeted citation update and paper-wide [review guide](review/REVIEW_GUIDE.md) prepared. The [computational companion](reproduce/run.py) passed its first actual run (420 records and six CSV tables). Section 1--5 mathematics is not expanded. The symmetric inverse-supply integrating-factor precedent is explicitly acknowledged. Comprehensive literature priority, independent proof audit, and full LaTeX build remain required before release.
