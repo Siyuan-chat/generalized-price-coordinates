@@ -146,7 +146,7 @@ a nontrivial terminal face-lift. The stochastic verification
 below specifies when the constructed solution can actually
 be implemented as a covered hedge.
 
-\subsection{A compatible stochastic execution convention}
+\subsection{Stochastic trading-flow invariants and covered replication}
 \label{subsec:mixed-verification}
 
 We now specify a continuous execution model in which the
@@ -169,7 +169,7 @@ The state is required to remain finite with $S>0$,
 and the coefficients of each strategy are locally
 integrable as needed for these identities.
 
-This is an explicitly chosen exact-flow convention.
+The model uses the exact-flow convention.
 To see its origin, for an external move followed by a
 small own-order increment $q$ the deterministic matching
 map is $T_q(s)=\Psi^{-1}(\Psi(s)+q)$, with expansion
@@ -191,8 +191,9 @@ for rigorous continuous trading limits under their
 respective conventions and
 \cite{bechererbilarev2024} for the importance of settlement.
 
-For an arbitrary strategy in this model use
-$z=\Psi(S)-\theta$ and $y=\Phi(S)+B$.
+For an arbitrary strategy, use the trading-flow invariants
+$z=\Psi(S)-\theta$ and $y=\Phi(S)+B$ from
+\eqref{eq:trading-flow-invariants}.
 It\^o's formula, including the own-trade quadratic
 variation and the cross variation with the price
 innovation, gives the exact identities
@@ -208,29 +209,35 @@ variance. For $dy$ use
 $dB=-S\,d\theta-d[S,\theta]+g\eta^2dt/2$
 from \eqref{eq:covered-wealth}; the additional
 term is $(d[S]-2g\,d[S,\theta]+g^2d[\theta])/(2g)$.
-For the mixed impact law $g(S)=S(\alpha+\beta S)$,
-these two identities imply a particularly simple
-strategy-independent state:
+For $L(S)=\alpha+\beta S$, the diffusion coefficient of
+$x=\alpha z+\beta y$ is $\nu S L(S)/g(S)$, and its drift is
+\[
+ \frac{\nu^2S^2}{2g(S)}
+ \left(\beta-\frac{L(S)g'(S)}{g(S)}\right).
+\]
+The noise-compatibility condition of
+Theorem~\ref{thm:mixed-classification}, with unit normalization
+$g(S)=S L(S)$, makes both coefficients constant:
 \begin{equation}
  x=\alpha z+\beta y,\qquad
  \boxed{dx=\nu\,dW-\tfrac12\nu^2dt.}
  \label{eq:unaffected-combined-coordinate}
 \end{equation}
-The $x$ process is independent of subsequent rebalancing,
-given its initial value. It includes the initial cash and
-position; it is not an externally quoted stock price.
+Thus the initial portfolio-adjusted coordinate evolves
+independently of subsequent rebalancing. The two trading-flow
+invariants are constant when $\nu=0$; under relative noise their
+compatible combination has autonomous Brownian dynamics.
 
 \begin{proposition}[Covered replication and absence of flat round-trip arbitrage]
 \label{prop:mixed-replication}
 In \eqref{eq:exact-flow-sde}--\eqref{eq:covered-wealth},
 with strictly mixed impact and zero external drift:
 \begin{enumerate}
- \item For a nonnegative convex smooth terminal payoff
+ \item For a nonnegative convex terminal payoff $H\in C^2((0,\infty))$
  satisfying the strict-gap hypotheses of
  Theorem~\ref{thm:mixed-global}, the solution implements
  a continuous covered hedge with initial position $u_S$
- and marked value $u$, provided $H$ is smooth locally
- through maturity. Its terminal marked wealth is $H(S_T)$.
+ and marked value $u$. Its terminal marked wealth is $H(S_T)$.
  \item The call solution of Theorem~\ref{thm:mixed-call}
  implements a covered physical-delivery hedge starting
  with that same prescribed initial position. Its terminal
@@ -267,15 +274,37 @@ It\^o's formula for $V=u(t,S)$ and the original PDE give
 \]
 This verifies the self-financing convention.
 
-For the smooth strict-gap case, the inverse maps are
-continuous through maturity and globally defined; each
-sample path of $x$ stays in a compact interval on a
-finite horizon. Local smoothness through maturity of
-the transformed solution (Gaussian convolution of the
-locally smooth terminal function with exponential
-growth) ensures the local coefficient integrability.
-The inverse price stays positive and finite, and
-terminal wealth is $H(S_T)$. Convexity and
+For the strict-gap case with $H\in C^2$, the terminal
+transformed function $U_T$ is $C^2$ and its first two
+derivatives have exponential growth bounds, as established
+in Theorem~\ref{thm:mixed-global}. Gaussian convolution
+and differentiation of the Gaussian kernel against $U_T''$
+give, for every compact $J\subset\mathbb R$ and $\tau=T-t$,
+\[
+ \sup_{x\in J}|U_{xxx}(t,x)|=O_J(\tau^{-1/2})
+ \qquad(\tau\downarrow0).
+\]
+Indeed, the differentiated convolution has the form
+$\mathbb E[\xi U_T''(x+\nu^2\tau/2+\nu\sqrt{\tau}\xi)]/
+(\nu\sqrt{\tau})$, with $\xi$ standard normal; the
+exponential growth bound controls the numerator uniformly
+on $J$. The heat equation then gives the same order for
+$U_{xt}$. Local $C^2$ terminal convergence, positivity of
+$U$ and the strict gap imply that the reconstructed $S$
+and $\theta$ have bounded first spatial derivatives and
+time and second spatial derivatives of order
+$O_J(1+\tau^{-1/2})$ on compact $x$ intervals up to maturity.
+For this conclusion, use the reconstruction
+\eqref{eq:mixed-reconstruction}, in which $S$ is a smooth
+function of $(U,U_x)$ away from $w=0,1$, and
+$\theta=\Psi(S)+\alpha^{-1}\log U$.
+Each continuous sample path of $x$ has compact range.
+The resulting It\^o drifts are time integrable and
+diffusion coefficients are square integrable pathwise
+through maturity. Applying It\^o's formula on intervals
+ending before $T$ and passing to the limit by localization
+extends the price and hedge continuously to $T$, with
+$S_T>0$ finite and terminal marked wealth $H(S_T)$. Convexity and
 \eqref{eq:mixed-gap-bound} give $D\le1$ when $H$ is
 convex, by choosing the upper bound $d_+=1$.
 Thus $u_t\le0$ and $u(t,S)\ge H(S)\ge0$.
@@ -301,7 +330,10 @@ face-lift interval is not visited at expiry with
 positive probability in this constructed hedge.
 Before expiry $D<1$ implies $u_t<0$, and the terminal
 face-lift majorizes the nonnegative payoff, so marked
-wealth is nonnegative.
+wealth is nonnegative. The smooth-payoff and call hedges
+therefore satisfy a zero lower bound on marked wealth;
+pathwise local square integrability suffices for the
+stochastic integrals in the stated execution model.
 
 For the round-trip statement, for an arbitrary admissible
 strategy put $U=\exp(-\alpha z)$ and
@@ -345,8 +377,7 @@ contracts and admissibility classes. The round-trip result
 is limited to its explicit zero-position, continuous
 strategy setting.
 
-\newpage
-\subsection{The at-the-money call and the Black--Scholes limit}
+\subsection{At-the-money pricing: first-order hedging feedback}
 \label{subsec:atm-limit}
 
 At a strike where the two terms of $g$ contribute equally,
@@ -453,8 +484,18 @@ fixed $\nu,\tau>0$, Taylor expansion in strike in
 \eqref{eq:lift-benchmark} gives $C_{\rm lift}-C_{\rm BS}(t,S;K)
 =O(Kc^2)$ at $S=K$. The linear term cancels by the mean condition,
 the support is $[Ke^{-c},Ke^c]$, and the second strike derivative
-is bounded near $K$. Hence the first-order term in
-\eqref{eq:atm-expansion} comes entirely from \eqref{eq:call-feedback}.
+is bounded near $K$. Thus, for fixed $\nu,\tau>0$ and $c\downarrow0$,
+\begin{equation}
+ \boxed{\begin{aligned}
+ C_{\rm lift}(t,K)-C_{\rm BS}(t,K;K)&=O(Kc^2),\\
+ u(t,K)-C_{\rm lift}(t,K)&=Kp(1-p)c+O(Kc^2).
+ \end{aligned}}
+ \label{eq:atm-feedback-orders}
+\end{equation}
+The terminal lift is second order because its strike
+measure preserves the mean $K$. The entire first-order
+premium is generated by the accumulated Gamma-squared
+hedging-feedback term in \eqref{eq:call-feedback}.
 
 \paragraph{Scale of the illustration.}
 Take $K=S_*=100$, $\nu=0.2$ and $\tau=1$ year.

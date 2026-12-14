@@ -13,9 +13,8 @@ but which representation makes the relevant financial constraints,
 costs and governing operators explicit.
 
 We formulate generalized price coordinates (GPC) as a
-\emph{structural reduction protocol}. The elementary coordinate
-integrals are its starting point, not its principal mathematical
-claim. For the reversible scalar pure-impact law
+\emph{structural reduction protocol}. Its organizing principle is to expose constraints, invariants and
+operators through the choice of state representation. For the reversible scalar pure-impact law
 $dS=g(S)dQ$ and the marginal-notional convention $dX=S\,dQ$,
 the protocol has three operations:
 \begin{enumerate}
@@ -35,13 +34,9 @@ the protocol has three operations:
  from state-dependent response and heterogeneous forcing.
  Determine the conditions for exact reduction and reconstruction.
 \end{enumerate}
-These are complementary operations, not an algorithm that must
-perform all three in every model. In particular, reciprocity in a
-multivariate frozen response and the quantity coordinate in a
-static clearing game do not assume the same scalar execution
-law or settlement potential. The diagnostic question is whether
-the desired representation is compatible with the state, the
-transaction mechanism and the economic problem.
+The operations are model-dependent: the closure test determines
+which state can be rectified, and the execution or clearing rule
+determines the applicable potential and reconstruction.
 
 \begin{table}[!htbp]
 \centering
@@ -103,19 +98,25 @@ supplies the transformation used in the first discovery problem.
 
 \paragraph{The forward problem: prescribed response and exact
 solvability.}
-Section~\ref{sec:gpc-pricing} starts with a given marginal
-impact law. For constant relative volatility, compatibility of
-the two-coordinate normal form with a linear parabolic equation
-forces $g(S)=\alpha S+\beta S^2$ within the specified
-transformation class. In the strictly mixed case the transformed
+Section~\ref{sec:gpc-pricing} starts with a prescribed impact
+law. Under pure self-financing execution, the adjusted share
+and notional coordinates $z=\Psi(S)-\theta$ and $y=\Phi(S)+B$
+are \emph{trading-flow invariants}. Constant relative volatility
+selects the impact family $g(S)=\alpha S+\beta S^2$ through
+noise compatibility: a constant linear combination of these
+invariants has a price-independent diffusion coefficient.
+Within the specified transformation class this is precisely
+the condition for PDE linearizability. In the strictly mixed case the transformed
 equation yields a global strict-Gamma-gap reconstruction and a
 face-lifted call requiring only a monotone scalar inversion.
 The same representation isolates a strategy-independent
 coordinate under an explicit stochastic execution convention.
-When the two impact contributions agree at the strike, the
-at-the-money value and delta have closed formulas; the
-Black--Scholes comparison separates the terminal lift from
-hedging feedback.
+Equal impact contributions at the strike, $\alpha=\beta K=c$,
+give closed at-the-money value and delta. For fixed positive
+maturity, the first-order Black--Scholes premium
+$Kp(1-p)c$, where $p=\mathcal N(\nu\sqrt{T-t}/2)$, comes
+entirely from hedging feedback; the terminal face-lift
+contributes only at order $Kc^2$.
 
 \paragraph{The inverse problem: endogenous response and
 aggregate structure.}
@@ -125,9 +126,12 @@ inverse marginal depth rather than taking it as given. On a
 one-sided interior clearing branch, the quantity coordinate
 and normalized allocations separate the aggregate operator
 $\mathcal L_N=\partial_\xi-(N-1)$ from an endogenous preference
-forcing. The operator's integral representation yields
-comparison bounds and critical scaling, including the
-two-buyer logarithmic inverse-depth singularity. Appendix
+forcing. The operator's integral representation yields comparison
+bounds and critical scaling. \emph{Scaling resonance} occurs
+when its homogeneous exponent $N-1$ coincides with the
+forcing exponent. Smooth positive primitive curvature makes
+two active buyers critical, producing a logarithmic divergence
+of inverse depth. Appendix
 \ref{app:equilibrium} supplies equilibrium verification,
 anchored uniqueness and local existence under explicit
 monotonicity and boundary assumptions. Symmetric inverse-supply

@@ -2,16 +2,12 @@
 \label{sec:gpc-pricing}
 
 \paragraph{Forward reduction: the impact law is given.}
-The pricing benchmark identifies a delta-adjusted share and
-notional pair. Rather than designing a transformation for one
-preselected impact function, we now ask which response laws
-are compatible with the same normal-form construction.
-A linear mixing of the two coordinates, followed if needed by
-a scalar change of dependent variable, turns the question of
-solvability into a compatibility condition on $g$.
-We obtain a necessary-and-sufficient classification within
-this transformation class, and global strict-gap reconstruction
-for the strictly mixed linear--quadratic law.
+The pricing benchmark identifies two trading-flow invariants.
+We ask when their linear combinations remain compatible with
+external price noise and yield a linear pricing equation.
+The result is a classification of impact laws within a
+specified transformation class, followed by global strict-gap
+reconstruction for strictly mixed impact.
 
 Consider the covered, zero-interest permanent-impact replication
 equation
@@ -30,10 +26,21 @@ specified below; neither a general superhedging theorem nor the
 admissibility restrictions of the cited models are assumed to follow
 from the PDE alone.
 
-\subsection{A two-coordinate normal form}
+\subsection{Trading-flow invariants and the two-coordinate normal form}
 
 Let $\Psi,\Phi$ be the coordinates of
-Proposition~\ref{thm:coordinates}. Define the delta-adjusted variables
+Proposition~\ref{thm:coordinates}. A pure self-financing
+finite-variation trade has $dS=g(S)d\theta$ and
+$dB=-S\,d\theta$, where $\theta$ is the share position and
+$B$ the cash balance. Therefore
+\begin{equation}
+ z=\Psi(S)-\theta,\qquad y=\Phi(S)+B,\qquad
+ dz=dy=0 .
+ \label{eq:trading-flow-invariants}
+\end{equation}
+These are exact first integrals of the pure trading flow.
+For a covered delta hedge, $\theta=u_S$ and $B=u-Su_S$;
+the invariant pair becomes
 \begin{equation}
  z=\Psi(S)-u_S,\qquad y=\Phi(S)+u-Su_S.
  \label{eq:adjusted-coordinate-pair}
@@ -66,6 +73,20 @@ because $\Delta\ne0$. Thus \eqref{eq:mixed-normal-form} is an
 equivalence of local differential equations on the strict-gap
 region, not just a sufficient solution ansatz.
 
+\paragraph{Noise compatibility.}
+The normal-form diffusion coefficient is
+$a(S)^2L(S)^2/(2g(S)^2)$. In the stochastic exact-flow convention
+developed below, the diffusion coefficient of the same invariant
+combination $x=cz+dy$ is $a(S)L(S)/g(S)$.
+At constant relative volatility $a(S)=\nu S$, a price-independent
+nonzero diffusion coefficient requires
+$g(S)=\kappa S(c+dS)$ with $\kappa>0$.
+Absorbing the scale into the mixing coefficients yields
+$g(S)=\alpha S+\beta S^2$.
+The following theorem proves that this compatibility of trading-flow
+invariance and relative noise is also necessary and sufficient for
+linearizability within the specified class.
+
 \begin{theorem}[Linearizability under constant relative volatility]
 \label{thm:mixed-classification}
 Suppose $a(S)=\nu S$ with $\nu>0$ constant, and $g$ is positive
@@ -83,9 +104,7 @@ operators up to a nonzero multiplier, if and only if
  \label{eq:mixed-impact-family}
 \end{equation}
 The coefficients have the respective reciprocal-share and
-reciprocal-notional units. The classification concerns this
-transformation class, not arbitrary contact transformations
-or all integrable financial models.
+reciprocal-notional units. The transformation class in the statement fixes the scope of the classification.
 \end{theorem}
 
 \begin{proof}
@@ -263,8 +282,4 @@ $g(S)=S(\alpha+\beta S)$, so the corresponding density from
 Proposition~\ref{thm:micro-reduction} is
 $\ell(S)=1/[S(\alpha+\beta S)]$. The linearizability condition
 thus has a microstructural interpretation, rather than being
-a condition introduced solely to simplify a PDE. Neither the
-fixed-shape book reduction nor this PDE model by itself
-establishes that real-market depths follow that functional
-form. The mixed case will be illustrated by an explicit
-European call construction.
+a condition introduced solely to simplify a PDE. The mixed case next yields an explicit European call construction.

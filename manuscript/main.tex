@@ -3,48 +3,44 @@
 \usepackage{lmodern,microtype}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=28mm]{geometry}
-\usepackage{array,tabularx,booktabs}
+\usepackage{array,tabularx,booktabs,graphicx}
 \usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \title{Generalized Price Coordinates\\
-\large From the Line of Least Resistance to Derivative Pricing}
+\large A Structural Reduction Framework for Market Impact,\\\large Pricing, and Strategic Clearing}
 \author{}
 \date{Working draft --- 15 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-State-dependent liquidity makes price displacement and transaction
-displacement distinct. We develop a response-adapted reduction
-framework, termed generalized price coordinates (GPC), organized
-around rectification of transaction flow, potentialization of
-execution costs, and normal-form separation of the resulting
-equations. Fixed-shape order matching identifies the coordinates
-with cumulative depth and integrated notional; a scalar closure
-criterion identifies when the reduction fails. Three classical
-benchmarks demonstrate reciprocity, quadratic variational reduction,
-and exact PDE linearization. The framework then addresses two
-complementary problems. For a covered permanent-impact pricing
-equation with constant relative volatility, we characterize the
-impact laws admitting linearization within a specified
-two-coordinate class as mixed linear--quadratic responses.
-The strictly mixed case admits global strict-Gamma-gap solutions,
-an explicit face-lifted European call, and a compatible covered
-replication. Equal linear and quadratic impact contributions at
-the strike give a closed at-the-money value and an explicit
-first-order Black--Scholes correction, with separate terminal-lift
-and hedging-feedback effects. Conversely, in a one-sided strategic
-market with heterogeneous utilities, the quantity coordinate is
-endogenous. It isolates a constant-coefficient aggregate operator,
-yielding integral comparison bounds and critical scaling, including
-a logarithmic inverse-depth singularity for two buyers with
-positive local utility curvature. We establish equilibrium
-verification, anchored uniqueness and local existence under stated
-hypotheses. Closure, integrability and admissibility determine the
-scope of the reduction; the coordinates serve to expose mathematical
-structure rather than to impose a universal price law.
+State-dependent liquidity separates price displacement from
+transaction displacement. We develop generalized price coordinates
+(GPC) as a structural reduction framework built on rectification,
+potentialization and normal-form separation. Exact scalar closure
+identifies when order matching admits a price-only representation,
+and three classical benchmarks expose reciprocity, variational
+structure and PDE linearization. In the forward problem, the
+share and cash balances define trading-flow invariants.
+Compatibility with constant relative volatility selects
+$g(S)=\alpha S+\beta S^2$ within a specified transformation class,
+giving global strict-Gamma-gap reconstruction and explicit covered
+call pricing. At the money, for $\alpha=\beta K=c$ and fixed
+positive maturity, the leading Black--Scholes premium
+$Kp(1-p)c$ comes entirely from dynamic hedging feedback;
+the terminal face-lift contributes only at order $Kc^2$.
+In the inverse problem, strategic clearing endogenizes liquidity.
+An aggregate constant-coefficient operator separates market
+structure from heterogeneous preference forcing. Scaling resonance
+between its characteristic exponent $N-1$ and the primitive
+valuation-loss exponent produces logarithmic corrections, including
+vanishing depth for two active buyers with smooth positive
+effective curvature. We establish equilibrium verification,
+anchored uniqueness and local existence under stated hypotheses.
+Closure, integrability and economic reconstruction delimit the
+framework.
 \end{abstract}
 \input{sections/00-introduction}
 \input{sections/01-foundations}
