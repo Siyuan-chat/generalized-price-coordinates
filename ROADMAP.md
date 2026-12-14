@@ -1,6 +1,6 @@
 # GPC research roadmap
 
-Baseline: 2026-12-14. Status: research initialized; no completed manuscript or novel theorem.
+Baseline: 2026-12-14. Status: Phase 1 foundation manuscript drafted; independent proof review and full LaTeX build pending. No completed manuscript or novel theorem claimed.
 
 ## Phase 0 — Literature and notation
 
@@ -14,7 +14,9 @@ Acceptance: source notes sufficient to support the motivation and the AFS corres
 
 ## Phase 1 — Independent construction of generalized price coordinates
 
-**Status:** current primary task.
+**Status:** initial manuscript draft committed in [manuscript/sections/01-foundations.tex](manuscript/sections/01-foundations.tex); author review and independent verification pending.
+
+The draft includes the overdamped motivation, continuous finite-variation assumptions, existence/uniqueness and rectification theorem, explicit pure-impact solution, convex notional potential, and minimum gross-notional distance proposition. Source metadata is recorded in manuscript/references.bib. The detailed AFS correspondence remains Phase 2.
 
 Narrative order:
 
