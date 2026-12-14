@@ -1,0 +1,97 @@
+# GPC research roadmap
+
+Baseline: 2026-12-14. Status: research initialized; no completed manuscript or novel theorem.
+
+## Phase 0 — Literature and notation
+
+**Status:** active alongside Phase 1.
+
+- Retrieve and read Lefèvre (1923) in context, a suitable analytical-mechanics reference, and AFS (2010), including the exact definitions, assumptions, cost conventions and theorem statements.
+- Record source-backed claims and citation locations.
+- Fix notation for price, fixed reference, share flow, notional flow, effective resistance, price response, and coordinate image intervals.
+
+Acceptance: source notes sufficient to support the motivation and the AFS correspondence; no unverified quotation attributed directly to Livermore.
+
+## Phase 1 — Independent construction of generalized price coordinates
+
+**Status:** current primary task.
+
+Narrative order:
+
+1. Livermore's least-resistance intuition (via Lefèvre).
+2. Phenomenological overdamped price dynamics, with transaction flow as the driving input.
+3. Generalized-coordinate motivation from analytical mechanics.
+4. Construct a coordinate that absorbs state-dependent resistance and gives unit displacement per unit flow.
+5. Derive the share and notional coordinates, prove their normalized existence, uniqueness, monotonicity and invertibility, and define the composite convex cost potential.
+
+Baseline equations for a continuous finite-variation pure-impact path:
+
+$$
+dS=g(S)dQ=\frac{g(S)}{S}dX,\qquad dX=S\,dQ.
+$$
+
+$$
+\Psi(S)=\int_{S_*}^{S}\frac{du}{g(u)},\qquad
+\Phi(S)=\int_{S_*}^{S}\frac{u}{g(u)}du.
+$$
+
+$$
+d\Psi=dQ,\qquad d\Phi=dX,\qquad
+C(e)=\Phi(\Psi^{-1}(e)),\quad C'(e)=\Psi^{-1}(e).
+$$
+
+Acceptance: self-contained derivation with explicit hypotheses, domains, units, proof and interpretation; clear distinction between resistance, impact and resilience. No mechanical-law claims.
+
+## Phase 2 — Microstructural foundations
+
+**Status:** planned; initial correspondence identified.
+
+- Start from AFS's general-shape order book and cumulative depth E(D).
+- In the fixed-reference single-side pure-impact setting, establish g(S) = 1/f(S-S_*), Psi(S) = E(S-S_*), and Phi(S) = S_* E(S-S_*) + integral from 0 to S-S_* of x f(x) dx.
+- Compare finite-order execution cost, spread, bid/ask conventions, and both AFS resilience models.
+- Establish the precise equivalence boundary; do not conflate stochastic references or time-dependent resilience with the initial pure-impact setting.
+
+Acceptance: exact source-linked correspondence and proof, including conditions and limits. The integrated AFS depth/cost formulas are not claimed as new.
+
+## Phase 3 — Classical theorem benchmark
+
+**Status:** planned; initial candidate AFS Theorem 4.1.
+
+- Reproduce the theorem, model assumptions, and original proof.
+- Test the candidate Jensen/convex-potential proof in share coordinates.
+- For post-trade states e_k and a common recovery factor a, investigate the reduction
+  C_imp = G(e_N) + sum_{k=0}^{N-1} [G(e_k)-G(a e_k)],
+  with e_N + (1-a) sum_{k=0}^{N-1} e_k = Q_* and G(e)=C(e)-S_* e.
+- Verify the precise convexity condition, attainment, admissibility, uniqueness and correspondence with the full original theorem.
+
+Acceptance: a complete valid proof under the original hypotheses; documented comparison of proof length, assumptions and prior art. Candidate proof not yet accepted.
+
+## Phase 4 — Nontrivial asset/derivative pricing result
+
+**Status:** exploratory; deferred until foundations and benchmark are established.
+
+Goal: a new, mathematically meaningful result in pricing, preferably options under market impact. Merely restating Black–Scholes in different coordinates is insufficient.
+
+Candidate directions (not frozen):
+- Exact state reduction or linearization of nonlinear impact pricing PDEs.
+- Classification of impact functions that permit such linearization.
+- Explicit relation between liquidity shape and replication cost.
+
+Investigate existing work on permanent/transient impact, nonlinear Black–Scholes equations, stochastic target problems, liquidation coordinates, and related transformations. Candidate quadratic-response/Cole–Hopf algebra must be tested against prior art, self-financing, admissibility, positive-price domain, boundary conditions, replication and no-arbitrage. No pricing theorem is currently claimed.
+
+Acceptance: source-backed originality assessment and a rigorous theorem with financial interpretation, or a documented negative result/counterexample and a revised research direction.
+
+## Phase 5 — Verification and manuscript
+
+**Status:** planned.
+
+- Review all derivations independently, test edge cases and counterexamples.
+- Add reproducible numerical examples only where they support mathematical results.
+- Assemble a coherent manuscript around foundation, benchmark, and discovery.
+
+## Phase 6 — Release
+
+**Status:** planned; private until author authorization.
+
+- Prepare reproducible GitHub materials and a preprint if the author chooses.
+- Confirm license, authorship, citation metadata and release timing before publication.
