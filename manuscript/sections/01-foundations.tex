@@ -153,9 +153,11 @@ its convex conjugate. On $S\in I$, the supremum
 $C^*(S)=\sup_{e\in J_Q}\{Se-C(e)\}$ is attained uniquely at
 $e=\Psi(S)$, by Proposition~\ref{prop:potential}. Thus
 \begin{equation}
- \mathcal L(S):=C^*(S)=S\Psi(S)-\Phi(S)
-     =\int_{S_*}^{S}\Psi(u)\,du,\qquad
- \mathcal L'=\Psi,\quad \mathcal L''=1/g .
+ \begin{aligned}
+ \mathcal L(S):=C^*(S)&=S\Psi(S)-\Phi(S)
+     =\int_{S_*}^{S}\Psi(u)\,du,\\
+ \mathcal L'(S)&=\Psi(S),\qquad \mathcal L''(S)=1/g(S).
+ \end{aligned}
  \label{eq:cost-potential-dual}
 \end{equation}
 The integral identity follows by differentiation and
@@ -204,10 +206,11 @@ with line elements
  d\ell_X=\frac{S|dS|}{g(S)}.
 \]
 Monotone paths attain the resource minima regardless of
-execution schedule. Gross notional measures transaction
-resources, distinct from the benchmark-relative impact cost
-$\mathcal K$ and from funding requirements or investment
-profit and loss.
+execution schedule. Gross resources refer to the variation
+of the modeled flow; they do not recover market-wide gross
+turnover from netted opposing flows. Gross notional is
+distinct from the benchmark-relative impact cost $\mathcal K$,
+funding requirements and investment profit and loss.
 
 For $g(S)=kS^p$, $k>0$, the notional coordinate is
 \begin{equation}

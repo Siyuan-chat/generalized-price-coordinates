@@ -80,12 +80,12 @@ The exact executed notional is
     \label{eq:micro-notional}
 \end{equation}
 The marginal frontier $s'$ is the new best ask in this continuum
-model. For the finite-order execution amount $x(q)$,
+model. Writing $P_s(q)$ for this frontier as a function of
+order size, the execution amount satisfies
 \[
- x'(q)=s'(q),\qquad x''(q)=1/\ell(s'(q)).
+ x'(q)=P_s(q),\qquad x''(q)=1/\ell(P_s(q)).
 \]
-Here $s'(q)$ denotes the post-order frontier (not a derivative
-of $s$). The volume-weighted average $x(q)/q$ lies strictly
+The volume-weighted average $x(q)/q$ lies strictly
 between the initial and terminal frontiers for $q>0$. If
 the bid is unchanged, the midpoint increment is only half
 the ask increment.
