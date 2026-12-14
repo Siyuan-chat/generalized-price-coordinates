@@ -1,0 +1,266 @@
+\section{Exact solvability of permanent-impact pricing equations}
+\label{sec:gpc-pricing}
+
+The previous section recovered the Loeper linearization from two
+transaction-adapted coordinates. We now ask which impact laws admit
+a linearization by a linear mixing of those coordinates, followed,
+if necessary, by a scalar change of dependent variable. The result
+is a necessary-and-sufficient classification within this specified
+transformation class, and a global solution theorem for the mixed
+linear--quadratic impact law.
+
+Consider the covered, zero-interest permanent-impact replication
+equation
+\begin{equation}
+ u_t+\frac{a(S)^2}{2}\frac{u_{SS}}{1-g(S)u_{SS}}=0,\qquad
+ D:=1-g(S)u_{SS}>0,\quad S>0 .
+ \label{eq:general-impact-pricing}
+\end{equation}
+Here $a(S)>0$ is the absolute volatility of the external price
+innovation, and $g>0$ is the time-independent marginal share impact.
+The equation itself is established prior work; see Bouchard, Loeper
+and Zou \cite[Eq.~(11)]{bouchardloeperzou2017} and Loeper
+\cite{loeper2018}. We first work at the PDE level. A compatible
+continuous self-financing convention and a verification result are
+specified below; neither a general superhedging theorem nor the
+admissibility restrictions of the cited models are assumed to follow
+from the PDE alone.
+
+\subsection{A two-coordinate normal form}
+
+Let $\Psi,\Phi$ be the coordinates of
+Theorem~\ref{thm:coordinates}. Define the delta-adjusted variables
+\begin{equation}
+ z=\Psi(S)-u_S,\qquad y=\Phi(S)+u-Su_S.
+ \label{eq:adjusted-coordinate-pair}
+\end{equation}
+Their spatial derivatives obey $z_S=D/g$ and $y_S=SD/g$.
+For constants $c,d,p,q$, with $L(S):=c+dS>0$ on the
+price domain and $\Delta:=qc-pd\ne0$, set
+\[
+ x=cz+dy,\qquad r=pz+qy.
+\]
+Let $R(t,x)=r(t,S(t,x))$. All these formulae are local
+where $D>0$. In particular
+\[
+ x_S=\frac{LD}{g},\qquad
+ R_x=\frac{p+qS}{L},\qquad
+ R_{xx}=\frac{\Delta g}{L^3D},\qquad
+ R_t=\frac{\Delta}{L}u_t.
+\]
+The last derivative is at fixed $x$, since the
+$u_{St}$ terms cancel. Substitution into
+\eqref{eq:general-impact-pricing} gives the exact normal form
+\begin{equation}
+ R_t+\frac{a(S)^2L(S)^2}{2g(S)^2}R_{xx}
+       -\frac{\Delta a(S)^2}{2L(S)g(S)}=0,
+ \qquad R_x=\frac{p+qS}{L(S)} .
+ \label{eq:mixed-normal-form}
+\end{equation}
+The fractional-linear relation for $R_x$ uniquely recovers $S$
+because $\Delta\ne0$. Thus \eqref{eq:mixed-normal-form} is an
+equivalence of local differential equations on the strict-gap
+region, not just a sufficient solution ansatz.
+
+\begin{theorem}[Linearizability under constant relative volatility]
+\label{thm:mixed-classification}
+Suppose $a(S)=\nu S$ with $\nu>0$ constant, and $g$ is positive
+and smooth on $(0,\infty)$. Consider the transformation class
+consisting of an invertible constant linear mixing of
+$(z,y)$ as above, with $x_S>0$, followed by a time-independent
+$C^2$ diffeomorphic scalar change $U=F(R)$ of the dependent
+variable on its image. There exists a transformation in this
+class that takes \eqref{eq:general-impact-pricing} to a linear
+second-order parabolic equation, as an identity of differential
+operators up to a nonzero multiplier, if and only if
+\begin{equation}
+ \boxed{g(S)=\alpha S+\beta S^2,\qquad
+         \alpha,\beta\ge0,\quad \alpha+\beta>0.}
+ \label{eq:mixed-impact-family}
+\end{equation}
+The coefficients have the respective reciprocal-share and
+reciprocal-notional units. The classification concerns this
+transformation class, not arbitrary contact transformations
+or all integrable financial models.
+\end{theorem}
+
+\begin{proof}
+A scalar point transformation $U=F(R)$ does not change the ratio
+of the principal spatial coefficient to the time coefficient
+in \eqref{eq:mixed-normal-form}: it only adds a lower-order
+term from $F''$. At a fixed time, $S,u,u_S$ can be varied
+independently as local jets. At any fixed $S$, the affine map
+from $(u,u_S)$ to $(z,y)$ is invertible, so $x$ and $R$ can be
+held fixed while $S$ varies over $(0,\infty)$. Also $D$ can be
+varied independently over positive values. Hence linearity
+of the transformed operator, with coefficients independent
+of the solution and its derivatives, requires
+$\nu^2 S^2L^2/(2g^2)$ to be independent of $S$.
+Positivity yields $g(S)=\kappa S(c+dS)$ with $\kappa>0$.
+Since $L>0$ on all positive prices, $c,d\ge0$ and they
+are not both zero. This proves necessity.
+
+For sufficiency, write $L(S)=\alpha+\beta S$ and choose
+$x=\alpha z+\beta y$. Then $x_S=D/S$. If $\beta>0$,
+take $Z(t,x)=z(t,S(t,x))$. Equation
+\eqref{eq:mixed-normal-form} becomes
+\begin{equation}
+ Z_t+\tfrac12\nu^2(Z_{xx}+Z_x-\alpha Z_x^2)=0,
+ \qquad Z_x=\frac1{\alpha+\beta S}.
+ \label{eq:mixed-viscous-hj}
+\end{equation}
+For $\alpha>0$ the Cole--Hopf transformation
+\begin{equation}
+ U=\exp(-\alpha Z),\qquad
+ \boxed{U_t+\tfrac12\nu^2(U_{xx}+U_x)=0}
+ \label{eq:mixed-heat}
+\end{equation}
+is an invertible scalar change on its positive image.
+For $\alpha=0$, \eqref{eq:mixed-viscous-hj} is already
+linear and is the Loeper case of
+Section~\ref{sec:pricing-benchmark}, up to normalization.
+If $\beta=0$ and $\alpha>0$, instead take
+$Y(t,x)=y(t,S(t,x))$ with $x=\alpha z$.
+Then $Y_x=S/\alpha$ and
+$Y_t+\nu^2(Y_{xx}-Y_x)/2=0$, also linear.
+\end{proof}
+
+For strictly mixed coefficients $\alpha,\beta>0$, the
+two coordinates are explicitly
+\begin{equation}
+ \Psi(S)=\frac1\alpha\log\frac{S(\alpha+\beta S_*)}
+                                  {S_*(\alpha+\beta S)},
+ \qquad
+ \Phi(S)=\frac1\beta\log\frac{\alpha+\beta S}{\alpha+\beta S_*}.
+ \label{eq:mixed-psi-phi}
+\end{equation}
+In particular $\alpha\Psi+\beta\Phi=\log(S/S_*)$.
+The transform and its inverse can therefore be written
+\begin{align}
+ x&=\log(S/S_*)+\beta u-(\alpha+\beta S)u_S,
+ \label{eq:mixed-x}\\
+ U&=\exp[-\alpha(\Psi(S)-u_S)],\qquad
+ w:=-U_x/U=\frac{\alpha}{\alpha+\beta S},\\
+ S&=\frac{\alpha}{\beta}\frac{1-w}{w},\qquad
+ z=-\alpha^{-1}\log U,\quad y=(x-\alpha z)/\beta,\\
+ u&=y-\Phi(S)+S(\Psi(S)-z).
+ \label{eq:mixed-reconstruction}
+\end{align}
+The inverse is well defined when $0<w<1$ and $w_x<0$.
+The singularity of the original pricing equation is then
+encoded by the curvature of $\log U$:
+\begin{equation}
+ D=\frac{w(1-w)}{-w_x}.
+ \label{eq:mixed-gamma-ratio}
+\end{equation}
+
+\subsection{Global solvability and preservation of the Gamma gap}
+
+\begin{theorem}[Global mixed-impact solution]
+\label{thm:mixed-global}
+Assume $\alpha,\beta,\nu>0$ and a terminal function
+$H\in C^2((0,\infty))$ satisfying
+\[
+ 0<d_-\le D_T(S):=1-S(\alpha+\beta S)H''(S)
+       \le d_+<\infty .
+\]
+Compute $x_T$ and $U_T$ from \eqref{eq:mixed-x} and the
+definition of $U$, with $u=H$, viewing $U_T$ as a function
+of $x_T$. Then the solution of
+\eqref{eq:general-impact-pricing} is reconstructed from
+\begin{equation}
+ U(t,x)=\mathbb E\left[U_T\left(
+       x+\tfrac12\nu^2(T-t)+\nu\sqrt{T-t}\,\xi\right)\right],
+ \qquad \xi\sim N(0,1).
+ \label{eq:mixed-semigroup}
+\end{equation}
+For every $t<T$, the reconstruction is globally defined for
+all $S>0$, is smooth, and satisfies
+\begin{equation}
+ \boxed{\min(d_-,1)\le1-g(S)u_{SS}(t,S)\le\max(d_+,1).}
+ \label{eq:mixed-gap-bound}
+\end{equation}
+The solution converges to $H$ locally in $C^2$ at maturity,
+and is unique in the classical class with a uniform positive
+lower and finite upper bound on $D$ and this terminal
+convergence.
+\end{theorem}
+
+\begin{proof}
+At maturity $x_T'(S)=D_T(S)/S$, so $x_T$ is an increasing
+bijection onto the real line. The transformed terminal
+function is positive and satisfies
+\[
+ 0<w_T=-U_T'/U_T<1,\qquad
+ -w_T'=\frac{w_T(1-w_T)}{D_T}.
+\]
+The logarithmic slope bound implies at most exponential
+growth of $U_T$ in $|x|$. Its first two derivatives also
+have at most exponential growth, by the bound on $D_T$.
+Hence the Gaussian convolution \eqref{eq:mixed-semigroup}
+is finite, positive and smooth before maturity, and its
+first two spatial derivatives may be computed by
+convolving the corresponding terminal derivatives.
+
+Fix $(t,x)$ and use the probability measure obtained by
+weighting the Gaussian argument in \eqref{eq:mixed-semigroup}
+by $U_T$ and dividing by $U(t,x)$. Denote its expectation
+and variance by $\mathbb E_*$ and $\operatorname{Var}_*$.
+Logarithmic differentiation of the positive convolution
+gives
+\begin{align*}
+ w&=\mathbb E_*w_T,\\
+ -w_x&=\mathbb E_*\left[\frac{w_T(1-w_T)}{D_T}\right]
+                +\operatorname{Var}_*(w_T),\\
+ w(1-w)&=\mathbb E_*[w_T(1-w_T)]
+                +\operatorname{Var}_*(w_T).
+\end{align*}
+In particular $0<w<1$ and $w_x<0$. The ratio
+$-w_x/[w(1-w)]$ is a weighted average of numbers in
+$[1/d_+,1/d_-]$ and the number one. This proves
+\eqref{eq:mixed-gap-bound} using
+\eqref{eq:mixed-gamma-ratio}.
+The same positive lower bound on the ratio implies,
+by integrating the derivative of $\log(w/(1-w))$,
+that $w$ decreases from one to zero on the real line.
+Consequently $S(t,x)$ in \eqref{eq:mixed-reconstruction}
+is a smooth increasing bijection onto $(0,\infty)$.
+
+Reconstruct $u$ by \eqref{eq:mixed-reconstruction} using
+the inverse $x(t,S)$. The relation $y_x=S z_x$ follows
+from $z_x=w/\alpha$ and $y_x=(1-w)/\beta$.
+Together with $\Phi'=S\Psi'$, this gives
+$u_S=\Psi-z$ and $u_t=y_t-Sz_t$ with the derivatives on
+the right at fixed $x$. These identities show that the
+reconstruction inverts \eqref{eq:adjusted-coordinate-pair}.
+Since $S_x=S/D$, the reverse chain rule from
+\eqref{eq:mixed-viscous-hj} proves the original PDE.
+Gaussian approximation to the identity gives local
+convergence of $U,U_x,U_{xx}$ to their terminal values;
+the exponential growth bounds justify differentiation and
+convergence. Strict monotonicity and the nonzero derivative
+of the terminal map then imply local convergence of the
+inverse maps and of $u,u_S,u_{SS}$.
+
+Finally, any classical solution in the stated class has
+$x(t,\cdot)$ increasing onto the real line, by $x_S=D/S$.
+Its transformed positive $U$ satisfies the linear terminal
+problem and $0<-U_x/U<1$. The values at the reference
+price are bounded on compact time intervals up to maturity
+by the assumed classical regularity and terminal convergence.
+This gives a uniform exponential growth bound for $U$ on
+the real line. The linear heat equation with drift has a
+unique solution in that growth class, namely
+\eqref{eq:mixed-semigroup}; reconstruction yields uniqueness.
+\end{proof}
+
+The reciprocal depth of the underlying idealized book is
+$g(S)=S(\alpha+\beta S)$, so the corresponding density from
+Theorem~\ref{thm:micro-reduction} is
+$\ell(S)=1/[S(\alpha+\beta S)]$. The linearizability condition
+thus has a microstructural interpretation, rather than being
+a condition introduced solely to simplify a PDE. Neither the
+fixed-shape book reduction nor this PDE model by itself
+establishes that real-market depths follow that functional
+form. The mixed case will be illustrated by an explicit
+European call construction.
