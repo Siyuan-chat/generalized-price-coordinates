@@ -3,6 +3,8 @@
 \usepackage{lmodern,microtype}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=28mm]{geometry}
+\usepackage{array,tabularx,booktabs}
+\usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -14,35 +16,35 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We construct share- and notional-adapted price coordinates by
-rectifying state-dependent transaction response. Their composition
-defines a convex cost potential, and finite-order matching in a
-fixed-shape limit order book identifies them with cumulative depth
-and integrated transaction notional. We use reciprocity, potential
-identities and paired coordinate transformations to revisit
-established cross-impact, execution and nonlinear option-pricing
-results. For constant relative volatility, we characterize the
-impact laws admitting exact linearization within a specified
-two-coordinate transformation class: mixed linear--quadratic
-responses. The strictly mixed case admits global strict-Gamma-gap
-solutions and a face-lifted European call construction. At the
-money, equal linear and quadratic contributions to marginal impact
-give a closed formula and an explicit first-order correction to
-Black--Scholes. We then
-reverse the constitutive reasoning in a one-sided strategic
-market with heterogeneous utilities. The endogenous quantity
-coordinate separates aggregate price response from individual
-allocation and exposes a constant-coefficient aggregate operator.
-Its integral representation yields comparison bounds and a
-critical scaling law with a logarithmic correction, including
-an endogenous zero-depth singularity for two buyers with
-positive local utility curvature. Equilibrium verification and
-local existence are established under explicit boundary and
-monotonicity assumptions. These results delineate how
-transaction-adapted coordinates can expose microstructural
-closure, integrability, exact solvability and collective
-structure in price formation without assuming a universal
-law of market dynamics.
+State-dependent liquidity makes price displacement and transaction
+displacement distinct. We develop a response-adapted reduction
+framework, termed generalized price coordinates (GPC), organized
+around rectification of transaction flow, potentialization of
+execution costs, and normal-form separation of the resulting
+equations. Fixed-shape order matching identifies the coordinates
+with cumulative depth and integrated notional; a scalar closure
+criterion identifies when the reduction fails. Three classical
+benchmarks demonstrate reciprocity, quadratic variational reduction,
+and exact PDE linearization. The framework then addresses two
+complementary problems. For a covered permanent-impact pricing
+equation with constant relative volatility, we characterize the
+impact laws admitting linearization within a specified
+two-coordinate class as mixed linear--quadratic responses.
+The strictly mixed case admits global strict-Gamma-gap solutions,
+an explicit face-lifted European call, and a compatible covered
+replication. Equal linear and quadratic impact contributions at
+the strike give a closed at-the-money value and an explicit
+first-order Black--Scholes correction, with separate terminal-lift
+and hedging-feedback effects. Conversely, in a one-sided strategic
+market with heterogeneous utilities, the quantity coordinate is
+endogenous. It isolates a constant-coefficient aggregate operator,
+yielding integral comparison bounds and critical scaling, including
+a logarithmic inverse-depth singularity for two buyers with
+positive local utility curvature. We establish equilibrium
+verification, anchored uniqueness and local existence under stated
+hypotheses. Closure, integrability and admissibility determine the
+scope of the reduction; the coordinates serve to expose mathematical
+structure rather than to impose a universal price law.
 \end{abstract}
 \input{sections/00-introduction}
 \input{sections/01-foundations}

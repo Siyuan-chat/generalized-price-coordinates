@@ -1,79 +1,144 @@
 \section*{Introduction}
 \addcontentsline{toc}{section}{Introduction}
-Price is the principal state variable in mathematical finance.
-Yet its numerical displacement does not measure the transaction
-resources required to produce that displacement. In a market with
-state-dependent liquidity, equal quantities or notionals may
-produce very different price changes. This suggests that the
-coordinates used to study price dynamics should be adapted to the
-transaction mechanism, rather than chosen solely by the convention
-in which prices are quoted.
+A change in the quoted price of an asset and the transaction
+resources needed to produce that change are different quantities.
+In a market with state-dependent liquidity, neither nominal price
+nor log price generally measures the response to executed shares
+or notional in its natural units. Order-book matching, cross-impact,
+optimal execution and illiquid derivative pricing therefore involve
+different representations of the relation between prices and trades
+\cite{alfonsi2010,schneiderlillo2019,lorenzschied2013,loeper2018}.
+The question of this paper is not which price scale is preferable,
+but which representation makes the relevant financial constraints,
+costs and governing operators explicit.
 
-We develop this idea into two generalized price coordinates (GPC).
-The motivation combines the line-of-least-resistance intuition
-associated with Livermore \cite{lefevre1923} and the generalized
-coordinate viewpoint of analytical mechanics \cite{tong2015}.
-The mathematical construction is independent of that analogy:
-it normalizes the vector field of pure transaction impact by
-integrating its reciprocal response. In particular, the two
-coordinates represent share displacement and notional displacement.
-Their composition produces a convex potential whose first derivative
-is the marginal price and whose second derivative is the marginal
-impact coefficient.
+We formulate generalized price coordinates (GPC) as a
+\emph{structural reduction protocol}. The elementary coordinate
+integrals are its starting point, not its principal mathematical
+claim. For the reversible scalar pure-impact law
+$dS=g(S)dQ$ and the marginal-notional convention $dX=S\,dQ$,
+the protocol has three operations:
+\begin{enumerate}
+ \item \textbf{Rectification.} Normalize the response by
+ $\Psi'(S)=1/g(S)$ and $\Phi'(S)=S/g(S)$, so that
+ $d\Psi=dQ$ and $d\Phi=dX$ during pure impact. Test whether the
+ chosen state closes under the relevant transitions.
+ \item \textbf{Potentialization and duality.} When the execution
+ convention permits, compose the two maps into
+ $C=\Phi\circ\Psi^{-1}$. Its gradient is the marginal price
+ and its curvature is marginal impact. Use these identities,
+ or their reciprocity and variational analogues, to expose
+ costs, inventory constraints and admissibility.
+ \item \textbf{Normal-form separation.} Transform the governing
+ equations, retaining the economic constraints, to isolate a
+ simpler operator, a collective mode, or a variational problem
+ from state-dependent response and heterogeneous forcing.
+ Determine the conditions for exact reduction and reconstruction.
+\end{enumerate}
+These are complementary operations, not an algorithm that must
+perform all three in every model. In particular, reciprocity in a
+multivariate frozen response and the quantity coordinate in a
+static clearing game do not assume the same scalar execution
+law or settlement potential. The diagnostic question is whether
+the desired representation is compatible with the state, the
+transaction mechanism and the economic problem.
 
-The cumulative-depth and execution-cost variables used in
-general-shape limit order books \cite{alfonsi2010} provide the
-microstructural counterpart. Rather than just comparing formulas,
-we derive the price map from price-priority matching and establish
-when the projected microscopic transition closes in a scalar
-coordinate. General order-book price formation may involve more
-state variables, as the queueing and order-flow literature illustrates
-\cite{contdelarrard2013,contkukanovstoikov2014}. The fixed-shape
-reduction should therefore not be confused with a universal model
-of observed market prices.
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}
+ >{\raggedright\arraybackslash}X
+ >{\raggedright\arraybackslash}X
+ >{\raggedright\arraybackslash}p{.20\linewidth}@{}}
+\toprule
+Setting & Difficulty in the original representation &
+Response-adapted reduction & Exposed object \\
+\midrule
+AFS order book & State-dependent finite sweeps &
+Cumulative depth and notional; test scalar closure &
+Convex cost $C$ \\
+Cross-impact & Coupled transient response &
+Frozen-kernel round-trip reciprocity &
+Symmetric matrix $H$ \\
+Transient execution & Inventory dynamics and price drift &
+Cost potential and state-space relaxation &
+Quadratic functional \\
+Permanent-impact pricing & Nonlinear Gamma feedback &
+Delta-adjusted share/notional pair &
+Linear parabolic operator \\
+Strategic clearing & Coupled heterogeneous schedules &
+Endogenous quantity and normalized allocation &
+$\mathcal L_N=\partial_\xi-(N-1)$ \\
+\bottomrule
+\end{tabularx}
+\caption{Structural reductions developed in the paper. The first
+three rows calibrate the framework against established problems;
+the last two lead to the pricing classification and the endogenous
+aggregate analysis. The reductions are conditional on the
+model-specific assumptions developed below.}
+\label{tab:gpc-protocol}
+\end{table}
 
-The paper tests the methodology at three increasingly demanding
-levels. First, it derives the coordinates and their microstructural
-identification. Second, it revisits independent classical results:
-the cross-impact restrictions of Schneider and Lillo
-\cite{schneiderlillo2019}, the transient-impact execution problem of
-Lorenz and Schied \cite{lorenzschied2013}, and the nonlinear pricing
-equation of Loeper \cite{loeper2018}. The derivations clarify the
-roles of reciprocity, convex cost potentials, and impact-adapted
-coordinate transformations. The scope of each comparison is stated
-separately; we do not claim to replace every technical result of
-the original papers.
+The paper proceeds from calibration to discovery, as summarized
+in Table~\ref{tab:gpc-protocol}. Section~\ref{sec:gpc} derives
+the coordinates independently from a constitutive price law and
+identifies them with the finite matching map of a fixed-shape
+order book. Its closure criterion characterizes exactly when
+a price-only coordinate retains the information needed for a
+one-sided sweep. The two-sided counterexample and the distinction
+between impact and resilience specify what must be retained when
+this representation is insufficient.
 
-Third, we study exact solvability. For a covered permanent-impact
-pricing equation with constant relative volatility, the family
-$g(S)=\alpha S+\beta S^2$ is characterized by linearizability
-within a specified two-coordinate transformation class. The
-strictly mixed case admits a global reconstruction from a linear
-parabolic equation and an explicit one-dimensional inversion for
-a face-lifted European call. When the two contributions to impact
-agree at the strike, the at-the-money quote maps to the same
-transformed point at every maturity. This gives the covered value
-directly and quantifies its departure from Black--Scholes.
-A compatible continuous execution model specifies the hedge.
-Finally, we reverse the direction of construction in a
-strategic market with heterogeneous preferences. Generalized
-quantity is now an endogenous clearing coordinate rather than
-the integral of an externally specified impact law. In a one-sided
-interior equilibrium with a common no-trade price, its logarithm
-and the normalized individual allocations expose an aggregate
-constant-coefficient differential operator. This representation
-yields exact integral identities, comparison bounds and critical
-scaling without a complete solution of the individual schedules.
-We give conditions for global-in-band optimality, uniqueness
-given an aggregate boundary anchor, and local existence.
-The inverse-demand and supply-function traditions
-\cite{klemperermeyer1989,kyle1989,glebkin2023wealth}
-provide the starting point, not a novelty claim.
-We conclude by identifying the distinct structural levels and
-the model features that make this coordinate method useful.
+Section~\ref{sec:benchmarks} calibrates the method against
+three established results: the cross-impact restrictions of
+Schneider and Lillo, the transient-impact execution problem
+of Lorenz and Schied, and the nonlinear pricing equation of
+Loeper. The alternative arguments expose, respectively,
+reciprocity, Hilbert-space variational structure, and the
+delta-adjusted coordinate pair. Each comparison states its
+precise overlap with the original theorem. The last benchmark
+supplies the transformation used in the first discovery problem.
 
-These results are intended to distinguish the elementary coordinate
-construction from the nontrivial mathematical consequences of
-choosing it. The usefulness of a coordinate is not that it
-changes the underlying financial model, but that it exposes a
-structure in that model that may otherwise be difficult to see.
+\paragraph{The forward problem: prescribed response and exact
+solvability.}
+Section~\ref{sec:gpc-pricing} starts with a given marginal
+impact law. For constant relative volatility, compatibility of
+the two-coordinate normal form with a linear parabolic equation
+forces $g(S)=\alpha S+\beta S^2$ within the specified
+transformation class. In the strictly mixed case the transformed
+equation yields a global strict-Gamma-gap reconstruction and a
+face-lifted call requiring only a monotone scalar inversion.
+The same representation isolates a strategy-independent
+coordinate under an explicit stochastic execution convention.
+When the two impact contributions agree at the strike, the
+at-the-money value and delta have closed formulas; the
+Black--Scholes comparison separates the terminal lift from
+hedging feedback.
+
+\paragraph{The inverse problem: endogenous response and
+aggregate structure.}
+Section~\ref{sec:nonlinear-equilibrium} reverses the direction
+of construction. Heterogeneous strategic demand determines
+inverse marginal depth rather than taking it as given. On a
+one-sided interior clearing branch, the quantity coordinate
+and normalized allocations separate the aggregate operator
+$\mathcal L_N=\partial_\xi-(N-1)$ from an endogenous preference
+forcing. The operator's integral representation yields
+comparison bounds and critical scaling, including the
+two-buyer logarithmic inverse-depth singularity. Appendix
+\ref{app:equilibrium} supplies equilibrium verification,
+anchored uniqueness and local existence under explicit
+monotonicity and boundary assumptions. Symmetric inverse-supply
+equations and boundary-selection methods provide the classical
+starting point \cite{klemperermeyer1989,philpotthoang2010,holmberg2009}.
+
+The forward and inverse problems are distinct economic models.
+They test the same research principle in complementary directions:
+a response-adapted representation can identify a tractable
+operator given the constitutive law, or identify collective
+response when that law is itself an equilibrium outcome.
+Section~\ref{sec:conclusion} assembles closure, integrability and
+admissibility as diagnostic criteria and identifies open
+mathematical extensions.

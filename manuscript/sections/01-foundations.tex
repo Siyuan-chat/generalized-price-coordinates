@@ -1,30 +1,19 @@
-\section{Generalized Price Coordinates}
+\section{The GPC framework and microstructural closure}
 \label{sec:gpc}
 
-\subsection{The line of least resistance}
+\subsection{Motivation: resistance and response}
 
-In his 1923 literary account of the trading career of Jesse Livermore,
-Edwin Lefèvre describes price movements in terms of the
-\emph{line of least resistance} \cite[Chapter X, pp.~120--121]{lefevre1923}.
-The intuition is that price movements depend not only on the trading
-pressure applied to the market but also on the resistance encountered by
-that pressure. This motivates a distinction between price displacement and
-the transaction resources required to produce it.
-
-Nominal price measures the value per unit of an asset, whereas log price
-measures relative changes in that value. Neither coordinate is, in general,
-normalized with respect to the market's response to transactions.
-Identical signed transaction quantities can generate different price
-displacements at different price levels.
-
-A guiding principle of Lagrangian mechanics is that the same configuration
-can be represented using different generalized coordinates and that a
-suitable choice can expose the structure of the equations of motion
-\cite[Sec.~2]{tong2015}. We adopt this principle as a methodology for
-market dynamics. Rather than prescribing a price transformation in advance,
-we seek coordinates determined by the mechanism that generates price motion.
-In particular, can the resistance to price movement be absorbed into the
-coordinate itself?
+The trading intuition of a \emph{line of least resistance},
+associated with Jesse Livermore in Edwin Lefèvre's literary
+account \cite[Chapter X, pp.~120--121]{lefevre1923}, distinguishes
+trading pressure from the resistance it encounters.
+Generalized coordinates in analytical mechanics provide a
+related principle: adapt the representation to the equations
+of motion \cite[Sec.~2]{tong2015}. Here the financial
+normalization is operational rather than mechanical: measure
+price displacement in the shares or notional needed to produce it.
+We derive the coordinates from an explicit first-order
+constitutive model, then test that model against order matching.
 
 \subsection{An overdamped approximation to price motion}
 \label{subsec:overdamped}
@@ -145,7 +134,7 @@ of shares and currency, respectively. Their normalization is fixed by
 the corresponding transaction units rather than chosen to simplify a
 particular solution.
 
-\begin{theorem}[Existence, uniqueness and exact rectification]
+\begin{proposition}[Existence, uniqueness and exact rectification]
 \label{thm:coordinates}
 Let $I$, $S_*$ and $g$ satisfy the assumptions stated above.
 Then \eqref{eq:share-coordinate} and \eqref{eq:cash-coordinate} are the
@@ -162,7 +151,7 @@ For every pure-impact path and $0\le s\le t\le T$,
     \Phi(S(t))-\Phi(S(s))&=X(t)-X(s).
     \label{eq:exact-increments}
 \end{align}
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
 Continuity and positivity of $g$, together with $I\subset(0,\infty)$,
@@ -218,7 +207,7 @@ $\Phi,X,J_X$.
 \end{corollary}
 
 \begin{proof}
-Necessity and uniqueness follow from Theorem~\ref{thm:coordinates}.
+Necessity and uniqueness follow from Proposition~\ref{thm:coordinates}.
 Conversely, define $S$ by \eqref{eq:explicit-share}. The input coordinate
 path has compact image in the open interval $J_Q$.
 The $C^1$ inverse $\Psi^{-1}$ is Lipschitz on the compact interval
@@ -248,7 +237,7 @@ by
 
 \begin{proposition}[Price as marginal notional]
 \label{prop:potential}
-Under the assumptions of Theorem~\ref{thm:coordinates}, $C\in C^2(J_Q)$,
+Under the assumptions of Proposition~\ref{thm:coordinates}, $C\in C^2(J_Q)$,
 $C(0)=0$, and
 \begin{equation}
     \boxed{C'(e)=P(e),\qquad C''(e)=g(P(e))>0.}
@@ -341,7 +330,7 @@ and $s_b$ over any fixed $T>0$ is $d_X(s_a,s_b)$.
 The metric axioms follow because $\Phi$ is injective and the
 absolute-value distance on $\mathbb R$ is a metric.
 For any pure-impact path joining $s_a$ to $s_b$,
-Theorem~\ref{thm:coordinates} yields
+Proposition~\ref{thm:coordinates} yields
 \[
     \operatorname{Var}_{[0,T]}(X)
     \ge |X(T)-X(0)|=d_X(s_a,s_b).

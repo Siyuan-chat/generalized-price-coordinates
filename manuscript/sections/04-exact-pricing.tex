@@ -1,13 +1,17 @@
 \section{Exact solvability of permanent-impact pricing equations}
 \label{sec:gpc-pricing}
 
-The previous section recovered the Loeper linearization from two
-transaction-adapted coordinates. We now ask which impact laws admit
-a linearization by a linear mixing of those coordinates, followed,
-if necessary, by a scalar change of dependent variable. The result
-is a necessary-and-sufficient classification within this specified
-transformation class, and a global solution theorem for the mixed
-linear--quadratic impact law.
+\paragraph{Forward reduction: the impact law is given.}
+The pricing benchmark identifies a delta-adjusted share and
+notional pair. Rather than designing a transformation for one
+preselected impact function, we now ask which response laws
+are compatible with the same normal-form construction.
+A linear mixing of the two coordinates, followed if needed by
+a scalar change of dependent variable, turns the question of
+solvability into a compatibility condition on $g$.
+We obtain a necessary-and-sufficient classification within
+this transformation class, and global strict-gap reconstruction
+for the strictly mixed linear--quadratic law.
 
 Consider the covered, zero-interest permanent-impact replication
 equation
@@ -29,7 +33,7 @@ from the PDE alone.
 \subsection{A two-coordinate normal form}
 
 Let $\Psi,\Phi$ be the coordinates of
-Theorem~\ref{thm:coordinates}. Define the delta-adjusted variables
+Proposition~\ref{thm:coordinates}. Define the delta-adjusted variables
 \begin{equation}
  z=\Psi(S)-u_S,\qquad y=\Phi(S)+u-Su_S.
  \label{eq:adjusted-coordinate-pair}
@@ -256,7 +260,7 @@ unique solution in that growth class, namely
 
 The reciprocal depth of the underlying idealized book is
 $g(S)=S(\alpha+\beta S)$, so the corresponding density from
-Theorem~\ref{thm:micro-reduction} is
+Proposition~\ref{thm:micro-reduction} is
 $\ell(S)=1/[S(\alpha+\beta S)]$. The linearizability condition
 thus has a microstructural interpretation, rather than being
 a condition introduced solely to simplify a PDE. Neither the
