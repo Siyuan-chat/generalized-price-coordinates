@@ -1,0 +1,296 @@
+\section{Equilibrium verification and local existence}
+\label{app:equilibrium}
+
+We give the proofs supporting Section~\ref{sec:nonlinear-equilibrium}.
+Prices, utility domains and feasible residual deviations are as
+specified there. A result about this band alone does not rule out
+a profitable deviation to a price outside it.
+
+\subsection{Verification of pointwise optimality}
+
+\begin{proposition}[A sufficient global-in-band optimality condition]
+\label{prop:eq-optimal}
+Suppose an interior branch satisfies \eqref{eq:eq-foc}
+and $D_{-i}>0$. For each realized supply suppose the
+feasible residual-price set in the band is an interval
+containing its candidate clearing price. Suppose
+$M_i(S,x)$ is nonincreasing in $x$ throughout the
+relevant feasible quantity interval containing both
+the candidate and the residual deviation. Then the
+branch is a pointwise equilibrium against feasible
+deviations in the band.
+\end{proposition}
+\begin{proof}
+Fix a realized external supply $q_0$ and its candidate
+clearing price $S_0$. The residual deviation has
+$\widetilde x_i(S)=q_0-\sum_{j\ne i}x_j(S)$ and
+$\widetilde x_i-x_i=q_0-\sum_jx_j(S)$.
+Differentiate the deviating utility along the residual
+curve and apply \eqref{eq:eq-foc}. Its derivative divided
+by the positive $U_{i,c}$ at the deviating allocation is
+\[
+ D_{-i}\bigl[M_i(S,\widetilde x_i)-M_i(S,x_i)\bigr]
+ -(\widetilde x_i-x_i).
+\]
+It is positive when $\widetilde x_i-x_i<0$ and negative
+when $\widetilde x_i-x_i>0$. Total demand is strictly
+decreasing in price, so these signs occur for $S<S_0$
+and $S>S_0$, respectively. Continuity and connectedness
+of the feasible residual-price interval give the global
+maximum there, including endpoints. Every admissible
+schedule deviation clearing in this interval is
+represented by such a residual choice.
+Pointwise optimality implies ex ante optimality for any
+supply distribution on the support with well-defined
+expected utility.
+\end{proof}
+
+Monotonicity on the entire relevant feasible deviation
+set, rather than only on the candidate curve, is needed.
+
+\subsection{Boundary uniqueness}
+
+Use $y=F-S$, $m=N-1$, and put
+\[
+ B=\frac1m\boldsymbol1\boldsymbol1^{\mathsf T}-I,\qquad
+ B^{-1}=\boldsymbol1\boldsymbol1^{\mathsf T}-I .
+\]
+In the price-deviation variable the system is
+\begin{equation}
+ \frac{d\boldsymbol x}{dy}=B\boldsymbol R,\qquad
+ R_i(y,x)=\frac{x}{y-A_i(y,x)} .
+ \label{eq:eq-price-ode}
+\end{equation}
+Assume $\partial_xA_i\geq0$ on the relevant feasible
+quantity intervals, which contain the segment between
+any two candidate allocations at each fixed price.
+Positive denominators along both candidate paths then
+remain positive on that segment, and
+\[
+ \partial_xR_i=
+ \frac{y-A_i+x\partial_xA_i}{(y-A_i)^2}>0.
+\]
+
+\begin{theorem}[Uniqueness with an aggregate boundary anchor]
+\label{thm:eq-unique}
+Under the stated monotonicity assumptions, at most one
+interior monotone branch of \eqref{eq:eq-price-ode}
+on $[0,Y]$ is continuous at zero with
+$\boldsymbol x(0)=\boldsymbol0$ and
+$\sum_i x_i(Y)=q_b$.
+\end{theorem}
+\begin{proof}
+For the difference $\boldsymbol\Delta$ of two solutions,
+the mean value formula gives $\boldsymbol\Delta'=BL
+\boldsymbol\Delta$, with $L$ diagonal and strictly positive.
+The quadratic form
+\[
+ E=\tfrac12\boldsymbol\Delta^{\mathsf T}B^{-1}\boldsymbol\Delta
+   =\tfrac12\left[(\boldsymbol1^{\mathsf T}\boldsymbol\Delta)^2
+                          -\|\boldsymbol\Delta\|^2\right]
+\]
+satisfies $E'=\boldsymbol\Delta^{\mathsf T}L\boldsymbol\Delta
+\geq0$ on $(0,Y]$. By continuity $E(0)=0$, whereas the
+common aggregate boundary gives $E(Y)=-\|\boldsymbol\Delta(Y)\|^2/2
+\leq0$. Thus $E$ is identically zero. Strict positivity
+of $L$ implies $\boldsymbol\Delta=0$ on the interior
+and continuity gives equality at zero.
+No regularity of $L$ at zero is needed.
+\end{proof}
+
+Two distinct branches cannot share a positive-deviation
+aggregate anchor on their common domain. The common
+zero boundary does not determine the second anchor.
+
+\subsection{Regular local branches for three or more buyers}
+
+Assume each $A_i$ is $C^2$ in a neighborhood of the
+origin, with $A_i(y,0)=0$, $\partial_xA_i(0,0)=a_i>0$,
+and the previous monotonicity and feasibility hypotheses.
+Assume a smooth extension to an open neighborhood of
+the origin for use of the unstable-manifold theorem;
+economically used quantities remain in the feasible set.
+Define
+\[
+ z_i=x_i/y,\qquad t=\log(y/y_{\rm ref}),\qquad
+ \widehat R_i(y,z_i)=\frac{z_i}{1-A_i(y,yz_i)/y},
+\]
+where $y_{\rm ref}>0$ is fixed. Here $z_i$ has units of
+quantity per price and $t$ is a dimensionless parameter,
+not market time. Since
+\[
+ \frac{A_i(y,yz_i)}y=
+ z_i\int_0^1\partial_x A_i(y,\theta yz_i)\,d\theta,
+\]
+the extended function is $C^1$ near points with
+$1-a_i z_i>0$, and $\widehat R_i(0,z_i)=z_i/(1-a_i z_i)$.
+Equation \eqref{eq:eq-price-ode} is equivalent to
+\begin{equation}
+ \dot y=y,\qquad
+ \dot{\boldsymbol z}=B\widehat{\boldsymbol R}(y,\boldsymbol z)
+                     -\boldsymbol z .
+ \label{eq:eq-desingular}
+\end{equation}
+
+At a positive equilibrium $(0,\boldsymbol z^*)$ of this
+system, let $Z^*=\sum_i z_i^*$, $g_0=1/Z^*$, and
+$\alpha_i=z_i^*/Z^*$. Multiplication by $B^{-1}$ gives
+$z_i^*/(1-a_i z_i^*)=Z^*-z_i^*$, hence
+\begin{equation}
+ g_0=\frac{a_i\alpha_i(1-\alpha_i)}{1-2\alpha_i},
+ \qquad
+ \alpha_i=\frac{a_i+2g_0-\sqrt{a_i^2+4g_0^2}}{2a_i}.
+ \label{eq:eq-regular-slopes}
+\end{equation}
+The positive solution satisfies $0<\alpha_i<1/2$.
+Each displayed $\alpha_i$ increases strictly from zero
+to $1/2$ as $g_0$ runs from zero to infinity, so
+$\sum_i\alpha_i=1$ has a unique finite positive solution
+for $N\geq3$, and none for $N=2$.
+
+At this equilibrium the $z$-block of the linearization
+is $BL-I$, with
+\[
+ L=\operatorname{diag}(\ell_i),\qquad
+ \ell_i=(1-a_i z_i^*)^{-2}
+ =((1-\alpha_i)/\alpha_i)^2.
+\]
+Since $BL$ is similar to $L^{1/2}BL^{1/2}$, its inertia
+is that of $B$: one positive and $N-1$ negative
+eigenvalues. Its positive eigenvalue $\lambda_+$ satisfies
+\[
+ \sum_i\frac{\ell_i}{\lambda_++\ell_i}=N-1 .
+\]
+At $\lambda=1$ the left side exceeds $N-1$, since
+\[
+ \sum_i\frac1{1+\ell_i}
+ =\sum_i\frac{\alpha_i^2}{\alpha_i^2+(1-\alpha_i)^2}<1 .
+\]
+The strict inequality follows from $\alpha_i<1/2$
+and $\sum_i\alpha_i=1$. Therefore $\lambda_+>1$.
+The corresponding eigenvector has strictly positive
+entries proportional to $(\lambda_++\ell_i)^{-1}$.
+Including $\dot y=y$, the full linearization has two
+unstable and $N-1$ stable directions.
+
+\begin{theorem}[Regular local existence and selection]
+\label{thm:eq-regular-exist}
+For $N\geq3$ under these assumptions, suppose budget and
+holding conditions permit the one-sided local branch
+near the no-trade allocation. There exist
+$\varepsilon,\eta>0$ such that for every $0<Y<\varepsilon$
+and $|q_b/Y-Z^*|<\eta$ there is an interior monotone
+branch on $[0,Y]$ with total quantity $q_b$ at $Y$.
+It is unique under Theorem~\ref{thm:eq-unique}, and
+$x_i(y)=z_i^*y+o(y)$, $y(q)\sim g_0 q$, $g(q)\to g_0$.
+\end{theorem}
+\begin{proof}
+The hyperbolic equilibrium of \eqref{eq:eq-desingular}
+has a two-dimensional local unstable manifold.
+Its tangent space contains the positive $z$ eigenvector
+with $y$-component zero, as well as a direction with
+nonzero $y$-component. Indeed the invariant subspace
+$y=0$ has only one unstable direction. Thus the map
+$(y,\boldsymbol z)\mapsto(y,\sum_i z_i)$ has nonsingular
+differential on the unstable tangent space.
+The inverse function theorem gives a local chart
+containing a rectangle about $(0,Z^*)$.
+Each anchor in a sufficiently small rectangle selects
+a point of the manifold at $y=Y$ whose backward orbit
+stays in a local neighborhood and converges to the
+equilibrium. The $y$-component remains positive at
+finite backward times. Shrink the neighborhood so
+that $z_i>0$, $1-A_i(y,yz_i)/y>0$, and
+$(B\widehat{\boldsymbol R})_i>0$, all of which hold
+at the equilibrium. Thus $x_i=yz_i$ is positive and
+strictly increasing in $y$ throughout the feasible
+branch. Convergence gives the $x_i$ asymptotics,
+and $\sum_i x_i'\to Z^*$ yields the inverse-depth limit.
+The boundary uniqueness theorem applies.
+\end{proof}
+
+Under Proposition~\ref{prop:eq-optimal}, the resulting
+branches verify pointwise equilibria rather than only
+stationary solutions. Existence for other anchors is
+a separate question.
+
+\subsection{Singular local branches for two buyers}
+
+For $N=2$, \eqref{eq:eq-price-ode} has the simpler form
+$x_1'=R_2,\ x_2'=R_1$ in the variable $y$.
+Assume for small $y,x\geq0$ that
+\[
+ 0<a_-\leq\partial_xA_i(y,x)\leq a_+,
+\]
+with $A_i$ continuously differentiable in a neighborhood
+of this region, $A_i(y,0)=0$, and the feasibility and
+monotonicity conditions above. Take $Y>0$ sufficiently
+small that the construction stays in that neighborhood
+and is feasible, and let $s_0=q_b/Y$ satisfy
+$0<s_0<1/(2a_+)$.
+Use reverse parameter $\tau=\log(Y/y)$ and $z_i=x_i/y$.
+Then
+\[
+ \frac{dz_1}{d\tau}=z_1-\widehat R_2,\qquad
+ \frac{dz_2}{d\tau}=z_2-\widehat R_1,\qquad
+ y=Ye^{-\tau}.
+\]
+Until a component leaves the nonnegative region the
+sum $s=z_1+z_2$ satisfies
+\[
+ -2a_+s^2\leq s'\leq-\frac{a_-}{2}s^2 .
+\]
+Indeed, $A_i(y,yz_i)/y$ lies between $a_-z_i$
+and $a_+z_i$, so $s'=-\sum_i(\widehat R_i-z_i)$.
+In the region $s\leq s_0$ the denominators exceed $1/2$
+and the right side is nonpositive, keeping the sum
+in this region. Use $s^2/2\leq\sum_i z_i^2\leq s^2$
+to obtain the two bounds. In particular $s$ cannot
+vanish in finite time and a surviving solution has
+$s=\Theta((1+\tau)^{-1})$.
+
+\begin{theorem}[Two-buyer local existence and selection]
+\label{thm:eq-two-exist}
+For the preceding small anchors and hypotheses there
+exists a unique interior monotone branch continuous
+at zero with the given aggregate boundary. For
+$a_i=\partial_xA_i(0,0)>0$, its inverse response has
+the critical asymptotic \eqref{eq:eq-duopoly}.
+\end{theorem}
+\begin{proof}
+Shoot backward from the line of initial configurations
+$z_1(0)=h$, $z_2(0)=s_0-h$, $0\leq h\leq s_0$.
+Configurations whose trajectories leave the nonnegative
+quadrant in finite time through the first or second axis
+form disjoint relatively open sets. At either axis
+the other component is strictly positive at finite
+time and the vanishing component has strictly negative
+derivative. Thus exit is transverse and persists under
+small changes of initial condition. At the two endpoints
+of the initial interval the corresponding exit is
+immediate, so both sets are nonempty.
+There is no other finite obstruction before exit,
+by the bounds on $s$ and the denominators and regularity
+of the vector field for finite $\tau$.
+Connectedness of the initial interval implies that
+the two disjoint relatively open exit sets cannot
+cover it. A remaining initial point stays strictly
+positive for every finite $\tau$, and $x_i=yz_i\to0$.
+Moreover $x_1'=R_2>0$, $x_2'=R_1>0$ in the $y$ variable.
+This is the required branch, unique by
+Theorem~\ref{thm:eq-unique}. Continuity of the primitive
+derivatives at zero gives \eqref{eq:eq-primitive}
+with $r=1$, so Theorems~\ref{thm:eq-primitive}
+and~\ref{thm:eq-scaling} give \eqref{eq:eq-duopoly}.
+\end{proof}
+
+\paragraph{Scope.}
+The common no-trade reference, fixed active set, one-sided
+trade, interiority and anchor ranges are substantive
+assumptions. To continue a branch beyond its constructed
+interval, the vector field \eqref{eq:eq-price-ode} must
+remain regular and the solution must remain feasible
+and monotone. Constraints, changes in participation,
+signed allocations or endogenous belief states require
+additional analysis. These proofs establish no general
+global existence theorem for those cases.

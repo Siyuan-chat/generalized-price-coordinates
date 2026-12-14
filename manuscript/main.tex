@@ -9,31 +9,36 @@
 \title{Generalized Price Coordinates\\
 \large From the Line of Least Resistance to Derivative Pricing}
 \author{}
-\date{Working draft --- 14 December 2026}
+\date{Working draft --- 15 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We introduce share- and notional-adapted price coordinates by
-rectifying state-dependent transaction impact. Their composition
-defines a convex transaction-cost potential, and their identification
-with cumulative depth and executed notional follows from finite-order
-matching in a fixed-shape limit order book. We use reciprocity,
-potential identities, and paired coordinate transformations to
-revisit established cross-impact, optimal-execution, and nonlinear
-option-pricing results. For constant relative volatility, we classify
-the impact laws admitting exact linearization within a specified
-two-coordinate transformation class: they are precisely the mixed
-linear--quadratic responses. We derive global strict-Gamma-gap
-solutions and an explicit face-lifted call construction in the
-strictly mixed case. Finally, cumulative quantity coordinates yield
-a sharp global comparison for permanent concave power-law impact,
-reducing the critical friction threshold for every rational impact
-exponent to a finite algebraic evaluation. We also evaluate exactly
-an auxiliary envelope-obstruction constant for nonincreasing
-transient kernels. The distinct sharp friction threshold for
-transient square-root impact remains open. The results demonstrate
-how transaction-adapted coordinates can expose integrability,
-convexity, and exact solvability under explicit model assumptions.
+We construct share- and notional-adapted price coordinates by
+rectifying state-dependent transaction response. Their composition
+defines a convex cost potential, and finite-order matching in a
+fixed-shape limit order book identifies them with cumulative depth
+and integrated transaction notional. We use reciprocity, potential
+identities and paired coordinate transformations to revisit
+established cross-impact, execution and nonlinear option-pricing
+results. For constant relative volatility, we characterize the
+impact laws admitting exact linearization within a specified
+two-coordinate transformation class: mixed linear--quadratic
+responses. The strictly mixed case admits global strict-Gamma-gap
+solutions and a face-lifted European call construction. We then
+reverse the constitutive reasoning in a one-sided strategic
+market with heterogeneous utilities. The endogenous quantity
+coordinate separates aggregate price response from individual
+allocation and exposes a constant-coefficient aggregate operator.
+Its integral representation yields comparison bounds and a
+critical scaling law with a logarithmic correction, including
+an endogenous zero-depth singularity for two buyers with
+positive local utility curvature. Equilibrium verification and
+local existence are established under explicit boundary and
+monotonicity assumptions. These results delineate how
+transaction-adapted coordinates can expose microstructural
+closure, integrability, exact solvability and collective
+structure in price formation without assuming a universal
+law of market dynamics.
 \end{abstract}
 \input{sections/00-introduction}
 \input{sections/01-foundations}
@@ -41,8 +46,10 @@ convexity, and exact solvability under explicit model assumptions.
 \input{sections/03-classical-results}
 \input{sections/04-exact-pricing}
 \input{sections/04b-call-and-verification}
-\input{sections/05-sharp-thresholds}
+\input{sections/05-nonlinear-equilibrium}
 \input{sections/06-conclusion}
+\appendix
+\input{sections/appendix-equilibrium}
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

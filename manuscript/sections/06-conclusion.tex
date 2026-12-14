@@ -1,49 +1,221 @@
 \section{Discussion and conclusion}
 \label{sec:conclusion}
 
-The generalized coordinates developed here begin with a specific
-dynamical question: what quantities make pure transaction impact
-additive? Their answer is supplied by the inverse marginal price
-response, with share and notional units fixing the normalizations.
-The same mathematical objects arise from matching finite orders
-against a fixed-shape book. The exact correspondence makes the
-coordinates more than a convenient reparametrization of a
-postulated price equation: they express the mechanics of price
-formation in that class of microstructural models.
+\subsection{What is revealed by a generalized price coordinate?}
 
-The applications identify three complementary structures.
-Reciprocity constrains cross-impact, a convex potential converts
-execution integrals into state costs, and a suitable combination
-of the two coordinates transforms singular nonlinear pricing
-equations. In the specified pricing transformation class, the
-mixed linear--quadratic response is characterized exactly and
-supports explicit global solutions. The sharp-constant applications
-show a different benefit of cumulative transaction coordinates:
-a global comparison over arbitrary closed paths can sometimes be
-reduced to pointwise inequalities and a finite algebraic equation.
-For permanent concave power impact the threshold is algebraically
-evaluable at every rational exponent; for decreasing transient
-kernels an auxiliary envelope constant is also evaluated exactly.
+The construction begins with a question about the mechanism
+of price motion, not with a preference for a particular price
+scale. When pure transaction response is $dS=g(S)dQ$ and
+$dX=S\,dQ$, the unique normalized share and notional
+coordinates make the corresponding transaction flows additive.
+Their meaning is operational: a displacement in $\Psi$ or
+$\Phi$ measures signed shares or notional under the stated
+pure-impact mechanism. It does not measure elapsed time,
+information, or investor utility. The convex composite
+potential $C=\Phi\circ\Psi^{-1}$ has the inverse price
+as its gradient and marginal impact as its curvature.
+This separates the numerical movement of a quoted price
+from the liquidity-dependent resources associated with it.
 
-These statements have different model scopes. The initial scalar
-rectification concerns continuous finite-variation pure-impact
-motion; a general two-sided book or memory-dependent price process
-need not close in the current price. The benchmark results recover
-specified conclusions under explicit conventions, not every
-statement in the original literature. The derivative-pricing
-verification uses a chosen continuous exact-flow model, a covered
-hedge, and zero interest, rather than claiming a universal
-superhedging theorem. The nonlinear rate-response applications
-use cumulative quantity and memory-state coordinates, not the
-unmodified scalar state-dependent impact transform.
-The exact transient square-root friction threshold remains an
-open challenge.
+The results identify four levels of structure.
 
-The broader research program is to identify the minimum state
-space in which a transaction mechanism becomes mathematically
-tractable, to determine which financial constraints have natural
-coordinate or potential formulations, and to obtain exact
-results whenever that structure permits them. In this sense,
-generalized price coordinates offer a method for organizing
-market dynamics by the mechanism generating price motion
-rather than by a universal choice of price scale.
+\paragraph{Constitutive and microstructural structure.}
+In the price variable the input and response coefficient
+are multiplied. Rectifying the input separates them:
+transaction motion becomes additive and state dependence
+is retained in the inverse map and the other dynamics.
+Finite-order price-priority matching gives the same
+coordinates in a fixed-shape book. The scalar closure
+criterion and two-sided counterexample in
+Section~\ref{sec:microstructure} are equally important.
+They distinguish a regime in which price is a sufficient
+state for the specified response from one in which
+other book variables must be retained. A coordinate
+cannot make a projection of a higher-dimensional state
+sufficient when it is not.
+
+\paragraph{Integrability, cost and admissibility.}
+Once transaction response is expressed in its natural
+units, path dependence and state dependence can be
+distinguished. The benchmarks in Section~\ref{sec:benchmarks}
+illustrate reciprocity of cross-impact, the role of a
+convex potential in execution costs, and the transformation
+of a nonlinear pricing equation. These are structural
+statements rather than implications of a specific
+statistical law of returns. Additive motion alone
+does not establish an arbitrage restriction or a
+self-financing replication argument: settlement,
+resilience, admissible inventories and stochastic
+conventions must still be specified.
+
+\paragraph{Analytic solvability.}
+The two-coordinate transformation in
+Section~\ref{sec:gpc-pricing} identifies exactly the
+positive impact laws on the stated domain that are
+linearizable within the specified transformation class
+at constant relative volatility. The mixed
+linear--quadratic case admits a global reconstruction
+in the strict-gap class and an explicit face-lifted
+call construction. This illustrates discovering a
+solvable structure by adapting coordinates to a
+nonlinear mechanism rather than perturbing around a
+small impact coefficient. The covered replication
+verification has its own stochastic and admissibility
+hypotheses. It is neither an exhaustive classification
+of all possible pricing transformations nor a universal
+superhedging result.
+
+\paragraph{Collective structure of strategic price formation.}
+Section~\ref{sec:nonlinear-equilibrium} reverses the
+constitutive reasoning. The inverse depth, and hence
+the coordinate, is determined by demand schedules.
+Market clearing becomes an additive quantity constraint,
+and normalization separates collective price movement
+from internal allocation. In logarithmic quantity,
+the scalar operator $d/d\xi-(N-1)$ exposes a contribution
+determined by market structure and an endogenous forcing
+carrying heterogeneous preferences. The integral
+representation and critical scaling follow without
+knowing all the individual allocations. The method can
+therefore reveal aspects of price formation even when
+complete equilibrium solvability is unavailable.
+
+This last use concerns strategic clearing and endogenous
+liquidity, not statistical revelation of private information.
+A marginal price of a book sweep, the uniform clearing
+price of a schedule game, and the underlying price in
+a stochastic replication model are different economic
+objects. Their common mathematical feature is a
+response-adapted coordinate; economic identification
+requires independent assumptions. The static quantity
+coordinate in Section~\ref{sec:nonlinear-equilibrium}
+is not a dynamic cumulative execution path, and its
+uniform-price payment is not the marginal-execution
+cost potential.
+
+\subsection{Where the method may be useful}
+
+The results suggest criteria for problems amenable to
+generalized price coordinates.
+
+First, the problem should contain a nontrivial relation
+between a transaction input and a price response. In
+the scalar case a continuous strictly positive state
+response can be rectified on its price interval, with
+the image interval recording the corresponding resource
+boundaries. The coordinate is especially informative
+when response varies materially with state, so equal
+nominal or logarithmic price changes need not require
+equal transaction displacements.
+
+Second, the problem should contain a constraint or cost
+expressible naturally in adapted coordinates: inventory
+and notional accounting, endpoint closure, market
+clearing, reciprocal cross-impact, or Gamma-constrained
+hedging. The benefit is strongest when a constraint
+becomes linear, a cost becomes a potential, or the
+governing equation acquires a simpler operator.
+Merely writing an inverse integral does not help if
+the economic admissibility conditions become harder.
+
+Third, the reduction must retain the state information
+needed for the question. In a multivariate extension
+$d\boldsymbol S=G(\boldsymbol S)d\boldsymbol Q$ with
+smooth nonsingular response, an exact local flow
+coordinate exists if and only if the rows of
+$G^{-1}d\boldsymbol S$ are closed one-forms in a
+neighborhood. Necessity follows from their being
+coordinate differentials, and sufficiency from the
+Poincar\'e lemma on a local ball and the inverse
+function theorem. Global coordinates additionally
+require exactness and injectivity on the domain.
+Separate conditions are needed for a cost potential.
+This is a test of the possibility of rectification,
+not a general equilibrium or arbitrage theorem for
+multivariate markets.
+
+These criteria point to several research areas.
+
+\begin{itemize}
+ \item \textit{Market microstructure and liquidity measurement.}
+ Derive response maps from order matching and test which
+ state variables are necessary for closure; distinguish
+ displacement of marginal execution prices from changes
+ in bid--ask quotes or midpoints.
+ \item \textit{Optimal execution and no-arbitrage restrictions.}
+ Use quantity and notional coordinates, convex potentials
+ and integrability tests to study path costs, resource
+ constraints, round trips and admissibility. Rate-dependent
+ or transient impact generally requires additional states
+ and may not be rectifiable by price alone.
+ \item \textit{Derivative pricing and hedging in illiquid markets.}
+ Seek changes of variables that separate own-order
+ response from other dynamics, identify exactly solvable
+ nonlinear pricing classes, and track boundaries imposed
+ by inventory, Gamma and settlement.
+ \item \textit{Strategic clearing and market design.}
+ Separate total supply absorption from its allocation
+ across heterogeneous participants. Study how preferences,
+ active participation, and capacity or funding constraints
+ determine inverse depth and aggregate comparative
+ statics. Extension to signed trades, changing active sets
+ and general multi-asset equilibria remains open here.
+ \item \textit{Market stability and liquidity stress.}
+ Express resource-constrained price movements, possible
+ stability boundaries, and interactions between impact
+ and recovery in suitable state coordinates. Reachability,
+ stability and the probability of reaching a state are
+ distinct questions; none follows from rectification alone.
+ \item \textit{Empirical price dynamics.}
+ Estimate conditional response and depth, examine whether
+ a state-only transform is adequate, and test whether
+ adapted coordinates improve stability or transferability
+ of a model across liquidity regimes. The estimates need
+ transaction data, an identified response convention
+ and out-of-sample tests. No statistical stationarity,
+ predictive advantage or trading profitability follows
+ from the mathematical transform itself.
+\end{itemize}
+
+When response depends on time, inventory, book imbalance,
+trading rate or history as well as price, the appropriate
+question is whether an augmented state admits a useful
+transaction-adapted representation. A moving coordinate
+has additional time or state differential terms; in
+a stochastic model a nonlinear change must include the
+appropriate It\^o or Stratonovich calculus. The coordinate
+cannot be presumed to remove these dynamics. Nor is
+the construction a substitute for an information model
+when information is precisely the unobserved state
+that prevents closure.
+
+\subsection{Concluding perspective}
+
+Generalized price coordinates do not replace nominal prices
+as measures of value or log prices as measures of returns.
+They provide a different description of price formation
+in which market response and the resource or allocation
+mechanism that generates displacement can be examined
+separately. The central question is not whether every
+market becomes linear in a new coordinate, but whether
+there is a coordinate in which a particular mechanism,
+constraint, or collective mode becomes explicit while
+the economic problem remains unchanged.
+
+The examples range from exact microstructural identification
+to classical theorem comparisons, restricted classes of
+nonlinear pricing with exact solutions, and aggregate
+critical laws in heterogeneous strategic clearing.
+The common achievement is a method of extracting simpler
+or invariant mathematical structure from specific economic
+models. The limits of closure, integrability and admissibility
+define its scope as much as its successful applications.
+Further priority assessment, independent proof verification,
+and empirical investigation are needed; the paper does
+not assert a universal law of price discovery.
+
+A quoted price is a projection of a market state. A
+generalized price coordinate represents the specified
+mechanism by which that projection responds to transactions.
+Studying the latter can make the structure behind the
+former mathematically accessible.

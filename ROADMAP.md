@@ -1,6 +1,6 @@
 # GPC research roadmap
 
-Baseline: 2026-12-14. Status: integrated working manuscript through Section 6, including two exact sharp-constant extensions in Section 5. Independent proof review, full LaTeX build and priority assessment remain pending. The explicitly open transient square-root friction threshold has not been evaluated.
+Baseline: 2026-12-15. Status: six-section integrated English working draft, with nonlinear heterogeneous strategic equilibrium as Section 5 and supporting proofs in Appendix A. Independent proof review, full LaTeX build, and priority assessment remain pending. Earlier sharp-friction results are retained separately; the transient square-root sharp threshold remains open.
 
 ## Phase 0 — Literature and notation
 
@@ -83,25 +83,22 @@ The AFS Jensen argument is deferred. No novelty or full equivalence to all origi
 
 Acceptance: independent mathematical audit, exact financial interpretation and admissibility review, documented related-work comparison, reproducible numerical validation, and author acceptance before any novelty or release claim.
 
-## Phase 5 — Verification and manuscript
+## Phase 5 — Nonlinear strategic market equilibrium
 
-**Status:** initial integration completed; independent verification pending.
+**Status:** completed English working-draft derivations, pending independent review and priority assessment. Author approved the replacement of the sharp-friction main-text section by the nonlinear equilibrium normal form and conclusion. No claim of a solution to unrestricted general-utility equilibrium.
 
-Section 5 ([05-sharp-thresholds.tex](manuscript/sections/05-sharp-thresholds.tex)) contains:
-- A global comparison certificate in cumulative quantity and gross-quantity coordinates for permanent nonlinear rate impact.
-- Exact algebraic evaluation of the critical friction threshold for every rational exponent 0 < p < 1. For p=1/3 the threshold is given by a quartic root and an explicit algebraic expression (approximately 0.06762401334 in unit normalization); the permanent p=1/2 result of Ritter (2026) is recovered.
-- Exact auxiliary envelope-obstruction constant for nonnegative nonincreasing integrable kernels, including mu_G = (2/3)(17^(1/4)-1) for G(t)=t^(-1/4).
-- The actual transient square-root sharp threshold s_* for G(t)=t^(-1/4) remains unresolved. Do not substitute the permanent or auxiliary constants for it, and do not promote a preliminary tighter bound without a checked proof. The two exact results extend the computations in Ritter, but priority has not been comprehensively checked.
+- [Section 5](manuscript/sections/05-nonlinear-equilibrium.tex): complete-information single-asset uniform-price schedule game; common no-trade price; fixed active set, positive internal purchases and monotone demand. The endogenous coordinate q = -Psi(S) is static market-clearing supply, not cumulative dynamic execution. Uniform-price settlement is not the pure-impact notional potential.
+- The reciprocal-depth transform makes the clearing identity additive; normalize by q to separate scale and allocation, then use xi = log(q/q_b). The scalar aggregate equation (d/dxi - (N-1)) y = -(N-1) A retains an endogenous harmonic-mean forcing, rather than closing or fully linearizing the coupled system.
+- Exact integral response, conditional comparison principle and allocation-independent bounds; critical exponent min(beta,N-1) for aggregate loss asymptotic b q^beta; corresponding primitive exponent for a common individual leading order r; logarithmic correction, exact critical coefficient and equal limiting allocation at and above criticality. Positive local curvature gives a logarithmic inverse-depth singularity for two active strategic buyers. No claim about the empirical universality of the exponent.
+- [Appendix A](manuscript/sections/appendix-equilibrium.tex): residual-price optimality on a connected feasible band; boundary uniqueness using an indefinite quadratic form; regular local existence via a two-dimensional unstable manifold for N >= 3; two-buyer local existence via reverse shooting. Positive marginal utility of cash, domain feasibility, monotonicity and anchor ranges are required. No global existence for arbitrary anchors, signed-trade or constrained branches, multi-asset equilibrium or changing beliefs.
+- Related literature: Klemperer--Meyer (1989), Kyle (1989), Rostek--Yoon (2025), Glebkin--Malamud--Teguia (working-paper metadata dated 20 November 2023), Anderson--Hu (2008), Holmberg (2008). Inverse supply/demand ODEs, integration constants and boundary selection are prior art. A comprehensive priority comparison of the heterogeneous harmonic-mean aggregation and its primitive asymptotics is still required; no novelty claim rests on reparametrization alone.
+- The previous Section 5 sharp-threshold file [05-sharp-thresholds.tex](manuscript/sections/05-sharp-thresholds.tex) and its associated research assets are retained without deletion, but removed from the manuscript input sequence. Its permanent rational-power and transient auxiliary constants retain their earlier review status. The distinct sharp transient square-root friction threshold remains unresolved.
 
-The abstract, introduction, and conclusion are integrated into manuscript/main.tex. Existing Section 1--4 results retain their model scopes.
+## Phase 6 — Synthesis, manuscript verification and release
 
-- Review all derivations independently, test edge cases and counterexamples.
-- Add reproducible numerical examples only where they support mathematical results.
-- Assemble a coherent manuscript around foundation, benchmark, and discovery.
+**Status:** the six-section English working draft is integrated. [Section 6](manuscript/sections/06-conclusion.tex) synthesizes transaction-response geometry, microstructural state closure, integrability and admissibility, exact pricing solvability, and collective strategic clearing. It describes problem characteristics and possible applications (microstructure, execution/no-arbitrage, derivative pricing, strategic market design, stability, empirical modeling). It does not conflate clearing-price formation with information revelation or with dynamic order execution.
 
-## Phase 6 — Release
-
-**Status:** planned; private until author authorization.
-
-- Prepare reproducible GitHub materials and a preprint if the author chooses.
-- Confirm license, authorship, citation metadata and release timing before publication.
+- Review the derivations independently, test edge cases, and assess priority against the literature, including inverse supply-function equilibria.
+- Run a complete LaTeX build and resolve compilation or layout issues.
+- Review the integrated manuscript and validate numerical claims in Section 4.
+- Prepare reproducible GitHub materials and a preprint only with author authorization; the repository remains private. Confirm license, authorship, citation metadata and release timing before publication.

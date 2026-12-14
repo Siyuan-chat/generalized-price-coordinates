@@ -2,9 +2,9 @@
 
 **Working subtitle:** From the Line of Least Resistance to Derivative Pricing
 
-A mathematical-finance research project on impact-adapted price coordinates, their microstructural foundations, and their applications to optimal execution and asset/derivative pricing.
+A mathematical-finance research project on impact-adapted price coordinates, their microstructural foundations, and their applications to optimal execution, derivative pricing, and endogenous strategic market equilibrium.
 
-**Status:** Integrated English LaTeX working draft, private. Candidate mathematical results have proofs in the manuscript; independent review, full compilation, and priority assessment remain pending. The explicitly open transient square-root friction threshold is not solved.
+**Status:** Integrated English LaTeX working draft, private. The six-section research narrative is complete as a working draft, with supporting equilibrium proofs in Appendix A. Independent review, full compilation, and priority assessment remain pending.
 
 ## Motivation
 
@@ -51,8 +51,12 @@ The integrated working draft is at [manuscript/main.tex](manuscript/main.tex).
 2. **Microstructure:** finite-order matching, scalar closure, and the exact AFS correspondence.
 3. **Classical benchmarks:** Schneider–Lillo, Lorenz–Schied, and Loeper; specified comparisons rather than claims of full replacement of every original theorem.
 4. **Pricing:** exact linearization within a stated transformation class, mixed-impact global reconstruction and covered call.
-5. **Sharp constants:** exact permanent power-law thresholds for rational exponents, a closed algebraic cube-root threshold, and an exact transient auxiliary envelope constant. The transient square-root sharp friction threshold itself remains open.
-6. **Discussion and conclusion:** synthesis and scope.
+5. **Nonlinear market equilibrium:** endogenous reciprocal-depth coordinates, an aggregate normal form, exact integral response, comparison bounds and critical exponents for heterogeneous one-sided strategic clearing.
+6. **Discussion and conclusion:** levels of structure, suitability criteria, potential applications, and limitations.
+
+Appendix A verifies global-in-band optimality and proves boundary uniqueness and local existence under stated hypotheses. Section 5 does not establish unrestricted heterogeneous global equilibrium or information revelation.
+
+Earlier sharp-friction research is preserved in [05-sharp-thresholds.tex](manuscript/sections/05-sharp-thresholds.tex) and associated repository files, but it is no longer part of the main manuscript. Its transient square-root sharp threshold remains open.
 
 No claim is made that a price follows a mechanical least-action principle or spontaneously moves toward a lower-resistance direction. Impact resistance and price recovery are separate mechanisms. The pure-impact coordinates do not automatically linearize stochastic dynamics, directional asymmetry, rate-dependent impact or history dependence.
 
