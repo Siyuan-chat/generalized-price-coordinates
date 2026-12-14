@@ -1,6 +1,6 @@
 # GPC research roadmap
 
-Baseline: 2026-12-14. Status: Phases 1 and 2 manuscript drafts committed; independent proof review and full LaTeX build pending. No completed manuscript or novel theorem claimed.
+Baseline: 2026-12-14. Status: Phases 1, 2 and 3 manuscript drafts committed; independent proof review and full LaTeX build pending. No completed manuscript or novel theorem claimed.
 
 ## Phase 0 — Literature and notation
 
@@ -48,7 +48,7 @@ Acceptance: self-contained derivation with explicit hypotheses, domains, units, 
 
 **Status:** initial manuscript draft committed in [manuscript/sections/02-microstructure.tex](manuscript/sections/02-microstructure.tex); author review and independent verification pending.
 
-The draft begins with quote formation as a projection of order-book state, derives finite-order price and notional updates from price-priority matching, proves the exact fixed-shape micro-to-macro reduction and a necessary/sufficient density criterion for scalar coordinate closure, and gives a specified tick-book approximation with a notional error bound. It establishes the AFS correspondence for matching maps and costs, includes both resilience rules, moving-reference corrections in finite variation, and a two-sided midpoint counterexample. AFS sections 2–3, equations (1)–(12), and the role of its Appendix A are referenced. The classical theorem benchmark is still pending.
+The draft begins with quote formation as a projection of order-book state, derives finite-order price and notional updates from price-priority matching, proves the exact fixed-shape micro-to-macro reduction and a necessary/sufficient density criterion for scalar coordinate closure, and gives a specified tick-book approximation with a notional error bound. It establishes the AFS correspondence for matching maps and costs, includes both resilience rules, moving-reference corrections in finite variation, and a two-sided midpoint counterexample. AFS sections 2–3, equations (1)–(12), and the role of its Appendix A are referenced. The classical theorem benchmark is drafted in Phase 3.
 
 - Start from AFS's general-shape order book and cumulative depth E(D).
 - In the fixed-reference single-side pure-impact setting, establish g(S) = 1/f(S-S_*), Psi(S) = E(S-S_*), and Phi(S) = S_* E(S-S_*) + integral from 0 to S-S_* of x f(x) dx.
@@ -59,16 +59,15 @@ Acceptance: exact source-linked correspondence and proof, including conditions a
 
 ## Phase 3 — Classical theorem benchmark
 
-**Status:** planned; initial candidate AFS Theorem 4.1.
+**Status:** initial manuscript draft committed in [manuscript/sections/03-classical-results.tex](manuscript/sections/03-classical-results.tex); author and independent mathematical review pending.
 
-- Reproduce the theorem, model assumptions, and original proof.
-- Test the candidate Jensen/convex-potential proof in share coordinates.
-- For post-trade states e_k and a common recovery factor a, investigate the reduction
-  C_imp = G(e_N) + sum_{k=0}^{N-1} [G(e_k)-G(a e_k)],
-  with e_N + (1-a) sum_{k=0}^{N-1} e_k = Q_* and G(e)=C(e)-S_* e.
-- Verify the precise convexity condition, attainment, admissibility, uniqueness and correspondence with the full original theorem.
+Three external benchmarks replace the previously proposed AFS-only benchmark:
 
-Acceptance: a complete valid proof under the original hypotheses; documented comparison of proof length, assumptions and prior art. Candidate proof not yet accepted.
+- Schneider–Lillo (2019), Lemmas 3.2, 3.5 and 3.9: one short-time reversal and reciprocity argument for linear symmetric cross-impact under explicit zero-rate channel normalization. The aggregate conclusion does not identify channel offsets without that normalization. Necessary restrictions only.
+- Lorenz–Schied (2013), Theorem 1: impact-energy identity, explicit Hilbert-space quadratic minimizer, exact cost gap, bounded finite-variation approximation, regularity obstruction by Riesz representation and comparison with original value and strategy. No terminal drift atom assumed; attainment requires an admissible version of the reconstructed inventory.
+- Loeper (2018), Eq. (53) and Theorem 5.6: direct derivation of the known linearized pricing PDE using both GPC coordinates, and global existence, uniqueness and Gamma estimates in a uniform strict-gap constant-volatility class. Not the full terminal-data or local-volatility theorem; replication admissibility is not established here.
+
+The AFS Jensen argument is deferred. No novelty or full equivalence to all original theorems is claimed. Proofs and precise scope must be independently checked before acceptance. Compare actual proof length and dependencies rather than merely counting displayed equations.
 
 ## Phase 4 — Nontrivial asset/derivative pricing result
 
