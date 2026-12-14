@@ -1,0 +1,401 @@
+\section{Generalized Price Coordinates}
+\label{sec:gpc}
+
+\subsection{The line of least resistance}
+
+In his 1923 literary account of the trading career of Jesse Livermore,
+Edwin Lefèvre describes price movements in terms of the
+\emph{line of least resistance} \cite[Chapter X, pp.~120--121]{lefevre1923}.
+The intuition is that price movements depend not only on the trading
+pressure applied to the market but also on the resistance encountered by
+that pressure. This motivates a distinction between price displacement and
+the transaction resources required to produce it.
+
+Nominal price measures the value per unit of an asset, whereas log price
+measures relative changes in that value. Neither coordinate is, in general,
+normalized with respect to the market's response to transactions.
+Identical signed transaction quantities can generate different price
+displacements at different price levels.
+
+A guiding principle of Lagrangian mechanics is that the same configuration
+can be represented using different generalized coordinates and that a
+suitable choice can expose the structure of the equations of motion
+\cite[Sec.~2]{tong2015}. We adopt this principle as a methodology for
+market dynamics. Rather than prescribing a price transformation in advance,
+we seek coordinates determined by the mechanism that generates price motion.
+In particular, can the resistance to price movement be absorbed into the
+coordinate itself?
+
+\subsection{An overdamped approximation to price motion}
+\label{subsec:overdamped}
+
+Consider a mechanical degree of freedom $x$ subject to an applied force
+$F_{\mathrm{ext}}$ and a positive, position-dependent damping coefficient
+$\gamma(x)$:
+\begin{equation}
+    m\ddot{x}+\gamma(x)\dot{x}=F_{\mathrm{ext}}(t).
+    \label{eq:mechanical}
+\end{equation}
+If inertia is negligible on the time scale of interest, the force balance
+is approximately
+\begin{equation}
+    \gamma(x)\dot{x}=F_{\mathrm{ext}}(t).
+    \label{eq:overdamped-mechanical}
+\end{equation}
+For a given applied force, greater damping produces a smaller velocity.
+
+We adopt the same first-order structure as a phenomenological approximation
+to the transaction-driven component of asset price dynamics.
+Let $S$ denote the marginal execution price of a single asset, and let $Q$
+denote cumulative signed aggressive trade quantity, measured in shares.
+Buyer-initiated transactions contribute positively to $Q$ and
+seller-initiated transactions negatively. These signs refer to the
+initiating side of each trade, not the aggregate change in asset ownership.
+Let $X$ denote the corresponding cumulative signed transaction notional,
+under the continuous marginal-execution convention
+\begin{equation}
+    dX=S\,dQ.
+    \label{eq:notional}
+\end{equation}
+Thus $X$ does not represent net capital entering the market.
+
+Assume that, during pure-impact motion, the resistance to price
+displacement is a positive function $\zeta_Q(S)$ of the current price
+alone. For differentiable trajectories, the proposed overdamped price
+equation is
+\begin{equation}
+    \zeta_Q(S)\dot S=\dot Q.
+    \label{eq:overdamped-shares}
+\end{equation}
+Define the marginal share-impact coefficient
+\begin{equation}
+    g(S):=\frac{1}{\zeta_Q(S)}>0.
+    \label{eq:response}
+\end{equation}
+It follows from \eqref{eq:notional}--\eqref{eq:response} that
+\begin{equation}
+    \dot S=g(S)\dot Q=\frac{g(S)}{S}\dot X,
+    \qquad
+    \zeta_X(S):=\frac{S}{g(S)},
+    \label{eq:overdamped-cash}
+\end{equation}
+or equivalently $\zeta_X(S)\dot S=\dot X$.
+The coefficients $\zeta_Q$ and $\zeta_X$ are respectively the marginal
+quantity and marginal notional required per unit price displacement.
+For a fixed signed driving flow, a larger resistance reduces the magnitude
+of the price response.
+
+The mechanical analogy motivates the form of the model but does not
+establish it as an empirical law. We assume neither physical inertia nor
+mechanical energy nor a principle of stationary action for the market.
+Impact resistance is distinct from a resilience mechanism that subsequently
+restores a displaced price. Low resistance, in the absence of a driving
+flow, does not select a direction or generate price movement.
+
+For the mathematical construction, we adopt
+\eqref{eq:overdamped-cash} as an exact constitutive equation within the
+idealized pure-impact model and extend it to continuous finite-variation
+paths. Let $I\subset(0,\infty)$ be a nonempty open interval of admissible
+prices, let $S_*\in I$ be a fixed normalization point, and let
+$g:I\to(0,\infty)$ be continuous. For $T>0$, a pure-impact path is a triple
+of continuous finite-variation functions $(S,Q,X)$ on $[0,T]$, with
+$S(t)\in I$, satisfying
+\begin{equation}
+    dS=g(S)\,dQ,\qquad dX=S\,dQ
+    \label{eq:pure-impact}
+\end{equation}
+as Lebesgue--Stieltjes measure identities. The initial price need not be
+$S_*$. The normalization point is not assumed to be an equilibrium or
+fundamental value. The scalar coefficient $g$ is the same for both signs
+of trade increment.
+
+\subsection{Construction of the coordinates}
+
+We seek a differentiable price coordinate $\Psi$ in which an increment of
+signed trade quantity produces an equal coordinate increment independently
+of the prevailing price:
+\begin{equation}
+    d\Psi(S)=dQ.
+    \label{eq:share-target}
+\end{equation}
+Using the chain rule in \eqref{eq:pure-impact}, the requirement becomes
+$\Psi'(S)g(S)=1$. With the normalization $\Psi(S_*)=0$, the resulting
+\emph{share coordinate} is
+\begin{equation}
+    \boxed{\Psi(S)=\int_{S_*}^{S}\frac{du}{g(u)}.}
+    \label{eq:share-coordinate}
+\end{equation}
+
+Alternatively, requiring the coordinate increment to equal the signed
+transaction notional,
+\begin{equation}
+    d\Phi(S)=dX,
+    \label{eq:cash-target}
+\end{equation}
+gives $\Phi'(S)g(S)=S$. The normalized \emph{notional coordinate} is
+therefore
+\begin{equation}
+    \boxed{\Phi(S)=\int_{S_*}^{S}\frac{u}{g(u)}\,du.}
+    \label{eq:cash-coordinate}
+\end{equation}
+
+We call these transformations \emph{generalized price coordinates}
+(GPC). They integrate local resistance over the price interval, in units
+of shares and currency, respectively. Their normalization is fixed by
+the corresponding transaction units rather than chosen to simplify a
+particular solution.
+
+\begin{theorem}[Existence, uniqueness and exact rectification]
+\label{thm:coordinates}
+Let $I$, $S_*$ and $g$ satisfy the assumptions stated above.
+Then \eqref{eq:share-coordinate} and \eqref{eq:cash-coordinate} are the
+unique $C^1$ functions on $I$, normalized to zero at $S_*$, that satisfy
+\eqref{eq:share-target} and \eqref{eq:cash-target}, respectively, along every
+pure-impact path in $I$. Both are strictly increasing $C^1$ diffeomorphisms
+onto their open image intervals
+\[
+    J_Q:=\Psi(I),\qquad J_X:=\Phi(I).
+\]
+For every pure-impact path and $0\le s\le t\le T$,
+\begin{align}
+    \Psi(S(t))-\Psi(S(s))&=Q(t)-Q(s),\\
+    \Phi(S(t))-\Phi(S(s))&=X(t)-X(s).
+    \label{eq:exact-increments}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Continuity and positivity of $g$, together with $I\subset(0,\infty)$,
+imply that the integrands in \eqref{eq:share-coordinate} and
+\eqref{eq:cash-coordinate} are continuous and strictly positive on $I$.
+The fundamental theorem of calculus yields
+\[
+    \Psi'(S)=\frac{1}{g(S)}>0,\qquad
+    \Phi'(S)=\frac{S}{g(S)}>0.
+\]
+Both functions vanish at $S_*$. They are strictly increasing and,
+by the inverse function theorem, possess $C^1$ inverses on their open
+image intervals.
+
+For a continuous finite-variation path, the chain rule and
+\eqref{eq:pure-impact} give
+\[
+    d\Psi(S)=\Psi'(S)dS=dQ,\qquad
+    d\Phi(S)=\Phi'(S)dS=S\,dQ=dX.
+\]
+Integration over $(s,t]$ proves the increment identities.
+
+For uniqueness, let $A,B\in C^1(I)$ be normalized to zero at $S_*$
+and satisfy $dA(S)=dQ$ and $dB(S)=dX$ along every pure-impact path.
+For arbitrary $p\in I$, choose a sufficiently small $\varepsilon>0$
+such that $[p,p+\varepsilon]\subset I$, and set $S(t)=p+t$ for
+$0\le t\le\varepsilon$. Define
+\[
+    Q(t)-Q(0)=\int_0^t\frac{dv}{g(p+v)},\qquad
+    X(t)-X(0)=\int_0^t\frac{p+v}{g(p+v)}\,dv.
+\]
+These functions constitute a pure-impact path. Differentiating the
+required increment identities at $t=0$ from the right gives
+$A'(p)=1/g(p)$ and $B'(p)=p/g(p)$. As $p$ is arbitrary, the
+derivatives agree with those of $\Psi$ and $\Phi$ throughout $I$.
+The common normalization and connectedness of $I$ imply
+$A=\Psi$ and $B=\Phi$.
+\end{proof}
+
+\begin{corollary}[Explicit pure-impact evolution]
+\label{cor:flow}
+Given $S(0)=s_0\in I$ and a continuous finite-variation input $Q$,
+a pure-impact price path exists on $[0,T]$ if and only if
+$\Psi(s_0)+Q(t)-Q(0)\in J_Q$ for every $t\in[0,T]$.
+When it exists, it is unique and is given by
+\begin{equation}
+    S(t)=\Psi^{-1}\bigl(\Psi(s_0)+Q(t)-Q(0)\bigr).
+    \label{eq:explicit-share}
+\end{equation}
+The analogous statement for a prescribed continuous finite-variation
+notional input $X$ is obtained by replacing $\Psi,Q,J_Q$ with
+$\Phi,X,J_X$.
+\end{corollary}
+
+\begin{proof}
+Necessity and uniqueness follow from Theorem~\ref{thm:coordinates}.
+Conversely, define $S$ by \eqref{eq:explicit-share}. The input coordinate
+path has compact image in the open interval $J_Q$.
+The $C^1$ inverse $\Psi^{-1}$ is Lipschitz on the compact interval
+spanned by that image, so $S$ is continuous and of finite variation.
+The chain rule gives $dS=g(S)dQ$; defining $X$ by \eqref{eq:notional}
+supplies the second identity in \eqref{eq:pure-impact}.
+For prescribed $X$, the same argument uses
+$(\Phi^{-1})'(y)=g(\Phi^{-1}(y))/\Phi^{-1}(y)$ and defines
+$dQ=S^{-1}dX$.
+\end{proof}
+
+Thus a nonlinear, state-dependent price response has an exact additive
+representation under either choice of transaction input. The two
+inputs are related through \eqref{eq:notional} and are not independently
+specifiable.
+
+\subsection{A convex transaction-notional potential}
+\label{subsec:potential}
+
+Write $e=\Psi(S)$ and define the inverse price map and composite potential
+by
+\begin{equation}
+    P(e)=\Psi^{-1}(e),\qquad C(e)=\Phi(P(e)),
+    \qquad e\in J_Q.
+    \label{eq:potential}
+\end{equation}
+
+\begin{proposition}[Price as marginal notional]
+\label{prop:potential}
+Under the assumptions of Theorem~\ref{thm:coordinates}, $C\in C^2(J_Q)$,
+$C(0)=0$, and
+\begin{equation}
+    \boxed{C'(e)=P(e),\qquad C''(e)=g(P(e))>0.}
+    \label{eq:potential-derivatives}
+\end{equation}
+Consequently $C$ is strictly increasing and strictly convex. The
+reference-adjusted potential
+\begin{equation}
+    G(e)=C(e)-S_*e
+    \label{eq:excess-potential}
+\end{equation}
+is strictly convex, is nonnegative on $J_Q$, and has its unique
+minimum $G(0)=0$.
+\end{proposition}
+
+\begin{proof}
+Differentiating the inverse map gives $P'(e)=g(P(e))$.
+The chain rule yields
+\[
+    C'(e)=\Phi'(P(e))P'(e)
+         =\frac{P(e)}{g(P(e))}g(P(e))=P(e).
+\]
+Since $P$ is $C^1$, $C$ is $C^2$, and differentiating again establishes
+\eqref{eq:potential-derivatives}. Moreover, $P(0)=S_*$, so
+$G(0)=G'(0)=0$ and $G''=C''>0$. Strict convexity implies that
+zero is the unique global minimizer of $G$.
+\end{proof}
+
+Along a pure-impact transition from $e_a$ to $e_b$, the signed executed
+quantity and notional are exactly
+\begin{equation}
+    \Delta Q=e_b-e_a,\qquad
+    \Delta X=C(e_b)-C(e_a)=\int_{e_a}^{e_b}P(v)\,dv.
+    \label{eq:finite-transition}
+\end{equation}
+The signed excess notional relative to executing the same quantity
+entirely at the initial marginal price $P(e_a)$ is
+\begin{equation}
+    \mathcal{K}(e_a,e_b)
+    :=C(e_b)-C(e_a)-P(e_a)(e_b-e_a)\geq 0.
+    \label{eq:bregman}
+\end{equation}
+This is the supporting-line inequality for the strictly convex function
+$C$, with equality only for $e_b=e_a$. In particular,
+$\mathcal{K}(0,e)=G(e)$. It measures adverse impact cost under the
+stated marginal-execution convention, not a general no-arbitrage
+condition. For a finite order interpreted as continuous traversal of
+the impact curve, \eqref{eq:finite-transition} gives its exact notional;
+a different jump-execution convention requires separate specification.
+
+Price is therefore the first derivative of a cumulative
+transaction-notional potential, while its second derivative is the
+price-impact coefficient. The reciprocal curvature is the local
+quantity resistance. This structure connects execution costs to
+differences of convex potentials.
+
+\subsection{Coordinate domains and liquidity}
+
+Let $S_-=\inf I$ and $S_+=\sup I$, with extended endpoints permitted.
+The coordinate image intervals are determined by improper integrals.
+For example,
+\begin{equation}
+    J_X=\left(
+    -\int_{S_-}^{S_*}\frac{u}{g(u)}\,du,\,
+     \int_{S_*}^{S_+}\frac{u}{g(u)}\,du
+    \right).
+    \label{eq:domain}
+\end{equation}
+An infinite integral at an endpoint means that the endpoint cannot
+be approached arbitrarily closely with uniformly bounded signed
+notional displacement from a fixed interior price in the pure-impact
+model. A finite integral gives the limiting coordinate displacement
+but does not establish that the endpoint is itself admissible.
+
+For two interior prices $s_a,s_b\in I$ define
+\begin{equation}
+    d_X(s_a,s_b):=|\Phi(s_b)-\Phi(s_a)|
+    =\left|\int_{s_a}^{s_b}\frac{u}{g(u)}\,du\right|.
+    \label{eq:distance}
+\end{equation}
+
+\begin{proposition}[Minimum transaction-resource distance]
+\label{prop:distance}
+The function $d_X$ is a metric on $I$. In the unconstrained pure-impact
+model, the minimum gross traded notional required to connect $s_a$
+and $s_b$ over any fixed $T>0$ is $d_X(s_a,s_b)$.
+\end{proposition}
+
+\begin{proof}
+The metric axioms follow because $\Phi$ is injective and the
+absolute-value distance on $\mathbb R$ is a metric.
+For any pure-impact path joining $s_a$ to $s_b$,
+Theorem~\ref{thm:coordinates} yields
+\[
+    \operatorname{Var}_{[0,T]}(X)
+    \ge |X(T)-X(0)|=d_X(s_a,s_b).
+\]
+Prescribe $X(t)-X(0)=t(\Phi(s_b)-\Phi(s_a))/T$. The corresponding
+coordinate stays in $J_X$, an interval, so
+Corollary~\ref{cor:flow} gives an admissible price path.
+The input $X$ is monotone and its total variation equals
+$d_X(s_a,s_b)$, attaining the bound.
+\end{proof}
+
+This interpretation is conditional on the pure-impact law and the
+absence of additional execution constraints. It does not extend
+automatically to independent price drivers or resilience.
+
+As an illustration, let $g(S)=kS^p$ with $k>0$ and real $p$, where
+$k$ carries the appropriate units. Then
+\begin{equation}
+    \Phi(S)=
+    \begin{cases}
+      \dfrac{S^{2-p}-S_*^{2-p}}{k(2-p)}, & p\ne 2,\\[6pt]
+      \dfrac{1}{k}\log(S/S_*), & p=2.
+    \end{cases}
+    \label{eq:power}
+\end{equation}
+Nominal and log price emerge, up to affine normalization, as
+notional-adapted coordinates for $p=1$ and $p=2$, respectively.
+In general the appropriate coordinate is determined by the
+response function, not by a universal choice of price scale.
+
+\subsection{Scope and connection to market microstructure}
+
+The construction is a one-dimensional rectification of the
+transaction vector field, not a new calculus operation.
+Its financial content is the choice of share or notional flow
+as the coordinate normalization and the resulting interpretation
+of price response as resistance or potential curvature.
+
+If the share-impact coefficients for positive and negative
+increments are $g_+(S)$ and $g_-(S)$, then a single $C^1$ share
+coordinate with unit response to both signs would have to satisfy
+$\Psi'(S)g_+(S)=\Psi'(S)g_-(S)=1$ wherever both directions are
+admissible. Under the positivity and continuity assumptions
+above, such a coordinate on that interval exists if and only
+if the coefficients agree there. Time-dependent liquidity,
+memory, independent price movement, and stochastic dynamics
+also require separate treatment.
+
+The remaining question is whether the effective resistance
+introduced phenomenologically has an identifiable microstructural
+counterpart. A natural starting point is the general-shape limit
+order book of Alfonsi, Fruth and Schied~\cite{alfonsi2010}.
+Their cumulative-depth and execution-cost constructions are
+closely related to the share coordinate and notional potential.
+We will next establish the precise correspondence, including
+the execution convention and the distinction between impact
+and resilience.
