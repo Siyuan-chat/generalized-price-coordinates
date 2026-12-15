@@ -165,23 +165,26 @@
 How many additional shares must a leveraged borrower sell after
 an outside order moves the bid? Each fill repays debt at its own
 price, but the last bid revalues all remaining collateral. We use
-generalized price coordinates to keep track of shares sold and
-cash received. Under continuous margin enforcement, subtracting
+generalized price coordinates to track shares sold and cash
+received. Under continuous margin enforcement, subtracting
 compulsory sales from cumulative bids gives the volume available
 to outside sellers. A regular execution exists and is unique
 precisely when this volume increases strictly with the price loss.
 If the lender allows a temporary breach, even a vanishingly small
 outside order can trigger a sale of positive limiting size.
-On a linear book two exposure thresholds distinguish this outcome
-from a vanishing sale and from failure to restore compliance.
-When several borrowers sell fixed quantities, the allocation of
-early fills determines which cash shortfalls can be avoided.
-Finally, we let buyers choose their bids in anticipation of
-continuous enforcement. With exponential outside demand we derive
-the exact cost of a unilateral deviation. On the regular equilibrium
-branch where every buyer faces increasing net residual demand,
-one additional executed outside share induces at most \(N-1\)
-compulsory shares for \(N\) buyers. The bound is sharp.
+On a linear book with leverage limit \(L>2\), two exposure
+thresholds separate this outcome from a vanishing sale and from
+failure to restore compliance. For fixed positive sales by several
+borrowers, ranking them by required cash per share determines
+the minimum cash injection.
+Finally, buyers choose pay-as-bid schedules in anticipation of
+continuous enforcement. For an outside sell order of exponentially
+distributed size, we derive the exact loss from a unilateral
+deviation. On the regular equilibrium branch, each buyer's rivals
+bid for more shares net of compulsory sales as the price falls.
+With \(N\) buyers, the sale of one additional share by outside
+sellers then forces borrowers to sell at most \(N-1\) more shares.
+The bound is sharp.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -232,20 +235,30 @@ limit, Lemma~\ref{lem:area} expresses the margin balance in terms
 of the endpoint and signed area of \(H-h\). Theorem~\ref{thm:pulse}
 uses the first strictly positive margin on a hypothetical sweep
 by the borrower alone to determine the limiting sale after a small
-outside order. Corollary~\ref{cor:linear} gives the two exposure
-thresholds on a linear book.
+outside order. On a linear book, Corollary~\ref{cor:linear} gives two exposure
+thresholds when the leverage limit \(L\) exceeds two. For
+\(1<L\le2\), the forced sale tends to zero with the outside order
+on the stated positive-price domain.
 
-For fixed sales, who must receive the earliest fills?
-Theorem~\ref{thm:allocation} identifies the borrowers whose joint
-shortfall cannot be reduced. A ranking by required cash per share
-then gives the minimum total injection. Changing the positive
-weights can redistribute this shortfall within the same group of
-borrowers. We next allow
-buyers to choose the book. The payoff loss in Theorem~\ref{thm:nash}
-separates a change in terminal quantity from changes in the bids
-along the way. Corollary~\ref{cor:nash} bounds total volume by
-\(N\) times the outside increment, and
-Proposition~\ref{prop:linear-bids} establishes sharpness.
+How much additional cash do borrowers need if the earliest fills
+can be divided among them? For fixed positive sales,
+Theorem~\ref{thm:allocation} gives the minimum injection by
+ranking accounts according to required cash per share. We then
+identify the accounts left short when the allocation minimizes
+a weighted sum of squared shortfalls. Changing the positive
+weights can redistribute the deficit within this group but
+leaves its membership unchanged.
+
+Buyers in Section~\ref{sec:bids} choose pay-as-bid schedules
+before learning the size of an outside sell order. For an
+exponentially distributed order size, Theorem~\ref{thm:nash}
+separates the loss from a unilateral deviation into a terminal
+quantity effect and a cost along the bid schedule. Suppose that,
+for each of the \(N\) buyers, rivals' cumulative bids less
+compulsory sales increase as the price falls. On this regular
+equilibrium branch, Corollary~\ref{cor:nash} bounds the increase
+in total sales by \(N\) times the increase in executed outside
+sales. Proposition~\ref{prop:linear-bids} establishes sharpness.
 Section~\ref{sec:history} returns to a margin call arriving after
 buyers have committed their bids.
 Appendix~\ref{app:notation} lists the symbols for sales, account balances and bids.
@@ -903,7 +916,8 @@ hazard rate in the interior calculation also appears in
 \cite{holm}. Area comparisons of offer curves go back to
 Anderson and Philpott \cite{andersonphilpott2002}. See also the
 use of Green's theorem in \cite[proof of Theorem~3]{rud}. Here
-exponential outside demand lets us integrate the loss explicitly,
+the exponential distribution of the outside order size lets us
+integrate the loss explicitly,
 including the endpoint term.} Fix the buyer and put
 \[
  \mathcal U(y,z)=\int_0^z \bar F(H_{-j}(y)+u)(v+y-au)\,\dd u .
@@ -1292,7 +1306,7 @@ $p_i,\ u_i$ & Trigger bid and corresponding loss $p-p_i$. \\
 $R_i,\ r_i,\ R,\ r$ & Compulsory sales, their derivative with respect to loss, and the respective totals across accounts in \eqref{eq:forced}. \\
 $H,\ \eta$ & Quantity available to outside sellers $Q-R$ and forced fraction $r/D$ of a marginal fill. \\
 $U_i$ & Sales required when all units settle at the terminal quote in \eqref{eq:uni}. \\
-\notationgroup{A breach and the division of proceeds (Section~\ref{sec:grace})}
+\notationgroup{A breach and the division of proceeds (Sections~\ref{sec:grace}--\ref{sec:allocation})}
 $\varepsilon,\ \mathcal M_\varepsilon,\ x_\varepsilon$ & Outside order, slack after the borrower sells $x$ shares and first quantity restoring compliance. $x_\varepsilon=\infty$ means no cure. \\
 $A,\ \gamma,\ \rho$ & Excess sales $H-h$ in \eqref{eq:area}. For a linear book, $\gamma$ is price loss per share and $\rho=\gamma\Theta/p$ is initial exposure. \\
 $\xi_i,\ c_i,\ \chi_i$ & Prescribed sale, minimum required proceeds and actual proceeds for account $i$ in Section~\ref{sec:allocation}. \\

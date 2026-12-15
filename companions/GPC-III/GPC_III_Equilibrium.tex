@@ -147,28 +147,29 @@
 \maketitle
 
 \begin{abstract}
-A buyer who cuts a purchase limit can prevent an earlier buyer from
-filling an unchanged order. We ask which limits support a given
-quantity at the price floor of a uniform-price auction. The key
-observation is that a buyer who seeks a lower price saves on every
-share retained but loses the shares bought by rivals. We use rivals'
-cumulative purchases as a generalized price coordinate, keeping
-partial fills at a common price. At a given terminal quantity
-there is at most one strong equilibrium. Suppose \(N\ge4\) buyers
-have distinct entry prices and smoothly declining marginal
-valuations. With the top buyer unconstrained and supply sufficiently
-small, \(N-3\) binding limits suffice, and some markets require
-all \(N-3\).
-With fixed limits, a buyer can sometimes add a block at a rival's
-entry price. Our inversion tests characterize equilibria with no
-such blocks after the opening.
-We also ask whether each middle buyer fills by the
-next entry. In this ordered region, with the first two and last
-limits slack and under bounds on supply and the decline in marginal valuations, the
-feasible values of any one middle limit form an interval if nonempty.
-The effect of a later limit on
-an earlier fill comes from the adjustment of the opening allocation
-needed to clear the same total supply.
+Reducing one buyer's capacity can prevent an earlier entrant
+from reaching an unchanged limit. We ask which limits support a
+given quantity at the price floor of a uniform-price auction.
+A lower price saves the buyer money on every share retained,
+but rival purchases reduce the quantity available. We use
+rivals' cumulative purchases as a generalized price coordinate,
+including partial fills at a common price. Under our clearing
+and rationing rule, each terminal quantity admits at most one
+ex post equilibrium. At every realized supply, no buyer can gain
+by unilaterally changing its schedule.
+Suppose \(N\ge4\) buyers have distinct entry prices and smoothly
+declining marginal valuations. For each sufficiently small target
+supply, a designer can choose limits that leave the top buyer
+unconstrained and require at most \(N-3\) other buyers to reach
+their limits. Some markets require all \(N-3\).
+When limits are fixed in advance, a buyer may add a block at
+a rival's entry price. Our inversion tests characterize equilibria
+continuous after the opening. If each middle buyer must fill by the
+next entry, the feasible values of any one middle limit form an
+interval whenever nonempty, provided the first two and last
+limits are slack and the stated supply and valuation-slope bounds
+hold. A later limit affects an earlier fill through the adjustment
+of the opening allocation needed to clear the same supply.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -229,9 +230,11 @@ adjust to clear the given supply. This one adjustment lets a later
 capacity move an earlier boundary.
 
 \paragraph{Main results.}
-The first question is whether two different profiles can clear
-the same supply at the price floor. Comparison on the completed
-graph rules this out (Theorem~\ref{thm:B2}).
+Can two equilibrium profiles clear the same supply at the price
+floor? For each realized supply, we require that no buyer can
+improve on its assigned fill by choosing a different feasible
+quantity against the rivals' schedules. Comparison on the completed graph rules out
+two such profiles (Theorem~\ref{thm:B2}).
 Sections~\ref{sec:graph}--\ref{sec:many} develop the comparison, give the clearing and
 rationing rules under which it tests ex post optimality
 (Theorem~\ref{thm:B12}), and show why a fourth entry can defeat
@@ -240,9 +243,10 @@ first integral recovers all active allocations by one quadrature
 between events (Theorem~\ref{thm:quad}).
 
 The next question depends on who chooses the limits.
-Section~\ref{sec:design} allows the designer to set them for the
-target supply and gives the sharp worst-case count of \(N-3\)
-binding limits (Corollary~\ref{thm:sharp}).
+In Section~\ref{sec:design}, a designer sets the limits for a
+given small target supply and leaves the top buyer unconstrained.
+For \(N\ge4\) buyers the sharp worst-case count of binding limits
+is \(N-3\) (Corollary~\ref{thm:sharp}).
 Section~\ref{sec:general} takes the limits as given.
 Table~\ref{tab:tests} distinguishes quick sufficient bounds from
 the exact tests in Theorems~\ref{thm:one} and~\ref{thm:any} for
@@ -252,9 +256,10 @@ at a later entry can make the opening alone insufficient to
 determine supply. Appendix~\ref{app:blocks} gives a four-buyer example.
 
 Section~\ref{sec:boundary} returns to the one percent cut.
-For ordered contacts, Theorems~\ref{thm:sign}--\ref{thm:allfibres}
-identify the boundary, its normals and the effect of varying one
-capacity. If the entry count forces this order, the results cover
+For ordered contacts, under explicit bounds on supply and
+valuation slopes, Theorems~\ref{thm:sign}--\ref{thm:allfibres}
+identify the boundary, its normals and the effect of varying
+one capacity. If the entry count forces this order, the results cover
 the full region of middle capacities with the first two and last
 limits slack. Proposition~\ref{thm:over} treats regular local
 boundaries when entries overlap.
@@ -558,7 +563,7 @@ price boundaries, rationing and admissible deviations.
 \(s_i=y-d_i,\ g_i=s_i-A_i(y,x_i)\) & Distance from the reservation price and marginal surplus.\\
 \(R_i=x_i/g_i,\ \mathcal D=Q'(y)\) & Required rate of opponents' purchases for \(g_i>0\) and total depth on a smooth piece.\\
 \(\omega_i\) & Cumulative required purchases by opponents, continued past a cap as specified in Sections~\ref{sec:general} and~\ref{sec:boundary}.\\
-\(c_j,\ b_j=d_{j+1}\) & Price gap at first contact with \(K_j\) and next entry gap, \(3\le j<N\) (Section~\ref{sec:boundary}).\\
+\(c_j,\ b_j=d_{j+1}\) & Price gaps at first contact with \(K_j\) and at the next entry, \(3\le j<N\) (Sections~\ref{sec:design}--\ref{sec:boundary}).\\
 \bottomrule
 \end{tabularx}
 \end{minipage}
@@ -3997,7 +4002,7 @@ $x_i,\ K_i$ & Cumulative demand and capacity of buyer $i$. A jump fills in a com
 $M_i,\ g_i$ & Marginal valuation and surplus per share $g_i=M_i(P-y,x_i)-(P-y)$. \\
 $t,\ h,\ W_i$ & Clock along the completed graph, price-drop rate $\dot y$ and combined rate of rival purchases $\sum_{j\ne i}\dot x_j$. \\
 $\mathcal F_i,\ R_i$ & Optimality expression $W_i g_i-hx_i$ and required rival depth $x_i/g_i$ when $g_i>0$. See \eqref{eq:B.1} and \eqref{eq:opponents}. \\
-\notationgroup{Entry, slopes and contacts (Section~\ref{sec:switch})}
+\notationgroup{Entry, slopes and contacts (Sections~\ref{sec:switch}--\ref{sec:small} and~\ref{sec:design}--\ref{sec:boundary})}
 $F_i,\ d_i,\ \delta$ & Valuation at zero, entry gap $P-F_i$ and lead $F_1-P$. Thus $d_1=-\delta$ and $d_2=0$. \\
 $s_i,\ A_i$ & Distance $y-d_i$ past entry and marginal valuation loss $F_i-M_i(P-y,x_i)$. The surplus is $s_i-A_i$. \\
 $u,\ r,\ X_i$ & Opening block $x_1(0)$, scale $r=u/\delta$ and scaled shares $X_i=x_i/r$ in Section~\ref{sec:small}. \\

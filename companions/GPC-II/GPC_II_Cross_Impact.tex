@@ -131,24 +131,30 @@
 \maketitle
 
 \begin{abstract}
-Restoring every quote can leave a dealer with shares to unwind.
-We ask when every trade that restores inventory has nonnegative
-cash cost. For state-dependent cross-impact and linear recovery,
-generalized price coordinates split that cost into signed circulation
-and the cost of trading against recovery. With no common trading-rate
-limit, safety at a fixed center is equivalent to closedness of the
-relative cost form. With two assets, identity response at the center
-and a Euclidean rate limit \(V\), the local infimum of safe recovery
-rates on any prescribed positive horizon is \(V\|\nabla k(0)\|/4\),
-where \(k\) measures circulation per unit area. At this rate timing
-matters. For a symmetric family, reallocating time across the same
-trading directions produces a negative-cost round trip for every
-positive perturbation in the family.
-On a fixed price domain at positive recovery, the least local cost
-of a displacement is the supremum of its admissible valuations.
-When quotes conceal memory, we give a storage test over all horizons
-and a sharp fixed-horizon bound for a nonlinear function of
-matrix-valued decay modes.
+A dealer can restore every quote and still have shares to unwind.
+We ask when every round trip that restores inventory has
+nonnegative cash cost. We call this property safety.
+For quotes \(S\) with state-dependent cross-impact \(G(S)\)
+and linear recovery toward \(s_0\), generalized price coordinates
+express quote changes in traded shares. Valuing those shares
+relative to \(s_0\) splits round-trip cost into the path integral
+of \(\beta=(S-s_0)^{\mathsf T}G(S)^{-1}\,\dd S\) and the cost
+of trading against recovery. On a convex price domain with no
+common trading-rate limit, assume that the symmetric part of
+\(G^{-1}\) is positive definite. Safety at a fixed center on any
+prescribed positive horizon is then equivalent to \(\dd\beta=0\). With two assets, \(G(s_0)=I\) and a Euclidean
+rate limit \(V\), the local infimum of safe recovery rates on
+any prescribed positive horizon is \(V\|\nabla k(0)\|/4\),
+where \(k\) measures the circulation of \(\beta\) per unit area
+in displacement coordinates. At this rate, changing the time
+spent in each trading direction can produce a negative-cost
+round trip even for a symmetric response.
+With a rate cap and positive recovery, we characterize safety
+over all finite horizons by the cost of traversing price loops
+at the fastest feasible speed. When quotes conceal memory,
+we give a storage test over all finite horizons and a sharp
+fixed-horizon bound for a nonlinear function of matrix-valued
+decay modes.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -225,16 +231,20 @@ With a Euclidean rate limit \(V\), two assets and \(G(s_0)=I\),
 let \(k\) denote the density of \(\dd\beta\) in displacement
 coordinates. The local critical infimum on each positive horizon
 is \(V\|\nabla k(0)\|/4\) (Theorem~\ref{thm:A11}).
-Balancing the radial and tangential components of the uncredited
-cost gives \(1/4\). For \(\nabla k(0)\ne0\), equality selects the
-inventory circle. At the critical recovery rate the order of the directions
-can be held fixed while their durations change. In the family of
-Proposition~\ref{thm:A13} this change gives a negative fifth-order cost
-for every \(\eta>0\), however small.
+Balancing the radial and tangential components of the cost left
+after crediting \(H\) gives the factor \(1/4\). For
+\(\nabla k(0)\ne0\), an offset circle through the origin in
+inventory space attains the leading bound. At the critical rate,
+a trader can vary the time spent in each trading direction
+without changing the order of the directions. For the symmetric response in
+Proposition~\ref{thm:A13}, this change gives a negative fifth-order
+cost whenever the perturbation parameter \(\eta\) is positive,
+however small it is.
 
 \emph{All finite horizons.} Section~\ref{sec:domain} fixes the
-price domain once and for all. At positive recovery, each
-retained oriented price loop has a fastest feasible traversal. Theorem~\ref{thm:A3}
+price domain once and for all. At positive recovery, every oriented price loop that the trader
+can complete in finite time under the rate cap admits a fastest
+feasible traversal. Theorem~\ref{thm:A3}
 compares its recovery cost with signed circulation.
 Proposition~\ref{prop:local-value} gives the corresponding
 pointwise test in terms of admissible valuations.
@@ -1304,7 +1314,7 @@ $C,\ \rho$ & Signed execution cost $\int_0^T S^{\mathsf T}v\,dt$ and speed of re
 $G(S),\ A(S)$ & Instantaneous price response and its inverse. The dynamics are $\dot S=G(S)v-\rho x$. \\
 $\omega,\ \beta$ & Share form $A\,dS$ and relative cost form $x^{\mathsf T}\omega$ along a quote path. \\
 $w,\ H_0,\ \zeta$ & Recovery weight $x^{\mathsf T}Ax$, radial potential and remainder in $\beta=dH_0+\zeta$. See \eqref{eq:A.1} for the cost decomposition. \\
-\notationgroup{Local and global rate tests (Section~\ref{sec:local})}
+\notationgroup{Local and global rate tests (Sections~\ref{sec:local}--\ref{sec:domain})}
 $b(x),\ k(x),\ c$ & Coefficients $b=A^{\mathsf T}x$ of $\beta$, scalar curl $\partial_1 b_2-\partial_2 b_1$ in two dimensions and gradient $\nabla k(0)$. \\
 $\rho_c$ & Critical recovery rate. The local infimum \eqref{eq:A.11} leaves safety at equality to a separate test. \\
 $\gamma,\ l,\ e$ & Oriented price loop, arc length and unit tangent in Section~\ref{sec:domain}. A quote loop need not close the share position. \\

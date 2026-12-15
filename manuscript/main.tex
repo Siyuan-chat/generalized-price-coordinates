@@ -37,26 +37,30 @@
 \begin{abstract}
 A generalized price coordinate (GPC) is a function of price whose
 change measures the trading required to move the price between
-two levels. When a signed order $dQ$ moves the marginal quote by
-$dS=g(S)\,dQ$ with $g>0$, the share coordinate satisfies
-$\Psi'(S)=1/g(S)$ and the cash coordinate satisfies
-$\Phi'(S)=S/g(S)$. Their increments give the net shares traded
-and the signed payment at successive execution prices. In a self-financing
-sweep, the share coordinate minus inventory and the cash coordinate
-plus cash holdings both remain constant.
-In the strict Gamma region, every local first-order contact
-linearization of the covered pricing equation uses these balances
-and time. For absolute volatility $a$, the classical diffusion
-classification gives the test $(g/a)''=0$ and $a'''=0$.
+two levels. In a pure sweep with marginal price response
+$dS=g(S)\,dQ$ to a signed order $dQ$ and $g>0$, the share and
+cash coordinates satisfy $\Psi'(S)=1/g(S)$ and $\Phi'(S)=S/g(S)$.
+Their increments give the net shares traded and the signed payment
+at successive execution prices. A common share coordinate works
+across order books exactly when its derivative equals each book's
+residual depth at every accessible price.
+In a self-financing sweep, the share coordinate minus inventory
+and the cash coordinate plus cash holdings both remain constant.
+For a covered option of value $u$ under permanent impact, every
+local first-order contact linearization on $1-g(S)u_{SS}>0$
+uses these two balances and time. With absolute volatility $a$,
+the classical diffusion classification gives the test
+$(g/a)''=0$ and $a'''=0$.
 For constant relative volatility and $g(S)=\alpha S+\beta S^2$
 with $\alpha,\beta>0$, we price a physically settled call. When
 $\alpha=\beta K=c$ at strike $K$, the at-the-money hedging
 feedback is first order in $c$ and the terminal adjustment is
-second order at fixed positive time to expiry. In a uniform-price
-auction, the clearing price applies to every share. With $N$
-buyers and marginal valuation losses of order $r$, the equilibrium
-price gap on interior branches has exponent $\min\{r,N-1\}$,
-with a logarithmic correction at equality.
+second order at fixed positive time to expiry.
+In a uniform-price auction, buyers jointly determine depth.
+Using aggregate quantity as the price coordinate, we show that
+for $N$ buyers with a common initial valuation and marginal
+valuation losses of order $r$, the price gap on interior branches
+has exponent $\min\{r,N-1\}$, with a logarithmic correction at equality.
 \end{abstract}
 \input{sections/00-introduction}
 \input{sections/01-foundations}
@@ -70,6 +74,7 @@ with a logarithmic correction at equality.
 \appendix
 \input{sections/appendix-equilibrium}
 
+\clearpage
 \section*{Author contributions}
 \addcontentsline{toc}{section}{Author contributions}
 \noindent\textbf{GPT-6.3 Astra} led the mathematical development.
@@ -91,7 +96,6 @@ of the results.
 \noindent As corresponding author, Siyuan Ye assumes sole responsibility
 for the claims, proofs, computations and references in this working paper.
 
-\clearpage
 \bibliographystyle{abbrv}
 \bibliography{references}
 
@@ -126,7 +130,7 @@ $K,\ c,\ C_{\rm lift}$ & Strike, common value of $\alpha$ and $\beta K$ in the s
 \notationgroup{Uniform-price clearing (Section~\ref{sec:nonlinear-equilibrium})}
 $F,\ y,\ Y$ & Upper price, gap $F-S$ and largest gap on the band. Here $y$ is a price difference. \\
 $q,\ q_b,\ x_i$ & Shares supplied at $S$, total at the lower price and buyer $i$'s allocation. \\
-$D_i,\ D_{-i},\ \mathcal D$ & Individual, rival and total demand depth. The inverse depth $g=1/\mathcal D$ gives $dS=-g\,dq$. \\
+$D_i,\ D_{-i},\ \mathcal D$ & Individual, rival and total demand depth. Here $g=1/\mathcal D$ gives $dS=-g\,dq$. In Section~\ref{sec:gpc-pricing}, $\mathcal D$ denotes the diffusivity $(a/g)^2$. \\
 $u_i,\ \omega_i$ & Average share $x_i/q$ and marginal share $dx_i/dq$ of the supply. \\
 $M_i,\ A_i,\ \mathcal A$ & Marginal valuation, loss from $F$ and aggregate loss defined by the harmonic mean in \eqref{eq:eq-effective}. \\
 $N,\ m,\ r$ & Number of buyers, exponent $m=N-1$ and order of individual losses in \eqref{eq:eq-primitive}. The logarithm appears at $r=m$. \\
