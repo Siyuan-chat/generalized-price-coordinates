@@ -1,12 +1,12 @@
 # Generalized Price Coordinates II–IV
 
-Private research drafts of 15 December 2026. Papers II, III and IV are at versions 0.6, 0.8 and 0.1, respectively. All three use the notation and typesetting of the GPC review manuscript ([PDF](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/ae2ca83841885a0b96666aed699d6caf6115aa89/review/Generalized_Price_Coordinates.pdf) · [LaTeX](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/ae2ca83841885a0b96666aed699d6caf6115aa89/review/Generalized_Price_Coordinates_figures_full.tex)). The [series writing guide](../review/GPC_WRITING.md) follows each economic question through the change of coordinates and back. Theorem numbers are internal to each paper.
+Private research manuscripts. The three papers share the notation of [GPC I](../review/Generalized_Price_Coordinates.pdf) ([LaTeX](../review/Generalized_Price_Coordinates_figures_full.tex)). The [series writing guide](../review/GPC_WRITING.md) follows each economic question through the change of coordinates and back. Theorem numbers are internal to each paper.
 
 | Paper | Files | Starting point |
 | --- | --- | --- |
-| II · Cross-Impact and the Cost of Round Trips | [PDF](GPC-II/GPC_II_Cross_Impact.pdf) · [LaTeX](GPC-II/GPC_II_Cross_Impact.tex) | Page 2 for the main results, Section 2 for the local threshold, Section 3 for the domain test and Sections 4–5 for hidden states and memory |
-| III · Equilibrium with Entry and Capacity Constraints | [PDF](GPC-III/GPC_III_Equilibrium.pdf) · [LaTeX](GPC-III/GPC_III_Equilibrium.tex) | Page 2 for the main contributions, page 6 for notation, Sections 8–9 for small supply and the sharp count, Table 3 for feasibility and Section 11 for the capacity boundary |
-| IV · Forced Sales under Continuous Execution | [PDF](GPC-IV/GPC_IV_Forced_Sales.pdf) · [LaTeX](GPC-IV/GPC_IV_Forced_Sales.tex) | Page 2 for the main results and resource coordinates, Section 3 for recovery, Section 4 for the division of proceeds and Section 5 for equilibrium bids |
+| II · Cross-Impact and the Cost of Round Trips | [PDF](GPC-II/GPC_II_Cross_Impact.pdf) · [LaTeX](GPC-II/GPC_II_Cross_Impact.tex) | Introduction for the main results, Section 2 for the local threshold, Section 3 for the domain test and Sections 4–5 for hidden states and memory |
+| III · Equilibrium with Entry and Capacity Constraints | [PDF](GPC-III/GPC_III_Equilibrium.pdf) · [LaTeX](GPC-III/GPC_III_Equilibrium.tex) | Introduction for the main contributions, Section 1 for notation, Sections 8–9 for small supply and the sharp count, Table 3 for feasibility and Section 11 for the capacity boundary |
+| IV · Forced Sales under Continuous Execution | [PDF](GPC-IV/GPC_IV_Forced_Sales.pdf) · [LaTeX](GPC-IV/GPC_IV_Forced_Sales.tex) | Introduction for the main results and resource coordinates, Section 3 for recovery, Section 4 for the division of proceeds and Section 5 for equilibrium bids |
 
 ## Results and assumptions
 
@@ -16,13 +16,15 @@ The initial price is the recovery center. A closed price path can leave inventor
 
 For two assets with identity response at the center, a Euclidean trading-rate bound $V$ and linear recovery, write $k$ for the density of the exterior derivative of the relative cost form. The local infimum of safe recovery rates is $V \|\nabla k(0)\|/4$ on each prescribed positive horizon. In the leading quadratic cost field, removing the radial primitive alone leaves a worst-direction coefficient of $1/3$. Optimizing the cubic potential lowers it to $1/4$. A closed inventory circle realizes this value. Equality requires a separate analysis.
 
-In the symmetric family of Proposition 4, the unperturbed response is safe at equality. A reflected pair of inventory circles yields negative cost there when
+In the symmetric family of Proposition 4, the unperturbed response is safe at equality. Two reflected circles traversed at constant angular speed yield negative cost there when
 
 $$
 \eta > \lambda^2 \left(\frac{5}{3}+\frac{2\pi^2}{9}\right).
 $$
 
-This inequality is sufficient for that particular path. It leaves the intermediate values of the perturbation open. Sections 3–5 distinguish a fixed price domain, a latent state and a specified class of nonlinear readouts of memory mixtures. Their horizons and hypotheses differ.
+Varying the time spent in each direction changes the conclusion. The two inventory increments cancel exactly. At $\rho=\lambda V$ the adjusted cost is $-24\pi\lambda\eta\epsilon^5+O_\eta(\epsilon^6)$, which is negative at sufficiently small scale for every fixed $\eta>0$ under the hypotheses of Proposition 4. The local valuation in Proposition 5a is a supremum that need not be attained.
+
+Sections 3–5 distinguish a fixed price domain, a latent state and a specified class of nonlinear readouts of memory mixtures. Their horizons and hypotheses differ.
 
 ### III · Equilibrium with any finite number of buyers
 
@@ -91,10 +93,10 @@ Section 11 holds $K_1,K_2,K_N>q$ and varies $K=(K_3,\ldots,K_{N-1})$. Use the sm
 
 **From fills to prices.** In the provisional construction freeze each middle buyer at the earlier of its first cap contact and $b_j$, even if it falls short. Adjust the opening to hit $Q(Y)=q$. The quantity of opponents in equation (G1) has an integral that can continue even after a fill. Define
 
-$
+$$
 \omega_j(b_j)=Q(d_j)+\int_{d_j}^{b_j}\frac{x_j(y)}{y-d_j-A_j(y,x_j(y))}\,dy,\qquad
 \mathcal H(K)=\max_{3\le j<N}\frac{K_j-Q(b_j)+\omega_j(b_j)}{q}.
-$
+$$
 
 | Value in Theorem 35 | Meaning in the positive orthant |
 | --- | --- |
@@ -104,7 +106,7 @@ $
 
 **Back to capacities.** In Theorem 36 the derivative from contact prices to capacities is lower triangular at a fixed opening. Fixing supply adds a rank-one term. Rows of the inverse give outward normals. Faces are locally $C^1$ and real analytic under analytic losses. The global sign test requires one opening match and price integration. It is an implicit description.
 
-If $\partial_x A_i\le L$ for buyers 1 and 2 through $q$, Theorem 37 proves that fixing all but any one middle capacity leaves an interval, possibly a singleton, or the empty set. It uses the same supply restriction at every band width. At the six-buyer point in Table 5, buyer 4 fills exactly at the fifth entry. Increasing $K_3$ by 0.1% or decreasing $K_5$ by 0.1% separately destroys feasibility. At that point the entry count forces the order.
+If $\partial_x A_i\le L$ for buyers 1 and 2 through $q$, Theorem 37 uses forward variations at successive contacts to prove that fixing all but one middle capacity in the ordered region leaves an interval, possibly a singleton, or the empty set. It uses the same supply restriction at every band width. At the six-buyer point in Table 5, buyer 4 fills exactly at the fifth entry. Increasing $K_3$ by 0.1% or decreasing $K_5$ by 0.1% separately destroys feasibility. At that point the entry count forces the order.
 
 **Overlapping entries.** A missed contact may be feasible when the order is optional. Proposition 38 gives a different local test using the minimum depth margin along a regular sequence of events. Theorems 33 and 34 remain the general feasibility tests. A global description of singular boundary points under overlap is open.
 
@@ -120,9 +122,9 @@ $$
 
 On a linear book $\pi(q)=p-\gamma q$ with leverage limit $L>2$, let $\rho=\gamma\Theta/p$ for initial inventory $\Theta$. A small outside order executes first, followed by liquidation until the first return to compliance. As the outside order vanishes, the required sale tends to zero for $\rho\le 1/(L-1)$, with square-root scaling at equality. It has a positive limit for $1/(L-1)<\rho<2/L$. At and above $2/L$ even full liquidation fails to restore compliance after a positive pulse. Corollary 5 assumes that the book remains positive throughout the experiment.
 
-For several accounts with prescribed sales, Theorem 7 tests the division of proceeds by ordering positive sales according to required receipts per share and checking cumulative deficits. Accounts selling zero shares contribute their positive deficits separately.
+For several accounts with prescribed sales, Theorem 7 tests the division of proceeds by ordering positive sales according to required receipts per share and checking cumulative deficits. Accounts selling zero shares contribute their positive deficits separately. The minimum-injection equality is Edmonds’ submodular min–max theorem applied to the proceeds available to each group, less its required receipts. Positive weights in the quadratic allocation problem can change individual deficits. The accounts left short form the intersection of all maximizing groups.
 
-In Section 5, buyers post bids before the outside order is known. On the regular equilibrium branch with anticipated continuous enforcement, Corollary 9 bounds total volume by $N$ times the outside increment. Remark 2 gives the corresponding bound on compulsory sales,
+In Section 5, buyers post bids before the outside order is known. On the regular equilibrium branch with anticipated continuous enforcement and increasing net residual demand for each buyer, Corollary 9 bounds total volume by $N$ times the outside increment. Remark 2 gives the corresponding bound on compulsory sales,
 
 $$
  \Delta R=(N-1)\Delta H-\sum_{j=1}^N\Delta H_{-j}\le (N-1)\Delta H.
@@ -152,7 +154,7 @@ The scripts for II and III print JSON by default. The two optional flags for III
 
 | Check | Interpretation |
 | --- | --- |
-| [II · code](verification/check_cross_impact.py) · [reference output](verification/cross_impact.json) | SymPy checks the radial and optimized cubic decompositions and both endpoint integrals. Direct integration of prices and cash at two step sizes checks the signs for four scales. At the critical rate with unit speed and unit intensity, the scaled costs at the smallest scale are 290.22984 and −86.76520 for perturbations 0 and 5. |
+| [II · code](verification/check_cross_impact.py) · [reference output](verification/cross_impact.json) | SymPy checks the radial and optimized cubic decompositions and both endpoint integrals. Direct integration of prices and cash at two step sizes checks the signs for four scales. For equal angular durations at the critical rate with unit speed and unit intensity, the scaled costs at the smallest scale are 290.22984 and −86.76520 for perturbations 0 and 5. |
 | II · memory | Two noncommuting matrices drive the mode response. Direct quote integration at two quadrature orders tests 8, 32 and 128 revolutions. The code also checks terminal inventory. The three scaled costs at 128 revolutions are −0.64633, 0.00194 and 0.65021. |
 | [III · code](verification/check_equilibrium.py) · [reference output](verification/equilibrium.json) | Exact fractions check the exclusion bound and the scalar barriers after tightening. A numerical sweep tests 44 three-buyer parameter choices. Two integration resolutions check the cap contact and entry slopes in one tighter market at three openings. |
 | III · deviations | The comparison uses the same opening in both markets. The loose column describes an inadmissible formal continuation. At the center opening the first normalized slope changes from −0.117249 to +0.086421. The feasible residual grid contains 2,544,838 tests across the three tighter profiles. The largest sampled payoff gain is below the tolerance of 1e−14. |
@@ -190,17 +192,17 @@ done
 printf 'Built all three PDFs in %s\n' "$out"
 ```
 
-## Editorial checks for II v0.6, III v0.8 and IV v0.1
+## Historical editorial checks for II v0.6, III v0.8 and IV v0.1
 
-The PDFs have 14, 46 and 16 pages, respectively. The revisions preserve the numbering and mathematical content of the 50 formal results in II and III and the 13 in IV. In II, $u_{\max}$ denotes the fastest feasible price speed and $m_1$ denotes the first moment of the decay measure. In III, Section 10.9 displays the identity $\operatorname{arsinh}(2)=\operatorname{artanh}(2/\sqrt{5})$ beside the series for $v$. Rational bounds using the first 90 terms and the positive tail give $0.32280670<v<0.32280671$.
+The earlier PDFs had 14, 46 and 16 pages, respectively. The revisions preserve the numbering and mathematical content of the 50 formal results in II and III and the 13 in IV. In II, $u_{\max}$ denotes the fastest feasible price speed and $m_1$ denotes the first moment of the decay measure. In III, Section 10.9 displays the identity $\operatorname{arsinh}(2)=\operatorname{artanh}(2/\sqrt{5})$ beside the series for $v$. Rational bounds using the first 90 terms and the positive tail give $0.32280670<v<0.32280671$.
 
 The TeX sources and rendered pages have been checked for question headings, unresolved references and missing glyphs. The five verification scripts for II and III reproduced the reference JSON files byte for byte. For IV, all 50 rows of the ledger passed the share, cash, equity and margin checks. All three PDFs have embedded fonts. The page checks include $G_\eta$ in Proposition 4 of II (p. 6) and $\det J$ in equation (49) of III (p. 41).
 
-All three bibliographies cite GPC I as [7] at revision `ae2ca83`. The citations in II refer to Sections 1 and 5. Those in III refer to Sections 1 and 4 and Appendix A. IV uses Sections 1 and 3.1 for the price coordinates and trading-flow invariants.
+In that edition all three bibliographies cited GPC I as [7] at revision `ae2ca83`. The citations in II refer to Sections 1 and 5. Those in III refer to Sections 1 and 4 and Appendix A. IV uses Sections 1 and 3.1 for the price coordinates and trading-flow invariants.
 
 ## Review before a joint release
 
 1. **Cross-impact.** Compare the fixed cap and compensation arguments with [Lee, Theorems 8.1–8.2 and Remark 8.3](https://arxiv.org/abs/2609.02447) and the trade-space criterion of [Bilarev, Theorem 5.1.4](https://doi.org/10.18452/19592). Reconcile the nonlinear state and admissible strategies with the full revised text of [Hey, Mastromatteo and Muhle-Karbe](https://doi.org/10.2139/ssrn.5046242). The comparison to that revision remains incomplete.
 2. **Equilibrium.** Match the boundary and deviation rules against [Anderson and Hu, Lemma 3, Theorem 7 and p. 21 of the working paper](https://www.ceem.unsw.edu.au/sites/default/files/migration_files/ceem/publication-documents/asymmetric_sfe31.pdf) and [Ruddell, Philpott and Downward, Theorem 4](https://www.epoc.org.nz/papers/RuddellPhilpottDownwardOR.pdf). Compare the interior obstruction with [Baldick and Hogan, Sections 6.3–6.5](https://www.pserc.cornell.edu/empire/pwp089.pdf). The buyer-to-seller transformation alone cannot identify the two auctions. Expected-payoff equilibrium, variable terminal prices and moving budget limits require separate analysis.
-3. **Proof review.** Seek independent scrutiny of the fifth-order expansion and the fixed-horizon memory limit in II, and of singular entry, graph completion, the capacity bounds, the auxiliary comparison, the limiting inversion, the backward weights at coincident events and the local overlap argument in III. For IV, review the first return after a breach and the admissible deviations under anticipated liquidation. Resolve priority before describing the results as new.
-4. **Reference [7].** When GPC I receives a public identifier, replace the working-paper entries in all three sources with the verified preprint number or DOI. Check Sections 1, 3.1, 4 and 5 and Appendix A against that edition and rebuild all three PDFs.
+3. **Proof review.** Seek independent scrutiny of the fifth-order expansion and the fixed-horizon memory limit in II, and of singular entry, graph completion, the capacity bounds, the auxiliary comparison, the limiting inversion, the forward variations at coincident events and the local overlap argument in III. For IV, review the first return after a breach and the admissible deviations under anticipated liquidation. Resolve priority before describing the results as new.
+4. **Citation of GPC I.** When GPC I receives a public identifier, replace the working-paper entries in all three sources with the verified preprint number or DOI. Check Sections 1, 3.1, 4 and 5 and Appendix A against that edition and rebuild all three PDFs.

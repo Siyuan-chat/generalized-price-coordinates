@@ -2,7 +2,22 @@
 
 ## Current GPC I review draft
 
-[Single-file TeX](Generalized_Price_Coordinates_figures_full.tex) · [39-page PDF](Generalized_Price_Coordinates.pdf) · [Checks](../reproduce/README.md)
+[Single-file TeX](Generalized_Price_Coordinates_figures_full.tex) · [PDF](Generalized_Price_Coordinates.pdf) · [Reproduction instructions](../reproduce/README.md)
+
+Start with the two books at the same ask. Proposition 6 separates the depth needed to price a common sweep from the admissible order sizes needed to predict whether it can be filled. Follow the same distinction between an accounting identity and an implementable trade through the two applications.
+
+| Location | Question for the reader |
+| --- | --- |
+| Theorem 12 | Why must the spatial and value coordinates depend on the two self-financing balances? Which part of the coefficient test is already known from diffusion equations? |
+| Theorem 14 and Proposition 14a | Which inverse and terminal conditions recover a call? Can the drift of one balance still depend on the quote when the pricing equation linearizes? |
+| Proposition 15 and Section 3.5 | How are physical delivery, the initial hedge and the terminal adjustment accounted for? |
+| Theorems 22–23 and Appendix A.5 | How does uniform settlement bring the number of buyers into the exponent? Why does the two-buyer intercept require a stronger remainder estimate? |
+
+## Earlier GPC I review at [36d86c6](https://github.com/Siyuan-chat/generalized-price-coordinates/tree/36d86c6c1f8a9390d2e9f7097969e8e8a6266e8e)
+
+The page references and scope of Theorem 12 below describe that earlier draft.
+
+[Single-file TeX](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/36d86c6c1f8a9390d2e9f7097969e8e8a6266e8e/review/Generalized_Price_Coordinates_figures_full.tex) · [39-page PDF](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/36d86c6c1f8a9390d2e9f7097969e8e8a6266e8e/review/Generalized_Price_Coordinates.pdf) · [Checks](../reproduce/README.md)
 
 The revision after `ddcadad` keeps the section order, result statements and proofs. The introduction and Section 5.3 connect Livermore’s resistance heuristic to the choice of generalized coordinates. The two applications use different settlement rules.
 

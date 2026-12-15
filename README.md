@@ -4,7 +4,7 @@ A mathematical-finance research project on impact-adapted price coordinates, the
 
 [Single-file TeX](review/Generalized_Price_Coordinates_figures_full.tex) · [Compiled paper](review/Generalized_Price_Coordinates.pdf) · [Editorial audit](review/EDITORIAL_AUDIT.md) · [Review notes](review/REVIEW_GUIDE.md) · [Reproduction instructions](reproduce/README.md)
 
-When do two order books with the same quote give the same fill? The 39-page GPC I manuscript starts there, then asks how hedging changes a price and how competing buyers determine depth. For equal impact contributions at the strike and fixed positive time to maturity, (63) separates the at-the-money premium into first-order hedging feedback and a second-order terminal adjustment. [Theorem 23](manuscript/sections/05-nonlinear-equilibrium.tex#L437) identifies when subtracting the two-buyer logarithm leaves a finite intercept. Figure 3 illustrates the result on the same page.
+When do two order books with the same quote give the same fill? The GPC I manuscript starts there, then asks how hedging changes a price and how competing buyers determine depth. For equal impact contributions at the strike and fixed positive time to maturity, (63) separates the at-the-money premium into first-order hedging feedback and a second-order terminal adjustment. [Theorem 23](manuscript/sections/05-nonlinear-equilibrium.tex#L461) identifies when subtracting the two-buyer logarithm leaves a finite intercept. Figure 3 shows how the price response changes with the number of buyers.
 
 ## Motivation
 
@@ -45,17 +45,19 @@ The AFS formulas identify the resources consumed by a sweep. Resilience governs 
 
 ## Manuscript and research program
 
+Theorem 12 asks when a local contact transformation can linearize the pricing equation. Proposition 14a asks when a trader can infer the drift and diffusion of a single balance from time and that balance alone. Both tests require an affine ratio $g/a$ of price impact to absolute volatility. When this holds, a genuinely quadratic $a$ allows linearization but leaves the drift of the balance dependent on the quote.
+
 The [modular source](manuscript/main.tex) and the [single-file LaTeX source](review/Generalized_Price_Coordinates_figures_full.tex) compile to the same five-section paper. Papers II–IV use this section numbering.
 
 The [four-step writing guide](review/GPC_WRITING.md) connects the four papers. Each argument starts with a difficulty in the original variables, derives the price coordinate, separates what can be integrated from what must still be checked and reconstructs the result in economic units.
 
 1. **Framework and microstructural closure** derives the share and notional coordinates. Section 1.3 tests when the quote determines a sweep. Section 1.4 connects matching to AFS and examines resilience and two-sided books.
 2. **Classical benchmarks** revisit the results of Schneider–Lillo, Lorenz–Schied and Loeper.
-3. **Pricing** covers exact linearization, global reconstruction and the covered call. [Section 3.5](manuscript/sections/04b-call-and-verification.tex#L365) gives the symmetric at-the-money value, its Black–Scholes limit and the leading coefficients of feedback and the terminal lift.
+3. **Pricing** covers exact linearization, global reconstruction and the covered call. [Section 3.5](manuscript/sections/04b-call-and-verification.tex#L401) gives the symmetric at-the-money value, its Black–Scholes limit and the leading coefficients of feedback and the terminal lift.
 4. **Strategic clearing** derives the aggregate equation, comparison bounds and critical exponents for heterogeneous buyers.
 5. **Scope and open problems** identify the conditions for closure, integrability and economic reconstruction.
 
-Appendix A verifies optimality within the price band, proves uniqueness for a given boundary anchor and constructs local branches. [Appendix A.5](manuscript/sections/appendix-equilibrium.tex#L283) proves Theorem 23 and constructs a continuously differentiable loss for which the residual diverges.
+Appendix A verifies optimality within the price band, proves uniqueness for a given boundary anchor and constructs local branches. [Appendix A.5](manuscript/sections/appendix-equilibrium.tex#L285) proves Theorem 23 and constructs a continuously differentiable loss for which the residual diverges.
 
 Earlier sharp-friction research is preserved in [05-sharp-thresholds.tex](manuscript/sections/05-sharp-thresholds.tex) and associated repository files, but it is no longer part of the main manuscript. Its transient square-root sharp threshold remains open.
 

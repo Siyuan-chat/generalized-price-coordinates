@@ -12,6 +12,18 @@ and costs $qS(q)$. Varying $q$ therefore compares possible
 auction outcomes. On a monotone branch this quantity indexes
 both prices and the division of the marginal unit among buyers.
 
+To see the effect on incentives, fix a smooth purchase schedule
+$x(y)$ with $x(0)=0$ at price $F-y$, and a marginal valuation
+$F+v-ax$ with $a>0$. Paying each bid as it is filled gives
+surplus at rate $(v+y-ax)x'$ per unit of price decline. At a
+common clearing price the corresponding derivative is
+\[
+ \frac{d}{dy}\big[(v+y)x-ax^2/2\big]=(v+y-ax)x'+x .
+\]
+The extra area $\int_0^Y x(y)\,dy$ is the saving on earlier
+units for this fixed schedule and endpoint. In equilibrium a buyer
+weighs that saving against the units lost to rivals.
+
 The model belongs to the literature on competition in schedules
 \cite{klemperermeyer1989,kyle1989,rostekyoon2025}. Whereas dynamic
 equilibrium models trace stochastic liquidity risk over time
@@ -26,6 +38,12 @@ aggregate equation whose integrating factor depends on the
 number of buyers alone. This representation bounds price
 changes before the individual schedules have been determined.
 
+The notation now refers to a single auction. We write $F$ for
+the common no-trade value, $y=F-S$ for the price drop and $q$
+for the quantity cleared. The total depth $\mathcal D$ measures
+shares per unit price. The allocation $x_i$ and the share
+$u_i=x_i/q$ refer to buyer $i$ in that outcome.
+
 \subsection{The nonlinear equilibrium problem}
 
 Consider a complete-information, single-asset, uniform-price
@@ -33,7 +51,8 @@ market with $N\geq2$ strategic buyers. Each chooses a differentiable
 net demand schedule $x_i(S)$ before an external supply quantity
 $Q_{\rm ext}$ is realized. Agent $i$ has initial asset holdings $e_i$,
 cash $w_i$, and utility $U_i(z,c)$ for asset holdings and cash, with
-$U_{i,c}>0$ on the relevant feasible set. Utilities may be
+$U_{i,c}>0$ on the feasible set $\mathcal F_i\subset\mathbb R^2$
+of post-trade asset and cash holdings. Utilities may be
 heterogeneous and nonseparable, and may represent reduced-form
 expected utility under fixed beliefs. After settlement the
 holdings and cash balances are
@@ -57,9 +76,11 @@ away from $F$. On the positive-supply branch assume $x_i>0$ and
  D_i(S)=-x_i'(S)>0,\qquad
  D_{-i}(S)=\sum_{j\ne i}D_j(S).
 \]
-Budget and holding constraints are slack on this branch.
-We test deviations over feasible residual purchases and
-clearing prices in $[F-Y,F]$.
+Budget and holding constraints are slack on this branch, so
+$(e_i+x_i(S),w_i-Sx_i(S))$ lies in the interior of
+$\mathcal F_i$ for $F-Y<S<F$. A residual purchase $x$ is feasible
+at an in-band price $S$ only if $(e_i+x,w_i-Sx)\in\mathcal F_i$.
+The deviation test is restricted to such purchases in $[F-Y,F]$.
 
 Holding other schedules fixed, the residual purchase at price $S$
 is $\widetilde x_i=Q_{\rm ext}-\sum_{j\ne i}x_j(S)$,
@@ -145,8 +166,6 @@ $R_i/\sum_j R_j$ determine how buyers divide the next unit.
 \label{subsec:eq-normal-form}
 \label{subsec:eq-normal}
 
-Here $y=F-S$ denotes the price drop from the no-trade reference
-($y$ denoted an adjusted cash balance in Section~\ref{sec:gpc-pricing}).
 Set $m=N-1$ and define
 \[
  u_i=\frac{x_i}{q},\qquad A_i(y,x)=F-M_i(F-y,x).
@@ -164,6 +183,14 @@ so $A_i(y,0)=0$. Define the effective loss
 Since \eqref{eq:eq-foc} makes the denominators positive,
 $y-\mathcal A$ is the harmonic mean of the valuation surpluses
 $y-A_i$, weighted by the equilibrium shares.
+This average makes the aggregate price gap a separate variable.
+The remaining $N-1$ independent shares describe how buyers divide
+the order.\footnote{The comparison with normal coordinates
+\cite[Sec.~2.6]{tong2015} concerns the separation of a collective
+variable. The allocation still enters through $\mathcal A$, so
+the equations remain coupled. Resonance here means equality of
+two exponents in a first-order equation in log quantity. It has
+no implication of periodic price motion.}
 
 \begin{theorem}[Aggregate normal form]
 \label{thm:eq-normal}
@@ -225,10 +252,8 @@ allocation shares are unknown.
 
 \begin{corollary}[Comparison and allocation-independent bounds]
 \label{cor:eq-comparison}
-For two equilibrium branches with the same $N,q_b,y_b$,
-$\mathcal A_1(s)\leq\mathcal A_2(s)$ for all $s$ implies
-$y_1(q)\leq y_2(q)$ for all $q$.
-On any such branch
+Fix $N,q_b,y_b$ on two branches. If $\mathcal A_1\leq\mathcal A_2$
+everywhere, then $y_1\leq y_2$ everywhere. On each branch
 \begin{equation}
  \min_i A_i\leq\mathcal A\leq\max_i A_i,\qquad
  \mathcal A\geq\sum_i u_i A_i.
@@ -334,13 +359,12 @@ order $r>0$ and positive coefficients $a_i$ satisfying
  \quad\text{as }(y,x)\to(0,0),\quad x>0.
  \label{eq:eq-primitive}
 \end{equation}
-We assume uniformity over the relevant feasible approach
-region, $A_i(y,0)=0$ and nonnegative losses along the full
-branch, allowing the allocation shares to vary with $q$.
 
 \begin{theorem}[Primitive scaling and critical allocation]
 \label{thm:eq-primitive}
-Under \eqref{eq:eq-primitive}, every interior monotone
+Assume \eqref{eq:eq-primitive} holds uniformly over the feasible
+approach region, with $A_i(y,0)=0$ and $A_i\ge0$ along the
+entire branch. Then every interior monotone
 equilibrium branch has
 \[
  y(q)=

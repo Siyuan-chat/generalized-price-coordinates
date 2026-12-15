@@ -8,9 +8,15 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usepackage[hidelinks]{hyperref}
+\interfootnotelinepenalty=10000
+\setlength{\emergencystretch}{1.25em}
+\widowpenalty=5000
+\clubpenalty=5000
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{balanceprop}{Proposition}
+\renewcommand{\thebalanceprop}{\thetheorem a}
 \theoremstyle{remark}
 \newtheorem{remark}{Remark}
 \title{Generalized Price Coordinates}
@@ -19,37 +25,26 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For a continuous impact law $g(S)>0$, we define generalized price
-coordinates (GPC) by $\Psi'(S)=1/g(S)$ and $\Phi'(S)=S/g(S)$.
-These coordinates rectify pure trading flow by measuring price
-increments in executed shares and cash. The resulting convex
-cost potential has a conjugate of curvature $1/g$.
-Under price priority, one share coordinate describes one-sided
-sweeps precisely when each book has residual density
-$\ell=\Psi'$ throughout its accessible price interval. We revisit three
-classical benchmarks through cross-impact reciprocity,
-quadratic minimization under transient impact and
-linearization of permanent-impact pricing. For a covered delta hedge
-of value $u$, pure rebalancing preserves the pair
-$(\Psi-u_S,\Phi+u-Su_S)$. Under constant relative volatility,
-a fixed invertible linear transformation of this pair
-followed by a time-independent $C^2$ scalar diffeomorphism
-linearizes the pricing equation precisely for $g(S)=\alpha S+\beta S^2$,
-with $\alpha,\beta\ge0$ and $\alpha+\beta>0$. For strictly
-mixed impact we prove global existence and uniqueness for
-$C^2$ terminal data under uniform Gamma gap bounds and derive
-an explicit covered call formula.
-For an at-the-money call of strike $K$ with $\alpha=\beta K=c$
-and fixed positive time to maturity, hedging feedback accounts
-for the entire first-order premium over Black--Scholes as
-$c\downarrow0$, while the terminal face-lift contributes at
-order $c^2$. In uniform-price clearing with $N$ heterogeneous
-buyers, the aggregate equation in log quantity separates the
-characteristic exponent $N-1$ from valuation losses. For two buyers,
-resonance with locally linear losses of positive slope makes
-inverse depth diverge logarithmically. With $C^2$
-losses, subtracting the leading logarithm leaves a finite
-intercept.
+A trader walking up an order book pays for each share at its
+execution price. A bidder in a uniform-price auction pays the
+clearing price on every share. We show how this difference in
+settlement selects useful variables in models of market impact.
+For a sweep, generalized price coordinates measure a price move
+in shares and cash. They give two balances that pure self-financing
+trades leave unchanged. In the strict Gamma region, every local
+first-order contact linearization of the covered pricing equation
+must build its space and value variables from these balances and
+time. For positive impact $g$ and absolute volatility $a$, the
+classical diffusion classification gives the test $(g/a)''=0$
+and $a'''=0$. With constant relative volatility and strictly mixed
+impact we recover a physically settled call. At the money, with
+equal impact contributions at the strike and fixed positive time
+to expiry, hedging feedback enters one order before the terminal
+adjustment. In the auction, a price change revalues every unit.
+Summing rivals' demand slopes across $N$ buyers then gives a
+price-gap exponent $\min\{r,N-1\}$ on interior branches with
+marginal valuation losses of order $r$, with a logarithmic
+correction at equality.
 \end{abstract}
 \input{sections/00-introduction}
 \input{sections/01-foundations}

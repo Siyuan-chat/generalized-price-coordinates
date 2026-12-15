@@ -102,12 +102,13 @@ continuity of the schedules at the endpoint.
 
 \subsection{Regular local branches for three or more buyers}
 
-Assume each $A_i$ is $C^2$ in a neighborhood of the
-origin, with $A_i(y,0)=0$, $\partial_xA_i(0,0)=a_i>0$,
-and the previous monotonicity and feasibility hypotheses.
-Assume a smooth extension to an open neighborhood of
-the origin for the unstable-manifold theorem. Restrict the
-resulting schedules to feasible quantities.
+Retain the monotonicity and feasibility hypotheses above.
+Assume each $A_i$ is $C^2$ near $(0,0)$ in the nonnegative
+quadrant, with $A_i(y,0)=0$ and $\partial_xA_i(0,0)=a_i>0$,
+and admits a $C^2$ extension to an open neighborhood of the
+origin in $\mathbb R^2$. We use the extension to apply the
+unstable-manifold theorem and restrict the resulting schedules
+to feasible quantities.
 Define
 \[
  \zeta_i=x_i/y,\qquad t=\log(y/y_{\rm ref}),\qquad
@@ -164,8 +165,9 @@ At $\lambda=1$ the left side exceeds $N-1$, since
  \sum_i\frac1{1+\ell_i}
  =\sum_i\frac{\alpha_i^2}{\alpha_i^2+(1-\alpha_i)^2}<1 .
 \]
-The strict inequality follows from $\alpha_i<1/2$
-and $\sum_i\alpha_i=1$. Therefore $\lambda_+>1$.
+Indeed, for $0<\alpha_i<1/2$ the denominator exceeds
+$\alpha_i$ by $(1-\alpha_i)(1-2\alpha_i)>0$. Each fraction
+is therefore strictly less than $\alpha_i$, and the shares sum to one. Therefore $\lambda_+>1$.
 The corresponding eigenvector has strictly positive
 entries proportional to $(\lambda_++\ell_i)^{-1}$.
 Including $\dot y=y$, the full linearization has two
@@ -310,9 +312,14 @@ $u_i-1/2=-\int_L^\infty e^{-2(s-L)}\rho_i(s)\,ds=O(L^{-1})$,
 and hence $\dot u_i=O(L^{-1})$.
 
 The allocation derivatives contribute an exact derivative
-to leading order. Indeed,
-$A_i/q=a_i u_i+O(Le^{-L})$ by \eqref{eq:eq-loss-remainder}
-and $q=q_b e^{-L}$. Since $u_1+u_2=1$,
+to leading order. Substituting $x=qu_i$ in
+\eqref{eq:eq-loss-remainder} and dividing by $q$ gives
+\[
+ |A_i/q-a_i u_i|\le K_{i,1}u_i y+K_{i,2}u_i^2q=O(Le^{-L}),
+\]
+since $q=q_b e^{-L}$, $y=qh=O(Le^{-L})$ and $0<u_i<1$.
+The factors $1-\omega_i$ in $\dot h$ lie between zero and one,
+so the same order holds after summation. Using $u_1+u_2=1$,
 \begin{align*}
  \frac{d}{dL}\left(h-\frac12\sum_i a_i u_i^2\right)
  &= (a_1+a_2)u_1u_2+O(Le^{-L})\\

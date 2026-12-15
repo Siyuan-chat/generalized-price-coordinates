@@ -1,62 +1,131 @@
 \section*{Introduction}
 \addcontentsline{toc}{section}{Introduction}
-Two order books with the same best ask can assign different
-execution prices and payments to the same buy order. The best ask
-identifies the price of the first shares, whereas the depth
-available at successive prices determines the cost of filling
-the order. A fixed book shape specifies this depth
-\cite{alfonsi2010}. With changing queues, even books that agree
-on the volume at the best ask can yield different fills
-\cite{contdelarrard2013,contkukanovstoikov2014}. The central
-problem is to determine when a quote is a sufficient state for
-execution and how the resulting representation changes when a
-hedge moves the quote or buyers jointly determine market depth.
+A trader about to buy a block knows the best ask. To decide what
+the block will cost, the trader also needs to know how many shares
+can be bought before the ask moves and how much will be paid at
+each subsequent price. In a fixed-shape book, cumulative depth and
+integrated execution cost answer these questions
+\cite{alfonsi2010}. In a market with changing queues, even two
+books that agree on the first price and size can give different
+fills \cite{contdelarrard2013,contkukanovstoikov2014}.
 
-Livermore's line of least resistance, as described by
-Lef\`evre \cite{lefevre1923}, motivates measuring resistance
-by the order flow required for a given price change. Generalized
-coordinates in Lagrangian mechanics \cite{tong2015} suggest
-incorporating the constraints of the system into the variables
-themselves. In a market these constraints come from matching
-and settlement. During a sweep, price priority determines the
-shares executed at each level and marginal settlement fixes
-the corresponding payment. For continuous pure impact
-$dS=g(S)\,dQ$, the requirements $d\Psi=dQ$ and $d\Phi=S\,dQ=dX$
-therefore determine the generalized price coordinates (GPC)
-up to a choice of reference quote,
+The same question about missing information arises when the
+order itself changes the state that governs the next trade. A transient impact state records the part of past
+trades relevant to liquidation \cite{lorenzschied2013}. Liquidation
+coordinates separate a large trader's own trades from price risk
+\cite{bouchardloeperzou2016}. A Legendre transform makes a nonlinear
+hedging equation tractable \cite{loeper2018}. In a uniform-price
+auction, rival schedules determine the quantity available to a
+deviating bidder \cite{klemperermeyer1989,andersonhu2008}.
+These constructions leave a practical question open. Which features
+of a useful change of variables can one infer from the market rules
+before solving the model?
+
+The obstacle differs across the three decisions we study. A quote
+may omit the state needed to predict a fill. A hedge changes the
+very price at which its delta is evaluated. In a clearing problem
+there is no given depth to integrate, since the buyers jointly
+determine it. A useful variable should expose what the rules fix
+and leave only the part that still has to be solved.
+
+Livermore's line of least resistance, in Lef\`evre's account
+\cite[Chapter~X]{lefevre1923}, suggests measuring resistance by
+the order flow required for a specified price move. Generalized
+coordinates in analytical mechanics suggest a way to do this.
+Choose variables in which the constraints are already satisfied
+when the system moves.\footnote{Generalized coordinates describe
+admissible configurations \cite[\S1]{landau} and
+\cite[Sec.~2]{tong2015}. Here price priority and settlement constrain
+increments. One price dimension can carry two resource measurements,
+shares and currency, without acquiring a second degree of freedom.}
+For a pure sweep with marginal response $g(S)>0$, we require the
+increments of two \emph{generalized price coordinates} (GPC) to be
+the executed shares and the signed payment. Hence
 \[
- \Psi'(S)=\frac1{g(S)},\qquad
- \Phi'(S)=\frac{S}{g(S)}.
+ dS=g(S)\,dQ,\qquad
+ d\Psi=\frac{dS}{g(S)}=dQ,\qquad
+ d\Phi=\frac{S\,dS}{g(S)}=S\,dQ .
 \]
-A single $\Psi$ records all admissible one-sided sweeps precisely
-when each book has residual density $\Psi'$ throughout its
-accessible price interval. For the quote also to determine
-feasibility, books with the same quote must admit the same
-order sizes.
+This choice can remove the trading rate from the cash account,
+identify balances untouched by rebalancing and reveal which
+equations can be simplified before terminal data are specified.
+Several of the transformations below are familiar in financial
+mathematics. We identify the constraints they exploit and use those
+constraints to find the changes of variables a new market permits.
 
-The cost potential $C=\Phi\circ\Psi^{-1}$ satisfies $C'=\Psi^{-1}$,
-so its increments give the cash payment for a sweep. For a trader
-financing purchases from cash, the changes in inventory $\theta$
-and cash $B$ satisfy $d\theta=dQ$ and $dB=-S\,dQ$. Pure
-rebalancing thus preserves two balances,
+\paragraph{What the market determines.}
+Section~\ref{sec:gpc} tests the coordinate against order matching.
+Normalization fixes $\Psi$ and $\Phi$ uniquely. More substantially,
+a single $\Psi$ works for all one-sided sweeps exactly when every
+book has density $\Psi'$ on its accessible prices
+(Proposition~\ref{prop:micro-closure}). If the quote is also to
+predict feasibility, books at that quote must admit the same order
+sizes. A failed coordinate thus identifies information the quote
+has lost. The same accounting gives a convex execution cost whose
+curvature is impact and whose conjugate has curvature equal to
+depth.
+
+\paragraph{Three benchmarks.}
+Section~\ref{sec:benchmarks} rederives results under the stated
+benchmark assumptions. Reversing short trades isolates the
+reciprocity restriction of Schneider and Lillo
+\cite{schneiderlillo2019}. In the problem of Lorenz and Schied
+\cite{lorenzschied2013}, liquidation becomes one constraint on the
+impact state, leaving a quadratic minimization. For Loeper's
+equation \cite{loeper2018}, subtracting the option value from the
+dual book cost gives a convex function. The tangent's slope and
+the negative of its intercept give the two hedge balances that
+lead to the linear equation.
+
+\paragraph{Three further results.}
+The first asks whether those balances were a convenient choice or
+a necessary one. With position $\theta$ and cash $B$, a pure
+self-financing trade leaves
 \[
- d(\Psi-\theta)=0,\qquad d(\Phi+B)=0 .
+ z=\Psi(S)-\theta,\qquad y=\Phi(S)+B
 \]
-For external price volatility $a(S)$ and constants $c_0,c_1$,
-the balance $c_0(\Psi-\theta)+c_1(\Phi+B)$ has diffusion
-coefficient $a(S)(c_0+c_1S)/g(S)$. Requiring this
-coefficient to be a nonzero constant selects the family
-$g(S)=\alpha S+\beta S^2$ under constant relative volatility
-$a(S)=\nu S$. Recovering the hedge then requires inversion of
-the coordinate and verification of the Gamma constraint.
+unchanged. Theorem~\ref{thm:mixed-classification} starts from the
+other end. Any first-order contact transformation in the stated
+class that linearizes the pricing equation must build its space
+and value variables from these two balances and time. Such a transformation exists
+exactly when $g/a$ is affine and absolute volatility $a$ is at
+most quadratic. The associated diffusion classification
+is classical \cite{lisle,pi,lisreid}. We derive the test from the
+financial equation and show what pricing information disappears
+when one passes to the differentiated two-phase flow equation
+of Fokas and Yortsos \cite{fy}.
 
-The pricing problem takes the impact law as given, whereas
-in a uniform-price auction the buyers' schedules determine
-depth through the clearing identity $q(S)=\sum_i x_i(S)$.
-On a monotone branch, $q$ indexes the common settlement price
-$S(q)$ and the allocation of the marginal unit. In log quantity
-the aggregate price equation separates the exponent $N-1$ for
-$N$ buyers from the effect of individual preferences.
+The second asks how much a hedge costs. At constant relative
+volatility the test gives $g=\alpha S+\beta S^2$. For positive
+$\alpha,\beta$, Theorem~\ref{thm:mixed-call} solves for a covered
+call by one monotone inversion. With $\alpha=\beta K=c$ and
+$v=\nu\sqrt{T-t}>0$ fixed, put $p=\mathcal N(v/2)$ for the
+standard normal distribution function $\mathcal N$. At the money
+the leading feedback premium is $Kp(1-p)c$, while the leading cost
+of changing the terminal payoff is $K\varphi(v/2)c^2/(6v)$, with
+$\varphi$ the normal density. Proposition~\ref{prop:mixed-replication}
+checks physical delivery and gives an exponential cash identity
+for flat round trips.
+
+The third asks where a price response comes from when depth is
+endogenous. In Section~\ref{sec:nonlinear-equilibrium}, $N$ buyers
+with a common initial valuation choose schedules. If marginal
+valuation losses have order $r$, Theorem~\ref{thm:eq-primitive}
+gives the price-gap exponent $\min\{r,N-1\}$ on the specified
+interior branches. At equality a logarithm appears. With two
+buyers and positive linear loss slopes, a finite intercept after
+subtraction of the leading logarithm follows under $C^2$ regularity.
+The $C^1$ example in Appendix~\ref{subsec:eq-intercept} shows why
+the distinction matters.
+
+\paragraph{When the method applies.}
+These examples suggest three tests. Does the observed state fix
+the admissible increments? Which of those increments integrate to
+a state value or cancel in a balance? Can one turn the resulting
+solution back into a feasible trade, a financed hedge or an
+allocation that clears? Table~\ref{tab:gpc-protocol} records where
+each calculation can fail. Section~\ref{sec:conclusion} returns to
+these tests after the applications.
 
 \begin{table}[!htbp]
 \centering
@@ -99,47 +168,8 @@ endogenous strategic clearing.}
 \label{tab:gpc-protocol}
 \end{table}
 
-\paragraph{Main results and organization.}
-Table~\ref{tab:gpc-protocol} relates each market setting to the
-choice of coordinate, the remaining analytical constraint and
-the outcome in the original variables. Section~\ref{sec:gpc}
-derives the coordinates and characterizes scalar closure.
-Section~\ref{sec:benchmarks} revisits the cross-impact restrictions
-of Schneider and Lillo \cite{schneiderlillo2019}, the transient
-execution problem of Lorenz and Schied \cite{lorenzschied2013}
-and the pricing equation of Loeper \cite{loeper2018}. The
-respective reductions use reciprocity of the instantaneous
-response, convexity of the execution cost and conservation
-of the two portfolio balances.
-
-Section~\ref{sec:gpc-pricing} uses these balances to classify
-the impact laws that admit linearization within the specified
-transformation class. For strictly mixed impact, a global
-solution yields the covered price by monotone scalar inversion
-and the execution rule permits verification of the hedge.
-For an at-the-money call with strike $K$, $\alpha=\beta K=c$
-and fixed $v=\nu\sqrt{T-t}>0$, hedging feedback
-contributes $Kp(1-p)c+O_v(Kc^2)$ with $p=\mathcal N(v/2)$.
-The terminal lift contributes $K\varphi(v/2)c^2/(6v)+O_v(Kc^4)$,
-where $\mathcal N$ and $\varphi$ are the standard normal distribution
-function and density.
-
-Section~\ref{sec:nonlinear-equilibrium} derives inverse depth
-from demand schedules. In log quantity $\xi$ the aggregate
-operator $\mathcal L_N=\partial_\xi-(N-1)$ produces a logarithmic
-term when the valuation-loss exponent equals $N-1$. For two
-buyers with marginal loss slopes $a_1,a_2>0$,
-Theorem~\ref{thm:eq-intercept} gives the expansion for $C^2$ losses
-\[
- g(q)=\frac{a_1+a_2}{4}\log(q_b/q)+C_*+
- O\bigl(1/\log(q_b/q)\bigr)
- \qquad(q\downarrow0),
-\]
-where $q_b$ fixes the aggregate boundary and $C_*$ depends on
-the branch. A $C^1$ example in Appendix~\ref{subsec:eq-intercept}
-exhibits a further log--log term. Appendix~\ref{app:equilibrium}
-establishes optimality in the price band, uniqueness at a given
-anchor and local existence under the stated hypotheses.
-Section~\ref{sec:conclusion} returns to the sufficiency of the
-quote, formulates three diagnostic criteria and identifies open
-problems in execution, pricing and clearing.
+Three companion papers study what changes when quotes recover
+between trades, when buyers enter at different prices and face
+quantity limits, and when the proceeds of each sale repay debt.
+In each case the trading rules determine which information must
+survive a change of variables.\par

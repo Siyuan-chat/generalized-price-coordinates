@@ -50,7 +50,7 @@ the face-lifted call is
          +C_0\mathcal N(-d_2)-L_x\mathcal N(-d_1).}
  \label{eq:mixed-call-explicit}
 \end{equation}
-Equations \eqref{eq:mixed-reconstruction} recover the
+Equations \eqref{eq:mixed-log-slope}--\eqref{eq:mixed-reconstruction} recover the
 original call solution by one scalar monotone inversion.
 For every $t<T$ the reconstructed $u(t,S)$ solves
 \eqref{eq:general-impact-pricing}, with $0<D<1$ and
@@ -191,7 +191,8 @@ variation of the trade and its cross variation with the
 external price innovation, gives
 \begin{align}
  dz&=\frac{\nu S}{g(S)}\,dW
-       -\frac{g'(S)\nu^2 S^2}{2g(S)^2}\,dt,\\
+       -\frac{g'(S)\nu^2 S^2}{2g(S)^2}\,dt,
+ \label{eq:stochastic-share-balance}\\
  dy&=S\,dz+\frac{\nu^2 S^2}{2g(S)}\,dt.
  \label{eq:stochastic-adjusted-pair}
 \end{align}
@@ -218,7 +219,39 @@ alone determines its path. Both balances are constant when
 $\nu=0$, whereas under relative price noise their compatible
 combination follows a Brownian motion with drift.
 
-\begin{proposition}[Covered replication and absence of flat round-trip arbitrage]
+Theorem~\ref{thm:mixed-classification} classifies equations.
+A hedger observing just one balance faces a different question.
+Can its next drift and exposure to noise be computed from that
+balance alone, without observing the quote?
+
+\begin{balanceprop}[A balance that evolves without the quote]
+\label{prop:scalar-balance}
+Replace $\nu S$ throughout the execution rule, including its cross
+term, by a smooth positive $a(S)$ and let $g$ be smooth and positive.
+Locally, a smooth balance $F(t,z,y)$ with nonzero diffusion loading
+whose drift and loading depend only on $(t,F)$ for every state
+exists if and only if $(g/a)''=0$ and $a''=0$.
+\end{balanceprop}
+\begin{proof}
+With $a(S)$ in place of $\nu S$, the same calculation gives
+\eqref{eq:stochastic-share-balance}--\eqref{eq:stochastic-adjusted-pair}.
+At fixed $(t,z,y)$ the loading
+$(F_z+SF_y)/(g/a)$ must be independent of $S$. Thus
+$g/a=c+dS$ and locally $F=f(t,\xi)$ with $\xi=cz+dy$ and
+$f_\xi\ne0$. Direct substitution gives
+\[
+ d\xi=dW-\tfrac12 a'(S)\,dt .
+\]
+The drift of $F$ is $f_t+\tfrac12 f_{\xi\xi}-\tfrac12 a'(S)f_\xi$.
+It is independent of $S$ precisely when $a''=0$, in which case
+$\xi$ itself works.
+\end{proof}
+Thus a genuinely quadratic $a$ can permit
+contact linearization under Theorem~\ref{thm:mixed-classification}
+while the trader still needs the quote to predict the drift of
+the balance. We return to $a=\nu S$ below.
+
+\begin{proposition}[Covered replication and a round-trip cash identity]
 \label{prop:mixed-replication}
 Assume strictly mixed impact and zero external drift in
 \eqref{eq:exact-flow-sde}--\eqref{eq:covered-wealth}.
@@ -234,11 +267,17 @@ Assume strictly mixed impact and zero external drift in
  the terminal holdings $(\theta_T,B_T)$ equal $(0,0)$ if
  $S_T\le K$ and $(1,-K)$ if $S_T>K$, matching physical
  delivery at the impacted terminal price $S_T$.
- \item Among continuous strategies in the stated model
- with positive finite prices and zero initial and terminal
- share positions, there is no arbitrage in the sense of
- a terminal cash gain that is almost surely nonnegative
- and strictly positive with positive probability.
+ \item Every continuous It\^o strategy
+ $d\theta_s=b_s\,ds+\eta_s\,dW_s$ satisfying
+ \eqref{eq:exact-flow-sde}--\eqref{eq:covered-wealth} on $[t,T]$
+ with positive finite prices and $\theta_t=\theta_T=0$ satisfies
+ \[
+  \boxed{\mathbb E_t\!\left[e^{\beta(B_T-B_t)}\right]=1.}
+ \]
+ Hence no flat round trip has a nonnegative cash gain almost
+ surely and a strictly positive gain with positive probability.
+ If the cash increment is integrable, its conditional mean is
+ nonpositive.
 \end{enumerate}
 \end{proposition}
 
@@ -252,7 +291,7 @@ $S$ is $\nu S_x=\nu S/D$, and that of $\theta$ is
 $\eta=u_{SS}\nu S/D$. The transformed PDE
 \eqref{eq:mixed-viscous-hj} implies, by It\^o's formula
 for $Z(t,x_t)$, the $dz$ equation in
-\eqref{eq:stochastic-adjusted-pair}. Substituting
+\eqref{eq:stochastic-share-balance}. Substituting
 $z=\Psi(S)-\theta$ and the diffusion coefficient of $S$
 then proves \eqref{eq:exact-flow-sde}. Finally,
 It\^o's formula for $V=u(t,S)$ and the original PDE give
@@ -263,37 +302,25 @@ It\^o's formula for $V=u(t,S)$ and the original PDE give
 \]
 This verifies the self-financing convention.
 
-For the strict-gap case with $H\in C^2$, the terminal
-transformed function $U_T$ is $C^2$ and its first two
-derivatives have exponential growth bounds, as established
-in Theorem~\ref{thm:mixed-global}. Gaussian convolution
-and differentiation of the Gaussian kernel against $U_T''$
-give, for every compact $J\subset\mathbb R$ and $\tau=T-t$,
+For the smooth terminal payoff it remains to justify the strategy
+through $T$ with only two terminal derivatives. Use $w=-U_x/U$.
+Differentiating the log heat equation for $t<T$ and evaluating
+along the actual balance \eqref{eq:unaffected-combined-coordinate}
+gives
 \[
- \sup_{x\in J}|U_{xxx}(t,x)|=O_J(\tau^{-1/2})
- \qquad(\tau\downarrow0).
+ dw=\nu w_x\,dW+\nu^2(w-1)w_x\,dt,\qquad
+ -w_x=\frac{w(1-w)}{D},\qquad
+ \frac{dU}{U}=-\nu w\,dW+\nu^2w\,dt .
 \]
-Indeed, the differentiated convolution has the form
-$\mathbb E[\xi U_T''(x+\nu^2\tau/2+\nu\sqrt{\tau}\xi)]/
-(\nu\sqrt{\tau})$, with $\xi$ standard normal. The
-exponential growth bound controls the numerator uniformly
-on $J$. The heat equation then gives the same order for
-$U_{xt}$. Local $C^2$ terminal convergence, positivity of
-$U$ and the strict gap imply that the reconstructed $S$
-and $\theta$ have bounded first spatial derivatives and
-time and second spatial derivatives of order
-$O_J(1+\tau^{-1/2})$ on compact $x$ intervals up to maturity.
-For this conclusion, use the reconstruction
-\eqref{eq:mixed-reconstruction}, in which $S$ is a smooth
-function of $(U,U_x)$ away from $w=0,1$, and
-$\theta=\Psi(S)+\alpha^{-1}\log U$.
-Each continuous sample path of $x$ has compact range.
-The resulting It\^o drifts are time integrable and
-diffusion coefficients are square integrable pathwise
-through maturity. Applying It\^o's formula on intervals
-ending before $T$ and passing to the limit by localization
-extends the price and hedge continuously to $T$, with
-$S_T>0$ finite and terminal marked wealth $H(S_T)$. Convexity and
+The gap bound controls $w_x$ uniformly. On the compact range of
+each continuous path of $x$, terminal convergence and positivity
+keep $U$ away from zero and $w$ away from zero and one. The price
+$S=\alpha(1-w)/(\beta w)$ and the hedge
+$\theta=\Psi(S)+\alpha^{-1}\log U$ are smooth functions of these
+two processes there. Localizing to compact subsets and passing to
+$T$ gives integrable drifts and square-integrable diffusion
+coefficients pathwise. Thus $S_T$ is finite and positive and
+terminal marked wealth is $H(S_T)$. Convexity and
 \eqref{eq:mixed-gap-bound} give $D\le1$ when $H$ is
 convex, by choosing the upper bound $d_+=1$.
 Thus $u_t\le0$ and $u(t,S)\ge H(S)\ge0$.
@@ -323,33 +350,38 @@ therefore satisfy a zero lower bound on marked wealth.
 Pathwise local square integrability suffices for the
 stochastic integrals in the stated execution model.
 
-For the round-trip statement, for an arbitrary admissible
-strategy put $U=\exp(-\alpha z)$ and
-$w=\alpha/(\alpha+\beta S)\in(0,1)$.
-The $dz$ identity gives
+\emph{A cash test for arbitrary trading.}
+Look for an account $F(S,\theta,B)$ unchanged by the trader's own
+orders and affine in $S$ at fixed holdings and cash. The latter
+condition removes the drift from the external innovation. Under
+the exact-flow rule the two equations are
+$\mathcal TF=0$ and $F_{SS}=0$. Writing $F=A(\theta,B)S+C(\theta,B)$
+and comparing powers gives
 \[
- \frac{dU}{U}=-\nu w\,dW+\nu^2w\,dt .
+ A_B=\beta A,\qquad C_\theta=0,\qquad A_\theta+\alpha A=C_B .
 \]
-On any finite horizon change to the equivalent probability
-measure under which $\widetilde W_t=W_t-\nu t$ is Brownian.
-Then $dU/U=-\nu w\,d\widetilde W$ and boundedness of $w$
-makes $U$ a true martingale. Compare a flat-start strategy
-with the passive strategy having the same initial cash
-$B_0^{\rm cash}$ and price. They share the same path of $x$
-by \eqref{eq:unaffected-combined-coordinate}.
-At a flat terminal position
-$x=\log(S/S_*)+\beta B$ and
+To depend only on cash at a flat position one needs $A(0,B)=0$.
+Thus $C_{BB}=\beta C_B$ and a nonconstant normalization gives
 \[
- U=\frac{\beta S_*}{\alpha+\beta S_*}
-     +\frac{\alpha}{\alpha+\beta S_*}e^{-x+\beta B}.
+ F=e^{\beta B}\left[1+\frac{\beta S}{\alpha}
+                       (1-e^{-\alpha\theta})\right]
+   =\frac{\alpha+\beta S_*}{\alpha}\,e^{\beta y}
+        -\frac{\beta S_*}{\alpha}\,e^x .
 \]
-At fixed $x$ this expression is strictly increasing in
-terminal cash. A nonnegative terminal cash gain, strictly
-positive with positive probability, would make the terminal
-$U$ dominate the passive terminal $U$ strictly on that
-event. Their expectations under the equivalent measure
-are equal, since both are true martingales with equal
-initial value. This contradiction proves the claim.
+The second expression is essential for integrability. In fact
+\eqref{eq:stochastic-share-balance}--\eqref{eq:unaffected-combined-coordinate} give
+\[
+ \frac{d e^{\beta y}}{e^{\beta y}}
+    =\nu\frac{\beta S}{\alpha+\beta S}\,dW,\qquad
+ \frac{d e^x}{e^x}=\nu\,dW .
+\]
+Each exponential divided by its time-$t$ value is a true martingale
+on the finite horizon, by bounded diffusion loading. At both flat
+endpoints $F=e^{\beta B}$. Divide by $e^{\beta B_t}$ and condition
+at $t$ to get the stated identity. For random starting balances
+one can first restrict to time-$t$ events on which $S_t$ is bounded,
+then increase the bound to infinity. Strict monotonicity and
+conditional Jensen give the two cash conclusions.
 \end{proof}
 
 \begin{remark}[Initial endowment and settlement conventions]
@@ -360,6 +392,10 @@ follow from \eqref{eq:finite-transition}. Cash settlement
 requires a liquidation rule, and an exogenous Gamma cap changes
 the admissible hedges. The round-trip comparison concerns
 strategies with zero initial and terminal inventory.
+The martingale calculation in part~3 uses both zero external
+drift and the execution order in
+\eqref{eq:exact-flow-sde}--\eqref{eq:covered-wealth}.
+Changing either convention requires a new drift calculation.
 \end{remark}
 
 \subsection{Hedging feedback and the at-the-money premium}
@@ -404,7 +440,7 @@ cancel upon differentiation, giving
 \]
 At $x_0$ both expressions equal $B_0 M(c)$. Thus $w=1/2$,
 which selects $S=\alpha/\beta=K$ uniquely by
-\eqref{eq:mixed-reconstruction}. Since
+\eqref{eq:mixed-inverse-price}. Since
 $e^{-\alpha\Psi(K)}=2B_0$, we obtain $e^{cu_S(t,K)}=M(c)$.
 Substitution in \eqref{eq:mixed-x} at $x_0$ gives
 $u(t,K)=K(2u_S(t,K)-1)$.

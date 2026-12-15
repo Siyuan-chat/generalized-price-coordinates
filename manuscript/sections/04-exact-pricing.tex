@@ -19,9 +19,12 @@ of this form.
 
 The two balances conserved under pure rebalancing isolate the
 effect of external noise in the leading coefficient of
-\eqref{eq:mixed-normal-form}. This coefficient determines which
-impact laws admit linearization. The inverse transformation
-then recovers a positive price and the Gamma gap, while
+\eqref{eq:mixed-normal-form}. Through $g/a$, this coefficient
+restricts the choice of spatial coordinate. The remaining dependence
+on the slope determines whether the value transformation can
+make the equation linear. For constant relative volatility and
+strictly mixed impact, the inverse transformation below recovers
+a positive price and the Gamma gap under the stated hypotheses.
 Section~\ref{subsec:mixed-verification} verifies the hedge under
 the specified execution and delivery rules.
 
@@ -37,31 +40,33 @@ $B$ the cash balance. Therefore
  dz=dy=0 .
  \label{eq:trading-flow-invariants}
 \end{equation}
-These are exact first integrals of the pure trading flow.
+The balances are a complete pair of first integrals. Indeed
+$(S,\theta,B)\mapsto(S,z,y)$ is invertible, and in these variables
+\[
+ \mathcal T=g\partial_S+\partial_\theta-S\partial_B
+           =g\partial_S\big|_{z,y}.
+\]
+Thus a smooth quantity is invariant under every pure trade if and
+only if it is locally a function of $z,y$ and any fixed parameters.
+Liquidation state and cash adjustments in
+\cite{bouchardloeperzou2016} are an important financial precedent.
 For a covered delta hedge, $\theta=u_S$ and $B=u-Su_S$ give
 \begin{equation}
  z=\Psi(S)-u_S,\qquad y=\Phi(S)+u-Su_S.
  \label{eq:adjusted-coordinate-pair}
 \end{equation}
-Their spatial derivatives obey $z_S=D/g$ and $y_S=SD/g$.
-For constants $c,d,p,q$, with $L(S):=c+dS>0$ on the
-price domain and $\Delta:=qc-pd\ne0$, set
+Writing $p_0=u_S$ for the slope coordinate gives, at fixed time,
 \[
- x=cz+dy,\qquad r=pz+qy.
+ dy-S\,dz=du-p_0\,dS,\qquad z_S=D/g,\quad y_S=SD/g .
 \]
-On a region where $D>0$, the map from $S$ to $x$ is locally
-invertible. The function $R(t,x)=r(t,S(t,x))$ satisfies
-\[
- x_S=\frac{LD}{g},\qquad
- R_x=\frac{p+qS}{L},\qquad
- R_{xx}=\frac{\Delta g}{L^3D},\qquad
- R_t=\frac{\Delta}{L}u_t.
-\]
-For smooth $u$ the terms involving $u_{St}$ cancel at fixed
-$x$, and the proof of Theorem~\ref{thm:mixed-global} establishes
-the derivative for the strictly mixed transformation under
-$C^{1,2}$ regularity. Substitution into
-\eqref{eq:general-impact-pricing} gives the exact normal form
+The differential identity holds off the solution graph as well,
+with $(S,u,p_0)$ independent. It is the contact identity that
+lets one exchange the role of price and slope. In the graph
+$y=y(t,z)$ we have $y_z=S$ and $y_{zz}=g/D$. More generally,
+use $x=cz+dy$ and $R=pz+qy$ with $L=c+dS>0$ and
+$\Delta=cq-dp\ne0$. The common envelope calculation in
+Section~\ref{sec:pricing-benchmark} turns
+\eqref{eq:general-impact-pricing} into
 \begin{equation}
  R_t+\frac{a(S)^2L(S)^2}{2g(S)^2}R_{xx}
        -\frac{\Delta a(S)^2}{2L(S)g(S)}=0,
@@ -72,29 +77,51 @@ Since $\Delta\ne0$, the fractional-linear relation for $R_x$
 determines $S$ uniquely. The two local PDEs are therefore
 equivalent wherever the Gamma gap is positive.
 
-\paragraph{Noise compatibility.}
-The leading coefficient $a(S)^2L(S)^2/(2g(S)^2)$ is half the
-square of the diffusion coefficient $a(S)L(S)/g(S)$ of
-$x=cz+dy$ under the stochastic execution rule developed below.
-At constant relative volatility $a(S)=\nu S$, this diffusion
-coefficient is a nonzero constant precisely when
-$g(S)=\kappa S(c+dS)$ for some $\kappa>0$.
-Absorbing the scale into the mixing coefficients gives
-$g(S)=\alpha S+\beta S^2$, where $\alpha$ has units of inverse
-shares and $\beta$ of inverse notional. The same condition
-characterizes linearizability within the following class.
+\paragraph{The diffusion equation behind the accounts.}
+Set $\tau_0=(T-t)/2$, $\ell_0=g/a$, $\mathcal D=1/\ell_0^2$
+and $K_0=a/\ell_0$. With $x=z$ and $R=y$, the equation becomes
+\[
+ y_{\tau_0}=\mathcal D(S)y_{zz}-K_0(S),\qquad S=y_z .
+\]
+This potential equation has an established classification.
+Lisle \cite[pp.~128--129, cases abb and bb]{lisle} obtains
+$\mathcal D=(eS+f)^{-2}$ and
+$K_0=(AS^2+BS+C)/(eS+f)$, including the separate affine-flux
+case. See also \cite{lisreid} and the potential transformations
+of Popovych and Ivanova \cite[Theorem~3]{pi}. In our units
+$\mathcal D^{-1/2}=g/a$ and $K_0/\sqrt{\mathcal D}=a$.
+Thus the coefficient conditions below are the financial form of
+known diffusion branches. Quadratic absolute volatility also has
+a separate role in tractable price processes \cite{cfr}.
+Here we ask why even an unrestricted choice of local contact
+coordinates must recover the self-financing balances.
 
-\begin{theorem}[Linearizability under constant relative volatility]
+\begin{theorem}[Financial characterization of contact linearization]
 \label{thm:mixed-classification}
-Suppose $a(S)=\nu S$ with $\nu>0$ constant, and $g$ is positive
-and smooth on $(0,\infty)$. Consider the transformation class
-consisting of an invertible constant linear mixing of
-$(z,y)$ as above, with $x_S>0$, followed by a time-independent
-$C^2$ diffeomorphic scalar change $U=F(R)$ of the dependent
-variable on its image. There exists a transformation in this
-class that takes \eqref{eq:general-impact-pricing} to a linear
-second-order parabolic equation, as an identity of differential
-operators up to a nonzero multiplier, if and only if
+Let $a,g$ be smooth and positive on an open price interval.
+Work locally on $D>0$. Allow a smooth invertible time change
+$\tilde t=\tau(t)$ and smooth, possibly time-dependent, locally
+invertible first-order spatial contact transformations. At fixed
+$t$ they satisfy
+\[
+  dU-P\,dX=\Lambda(du-p_0\,dS),\qquad \Lambda\ne0 ,
+\]
+with nonzero spatial derivative of $X$ along the transformed
+graph. A transformation to a linear parabolic equation with
+coefficients depending only on $(\tilde t,X)$, allowing an
+inhomogeneous term, exists as an operator identity if and only if
+\[
+ \boxed{\ (g/a)''=0,\qquad a'''=0\ } .
+\]
+An operator identity here requires that after eliminating $u_t$
+by \eqref{eq:general-impact-pricing}, the transformed equation
+hold for every admissible $(t,S,u,u_S,u_{SS})$ in the local
+domain, independently of terminal data.
+These conditions hold on the price interval covered by the
+transformation. In every such linearization $X,U$ depend only
+on $(t,z,y)$, so $\mathcal TX=\mathcal TU=0$ with
+$\theta=p_0$, $B=u-Sp_0$. For $a(S)=\nu S$ with $\nu>0$,
+compatibility on the full positive axis is equivalent to
 \begin{equation}
  \boxed{g(S)=\alpha S+\beta S^2,\qquad
          \alpha,\beta\ge0,\quad \alpha+\beta>0.}
@@ -103,23 +130,119 @@ operators up to a nonzero multiplier, if and only if
 \end{theorem}
 
 \begin{proof}
-The scalar change $U=F(R)$ preserves the ratio of the leading
-spatial coefficient to the time coefficient in
-\eqref{eq:mixed-normal-form}, since $F''$ contributes only
-a lower-order term. At a fixed time, $S,u,u_S$ can be varied
-independently as local jets. At any fixed $S$, the affine map
-from $(u,u_S)$ to $(z,y)$ is invertible, so $x$ and $R$ can be
-held fixed while $S$ varies over $(0,\infty)$. Also $D$ can be
-varied independently over positive values. Hence linearity
-of the transformed operator, with coefficients independent
-of the solution and its derivatives, requires
-$\nu^2 S^2L^2/(2g^2)$ to be independent of $S$.
-Positivity yields $g(S)=\kappa S(c+dS)$ with $\kappa>0$.
-Since $L>0$ on all positive prices, $c,d\ge0$ and $c+d>0$.
-This proves necessity.
+\emph{What the highest derivative forces.}
+Absorb the time change into the target coefficients and write
+$U_t+A(t,X)U_{XX}+B_1(t,X)P+B_0(t,X)U+B_{-1}(t,X)=0$
+in original time, with $A\ne0$. Use $(z,y,S)$ as contact
+coordinates. Fix the first jet, vary $r=y_{zz}>0$, and put
+$D_0=\partial_z+S\partial_y$. Along the graph
+\[
+ U_t\big|_X=U_t^{\rm exp}-P X_t^{\rm exp}+\Lambda y_t,\qquad
+ U_{XX}=\frac{D_0P+rP_S}{D_0X+rX_S},\qquad
+ y_t=-\tfrac12\mathcal D r+\tfrac12 K_0 ,
+\]
+where the explicit time derivatives keep $(z,y,S)$ fixed.
+Multiplying by the denominator, the coefficient of $r^2$ is
+$-\Lambda\mathcal D X_S/2$. It must vanish, so $X_S=0$.
+The contact identity gives $U_S=0$. This is the point-transformation
+reduction for quasilinear evolution equations
+\cite[Proposition~2]{ps}, here expressed in the two trading accounts.
+In particular no bare price dependence remains in $X,U$.
 
-For sufficiency, write $L(S)=\alpha+\beta S$ and choose
-$x=\alpha z+\beta y$. Then $x_S=D/S$. If $\beta>0$,
+\emph{The spatial coordinate.}
+Write $h=X_z+S X_y$. Then $P=(U_z+S U_y)/h$,
+$\Lambda=U_y-PX_y$, and $P_S=\Lambda/h$. Matching the coefficient
+of $r$ yields
+\[
+ 2A(t,X)=\mathcal D(S)h^2=\frac{(X_z+S X_y)^2}{\ell_0(S)^2}.
+\]
+At fixed $(t,z,y)$ the slope $S$ is free. Since $h\ne0$, the
+ratio has constant sign locally and $\ell_0(S)=c+dS=L(S)$.
+Also $(X_z,X_y)$ is proportional to $(c,d)$, whence
+$X=\chi(t,x)$ with $x=cz+dy$ and $\chi_x\ne0$.
+Undoing this independent-variable change preserves linearity.
+
+\emph{The dependent variable.}
+Complete $x$ by any $R=pz+qy$ with $\Delta=cq-dp\ne0$.
+Now $U=F(t,x,R)$ with $F_R\ne0$. Since $L=g/a$,
+substituting $g=aL$ in \eqref{eq:mixed-normal-form} makes the
+diffusion coefficient $1/2$ and leaves only the source term
+dependent on the slope. We obtain
+\[
+ R_t+\tfrac12 R_{xx}=\tfrac12 J(w),\qquad
+ w=R_x=\frac{p+qS}{L},\qquad J(w)=\frac{\Delta a(S)}{L^2}.
+\]
+Twice the heat operator applied to $U$ is
+\[
+ 2F_t+F_{xx}+2F_{xR}w+F_{RR}w^2+F_R J(w).
+\]
+At fixed $(t,x,R)$ a linear target permits at most affine dependence
+on $w$. Hence $J'''=0$. Using $d/dw=(L^2/\Delta)d/dS$ gives
+\[
+ J'''(w)=\frac{L^4}{\Delta^2}a'''(S),
+\]
+proving the second necessity.
+
+Conversely, write $J=J_0+J_1w+J_2w^2$. The quadratic coefficient
+vanishes precisely when $F_{RR}+J_2F_R=0$. Take $F_0(R)=R$ if
+$J_2=0$ and $F_0(R)=e^{-J_2R}$ otherwise. Then $U=F_0(R)$ satisfies
+\[
+ 2U_t+U_{xx}-J_1U_x=
+ \begin{cases} J_0,& J_2=0,\\ -J_0J_2U,& J_2\ne0 .\end{cases}
+\]
+In fact the remaining freedom at fixed $x$ is
+$U=m(t,x)F_0(R)+n(t,x)$, $m\ne0$, by the same ordinary differential
+equation. The transformations are locally invertible since
+$x_S=LD/g>0$, $dw/dS=\Delta/L^2\ne0$ and $F_0'\ne0$.
+This proves sufficiency.
+\end{proof}
+
+The two conditions serve different purposes. For example, if
+$g(S)=a(S)=S^{3/2}$ on $S>0$, the diffusivity is constant, yet
+$a'''(S)=-3/(8S^{3/2})$ rules out linearization in this class.
+
+\paragraph{What differentiation loses.}
+For $d\ne0$ write $a/L=mS+n+r_0/L$. On smooth solutions,
+differentiate the potential equation in $z$ and use the moving
+coordinate $\zeta=z-m\tau_0$. In these variables
+\[
+ S_{\tau_0}=\partial_\zeta\!\left(\frac{S_\zeta}{(c+dS)^2}\right)
+               +\frac{r_0d}{(c+dS)^2}S_\zeta .
+\]
+This is the two-phase flow equation of Fokas and Yortsos
+\cite{fy}.\footnote{Saturation there corresponds to the slope $S$
+here. The spatial coordinate is the hedge-adjusted depth $z$ before
+the translation and the time variable is half the remaining maturity.
+This identifies differential operators. A reservoir boundary
+condition supplies no terminal payoff, price range or delivery rule.}
+When $d=0$ the diffusivity is constant.
+
+In fixed $(\tau_0,z)$ coordinates two positive pairs have the same
+differentiated operator if and only if, for a constant $\lambda$,
+\[
+ \widetilde a=a+\lambda\ell_0,\qquad
+ \widetilde g=g+\lambda\ell_0^2 .
+\]
+Indeed the coefficients of $S_{zz}$ and $S_z$ identify
+$\mathcal D$ and $K_0'$ respectively. They fix $\ell_0>0$ and
+leave exactly an additive constant in $K_0$. The potential equation
+retains that constant. For example, in dimensionless units take
+$(a,g)=(S,S(1+S))$ and
+$(\widetilde a,\widetilde g)=(1+2S,(1+2S)(1+S))$.
+At $S=1$, $u_{SS}=1/12$, the original local pricing rates $-u_t$
+are $1/20$ and $3/4$ despite identical differentiated operators.
+This comparison fixes a local curvature, with no claim about
+the ratio of finite-maturity claim values.
+
+\paragraph{Constant relative volatility and noise compatibility.}
+With $a=\nu S$, positivity of the affine ratio over the whole
+positive axis gives \eqref{eq:mixed-impact-family}. Rescale the
+spatial balance by $\nu$ so that $L=\alpha+\beta S$ and
+$x=\alpha z+\beta y$. The units of $\alpha$ and $\beta$ are inverse
+shares and inverse notional. The coefficient of $R_{xx}$ is half
+the squared external diffusion loading $aL/g=\nu$ of this balance
+under the rule in Section~\ref{subsec:mixed-verification}. Here
+$x_S=D/S$. If $\beta>0$,
 take $Z(t,x)=z(t,S(t,x))$. Equation
 \eqref{eq:mixed-normal-form} becomes
 \begin{equation}
@@ -141,7 +264,6 @@ If $\beta=0$ and $\alpha>0$, take
 $Y(t,x)=y(t,S(t,x))$ with $x=\alpha z$.
 Then $Y_x=S/\alpha$ and
 $Y_t+\nu^2(Y_{xx}-Y_x)/2=0$, also linear.
-\end{proof}
 
 The endpoint $\beta=0$ gives the exponential price response
 $T_q(s)=s e^{\alpha q}$ familiar from large-trader pricing
@@ -160,9 +282,11 @@ The transform and its inverse can therefore be written
  x&=\log(S/S_*)+\beta u-(\alpha+\beta S)u_S,
  \label{eq:mixed-x}\\
  U&=\exp[-\alpha(\Psi(S)-u_S)],\qquad
- w:=-U_x/U=\frac{\alpha}{\alpha+\beta S},\\
+ w:=-U_x/U=\frac{\alpha}{\alpha+\beta S},
+ \label{eq:mixed-log-slope}\\
  S&=\frac{\alpha}{\beta}\frac{1-w}{w},\qquad
- z=-\alpha^{-1}\log U,\quad y=(x-\alpha z)/\beta,\\
+ z=-\alpha^{-1}\log U,\quad y=(x-\alpha z)/\beta,
+ \label{eq:mixed-inverse-price}\\
  u&=y-\Phi(S)+S(\Psi(S)-z).
  \label{eq:mixed-reconstruction}
 \end{align}
@@ -243,7 +367,7 @@ $[1/d_+,1/d_-]$ and the number one. This proves
 The same positive lower bound on the ratio implies,
 by integrating the derivative of $\log(w/(1-w))$,
 that $w$ decreases from one to zero on the real line.
-Consequently $S(t,x)$ in \eqref{eq:mixed-reconstruction}
+Consequently $S(t,x)$ in \eqref{eq:mixed-inverse-price}
 is a smooth increasing bijection onto $(0,\infty)$.
 
 Reconstruct $u$ by \eqref{eq:mixed-reconstruction} using
@@ -263,19 +387,10 @@ inverse maps and of $u,u_S,u_{SS}$.
 
 For uniqueness, any classical solution in the stated class has
 $x(t,\cdot)$ increasing onto the real line since $x_S=D/S$.
-Set $V(t,s)=\mathcal L(s)-u(t,s)$ using
-\eqref{eq:cost-potential-dual}. Then $V_s=z$, $sV_s-V=y$ and
-$x(t,s)=(\alpha+\beta s)V_s-\beta V$. At fixed $x$ put
-\[
- F(t,s)=\frac{x+\beta V(t,s)}{\alpha+\beta s},\qquad
- \partial_s F(t,s)=
- \frac{\beta(x(t,s)-x)}{(\alpha+\beta s)^2}.
-\]
-The unique minimum equals $Z(t,x)$ at $S=S(t,x)$, which
-depends continuously on $(t,x)$ by monotone inversion.
-Bounding the time difference at the old and new minimizers
-as in the proof of Theorem~\ref{thm:strict-gap-pricing} gives
-$Z_t=-\beta u_t(t,S)/(\alpha+\beta S)$.
+Apply the common tangent calculation of
+Section~\ref{sec:pricing-benchmark} with $(c,d,p,q)=(\alpha,\beta,1,0)$.
+At fixed $x$ it gives $Z_t=-\beta u_t/(\alpha+\beta S)$ without
+a mixed derivative.
 Together with $Z_x=1/(\alpha+\beta S)$ and $S_x=S/D$ this gives
 \eqref{eq:mixed-viscous-hj} and hence \eqref{eq:mixed-heat} for
 $U=\exp(-\alpha Z)$. Local terminal convergence and monotone
@@ -287,8 +402,9 @@ comparison as in Theorem~\ref{thm:strict-gap-pricing} forces
 \eqref{eq:mixed-semigroup}, so reconstruction gives uniqueness.
 \end{proof}
 
-By Proposition~\ref{thm:micro-reduction}, the impact laws
-in Theorem~\ref{thm:mixed-classification} correspond to books
-with density $\ell(S)=1/[S(\alpha+\beta S)]$. This density
+For constant relative volatility, the positive-price family
+\eqref{eq:mixed-impact-family} corresponds by
+Proposition~\ref{thm:micro-reduction} to residual density
+$\ell(S)=1/[S(\alpha+\beta S)]$. This density
 also determines the interval over which the Gamma constraint
 modifies a call payoff.

@@ -26,10 +26,18 @@ notional $X$ is positive for purchases. When $Q$ records the
 trades of a single active trader and fees and other cash flows
 are absent, inventory and cash satisfy $d\theta=dQ$ and $dB=-dX$.
 
-The response $g=dS/dQ$ measures the price change per share,
-so its reciprocal $\zeta_Q(S)=1/g(S)$ gives local quantity depth
-and $\zeta_X(S)=S/g(S)$ gives local notional depth in currency
-per unit price. Reversibility means that the same $g$ governs
+The response $g=dS/dQ$ measures price change per share.
+Its reciprocal $\zeta_Q=1/g$ is quantity depth and
+$\zeta_X=S/g$ is notional depth in currency per unit price.
+For an absolutely continuous sweep, $\zeta_X(S)\dot S=\dot X$.
+This first-order description neglects acceleration over the
+execution interval.\footnote{The analogy to an overdamped response
+concerns the absence of an inertial term. In price units the imposed
+notional rate drives the motion. In quantity units the conjugate
+price displacement measures marginal excess payment. Changing
+the coordinate changes the pairing. Neither the direction of
+incoming trades nor resilience between trades follows from the
+resistance law.} Reversibility means that the same $g$ governs
 purchases and sales. Integrating these depths from the reference
 quote $S_*$ gives the share and notional coordinates
 \begin{align}
@@ -162,6 +170,67 @@ represent impact and depth, respectively, and the latter
 determines the terminal Gamma constraint in
 Section~\ref{subsec:mixed-call}.
 
+\paragraph{What a change of coordinates measures.}
+Three prices of the same position separate the two curvatures
+financially. Relative to buying $e$ shares at the initial quote,
+a sweep costs an extra $G(e)$. Marking the acquired shares at the
+last quote credits an additional $\mathcal L(S)$ over the actual
+payment. At $e=\Psi(S)$,
+\[
+ (S-S_*)e=\underbrace{C(e)-S_*e}_{G(e)}
+       +\underbrace{Se-C(e)}_{\mathcal L(S)},\qquad
+ G'(e)=S-S_*,\quad G''(e)=g(S).
+\]
+For instance, if the quote rises linearly from 100 to 102 as 100
+shares trade, the three amounts are 10,000, 10,100 and 10,200.
+The two differences agree because the depth is constant. With
+varying depth they need not agree. On the reverse sweep the gain
+from marking at 102 disappears.\footnote{For a harmonic bond
+extension $r$, molecular mechanics uses $U=kr^2/2$
+\cite[Eqs.~(169)--(170)]{gromacs}. The external holding force is
+$U'=kr$ and the restoring force has the opposite sign. Here the
+analogue of extension is executed quantity, the holding force
+corresponds to $S-S_*$, tangent stiffness to $g(S)$, and compliance
+to $1/g(S)$. This is a correspondence between work and payment
+along a sweep. Neither inertia nor a rate of liquidity replenishment
+follows from it.}
+Order-book duality has a direct precedent in
+Carmona and Webster \cite[Eqs.~(6.13)--(6.14)]{cw}. The extra
+question for a quote-based model is whether the same functions
+describe every residual book at that quote.
+
+\paragraph{A state value and a running objective.}
+The conjugate $\mathcal L$ is measured in currency. A
+\emph{Lagrangian} for a specified participant instead records how
+its objective accrues per unit of the chosen parameter $\tau$.
+For an absolutely continuous path $\gamma$ one may write
+\[
+ J[\gamma]=b(\gamma_0,\gamma_1)+
+ \int_{\tau_0}^{\tau_1}\ell_J(\tau,\gamma,\gamma')\,d\tau .
+\]
+The parameter can be elapsed time, quantity or a monotone price
+gap. In clock time the cost of execution has rate
+\[
+ \ell_{\rm cash}=S\dot Q=\frac{d(SQ)}{dt}-Q\dot S .
+\]
+Thus the trade account and the negative gain on inventory differ by
+the change in the endpoint mark. For a flat round trip that term
+vanishes.\footnote{For the total derivative in analytical mechanics
+see \cite[\S2, Eq.~(2.8)]{landau}. Fixed positions alone do not fix
+the value of a nonzero terminal holding. For continuous stochastic
+trading the product rule also contains quadratic covariation.
+Section~\ref{subsec:mixed-verification} specifies the execution
+convention.}
+
+Under uniform settlement a change in the clearing price also
+revalues earlier units. Section~\ref{sec:nonlinear-equilibrium}
+computes the resulting change in a buyer's surplus.
+Variational execution models already exploit
+participant objectives \cite{gueant}. Here the market rules select
+the resource increments, the participant selects the objective,
+and equilibrium still requires clearing and individual optimality.
+
+\paragraph{Gross resources.}
 The range of the notional coordinate measures the resources
 needed to reach the price boundaries. With $S_-=\inf I$ and
 $S_+=\sup I$, this range is

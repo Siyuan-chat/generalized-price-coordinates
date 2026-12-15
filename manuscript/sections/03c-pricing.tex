@@ -28,12 +28,56 @@ gives the pair
  y=\lambda(\Phi+u-Su_S).
  \label{eq:loeper-coordinate-pair}
 \end{equation}
-Both spatial derivatives $z_S$ and $y_S$ contain the same
-Gamma gap, which cancels in their ratio.
+These two numbers come from one tangent construction. We give
+it once, since the same envelope derivative will apply to the
+mixed-impact problem in Section~\ref{sec:gpc-pricing}.
+
+\paragraph{Residual depth and the dual book.}
+For general $g$ use temporarily the unscaled balances $z_0=\Psi-u_S$,
+$y_0=\Phi+u-Su_S$. Define $\mathcal V(t,S)=\mathcal L(S)-u(t,S)$.
+An increment $dS$ releases $dS/g$ shares from the book, of which
+the delta hedge requires $u_{SS}\,dS$ at fixed time. Consequently
+\[
+ \mathcal V_{SS}=1/g-u_{SS}=D/g,\qquad
+ z_0=\mathcal V_S,\qquad y_0=S\mathcal V_S-\mathcal V .
+\]
+Residual depth is $D/g$, in shares per unit price. It is positive
+exactly when the dimensionless Gamma gap $D$ is positive. The price
+response per residual share is $g/D$. The first balance is the
+slope of the tangent and the second is minus its intercept, or
+$\mathcal V^*(t,z_0)$ on a convex price interval.\footnote{The
+Legendre transform exchanges a variable with its conjugate slope
+\cite[\S40]{landau}. The slope here is measured in shares. Loeper
+\cite{loeper2018} uses convex duality for the quadratic-impact
+pricing problem. Residual book depth gives the curvature test
+for other responses.}
+
+Let $x=cz_0+dy_0$, $r=pz_0+qy_0$, $L(s)=c+ds>0$ and
+$\Delta=cq-dp\ne0$. Write $R(t,x)=r(t,S(t,x))$. For
+$u\in C^{1,2}$ with $D>0$, $x_S=LD/g>0$ and the continuous
+local inverse selects the stationary value of
+\[
+ F(t,s;x)=\frac{(p+qs)x-\Delta\mathcal V(t,s)}{L(s)},\qquad
+ F_s=\frac{\Delta[x-x(t,s)]}{L(s)^2}.
+\]
+On a local price interval where $x(t,\cdot)$ is strictly
+increasing, $s=S(t,x)$ is the unique maximizer for $\Delta>0$
+and the unique minimizer for $\Delta<0$. Its value is $R$.
+Fix $x$ and use the same interval for nearby times. Bound the time difference of
+the extrema by the differences of $F$ at the old and new
+optimizers. Both quotients tend to $F_t(t,S;x)$ by continuity.
+Hence
+\[
+ R_t=\frac{\Delta}{L}u_t,\qquad
+ R_x=\frac{p+qS}{L},\qquad R_{xx}=\frac{\Delta g}{L^3D}.
+\]
+This calculation needs no mixed derivative of $u$. In
+\eqref{eq:loeper-coordinate-pair}, take $x=\lambda y_0$ and
+$r=\lambda z_0$ and translate $r$ by $-S_*^{-1}$.
 
 \begin{proposition}[Coordinate linearization]
 \label{prop:loeper-linearization}
-For smooth $u$ with $D>0$, locally invert $y(t,S)$
+For $u\in C^{1,2}$ with $D>0$, locally invert $y(t,S)$
 and set $Z(t,y)=z(t,S(t,y))$. Then
 \eqref{eq:loeper-nonlinear} is equivalent to
 \begin{equation}
@@ -42,11 +86,10 @@ and set $Z(t,y)=z(t,S(t,y))$. Then
 \end{equation}
 \end{proposition}
 \begin{proof}
-The coordinate derivatives are
-$y_S=D/S$ and $z_S=D/S^2$, so the inverse exists and
+The envelope formula above and $g=\lambda S^2$ give
 \[
- Z_y=1/S,\qquad Z_{yy}=-1/(SD),\qquad
- Z_t=z_t-Z_y y_t=-\lambda u_t/S .
+ y_S=D/S,\quad z_S=D/S^2,\quad
+ Z_y=1/S,\quad Z_{yy}=-1/(SD),\quad Z_t=-\lambda u_t/S .
 \]
 Consequently,
 \[
@@ -66,7 +109,7 @@ the Gamma gap.
 
 \begin{theorem}[Strict-gap constant-volatility solution]
 \label{thm:strict-gap-pricing}
-Let the terminal payoff $H\in C^2((0,\infty))$ satisfy
+Suppose $H$ is twice continuously differentiable on $(0,\infty)$ and
 \[
  0<d_-\le 1-\lambda S^2H''(S)\le d_+<\infty
 \]
@@ -135,34 +178,18 @@ local $C^2$ convergence of $u$ to $H$.
 
 For uniqueness, take any solution in the stated class. Since
 $y_S=D/S$, the map $y(t,\cdot)$ is an increasing bijection onto
-$\mathbb R$. Its inverse $S(t,y)$ is continuous by strict
-monotonicity and continuity of the coordinate map. To differentiate
-at fixed $y$ using only $C^{1,2}$ regularity, set
-\[
- V(t,s)=-1-\log(s/S_*)-\lambda u(t,s),\qquad
- F(t,s)=\frac{V(t,s)+y}{s}.
-\]
-Here $V_s=z$ and $sV_s-V=y(t,s)$. Thus
-$\partial_s F=(y(t,s)-y)/s^2$ changes sign from negative
-to positive at $S(t,y)$, and
-$Z(t,y)=\min_{s>0}F(t,s)$.
-Write $s_0=S(t,y)$, $s_h=S(t+h,y)$ and
-$\Delta_h F(s)=F(t+h,s)-F(t,s)$. Minimality gives
-\[
- \Delta_h F(s_h)\le Z(t+h,y)-Z(t,y)\le\Delta_h F(s_0).
-\]
-Both outer differences divided by $h$ tend to
-$-\lambda u_t(t,s_0)/s_0$. Combined with the spatial identities
-of Proposition~\ref{prop:loeper-linearization}, this gives
+$\mathbb R$. The envelope calculation in
+Section~\ref{sec:pricing-benchmark} applies to this solution
+at $C^{1,2}$ regularity, so its transform solves
 \eqref{eq:loeper-linear}. Local terminal convergence and monotone
 inversion give $Z(t,\cdot)\to Z_T$ locally uniformly.
 
-At $S_*$ the coordinates $y(t,S_*)$ and $z(t,S_*)$ are bounded
-up to maturity and $Z_y(t,y(t,S_*))=1/S_*$. Integrating the
+The two reference balances stay bounded, and
+$Z_y(t,y(t,S_*))=1/S_*$ holds up to maturity. Integrating the
 uniform logarithmic slope bounds for $Z_y$ from this reference
-gives $|Z(t,y)|\le C e^{k|y|}$ for some $C,k>0$.
-For two such solutions choose $p$ larger than both growth
-exponents and $a>\sigma^2(p^2+p)/2$. The function
+gives an exponential growth bound $|Z(t,y)|\le C e^{k|y|}$.
+For two solutions choose $p$ above both growth exponents and
+$a>\sigma^2(p^2+p)/2$. The function
 $e^{a(T-t)}\cosh(py)$ is a strict supersolution of the backward
 heat equation with drift. On sufficiently wide finite strips,
 any positive multiple of it dominates both signs of the difference
