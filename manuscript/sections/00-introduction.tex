@@ -32,8 +32,9 @@ derivatives,
 \]
 For a one-sided sweep, a common $\Psi$ works precisely when
 every book has residual density $\Psi'$ over its accessible
-prices. The starting quote must also determine the
-admissible order sizes if it is to encode feasibility.
+prices. Full price-only closure also requires the starting
+quote to determine which order sizes can be filled without
+exhausting the book.
 
 \paragraph{What integrates and what remains.}
 The potential $C=\Phi\circ\Psi^{-1}$ has derivative
@@ -116,8 +117,8 @@ Section~\ref{sec:gpc-pricing} classifies compatible responses.
 For strictly mixed impact it constructs a global solution,
 recovers the price from a monotone scalar inversion and verifies
 a hedge under an explicit stochastic execution convention.
-At the money with $\alpha=\beta K=c$ and fixed
-$v=\nu\sqrt{T-t}>0$, feedback
+For an at-the-money call with strike $K$, $\alpha=\beta K=c$
+and fixed $v=\nu\sqrt{T-t}>0$, hedging feedback
 contributes $Kp(1-p)c+O_v(Kc^2)$ with $p=\mathcal N(v/2)$.
 The terminal lift contributes $K\varphi(v/2)c^2/(6v)+O_v(Kc^4)$,
 where $\mathcal N$ and $\varphi$ are the standard normal distribution

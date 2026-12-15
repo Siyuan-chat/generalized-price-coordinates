@@ -2,6 +2,7 @@
 \label{sec:gpc}
 
 \subsection{Rectification of transaction flow}
+\label{subsec:rectification}
 
 The line-of-least-resistance intuition associated with Livermore
 \cite[Chapter X, pp.~120--121]{lefevre1923} and generalized coordinates
@@ -19,8 +20,8 @@ with $S(t)\in I$, satisfying
  \label{eq:pure-impact}
 \end{equation}
 These are Lebesgue--Stieltjes identities for executed trades.
-Purchases increase $Q$ and sales decrease it. Unfilled orders
-and cancellations leave $Q$ unchanged. The signed notional $X$
+Purchases increase $Q$ and sales decrease it, while unfilled
+orders and cancellations leave it unchanged. The signed notional $X$
 records settlement from the aggressor's perspective, positive
 for purchases. For a single active trader,
 when $Q$ records that trader's own trades and fees and other
@@ -29,8 +30,8 @@ $d\theta=dQ$ and $dB=-dX$. The response $g=dS/dQ$ has units
 of price per share. Its reciprocal $\zeta_Q(S)=1/g(S)$ is
 local quantity depth and $\zeta_X(S)=S/g(S)$ is local
 notional depth (currency per unit price). The reference $S_*$
-fixes normalization. The idealized reversible mechanism uses
-the same $g$ for both directions of pure impact.
+fixes the normalization, and reversibility means that the
+same $g$ governs purchases and sales.
 
 Define the share and notional coordinates by
 \begin{align}
@@ -202,11 +203,11 @@ with line elements
  d\ell_Q=\frac{|dS|}{g(S)},\qquad
  d\ell_X=\frac{S|dS|}{g(S)}.
 \]
-Monotone paths attain the minima under every execution schedule.
-Both metrics measure variation of the modeled flow. Netting
-opposing orders before computing variation can hide turnover.
-Gross notional, the impact cost $\mathcal K$ and funding needs
-measure different aspects of the trade.
+Monotone paths attain both minima regardless of execution speed.
+The metrics measure the minimum variation of the modeled flows,
+so netting opposing orders can conceal market turnover.
+Gross notional also differs from the impact cost $\mathcal K$
+and from the funding required to execute the trade.
 
 For $g(S)=kS^p$, $k>0$, the notional coordinate is
 \begin{equation}

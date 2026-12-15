@@ -48,16 +48,18 @@
 \end{tikzpicture}
 \end{minipage}
 \caption{Collective scaling and inverse depth.
-(a) The critical line $r=m=N-1$ carries the logarithm in
-Theorem~\ref{thm:eq-primitive}. The filled point is the
-two-buyer case with positive marginal losses.
-(b) For $A_i(y,x)=a_i x+b_i x^2$, the two-buyer solution uses
-$F=1$, $(a_1,a_2)=(0.8,1.4)$, $(b_1,b_2)=(0.3,0.1)$, $Y=0.05$ and
-$q_b=0.0075$. The dashed line is $0.55L$ with $L=\log(q_b/q)$.
+(a) The dot marks two-buyer resonance on $r=N-1$
+(Theorem~\ref{thm:eq-primitive}).
+(b) All curves use $F=1$ and $A_i(y,x)=a_i x+b_i x^2$.
+For $N=2$, $(a_1,a_2)=(0.8,1.4)$, $(b_1,b_2)=(0.3,0.1)$, $Y=0.05$ and
+$q_b=0.0075$. The dashed line is $0.55L$, $L=\log(q_b/q)$.
 The secant slope on $[100,150]$ is $0.550001$ and
-$g-0.55L=6.11779$ at $L=150$. The inset shows the regular
-limits $0.767529$ and $0.442566$ for $N=3,4$.
-The script \texttt{reproduce/figure\_data.py} in the source
-distribution generates all three curves and checks the cutoffs.}
+$g-0.55L=6.11779$ at $L=150$. In the inset, $Y=0.02$ and
+$q_b/Y=1.015/g_0$. For $N=3$, $(a_i)=(0.7,1.1,1.8)$ and
+$(b_i)=(0.2,0.4,0.1)$. For $N=4$, $(a_i)=(0.7,1.1,1.4,1.8)$
+and $(b_i)=(0.2,0.4,0.25,0.1)$. Solving \eqref{eq:eq-regular-slopes}
+with $\sum_i\alpha_i=1$ gives $g_0\simeq0.767529$ and
+$0.442566$, respectively. The source script
+\texttt{reproduce/figure\_data.py} checks each curve at two cutoffs.}
 \label{fig:collective-scaling}
 \end{figure}

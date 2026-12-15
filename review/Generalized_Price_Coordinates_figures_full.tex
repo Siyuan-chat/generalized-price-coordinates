@@ -1,5 +1,5 @@
 % Generalized Price Coordinates -- order matching, pricing and strategic clearing
-% Review base: c3dfaf54b5e630aacb962fb39aad41f72f382547
+% Review base: aab829f7fe6cf088476f9ccab30a23e766230556
 % All main-manuscript TeX inputs, vector figures and cited BibTeX references embedded.
 % Build: pdflatex, bibtex, pdflatex, pdflatex (PGFPlots 1.18).
 \begin{filecontents*}{gpc-four-steps-references.bib}
@@ -309,8 +309,9 @@ linear pricing equation.
 
 Under constant relative volatility, linear mixing of the trading-flow
 invariants followed by a scalar transformation linearizes the pricing
-equation precisely for positive impact laws $g(S)=\alpha S+\beta S^2$
-with nonnegative coefficients. For strictly mixed impact we
+equation precisely for linear--quadratic impact laws
+$g(S)=\alpha S+\beta S^2$ with $\alpha,\beta\ge0$ and
+$\alpha+\beta>0$. For strictly mixed impact we
 construct global solutions and price a covered call explicitly.
 At the money, with equal impact contributions at the strike and
 fixed positive time to maturity, hedging feedback accounts for
@@ -359,8 +360,9 @@ derivatives,
 \]
 For a one-sided sweep, a common $\Psi$ works precisely when
 every book has residual density $\Psi'$ over its accessible
-prices. The starting quote must also determine the
-admissible order sizes if it is to encode feasibility.
+prices. Full price-only closure also requires the starting
+quote to determine which order sizes can be filled without
+exhausting the book.
 
 \paragraph{What integrates and what remains.}
 The potential $C=\Phi\circ\Psi^{-1}$ has derivative
@@ -443,8 +445,8 @@ Section~\ref{sec:gpc-pricing} classifies compatible responses.
 For strictly mixed impact it constructs a global solution,
 recovers the price from a monotone scalar inversion and verifies
 a hedge under an explicit stochastic execution convention.
-At the money with $\alpha=\beta K=c$ and fixed
-$v=\nu\sqrt{T-t}>0$, feedback
+For an at-the-money call with strike $K$, $\alpha=\beta K=c$
+and fixed $v=\nu\sqrt{T-t}>0$, hedging feedback
 contributes $Kp(1-p)c+O_v(Kc^2)$ with $p=\mathcal N(v/2)$.
 The terminal lift contributes $K\varphi(v/2)c^2/(6v)+O_v(Kc^4)$,
 where $\mathcal N$ and $\varphi$ are the standard normal distribution
@@ -478,6 +480,7 @@ Section~\ref{sec:conclusion} returns to the opening order books.
 \label{sec:gpc}
 
 \subsection{Rectification of transaction flow}
+\label{subsec:rectification}
 
 The line-of-least-resistance intuition associated with Livermore
 \cite[Chapter X, pp.~120--121]{lefevre1923} and generalized coordinates
@@ -495,8 +498,8 @@ with $S(t)\in I$, satisfying
  \label{eq:pure-impact}
 \end{equation}
 These are Lebesgue--Stieltjes identities for executed trades.
-Purchases increase $Q$ and sales decrease it. Unfilled orders
-and cancellations leave $Q$ unchanged. The signed notional $X$
+Purchases increase $Q$ and sales decrease it, while unfilled
+orders and cancellations leave it unchanged. The signed notional $X$
 records settlement from the aggressor's perspective, positive
 for purchases. For a single active trader,
 when $Q$ records that trader's own trades and fees and other
@@ -505,8 +508,8 @@ $d\theta=dQ$ and $dB=-dX$. The response $g=dS/dQ$ has units
 of price per share. Its reciprocal $\zeta_Q(S)=1/g(S)$ is
 local quantity depth and $\zeta_X(S)=S/g(S)$ is local
 notional depth (currency per unit price). The reference $S_*$
-fixes normalization. The idealized reversible mechanism uses
-the same $g$ for both directions of pure impact.
+fixes the normalization, and reversibility means that the
+same $g$ governs purchases and sales.
 
 Define the share and notional coordinates by
 \begin{align}
@@ -678,11 +681,11 @@ with line elements
  d\ell_Q=\frac{|dS|}{g(S)},\qquad
  d\ell_X=\frac{S|dS|}{g(S)}.
 \]
-Monotone paths attain the minima under every execution schedule.
-Both metrics measure variation of the modeled flow. Netting
-opposing orders before computing variation can hide turnover.
-Gross notional, the impact cost $\mathcal K$ and funding needs
-measure different aspects of the trade.
+Monotone paths attain both minima regardless of execution speed.
+The metrics measure the minimum variation of the modeled flows,
+so netting opposing orders can conceal market turnover.
+Gross notional also differs from the impact cost $\mathcal K$
+and from the funding required to execute the trade.
 
 For $g(S)=kS^p$, $k>0$, the notional coordinate is
 \begin{equation}
@@ -857,7 +860,7 @@ $q=\int_s^{s'}\ell(p)\,dp$, with signed notional
 $x=\int_s^{s'}p\ell(p)\,dp<0$. All the identities apply with
 nonincreasing $Q$ and admissible lower endpoints.
 A sell consumes resting bids and leaves the ask book in place.
-A single reversible frontier as in Section~\ref{sec:gpc} requires
+A single reversible frontier as in Section~\ref{subsec:rectification} requires
 a common density and an update rule supporting both directions.
 Section~\ref{sec:afs} treats a book with distinct bid and ask states.
 
@@ -2182,11 +2185,10 @@ Assume strictly mixed impact and zero external drift in
  and marked value $u$. Its terminal marked wealth is $H(S_T)$.
  \item The call solution of Theorem~\ref{thm:mixed-call}
  implements a covered physical-delivery hedge starting
- with that same prescribed initial position. Its terminal
- position is zero or one share and cash is respectively
- zero or $-K$, almost surely, exactly matching the delivery
- obligation. The conclusion concerns the terminal price
- generated by the hedging strategy.
+ with that same prescribed initial position. Almost surely,
+ the terminal holdings $(\theta_T,B_T)$ equal $(0,0)$ if
+ $S_T\le K$ and $(1,-K)$ if $S_T>K$, matching physical
+ delivery at the impacted terminal price $S_T$.
  \item Among continuous strategies in the stated model
  with positive finite prices and zero initial and terminal
  share positions, there is no arbitrage in the sense of
@@ -2306,13 +2308,13 @@ initial value. This contradiction proves the claim.
 \end{proof}
 
 \paragraph{Initial endowment and settlement.}
-The covered value prices the endowed hedge at the impacted quote.
-Starting from zero shares at an unaffected quote adds an opening
-block trade, with cost and feasibility determined by
-\eqref{eq:finite-transition}. Cash settlement would also require
-a liquidation rule. A prescribed external Gamma cap changes
-the admissible hedging strategies. The round-trip comparison
-uses flat initial and terminal positions.
+The covered value assumes an endowed hedge at the impacted
+quote, whereas starting from zero shares at the unaffected
+quote requires an opening block trade whose cost and feasibility
+follow from \eqref{eq:finite-transition}. Cash settlement requires
+a liquidation rule, and an exogenous Gamma cap changes the set
+of admissible hedges. The round-trip comparison starts and ends
+with zero shares.
 
 \subsection{Hedging feedback and the at-the-money premium}
 \label{subsec:atm-limit}
@@ -2979,10 +2981,10 @@ gives \eqref{eq:eq-critical}.
 
 In the subcritical case the theorem gives the order of price
 displacement. A coefficient requires more information about
-allocation. For positive finite curvature,
-Theorem~\ref{thm:eq-regular-exist} supplies the limiting shares
-on a regular branch. With different primitive orders $r_i$,
-the shares also determine which individual losses dominate.
+allocation. For positive finite curvature, Theorem~\ref{thm:eq-regular-exist}
+in Appendix~\ref{app:equilibrium} gives the limiting shares on a
+regular branch. When the primitive orders $r_i$ differ, the
+shares also determine which individual losses dominate.
 
 \paragraph{Positive curvature and the two-buyer singularity.}
 For smooth utilities define
@@ -3100,17 +3102,19 @@ $3\times10^{-5}$ between $L=100$ and $L=150$.
 \end{tikzpicture}
 \end{minipage}
 \caption{Collective scaling and inverse depth.
-(a) The critical line $r=m=N-1$ carries the logarithm in
-Theorem~\ref{thm:eq-primitive}. The filled point is the
-two-buyer case with positive marginal losses.
-(b) For $A_i(y,x)=a_i x+b_i x^2$, the two-buyer solution uses
-$F=1$, $(a_1,a_2)=(0.8,1.4)$, $(b_1,b_2)=(0.3,0.1)$, $Y=0.05$ and
-$q_b=0.0075$. The dashed line is $0.55L$ with $L=\log(q_b/q)$.
+(a) The dot marks two-buyer resonance on $r=N-1$
+(Theorem~\ref{thm:eq-primitive}).
+(b) All curves use $F=1$ and $A_i(y,x)=a_i x+b_i x^2$.
+For $N=2$, $(a_1,a_2)=(0.8,1.4)$, $(b_1,b_2)=(0.3,0.1)$, $Y=0.05$ and
+$q_b=0.0075$. The dashed line is $0.55L$, $L=\log(q_b/q)$.
 The secant slope on $[100,150]$ is $0.550001$ and
-$g-0.55L=6.11779$ at $L=150$. The inset shows the regular
-limits $0.767529$ and $0.442566$ for $N=3,4$.
-The script \texttt{reproduce/figure\_data.py} in the source
-distribution generates all three curves and checks the cutoffs.}
+$g-0.55L=6.11779$ at $L=150$. In the inset, $Y=0.02$ and
+$q_b/Y=1.015/g_0$. For $N=3$, $(a_i)=(0.7,1.1,1.8)$ and
+$(b_i)=(0.2,0.4,0.1)$. For $N=4$, $(a_i)=(0.7,1.1,1.4,1.8)$
+and $(b_i)=(0.2,0.4,0.25,0.1)$. Solving \eqref{eq:eq-regular-slopes}
+with $\sum_i\alpha_i=1$ gives $g_0\simeq0.767529$ and
+$0.442566$, respectively. The source script
+\texttt{reproduce/figure\_data.py} checks each curve at two cutoffs.}
 \label{fig:collective-scaling}
 \end{figure}
 
@@ -3119,17 +3123,15 @@ distribution generates all three curves and checks the cutoffs.}
 
 \subsection{Equilibrium validity and boundary selection}
 
-When do the schedules solving the first-order equations
-actually clear in equilibrium? If $\partial_xM_i\le0$ over
-the feasible residual quantities and the feasible price sets
-are intervals, Proposition~\ref{prop:eq-optimal} verifies
-optimality in the price band. Theorem~\ref{thm:eq-unique}
-gives at most one interior branch through the common no-trade
-point and a second aggregate anchor $(Y,q_b)$.
+When do the first-order equations yield an equilibrium?
+In Appendix~\ref{app:equilibrium}, Proposition~\ref{prop:eq-optimal}
+verifies optimality on $[F-Y,F]$ if $\partial_x M_i\le0$ over
+feasible residual quantities and feasible price sets are intervals.
+Theorem~\ref{thm:eq-unique} gives at most one interior branch
+joining the no-trade point to the anchor $(Y,q_b)$.
 Theorems~\ref{thm:eq-regular-exist} and~\ref{thm:eq-two-exist}
-give local existence for a neighborhood of regular anchors
-when $N\ge3$ and for a specified range of small anchors
-when $N=2$.
+give local existence near regular anchors for $N\ge3$ and
+over a range of small anchors for $N=2$.
 
 A market rule can supply the second anchor. For instance,
 suppose the lowest admissible price is $F-Y$ and buyers
@@ -3160,13 +3162,13 @@ both are feasible.
 
 \paragraph{II. Do the increments integrate?}
 For a smooth nonsingular response
-$d\boldsymbol S=G(\boldsymbol S)d\boldsymbol Q$, a local share
-coordinate exists exactly when every row of
-$G^{-1}d\boldsymbol S$ is closed nearby. Necessity follows by
-differentiation. On a small ball the Poincar\'e lemma and the
-inverse function theorem give sufficiency. Global inversion
-requires exactness and injectivity. A cost potential requires
-a further test on the settlement form.
+$d\boldsymbol S=G(\boldsymbol S)d\boldsymbol Q$, a share coordinate
+exists near $\boldsymbol S_0$ exactly when each row of
+$G^{-1}d\boldsymbol S$ is closed on a neighborhood of $\boldsymbol S_0$.
+Necessity follows by differentiation. On a small ball the Poincar\'e
+lemma and the inverse function theorem give sufficiency. Global
+inversion requires exactness and injectivity. A cost potential
+requires a further test on the settlement form.
 
 \paragraph{III. Can the trader implement the result?}
 Reconstruct the trade under its payment rule. A sweep costs
@@ -3449,10 +3451,10 @@ Then
 Until a component leaves the nonnegative region the
 sum $s=\zeta_1+\zeta_2$ satisfies
 \[
- -2a_+s^2\leq s'\leq-\frac{a_-}{2}s^2 .
+ -2a_+s^2\leq \frac{ds}{d\tau}\leq-\frac{a_-}{2}s^2 .
 \]
 Indeed, $A_i(y,y\zeta_i)/y$ lies between $a_-\zeta_i$
-and $a_+\zeta_i$, so $s'=-\sum_i(\widehat R_i-\zeta_i)$.
+and $a_+\zeta_i$, so $ds/d\tau=-\sum_i(\widehat R_i-\zeta_i)$.
 In the region $s\leq s_0$ the denominators exceed $1/2$
 and the right side is nonpositive, keeping the sum
 in this region. Use $s^2/2\leq\sum_i \zeta_i^2\leq s^2$

@@ -51,7 +51,7 @@ The [four-step writing guide](review/GPC_WRITING.md) connects the three papers. 
 
 1. **Framework and microstructural closure** derives the share and notional coordinates. Section 1.3 tests when the quote determines a sweep. Section 1.4 connects matching to AFS and examines resilience and two-sided books.
 2. **Classical benchmarks** revisit the results of Schneider–Lillo, Lorenz–Schied and Loeper.
-3. **Pricing** covers exact linearization, global reconstruction and the covered call. [Section 3.5](manuscript/sections/04b-call-and-verification.tex#L370) gives the symmetric at-the-money value, its Black–Scholes limit and the leading coefficients of feedback and the terminal lift.
+3. **Pricing** covers exact linearization, global reconstruction and the covered call. [Section 3.5](manuscript/sections/04b-call-and-verification.tex#L369) gives the symmetric at-the-money value, its Black–Scholes limit and the leading coefficients of feedback and the terminal lift.
 4. **Strategic clearing** derives the aggregate equation, comparison bounds and critical exponents for heterogeneous buyers.
 5. **Scope and open problems** identify the conditions for closure, integrability and economic reconstruction.
 
