@@ -4,7 +4,7 @@ A mathematical-finance research project on impact-adapted price coordinates, the
 
 [Single-file TeX](review/Generalized_Price_Coordinates_figures_full.tex) · [Compiled paper](review/Generalized_Price_Coordinates.pdf) · [Editorial audit](review/EDITORIAL_AUDIT.md) · [Review notes](review/REVIEW_GUIDE.md) · [Reproduction instructions](reproduce/README.md)
 
-When do two order books with the same quote give the same fill? The GPC I manuscript starts there, then asks how hedging changes a price and how competing buyers determine depth. For equal impact contributions at the strike and fixed positive time to maturity, (63) separates the at-the-money premium into first-order hedging feedback and a second-order terminal adjustment. [Theorem 23](manuscript/sections/05-nonlinear-equilibrium.tex#L461) identifies when subtracting the two-buyer logarithm leaves a finite intercept. Figure 3 shows how the price response changes with the number of buyers.
+When do two order books with the same quote give the same fill? The GPC I manuscript starts there, then asks how hedging changes a price and how competing buyers determine depth. For equal impact contributions at the strike and fixed positive time to maturity, (63) separates the at-the-money premium into first-order hedging feedback and a second-order terminal adjustment. [Theorem 23](manuscript/sections/05-nonlinear-equilibrium.tex#L462) identifies when subtracting the two-buyer logarithm leaves a finite intercept. Figure 3 shows how the price response changes with the number of buyers.
 
 ## Motivation
 

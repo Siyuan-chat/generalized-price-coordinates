@@ -145,7 +145,10 @@ whenever a strong equilibrium exists. For \(N\ge4\) buyers with
 distinct entry prices and smooth marginal losses, keep the top
 buyer unconstrained. At sufficiently small supply, \(N-3\) binding
 limits suffice, and some markets require all \(N-3\).
-For fixed limits we ask whether each middle buyer fills by the
+With fixed limits, a buyer can sometimes add a block at a rival's
+entry price. Our inversion tests characterize equilibria with no
+such blocks after the opening.
+We also ask whether each middle buyer fills by the
 next entry. In this ordered region, with the first two and last
 limits slack and under bounds on supply and marginal losses, the
 feasible values of any one middle limit form an interval if nonempty.
@@ -229,9 +232,11 @@ target supply and gives the sharp worst-case count of \(N-3\)
 binding limits (Corollary~\ref{thm:sharp}).
 Section~\ref{sec:general} takes the limits as given.
 Table~\ref{tab:tests} distinguishes quick sufficient bounds from
-the exact tests in Theorems~\ref{thm:one} and~\ref{thm:any}.
-Both tests allow overlapping entries. The latter also allows
-a singular terminal price through a limiting inversion.
+the exact tests in Theorems~\ref{thm:one} and~\ref{thm:any} for
+profiles continuous after the opening. Both allow overlapping
+entries, and the latter allows a singular terminal price. A block
+at a later entry can make the opening alone insufficient to
+determine supply. The appendix gives a four-buyer example.
 
 Section~\ref{sec:boundary} returns to the one percent cut.
 For ordered contacts, Theorems~\ref{thm:sign}--\ref{thm:allfibres}
@@ -483,15 +488,15 @@ switch prices to determine. Uniform-price payment is \(SQ\) at
 clearing. The integral in \eqref{eq:activeintegral} carries no
 marginal-execution cash interpretation.
 
-When buyer \(j\) fills a fixed limit, \(Q\) stays continuous
+When only buyer \(j\) reaches a cap and there is no block, \(Q\) stays continuous
 while \(m^+=m^--K_j\). Thus a single log-quantity origin cannot
 be carried through the contact unchanged. Restart
 \eqref{eq:activeintegral} at \(m^+\), preserving \(y\) and all
 allocations. An entrant starts at zero, so it changes the
-operator index without subtracting any shares. An opponent
-coordinate \(Q-x_i\) remains continuous for a persistent buyer,
-so \eqref{eq:opponents} compares profiles even if their switches
-occur at different prices. With moving caps the corresponding sum is
+operator index without subtracting any shares. If incumbent \(i\)
+alone adds a block, include that increment in \(m^+\) before
+restarting. The opponent quantity \(Q-x_i\) stays fixed in the block.
+With moving caps the corresponding sum on a smooth piece is
 \[
  (n-1)\mathcal D=\sum_{i\in I}R_i-\sum_{j\ \mathrm{capped}}K'_j .
 \]
@@ -539,9 +544,14 @@ price boundaries, rationing and admissible deviations.
 \end{minipage}
 \end{center}
 
-\begin{proposition}[No hidden switches after the opening]\label{thm:B4}
-Every positive strong profile has only the initial jump, of size
-\(u=x_1(0)\in(0,K_1)\). Quantities thereafter are absolutely continuous in \(y\).
+\begin{proposition}[Regularity between entries]\label{thm:B4}
+Every positive strong profile opens with a block of size
+\(u=x_1(0)\in(0,K_1)\). A later block can occur only at an
+entry where exactly one previously entered buyer remains interior
+immediately afterwards. Only that incumbent can buy in the block.
+Apart from these jumps the quantities are absolutely continuous
+in \(y\). In particular, if \(K_1,K_2\ge q_b\), every strong
+profile is continuous after the opening.
 Buyer \(i\ge2\) is positive exactly when \(y>d_i\). Every positive quantity has
 strictly positive surplus before \(Y\). Between entries and first cap contacts
 there are at least two interior buyers.
@@ -566,13 +576,25 @@ buyer would leave a positive buyer facing constant opponents, impossible where
 \(h>0\). This proves the count and excludes \(u=K_1\) on the initial two-buyer
 interval.
 
-At any putative jump \(0<y<Y\), two buyers interior immediately to its left remain
-strictly below their caps at the start of the interpolated jump. Their positive
-quantities and surpluses imply \(W_i=0\) for both along a short initial portion,
-contradicting the unit clock speed. The same contradiction excludes \(h=0\) almost
-everywhere between events. Individual event prices have zero graph time in the
-absence of jumps. Thus the inverse clock is absolutely continuous by the monotone
-substitution formula. This also excludes a singular continuous part.
+Consider a block at \(0<y<Y\). Of the at least two interior
+buyers on the next open piece, at most one is new. Each surviving
+incumbent was already positive and remains below capacity throughout
+the block. Its surplus is positive even at the largest fill. Since
+\(h=0\), \eqref{eq:B.1} gives \(W_i=0\) there for each such
+incumbent. Two survivors would therefore preclude all purchases,
+contradicting unit graph speed. There must be an entrant and just
+one survivor, who alone can buy. Any incumbent dropping out at
+that price must already have reached its cap in the left limit.
+If \(K_1,K_2\ge q_b\), both first buyers stay interior at every
+positive gap since each has positive purchases and their sum
+cannot exceed \(q_b\).
+
+Between events two interior buyers likewise exclude \(h=0\)
+almost everywhere. Off the finitely many blocks, each event
+price takes zero graph time. Monotone substitution therefore
+gives an absolutely continuous inverse clock on each intervening
+piece up to its one-sided limits, excluding singular continuous
+variation.
 \end{proof}
 
 \section{Continuation through entry and saturation}\label{sec:entry}
@@ -584,7 +606,8 @@ that the interior equations can inherit.
 
 At \(y_*=d_e\), let \(k\ge1\) incumbents remain interior immediately to the right.
 Drop any buyers who simultaneously reach fixed caps. Let \(X\) denote the
-incumbent quantities, \(X_*\) their entry values, \(t=y-y_*\), \(x_e=tz\),
+incumbent quantities, \(X_*\) their values after any block at \(y_*\),
+\(t=y-y_*\), \(x_e=tz\),
 \(a_e=\partial_x A_e(y_*,0)\). Put
 \[
  R_i=\frac{x_i}{y_*+t-d_i-A_i(y_*+t,x_i)},\qquad
@@ -634,6 +657,14 @@ gives the claimed derivatives.
 \end{proof}
 
 \subsection{Reduction to the initial quantity}
+The continuation below and the inversion tests in
+Theorems~\ref{thm:one} and~\ref{thm:any} characterize strong
+profiles continuous after the opening, meaning that each \(x_i\)
+is continuous on \((0,Y]\). This restriction is automatic if
+\(K_1,K_2\ge q_b\) by Proposition~\ref{thm:B4}. Lemma~\ref{thm:B1}
+and Theorems~\ref{thm:B2} and~\ref{thm:B12} apply to the full
+completed graph, including later blocks.
+
 Equation \eqref{eq:activeintegral} can be used until the next
 unknown contact. For computation it is simpler to carry the
 same quantities in the common price variable. Differentiating
@@ -666,8 +697,9 @@ a failed continuation. At \(Y\) use the continuous left limits and permit zero
 terminal surplus.
 \end{enumerate}
 
-\begin{theorem}[Exact reduction with fixed capacity]\label{thm:B6}
-For \(u\in\mathcal U\), let \(Q_b(u)=\sum_i x_i(Y;u)\). The feasible anchors are
+\begin{theorem}[Reduction for profiles continuous after the opening]\label{thm:B6}
+For \(u\in\mathcal U\), let \(Q_b(u)=\sum_i x_i(Y;u)\). The anchors
+attainable by strong profiles continuous after the opening are
 precisely \(Q_b(\mathcal U)\). The map is strictly increasing on that set of
 initial blocks, with
 \[
@@ -677,8 +709,8 @@ initial blocks, with
 \end{theorem}
 \begin{proof} Proposition~\ref{thm:B4} exhausts possible events. Outside entry the
 system is locally Lipschitz at positive surpluses. At entry Lemma~\ref{thm:B5}
-fixes the only admissible continuation. The steps therefore recover every strong
-profile. Conversely a successful path satisfies \eqref{eq:B.1} on every ordinary
+fixes the only admissible continuous continuation. The steps recover every strong
+profile in this class. Conversely a successful path satisfies \eqref{eq:B.1} on every ordinary
 piece. At the opening block \(h=0\), buyer 1 faces constant opponents and other
 buyers have nonpositive surplus at zero. At later events there are no atoms. All
 pieces are absolutely continuous up to their endpoints, since monotonicity and
@@ -690,7 +722,10 @@ gives ordering and the bound by comparison of opening blocks.
 There are at most \(N-1\) entries after the initial buyer and
 \(N\) first contacts. The remaining problem is to determine
 which openings pass the interval tests and which terminal
-quantities they attain.
+quantities they attain. In the full class a later block can
+change the terminal quantity at the same opening and the same
+caps, as the appendix shows. This is consistent with uniqueness
+at a fixed terminal quantity.
 
 \section{Small external supply}\label{sec:small}
 \subsection{A linear test for feasibility}
@@ -1592,8 +1627,8 @@ Fix \(N\ge4\), distinct entry prices and the band of Section~\ref{sec:fixed}.
 The capacities may depend on the target \(q\) but remain fixed
 within each auction. The valuations are defined on a common
 neighborhood of zero and held fixed as the caps vary. Count a
-capacity as binding once its buyer reaches it, and keep buyer~1
-unconstrained by taking \(K_1>q\).
+capacity as binding once its buyer reaches it. We impose \(K_1>q\)
+throughout Section~\ref{sec:design} and subsequently only where stated.
 
 There are three distinct uses of a capacity bound. To show that
 \(N-3\) contacts suffice we construct one family of feasible limits
@@ -1734,8 +1769,11 @@ at least \(j-3\) of the old buyers must have reached capacity by
 that entry, including simultaneous contacts.
 \end{theorem}
 \begin{proof}
-Use actual quantities and \(R_i=x_i/g_i\). Because buyer 1 stays
-interior, the total of all other buyers at \(b\) satisfies
+For \(k=1\) the left side is negative. For \(k\ge2\) there is
+no block at \(b\) by Proposition~\ref{thm:B4}. Since buyer 1
+stays interior, \eqref{eq:opponents} gives
+\(\dd(Q-x_1)=R_1\,\dd y\), even across earlier blocks.
+Thus the total of all other buyers at \(b\) satisfies
 \[
  H:=\sum_{i\ne1}x_i(b)=\int_0^b R_1(y)\,\dd y
  \le\frac{b\,x_1(b)}{\delta-e}.
@@ -2223,9 +2261,10 @@ entry prices may be arbitrarily close but must be distinct.
 We first derive bounds from the input parameters and an exact
 interval for the last middle capacity under ordered contacts.
 Recovering aggregate demand from opponents' purchases then gives
-necessary and sufficient tests allowing several entrants to trade
-together, including cases outside the ordered region of
-Theorem~\ref{thm:region}.
+necessary and sufficient tests for profiles continuous after the
+opening. They allow overlapping entries outside the ordered region
+of Theorem~\ref{thm:region}. The bounds below that require only
+buyer 1 to stay interior also cover later blocks.
 
 \subsection{An upper bound on entrants' purchases}
 Throughout this section take a common \(L>0\) with
@@ -2253,7 +2292,9 @@ the \(h\) smallest capacities among \(K_l,\ldots,K_{j-1}\)
 must be at most \(q(b-d_l)/(\delta+b-e)\).
 \end{theorem}
 \begin{proof}
-For \(H=Q-x_1\), interior optimality gives
+Buyer 1 stays interior. By \eqref{eq:opponents},
+\(\dd H=R_1\,\dd y\) for \(H=Q-x_1\), including across any
+later block. Thus \(H\) is absolutely continuous in \(y\) and
 \[
  H'=\frac{x_1}{\delta+y-A_1(y,x_1)}
        \le\frac{q-H}{\delta+y-e},
@@ -2691,7 +2732,8 @@ the last capacity cannot be cut. In the common range of hypotheses,
 
 \subsection{Recovering the aggregate from individual quantities}
 We now allow \emph{all} fixed positive capacities, including those
-of buyers 1 and 2. We construct an auxiliary path even for a market
+of buyers 1 and 2, and test for a profile continuous after the
+opening. We construct an auxiliary path even for a market
 that fails the equilibrium test. The construction avoids a search
 over contact orders and over disconnected sets of admissible
 openings. Its central operation is algebraic.
@@ -2760,7 +2802,10 @@ Choose \(0<\lambda\le1\). For \(s_i=y-d_i>0\) put
 \end{equation}
 For \(u\in[0,\min(q,K_1)]\) start at \(y=0\) with
 \(\omega_1=0,\ \omega_2=u\). At each later entry keep all old values
-and set \(\omega_j(d_j)=Q(d_j-)\). On the piece starting at \(a\)
+and set \(\omega_j(d_j)=Q(d_j-)\). This is where continuity
+matters. An entrant starts with zero shares, so its opponents
+have bought \(Q(d_j)\) after a block, exceeding the prescribed
+initial value by the entire block. On the piece starting at \(a\)
 use
 \begin{equation}
  \omega_i(y)=\min\left\{H_i,\ \omega_i(a)+
@@ -2893,7 +2938,8 @@ Compute
  u_\lambda=\inf\{0\le u\le\min(q,K_1):T_\lambda(u)\ge q\}.
  \label{eq:inverse}
 \end{equation}
-An empty set means failure. A unique strong profile exists
+An empty set means failure. A strong profile continuous after
+the opening exists
 \emph{if and only if}
 \begin{equation}
  \boxed{\quad 0<u_\lambda<K_1,\qquad T_\lambda(u_\lambda)=q,
@@ -2906,6 +2952,7 @@ In particular \(K_1\ge q\) and \(3Lq\le\delta\) allow
 \end{theorem}
 \begin{proof}
 \emph{Invariance under the denominator floor.}
+Consider a strong profile continuous after the opening.
 If \(K_1\ge q\), buyer 1 stays interior since buyer 2 receives
 a positive quantity for \(y>0\). Then \(x_i'\le R_1\le
 q/(\delta-e)\) for all other buyers. Otherwise consider the
@@ -2924,8 +2971,9 @@ In the first case use the bound from buyer 1 and \(s_1\ge\delta\).
 It follows that \(g_i/s_i\ge1-e/(\rho-e)\) everywhere after
 entry, including the limit at \(Y\).
 
-\emph{Representing a strong profile.}
-Use \(\omega_1(0)=0\), \(\omega_i(d_i)=Q(d_i)\) for \(i\ge2\),
+\emph{Representing the profile.}
+Use \(\omega_1(0)=0\), \(\omega_2(0)=u\) and
+\(\omega_i(d_i)=Q(d_i)=Q(d_i-)\) for \(i\ge3\),
 and integrate \(\omega_i'=R_i\) from entry. Theorem~\ref{thm:B6}
 gives \(Q'=R_i+x_i'\) before contact and \(Q'\ge R_i\)
 after contact. Hence \(Q-\omega_i=x_i\) up to contact and
@@ -2936,7 +2984,7 @@ gives it at the endpoints. The auxiliary path is therefore exact
 and passes the test.
 
 \emph{Selecting the first root.}
-Let a strong profile have opening \(u_*\). Compare its variables
+Let this profile have opening \(u_*\). Compare its variables
 \(\omega^*,Q^*\) to the candidate at any \(u<u_*\).
 Initially \(\omega_2^*-\omega_2=u_*-u>0\) and the first difference has
 strictly positive right derivative, since \(R_1(0,x)\) increases
@@ -2992,14 +3040,15 @@ monotone in the cutoff index and bounded by \(\sum_i K_i\).
 
 \begin{theorem}[A test at arbitrary supply]\label{thm:any}
 With the fixed-cap hypotheses of Section~\ref{sec:fixed},
-a unique strong profile exists if and only if the defining set
+a strong profile continuous after the opening exists if and only
+if the defining set
 is nonempty, \(0<u_*<K_1\), \(T_*(u_*)=q\), and for each integer
 \(l\ge2\) there is an integer \(m\ge1\) such that
 \eqref{eq:pass} holds to \(b_l=Y(1-1/l)\) at \(u_*\) with
 \(\lambda=1/m\).
 \end{theorem}
 \begin{proof}
-Given an equilibrium, \(g_i/s_i\) is bounded below by a positive
+For such a profile, \(g_i/s_i\) is bounded below by a positive
 constant on each such prefix after entry, using the right limits
 in Lemma~\ref{thm:B5} and Proposition~\ref{thm:B4}.
 Its integrated \(\omega_i\) therefore coincide there with the candidate
@@ -3035,6 +3084,10 @@ conditions hold on each prefix and hence almost everywhere on the
 completed graph. This proves the claim.
 \end{proof}
 
+Passing either inversion gives the unique strong profile even
+among completed graphs by Theorem~\ref{thm:B2}. Failure excludes
+only profiles continuous after the opening unless later blocks
+can be ruled out separately.
 Theorem~\ref{thm:any} is a countable analytical criterion. It does
 not supply a finite stopping rule at an equality or at a singular
 endpoint. Table~\ref{tab:tests} separates the roles of the tests.
@@ -3056,10 +3109,10 @@ The displayed capacities guarantee a unique profile.\\
 The same weighted maximum gives an inner and an outer bound.\\
 \eqref{eq:slice} & Ordered contacts and \eqref{eq:directsmall}, first two caps above \(q\) &
 An exact interval or an empty set for \(K_{N-1}\).\\
-\eqref{eq:one} & \(2Lq<\rho\), all fixed caps allowed &
-One monotone inversion and a full-interval test are necessary and sufficient.\\
-Theorem~\ref{thm:any} & Arbitrary positive supply and fixed caps &
-A limiting inversion and compatible prefix tests are necessary and sufficient.\\
+\eqref{eq:one} & \(2Lq<\rho\), fixed caps, continuity after opening &
+One inversion and a full-interval test characterize existence in this class.\\
+Theorem~\ref{thm:any} & Any positive supply, fixed caps, continuity after opening &
+Limiting inversion and compatible prefix tests characterize existence in this class.\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -3516,7 +3569,8 @@ The first equation also holds on two-buyer pieces. At entry
  a_j\,\frac{\partial c_j}{\partial K_h}
     ={\bf1}_{\{j=h\}}-P_j^- .
 \]
-Each persistent buyer's slope increases by \(a_j\)
+In the intermediate two-buyer flow each persistent buyer's slope
+increases by \(a_j\)
 (Theorem~\ref{thm:jac}). At a common price the variation therefore
 jumps by \(-a_j\,\partial c_j/\partial K_h=P_j^- -{\bf1}_{\{j=h\}}\).
 Thus \(P_1-P_2\) is continuous. These rules also apply if the
@@ -3810,7 +3864,11 @@ characterizes the ordered region, and under \eqref{eq:marginalbound}
 the forward inequality for \eqref{eq:dual} determines the orientation
 of its faces without solving an additional terminal-value system.
 For overlapping entries, Theorem~\ref{thm:any} tests feasibility
-and Proposition~\ref{thm:over} describes regular local boundaries.
+among profiles continuous after the opening, and
+Proposition~\ref{thm:over} describes regular local boundaries.
+If only one incumbent remains interior at an entry, the size of
+a possible block there is an additional unknown. Determining
+these sizes in a general inversion remains open.
 A global description of singular contacts and a finite test at
 singular terminal prices remain open. The sharp count \(N-3\)
 allows capacities to depend on the target supply and keeps buyer~1
@@ -3818,6 +3876,65 @@ unconstrained. Extending this count to a binding first capacity or
 a moving budget requires accounting for changes in the sequence
 of contacts. It also remains open how these boundaries change
 when buyers maximize expected payoffs across supplies.
+
+\section*{Appendix. Different terminal quantities at the same opening}
+\addcontentsline{toc}{section}{Appendix. Different terminal quantities at the same opening}
+
+Take \(P=10,\ Y=3,\ d=(-1,0,1,2)\), \(A_i(y,x)=x\) and
+\(K_1=K_4=1\). Buyer 1 opens with \(r=10^{-3}\) shares and
+adds \(r\) at \(y=1\) and \(b\in[0,r]\) at \(y=2\).
+On each interval \(a<y<a+1\), \(a=0,1,2\), the only interior
+buyers are 1 and \(j=a+2\). Starting with \(x_j(a)=0\) and
+the post-block value of \(x_1(a)\), solve
+\[
+ x_1'=R_j,\qquad x_j'=R_1,\qquad R_i=x_i/(y-d_i-x_i).
+\]
+Fix \(K_2=x_2(1-)\) and \(K_3=x_3(2-)\) from these solutions.
+Neither depends on \(b\). Each buyer at its cap then stays there.
+
+\paragraph{Existence and bounds.}
+Put \(U=x_1/[r(1+y)]\), \(Z=x_j/[r(y-a)]\),
+\(F(v)=v/(1-rv)\) and \(c=U(a)\). Integrating gives
+\[
+ Z(y)=\frac{\int_a^y F(U(t))\,\dd t}{y-a},\qquad
+ U(y)=\frac{(1+a)c+\int_a^y F(Z(t))\,\dd t}{1+y},
+ \qquad Z(a)=F(c).
+\]
+For \(1\le c\le2\) the substitution of the first expression
+into the second maps \(c\le U\le c+0.02\) into itself.
+Indeed \((y-a)/(1+y)\le1/2\) and
+\(0\le F(F(v))-v<0.0082\) on \([1,2.02]\).
+The uniform Lipschitz constant is at most
+\(\tfrac12(1-2r\cdot2.02)^{-2}<0.505\), by bounding both
+derivatives of \(F\) in the composition. Thus there is a unique
+fixed point in this interval. Starting at \(c=1\), the two
+blocks raise \(U\) by \(1/2\) and \(b/(3r)\), respectively.
+Both subsequent starting values lie in \([1.5,2]\).
+
+\paragraph{Optimality and the role of the block.}
+Both active quantities increase with positive surplus and
+\(Q(Y)<0.015\) since \(U\le2.02\) and \(Z\le F(2.02)\).
+Each frozen ratio \(R_i/r\) decreases from at most
+\(F(F(2.02))<2.03\), whereas \(Q'/r=F(U)+F(Z)\ge3\)
+on the last two intervals. Thus the cap inequalities hold.
+In each block only buyer 1 buys, so \(h=W_1=0\). The entrant
+has zero surplus at zero, later entrants have negative surplus,
+and capped buyers have positive surplus. Lemma~\ref{thm:B1}
+therefore gives strong optimality, including all partial fills.
+
+On the last interval increasing \(b\) strictly increases \(c\).
+Iteration from the constant \(c\) preserves order, and the
+term \((1+a)c/(1+y)\) makes the increase in \(U\) strict.
+Hence \(Q(Y)\) strictly increases even with the opening and
+all limits fixed. For \(b=0,r/2,r\) the totals are approximately
+\(0.01002820,\ 0.01086336,\ 0.01169871\), respectively.
+The script \texttt{check\_entry\_blocks.py} compares the integral
+iteration with direct integration in shares. All three totals
+satisfy \(3Lq<\delta\) with \(L=1\). The block at \(y=1\)
+and uniqueness in Theorem~\ref{thm:B2} rule out any strong
+profile continuous after the opening at these same anchors.
+
+\clearpage
 \begingroup\small\raggedright
 \bibliographystyle{plain}
 \bibliography{gpc-iii-revised}

@@ -66,10 +66,18 @@ number of active buyers then enters the aggregate equation before
 any particular loss function is chosen.
 
 For the trader facing the best ask, a usable coordinate must
-predict both the fill and the payment. The same standard applies
-to further uses of analytical mechanics in market microstructure.
-A change of variables earns its economic interpretation when one
-can recover a trade, a financed position or a clearing allocation.
-For example, a square-root response would require an account of
-which entry and replenishment rules select that exponent. The
-choice of coordinate alone leaves it open.
+predict both the fill and the payment. In further work we will use
+the structural correspondences between analytical mechanics and
+market microstructure to identify and solve financial problems.
+In execution, we will separate endpoint payments from path costs
+to test whether a round trip can be profitable as liquidity recovers.
+In pricing, we will use trading invariants and contact transformations
+to ask when a local solution admits a global inverse and a financed
+hedge. In clearing, we will vary the points at which capacities bind
+to trace changes in allocations, and use total derivatives to isolate
+the effect of terminal payments on bidding incentives.
+
+The choice of coordinate alone cannot determine how price impact
+scales with order size. To explain a square-root response in this
+framework, for example, we would need to show which entry and
+replenishment rules select the exponent $1/2$.

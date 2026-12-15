@@ -5,7 +5,7 @@ Private research manuscripts. The three papers share the notation of [GPC I](../
 | Paper | Files | Starting point |
 | --- | --- | --- |
 | II · Cross-Impact and the Cost of Round Trips | [PDF](GPC-II/GPC_II_Cross_Impact.pdf) · [LaTeX](GPC-II/GPC_II_Cross_Impact.tex) | Introduction for the main results, Section 2 for the local threshold, Section 3 for the domain test and Sections 4–5 for hidden states and memory |
-| III · Equilibrium with Entry and Capacity Constraints | [PDF](GPC-III/GPC_III_Equilibrium.pdf) · [LaTeX](GPC-III/GPC_III_Equilibrium.tex) | Introduction for the main contributions, Section 1 for notation, Sections 8–9 for small supply and the sharp count, Table 3 for feasibility and Section 11 for the capacity boundary |
+| III · Equilibrium with Entry and Capacity Constraints | [PDF](GPC-III/GPC_III_Equilibrium.pdf) · [LaTeX](GPC-III/GPC_III_Equilibrium.tex) | Introduction for the main contributions, Section 1 for notation, Sections 8–9 for small supply and the sharp count, Table 3 for feasibility, Section 11 for the capacity boundary and the appendix for a later block |
 | IV · Forced Sales under Continuous Execution | [PDF](GPC-IV/GPC_IV_Forced_Sales.pdf) · [LaTeX](GPC-IV/GPC_IV_Forced_Sales.tex) | Introduction for the main results and resource coordinates, Section 3 for recovery, Section 4 for the division of proceeds and Section 5 for equilibrium bids |
 
 ## Results and assumptions
@@ -28,7 +28,7 @@ Sections 3–5 distinguish a fixed price domain, a latent state and a specified 
 
 ### III · Equilibrium with any finite number of buyers
 
-A strong profile must be optimal at every realized supply on the completed demand graph. The price band and the total quantity $q_b$ at the bottom are fixed. Theorem 2 gives uniqueness conditional on feasibility. Theorem 6 gives a continuation test at fixed capacities. Theorem 12 specifies the clearing, rationing and unilateral deviations for the ex post interpretation.
+A strong profile must be optimal at every realized supply on the completed demand graph. The price band and the total quantity $q_b$ at the bottom are fixed. Theorem 2 gives uniqueness conditional on feasibility. Theorem 6 gives a continuation test at fixed capacities for profiles continuous after the opening. At a later entry price the only incumbent still below capacity can sometimes buy a block alone. If $K_1,K_2\ge q_b$, both first buyers remain interior and Proposition 4 rules out all later blocks. Theorem 12 specifies the clearing, rationing and unilateral deviations for the ex post interpretation.
 
 Use the price gap $y=P-S$ in $[0,Y]$ and distinct reservation gaps $d_i=P-F_i$ with $d_1=-\delta<0=d_2<d_3<\dots<d_N<Y<P$. Sections 8 and 9 distinguish two questions.
 
@@ -85,7 +85,9 @@ Theorem 27 gives a larger region using the remaining supply at each entry. Neith
 
 **An exact interval.** Under the assumptions of Theorem 30, hold the earlier limits fixed and vary $K_{N-1}$. For ordered contacts the feasible set is empty or an interval, possibly a single point. The lower endpoint can be positive. The endpoints are determined by the contact equations. In the five-buyer example with $K_3/q=0.001$, the feasible range of $K_4/q$ is $(0,\theta]$. Rational bounds give $0.0192434<\theta<0.0203520$. The estimate $\theta\approx0.01974524$ is numerical. Figure 3 shows four sections of the same region.
 
-**An exact test allowing overlapping entries.** Lemmas 31 and 32 recover the aggregate from a maximum over sorted sums and define a candidate for every opening. Theorem 33 uses one monotone inversion at the target supply, followed by an integral test and a surplus check on the whole band. It allows any fixed caps, including a binding first limit, under its stated supply bound. Theorem 34 covers arbitrary supply by a limit over denominator floors and tests on increasing subintervals. A singular endpoint can require infinitely many checks. All claims concern the specified uniform-price auction and a fixed terminal quantity.
+**Inversion for profiles continuous after the opening.** Lemmas 31 and 32 recover the aggregate from a maximum over sorted sums and define a candidate for every opening. Theorem 33 uses one monotone inversion at the target supply, followed by an integral test and a surplus check on the whole band. It allows any fixed caps, including a binding first limit, under its stated supply bound. Theorem 34 covers arbitrary supply by a limit over denominator floors and tests on increasing subintervals. A singular endpoint can require infinitely many checks. Both tests allow overlapping entries. Passing gives the unique strong profile at the target supply. Failure excludes only profiles continuous after the opening unless later blocks can be ruled out independently.
+
+**Why continuity matters.** The appendix holds the opening and all four capacities fixed. At the fourth entry the sole remaining incumbent can add 0, 0.0005 or 0.001 shares at that price. The respective terminal totals are approximately 0.01002820, 0.01086336 and 0.01169871. Each terminal total determines a unique profile by Theorem 2. The opening alone does not.
 
 #### The boundary in the space of middle capacities
 
@@ -145,6 +147,7 @@ python3 companions/verification/check_equilibrium.py > /tmp/gpc-iii.json
 python3 companions/verification/check_many_buyers.py > /tmp/gpc-iii-many.json
 python3 companions/verification/check_capacity.py > /tmp/gpc-iii-capacity.json
 python3 companions/verification/check_boundary.py > /tmp/gpc-iii-boundary.json
+python3 companions/verification/check_entry_blocks.py > /tmp/gpc-iii-blocks.json
 python3 companions/verification/check_many_buyers.py --figure > /tmp/gpc-iii-figure1.txt
 python3 companions/verification/check_many_buyers.py --region > /tmp/gpc-iii-figure2.txt
 python3 companions/verification/gpc_execution_checks.py --ledger /tmp/gpc-iv-fills.csv
@@ -162,6 +165,7 @@ The scripts for II and III print JSON by default. The two optional flags for III
 | III · capacity shares | At fixed supply the checks invert contact paths for the four-buyer endpoint and the two boundaries in Figure 2. Additional runs locate capacity hits in nonlinear markets with 4, 5, 8, 16 and 32 buyers. The last run has 29 contacts. |
 | [III · capacity tests](verification/check_capacity.py) · [reference output](verification/capacity.json) | The script compares sorted sums with all subsets in 140 rational cases, checks both analytical bounds, and evaluates the four sections of Figure 3. Eight auxiliary paths at two step limits are compared with the original allocation equations at the recovered openings and contacts. Other checks exercise a plateau and a binding denominator floor. |
 | [III · capacity boundary](verification/check_boundary.py) · [reference output](verification/boundary.json) | SymPy checks the backward weights and the ratio equation. Eight markets with 4, 5, 6 and 8 buyers test 70 principal minors, a triple tie and both sides of one face. The largest column error relative to the column maximum was below $10^{-8}$ against finite differences from the original allocation solver. Two cases use $Y/\delta=1$ and $4.5$. |
+| [III · blocks at entry](verification/check_entry_blocks.py) | Exact rational bounds check the contraction and the cap inequalities in the appendix. The script compares the integral iteration on two grids with direct integration in shares for three sizes of the last block. |
 | [IV · code](verification/gpc_execution_checks.py) · [reference ledger](verification/fills.csv) | The script compares the prefix test to exhaustive enumeration in 240 cases and tests the bidding equations at 200 points on each of two branches. The ledger records continuous sales, an eight-interval approximation and recovery after a breach. |
 
 For the direct bounds in III, `region(d, Y, q, loss=L)` returns Theorem 27's coefficients multiplying remaining supply. For the two-sided comparison, `score(d, Y, q, k, loss=L)` takes the full list of shares `k = K/q` with the first two above one. Check the supply and forced-contact flags before interpreting the returned thresholds. The numerical path examples use linear losses and isolated terminal crossings. They do not implement a finite decision procedure for Theorem 34.
