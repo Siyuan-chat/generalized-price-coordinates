@@ -79,8 +79,8 @@ locally in $C^2$ and
 \[
  d_-\le 1-\lambda S^2u_{SS}(t,S)\le d_+ .
 \]
-It is unique among classical solutions with local $C^2$
-terminal convergence and a uniform positive lower and finite
+It is unique among classical $C^{1,2}$ solutions with local
+$C^2$ terminal convergence and a uniform positive lower and finite
 upper bound on $1-\lambda S^2u_{SS}$.
 \end{theorem}
 \begin{proof}
@@ -136,22 +136,47 @@ limits. The strictly monotone inverse maps converge locally,
 and the reconstruction and derivative identities give
 local $C^2$ convergence of $u$ to $H$.
 
-For uniqueness, any solution in the stated class has a
-global increasing coordinate $y(t,\cdot)$ onto $\mathbb R$.
-Its transformed $Z$ solves the same linear terminal problem.
-The uniform Gamma bounds give uniform logarithmic slope
-bounds for $Z_y$ as above. The values of $y(t,S_*)$ and
-$z(t,S_*)$ are bounded on the compact time interval by
-classical regularity and local terminal convergence.
-Integrating the slope bounds from that reference yields a
-uniform exponential growth bound for $Z$. Uniqueness of
-the heat equation with drift in this growth class implies
-the same $Z$, hence the same reconstruction.
+For uniqueness, take any solution in the stated class. Since
+$y_S=D/S$, the map $y(t,\cdot)$ is an increasing bijection onto
+$\mathbb R$. Its inverse $S(t,y)$ is continuous by strict
+monotonicity and continuity of the coordinate map. To differentiate
+at fixed $y$ using only $C^{1,2}$ regularity, set
+\[
+ V(t,s)=-1-\log(s/S_*)-\lambda u(t,s),\qquad
+ F(t,s)=\frac{V(t,s)+y}{s}.
+\]
+Here $V_s=z$ and $sV_s-V=y(t,s)$. Thus
+$\partial_s F=(y(t,s)-y)/s^2$ changes sign from negative
+to positive at $S(t,y)$, and
+$Z(t,y)=\min_{s>0}F(t,s)$.
+Write $s_0=S(t,y)$, $s_h=S(t+h,y)$ and
+$\Delta_h F(s)=F(t+h,s)-F(t,s)$. Minimality gives
+\[
+ \Delta_h F(s_h)\le Z(t+h,y)-Z(t,y)\le\Delta_h F(s_0).
+\]
+Both outer differences divided by $h$ tend to
+$-\lambda u_t(t,s_0)/s_0$. Combined with the spatial identities
+of Proposition~\ref{prop:loeper-linearization}, this gives
+\eqref{eq:loeper-linear}. Local terminal convergence and monotone
+inversion give $Z(t,\cdot)\to Z_T$ locally uniformly.
+
+At $S_*$ the coordinates $y(t,S_*)$ and $z(t,S_*)$ are bounded
+up to maturity and $Z_y(t,y(t,S_*))=1/S_*$. Integrating the
+uniform logarithmic slope bounds for $Z_y$ from this reference
+gives $|Z(t,y)|\le C e^{k|y|}$ for some $C,k>0$.
+For two such solutions choose $p$ larger than both growth
+exponents and $a>\sigma^2(p^2+p)/2$. The function
+$e^{a(T-t)}\cosh(py)$ is a strict supersolution of the backward
+heat equation with drift. On sufficiently wide finite strips,
+any positive multiple of it dominates both signs of the difference
+on the lateral and terminal boundaries. The maximum principle,
+followed by letting the multiple decrease to zero, gives equality
+of the two transforms. Reconstruction then gives uniqueness.
 \end{proof}
 
 The argument recovers the existence, uniqueness and Gamma
 estimates in the stated constant-volatility, uniform strict-gap
-regime of Loeper's Theorem~5.6 \cite{loeper2018} via $(z,y)$.
+regime of Loeper's Theorem~5.6(i)--(ii) \cite{loeper2018} via $(z,y)$.
 Terminal degeneracy, broader growth classes, higher-derivative
 estimates, variable volatility and replication admissibility
 require separate analysis.

@@ -12,7 +12,7 @@
  tick label style={font=\scriptsize},label style={font=\small},
  title={(a) Terminal face-lift},title style={font=\small},
  clip=false]
- \addplot[thin,densely dotted,gray] coordinates {(.90483742,0) (.90483742,.168)};
+ \addplot[thin,densely dotted,gray] coordinates {(.90483742,0) (.90483742,.044)};
  \addplot[thin,densely dotted,gray] coordinates {(1.1051709,0) (1.1051709,.168)};
  \addplot[black,densely dashed,thick] coordinates {(.84,0) (1,0) (1.16,.16)};
  \addplot[black,thick] coordinates {(0.84,0) (0.848,0) (0.856,0) (0.864,0) (0.872,0) (0.88,0) (0.888,0) (0.896,0) (0.904,0) (0.90483742,0) (0.912,0.00014825006) (0.92,0.00066149921) (0.928,0.001537075) (0.936,0.0027703634) (0.944,0.0043568413) (0.952,0.0062920744) (0.96,0.0085717145) (0.968,0.011191497) (0.976,0.014147241) (0.984,0.017434842) (0.992,0.021050275) (1,0.02498959) (1.008,0.029248912) (1.016,0.033824434) (1.024,0.038712424) (1.032,0.043909213) (1.04,0.049411202) (1.048,0.055214856) (1.056,0.061316701) (1.064,0.067713328) (1.072,0.074401387) (1.08,0.081377585) (1.088,0.088638687) (1.096,0.096181516) (1.104,0.10400295) (1.1051709,0.10517092) (1.112,0.112) (1.12,0.12) (1.128,0.128) (1.136,0.136) (1.144,0.144) (1.152,0.152) (1.16,0.16)};
@@ -57,8 +57,9 @@
 point $x_0$; the inset displays $10^3[U_T(x)/U_T(x_0)-1+(x-x_0)/2]$
 to resolve its kink. (b) For $K=S_*=100$, $\nu=0.2$ and $T-t=1$,
 quadrature of \eqref{eq:lift-benchmark} and the closed formula
-\eqref{eq:atm-call} give the two value differences. Log--log slopes
-on $[10^{-4},10^{-3}]$ are $0.9995$ and $2.0000$, respectively,
-consistent with \eqref{eq:atm-feedback-orders}.}
+\eqref{eq:atm-call} give the two value differences. The leading
+terms in \eqref{eq:atm-feedback-orders} are $24.8414c$ for
+feedback and $33.0794c^2$ for the lift. The respective log--log
+slopes on $[10^{-4},10^{-3}]$ are $0.9995$ and $2.0000$.}
 \label{fig:atm-feedback-orders}
 \end{figure}

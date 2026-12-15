@@ -1,5 +1,5 @@
-% Generalized Price Coordinates -- four-step series revision, 15 December 2026
-% Source commit 1320696208c9982c335462433e671ca75468dbf7
+% Generalized Price Coordinates -- classical uniqueness, ATM lift and two-buyer intercept
+% Review base: 9f854ba16caf23038906d9832c19b5545244a603
 % All main-manuscript TeX inputs, vector figures and cited BibTeX references embedded.
 % Build: pdflatex, bibtex, pdflatex, pdflatex (PGFPlots 1.18).
 \begin{filecontents*}{gpc-four-steps-references.bib}
@@ -316,15 +316,17 @@ call pricing. At the money, for $\alpha=\beta K=c$ and fixed
 positive maturity, the leading Black--Scholes premium
 $Kp(1-p)c$, with $p=\mathcal N(\nu\sqrt{T-t}/2)$ and
 $\mathcal N$ the standard normal distribution function, comes
-entirely from dynamic hedging feedback;
-the terminal face-lift contributes only at order $Kc^2$.
+entirely from dynamic hedging feedback. We derive the
+quadratic coefficient of the terminal face-lift premium.
 In the inverse problem, strategic clearing endogenizes liquidity.
 An aggregate constant-coefficient operator separates market
 structure from heterogeneous preference forcing. Scaling resonance
 between its characteristic exponent $N-1$ and the primitive
 valuation-loss exponent produces logarithmic corrections, including
-vanishing depth for two active buyers with smooth positive
-effective curvature. We establish equilibrium verification,
+vanishing depth for two active buyers with positive effective
+curvature. For twice continuously differentiable valuation
+losses, inverse depth has a finite intercept after subtraction
+of its leading logarithm. We establish equilibrium verification,
 anchored uniqueness and local existence under stated hypotheses.
 Closure, integrability and economic reconstruction delimit the
 framework.
@@ -393,7 +395,7 @@ volatility the compatibility condition selects
 $g(S)=\alpha S+\beta S^2$ within the specified class. Reconstructing
 the price and the hedge requires a positive Gamma gap and the
 stated cash convention. At the money, when $\alpha=\beta K=c$
-and maturity is fixed, hedging feedback gives the entire
+and time to maturity is fixed and positive, feedback gives the entire
 first-order premium over Black--Scholes. The terminal adjustment
 enters at second order. In strategic clearing the reconstructed
 inverse depth has a logarithmic singularity with two active
@@ -460,9 +462,11 @@ Section~\ref{sec:gpc-pricing} classifies compatible responses.
 For strictly mixed impact it constructs a global solution,
 recovers the price from a monotone scalar inversion and verifies
 a hedge under an explicit stochastic execution convention.
-At the symmetric strike the leading premium is $Kp(1-p)c$,
-where $p=\mathcal N(\nu\sqrt{T-t}/2)$. The terminal face-lift
-contributes only at order $Kc^2$.
+At the symmetric strike and fixed $v=\nu\sqrt{T-t}>0$, feedback
+contributes $Kp(1-p)c+O_v(Kc^2)$ with $p=\mathcal N(v/2)$.
+The terminal lift contributes $K\varphi(v/2)c^2/(6v)+O_v(Kc^4)$,
+where $\mathcal N$ and $\varphi$ are the standard normal distribution
+function and density.
 
 \paragraph{Recovering depth from strategic demand.}
 Section~\ref{sec:nonlinear-equilibrium} reverses the direction
@@ -476,8 +480,10 @@ bounds and critical scaling. \emph{Scaling resonance} occurs
 when its homogeneous exponent $N-1$ coincides with the
 forcing exponent. Smooth positive primitive curvature makes
 two active buyers critical, producing a logarithmic divergence
-of inverse depth. Appendix
-\ref{app:equilibrium} supplies equilibrium verification,
+of inverse depth. We give a sufficient condition for a
+finite intercept and a continuously differentiable example
+with a further log--log term. Appendix~\ref{app:equilibrium}
+supplies equilibrium verification,
 anchored uniqueness and local existence under explicit
 monotonicity and boundary assumptions. Symmetric inverse-supply
 equations and boundary-selection methods provide the classical
@@ -1633,8 +1639,8 @@ locally in $C^2$ and
 \[
  d_-\le 1-\lambda S^2u_{SS}(t,S)\le d_+ .
 \]
-It is unique among classical solutions with local $C^2$
-terminal convergence and a uniform positive lower and finite
+It is unique among classical $C^{1,2}$ solutions with local
+$C^2$ terminal convergence and a uniform positive lower and finite
 upper bound on $1-\lambda S^2u_{SS}$.
 \end{theorem}
 \begin{proof}
@@ -1690,22 +1696,47 @@ limits. The strictly monotone inverse maps converge locally,
 and the reconstruction and derivative identities give
 local $C^2$ convergence of $u$ to $H$.
 
-For uniqueness, any solution in the stated class has a
-global increasing coordinate $y(t,\cdot)$ onto $\mathbb R$.
-Its transformed $Z$ solves the same linear terminal problem.
-The uniform Gamma bounds give uniform logarithmic slope
-bounds for $Z_y$ as above. The values of $y(t,S_*)$ and
-$z(t,S_*)$ are bounded on the compact time interval by
-classical regularity and local terminal convergence.
-Integrating the slope bounds from that reference yields a
-uniform exponential growth bound for $Z$. Uniqueness of
-the heat equation with drift in this growth class implies
-the same $Z$, hence the same reconstruction.
+For uniqueness, take any solution in the stated class. Since
+$y_S=D/S$, the map $y(t,\cdot)$ is an increasing bijection onto
+$\mathbb R$. Its inverse $S(t,y)$ is continuous by strict
+monotonicity and continuity of the coordinate map. To differentiate
+at fixed $y$ using only $C^{1,2}$ regularity, set
+\[
+ V(t,s)=-1-\log(s/S_*)-\lambda u(t,s),\qquad
+ F(t,s)=\frac{V(t,s)+y}{s}.
+\]
+Here $V_s=z$ and $sV_s-V=y(t,s)$. Thus
+$\partial_s F=(y(t,s)-y)/s^2$ changes sign from negative
+to positive at $S(t,y)$, and
+$Z(t,y)=\min_{s>0}F(t,s)$.
+Write $s_0=S(t,y)$, $s_h=S(t+h,y)$ and
+$\Delta_h F(s)=F(t+h,s)-F(t,s)$. Minimality gives
+\[
+ \Delta_h F(s_h)\le Z(t+h,y)-Z(t,y)\le\Delta_h F(s_0).
+\]
+Both outer differences divided by $h$ tend to
+$-\lambda u_t(t,s_0)/s_0$. Combined with the spatial identities
+of Proposition~\ref{prop:loeper-linearization}, this gives
+\eqref{eq:loeper-linear}. Local terminal convergence and monotone
+inversion give $Z(t,\cdot)\to Z_T$ locally uniformly.
+
+At $S_*$ the coordinates $y(t,S_*)$ and $z(t,S_*)$ are bounded
+up to maturity and $Z_y(t,y(t,S_*))=1/S_*$. Integrating the
+uniform logarithmic slope bounds for $Z_y$ from this reference
+gives $|Z(t,y)|\le C e^{k|y|}$ for some $C,k>0$.
+For two such solutions choose $p$ larger than both growth
+exponents and $a>\sigma^2(p^2+p)/2$. The function
+$e^{a(T-t)}\cosh(py)$ is a strict supersolution of the backward
+heat equation with drift. On sufficiently wide finite strips,
+any positive multiple of it dominates both signs of the difference
+on the lateral and terminal boundaries. The maximum principle,
+followed by letting the multiple decrease to zero, gives equality
+of the two transforms. Reconstruction then gives uniqueness.
 \end{proof}
 
 The argument recovers the existence, uniqueness and Gamma
 estimates in the stated constant-volatility, uniform strict-gap
-regime of Loeper's Theorem~5.6 \cite{loeper2018} via $(z,y)$.
+regime of Loeper's Theorem~5.6(i)--(ii) \cite{loeper2018} via $(z,y)$.
 Terminal degeneracy, broader growth classes, higher-derivative
 estimates, variable volatility and replication admissibility
 require separate analysis.
@@ -1790,8 +1821,10 @@ where $D>0$. In particular
  R_{xx}=\frac{\Delta g}{L^3D},\qquad
  R_t=\frac{\Delta}{L}u_t.
 \]
-The last derivative is at fixed $x$, since the
-$u_{St}$ terms cancel. Substitution into
+For smooth $u$, the $u_{St}$ terms cancel in the derivative
+at fixed $x$. The proof of Theorem~\ref{thm:mixed-global}
+below gives this derivative for the strictly mixed transform
+under $C^{1,2}$ regularity. Substitution into
 \eqref{eq:general-impact-pricing} gives the exact normal form
 \begin{equation}
  R_t+\frac{a(S)^2L(S)^2}{2g(S)^2}R_{xx}
@@ -1912,7 +1945,8 @@ encoded by the curvature of $\log U$:
 
 \begin{theorem}[Global mixed-impact solution]
 \label{thm:mixed-global}
-Assume $\alpha,\beta,\nu>0$ and a terminal function
+Take $a(S)=\nu S$ and $g(S)=S(\alpha+\beta S)$ with
+$\alpha,\beta,\nu>0$. Assume a terminal function
 $H\in C^2((0,\infty))$ satisfying
 \[
  0<d_-\le D_T(S):=1-S(\alpha+\beta S)H''(S)
@@ -1935,9 +1969,9 @@ all $S>0$, is smooth, and satisfies
  \label{eq:mixed-gap-bound}
 \end{equation}
 The solution converges to $H$ locally in $C^2$ at maturity,
-and is unique in the classical class with a uniform positive
-lower and finite upper bound on $D$ and this terminal
-convergence.
+and is unique among classical $C^{1,2}$ solutions with this
+terminal convergence and a uniform positive lower and finite
+upper bound on $D$.
 \end{theorem}
 
 \begin{proof}
@@ -1996,16 +2030,30 @@ convergence. Strict monotonicity and the nonzero derivative
 of the terminal map then imply local convergence of the
 inverse maps and of $u,u_S,u_{SS}$.
 
-Finally, any classical solution in the stated class has
-$x(t,\cdot)$ increasing onto the real line, by $x_S=D/S$.
-Its transformed positive $U$ satisfies the linear terminal
-problem and $0<-U_x/U<1$. The values at the reference
-price are bounded on compact time intervals up to maturity
-by the assumed classical regularity and terminal convergence.
-This gives a uniform exponential growth bound for $U$ on
-the real line. The linear heat equation with drift has a
-unique solution in that growth class, namely
-\eqref{eq:mixed-semigroup}; reconstruction yields uniqueness.
+For uniqueness, any classical solution in the stated class has
+$x(t,\cdot)$ increasing onto the real line since $x_S=D/S$.
+Set $V(t,s)=\mathcal L(s)-u(t,s)$ using
+\eqref{eq:cost-potential-dual}. Then $V_s=z$, $sV_s-V=y$ and
+$x(t,s)=(\alpha+\beta s)V_s-\beta V$. At fixed $x$ put
+\[
+ F(t,s)=\frac{x+\beta V(t,s)}{\alpha+\beta s},\qquad
+ \partial_s F(t,s)=
+ \frac{\beta(x(t,s)-x)}{(\alpha+\beta s)^2}.
+\]
+The unique minimum equals $Z(t,x)$ at $S=S(t,x)$, which
+depends continuously on $(t,x)$ by monotone inversion.
+Bounding the time difference at the old and new minimizers
+as in the proof of Theorem~\ref{thm:strict-gap-pricing} gives
+$Z_t=-\beta u_t(t,S)/(\alpha+\beta S)$.
+Together with $Z_x=1/(\alpha+\beta S)$ and $S_x=S/D$ this gives
+\eqref{eq:mixed-viscous-hj} and hence \eqref{eq:mixed-heat} for
+$U=\exp(-\alpha Z)$. Local terminal convergence and monotone
+inversion yield $U(t,\cdot)\to U_T$ locally uniformly.
+Both $x(t,S_*)$ and $Z(t,x(t,S_*))$ remain bounded up to
+maturity. Integrating $0<-U_x/U<1$ from this reference gives
+a uniform exponential bound on $U$. The same heat equation
+comparison as in Theorem~\ref{thm:strict-gap-pricing} forces
+\eqref{eq:mixed-semigroup}, so reconstruction gives uniqueness.
 \end{proof}
 
 The reciprocal depth of the underlying idealized book is
@@ -2013,7 +2061,7 @@ $g(S)=S(\alpha+\beta S)$, so the corresponding density from
 Proposition~\ref{thm:micro-reduction} is
 $\ell(S)=1/[S(\alpha+\beta S)]$. The linearizability condition
 thus has a microstructural interpretation, rather than being
-a condition introduced solely to simplify a PDE. The mixed case next yields an explicit European call construction.
+a condition introduced solely to simplify a PDE. The mixed case next yields an explicit European call construction.\par
 
 % ===== END sections/04-exact-pricing.tex =====
 
@@ -2492,26 +2540,46 @@ Local uniform terminal convergence and the integrable running
 maximum of $\bar S$ give convergence of the terminal expectation.
 Monotone convergence applies to the nonnegative integral.
 
-This comparison fixes the terminal adjustment before measuring
-feedback. The auxiliary $\bar S$ serves only to evaluate the two
-terms. Under the actual covered hedge the terminal interval
-$(s_l,s_h)$ is avoided almost surely. For $\alpha=\beta K=c$ at
-fixed $\nu,\tau>0$, Taylor expansion in strike in
-\eqref{eq:lift-benchmark} gives $C_{\rm lift}-C_{\rm BS}(t,S;K)
-=O(Kc^2)$ at $S=K$. The linear term cancels by the mean condition,
-the support is $[Ke^{-c},Ke^c]$, and the second strike derivative
-is bounded near $K$. Thus, for fixed $\nu,\tau>0$ and $c\downarrow0$,
+The auxiliary diffusion prices the same lifted payoff under
+external volatility alone. Under the covered hedge the terminal
+price avoids $(s_l,s_h)$ almost surely.
+
+\paragraph{The leading cost of the terminal lift.}
+Set $\alpha=\beta K=c$ and fix $v=\nu\sqrt{\tau}>0$.
+Write $\varphi$ for the standard normal density. With
+$k=Ke^{cz}$, the mixing measure in \eqref{eq:lift-benchmark}
+becomes $dz/(1+e^{cz})$ on $[-1,1]$. Define
+\[
+ P(b)=K^{-1}C_{\rm BS}(t,K;Ke^b),\qquad
+ J(b)=\frac{P(b)}{1+e^b}.
+\]
+Then $C_{\rm lift}(t,K)/K=\int_{-1}^1 J(cz)\,dz$.
+The symmetric interval cancels the odd Taylor terms, and
+$J$ has bounded fourth derivative near zero for fixed $v$.
+The integral is therefore $P(0)+c^2J''(0)/3+O_v(c^4)$.
+The Black--Scholes strike derivative gives
+$P'(b)=-e^b\mathcal N(-b/v-v/2)$, so
+\[
+ J''(0)=\tfrac12\bigl(P''(0)-P'(0)\bigr)
+       =\frac{\varphi(v/2)}{2v}.
+\]
+Combining this identity with \eqref{eq:atm-expansion} yields,
+as $c\downarrow0$,
 \begin{equation}
  \boxed{\begin{aligned}
- C_{\rm lift}(t,K)-C_{\rm BS}(t,K;K)&=O(Kc^2),\\
- u(t,K)-C_{\rm lift}(t,K)&=Kp(1-p)c+O(Kc^2).
+ C_{\rm lift}(t,K)-C_{\rm BS}(t,K;K)
+   &=K\frac{\varphi(v/2)}{6v}\,c^2+O_v(Kc^4),\\
+ u(t,K)-C_{\rm lift}(t,K)
+   &=Kp(1-p)c+O_v(Kc^2).
  \end{aligned}}
  \label{eq:atm-feedback-orders}
 \end{equation}
-The terminal lift is second order because its strike
-measure preserves the mean $K$. The entire first-order
-premium is generated by the accumulated Gamma-squared
-hedging-feedback term in \eqref{eq:call-feedback}.
+The entire first-order premium comes from the accumulated
+Gamma-squared feedback in \eqref{eq:call-feedback}.
+The fixed positive maturity matters. At expiry the contact
+conditions, or the limit of \eqref{eq:atm-call}, give
+$\widehat H(K)=2K\log\cosh(c/2)/c=Kc/4+O(Kc^3)$.
+The terminal adjustment itself is then first order.
 
 \paragraph{Scale of the illustration.}
 Take $K=S_*=100$, $\nu=0.2$ and $\tau=1$ year.
@@ -2574,7 +2642,7 @@ distinct orders in \eqref{eq:atm-feedback-orders}.
  tick label style={font=\scriptsize},label style={font=\small},
  title={(a) Terminal face-lift},title style={font=\small},
  clip=false]
- \addplot[thin,densely dotted,gray] coordinates {(.90483742,0) (.90483742,.168)};
+ \addplot[thin,densely dotted,gray] coordinates {(.90483742,0) (.90483742,.044)};
  \addplot[thin,densely dotted,gray] coordinates {(1.1051709,0) (1.1051709,.168)};
  \addplot[black,densely dashed,thick] coordinates {(.84,0) (1,0) (1.16,.16)};
  \addplot[black,thick] coordinates {(0.84,0) (0.848,0) (0.856,0) (0.864,0) (0.872,0) (0.88,0) (0.888,0) (0.896,0) (0.904,0) (0.90483742,0) (0.912,0.00014825006) (0.92,0.00066149921) (0.928,0.001537075) (0.936,0.0027703634) (0.944,0.0043568413) (0.952,0.0062920744) (0.96,0.0085717145) (0.968,0.011191497) (0.976,0.014147241) (0.984,0.017434842) (0.992,0.021050275) (1,0.02498959) (1.008,0.029248912) (1.016,0.033824434) (1.024,0.038712424) (1.032,0.043909213) (1.04,0.049411202) (1.048,0.055214856) (1.056,0.061316701) (1.064,0.067713328) (1.072,0.074401387) (1.08,0.081377585) (1.088,0.088638687) (1.096,0.096181516) (1.104,0.10400295) (1.1051709,0.10517092) (1.112,0.112) (1.12,0.12) (1.128,0.128) (1.136,0.136) (1.144,0.144) (1.152,0.152) (1.16,0.16)};
@@ -2619,9 +2687,10 @@ distinct orders in \eqref{eq:atm-feedback-orders}.
 point $x_0$; the inset displays $10^3[U_T(x)/U_T(x_0)-1+(x-x_0)/2]$
 to resolve its kink. (b) For $K=S_*=100$, $\nu=0.2$ and $T-t=1$,
 quadrature of \eqref{eq:lift-benchmark} and the closed formula
-\eqref{eq:atm-call} give the two value differences. Log--log slopes
-on $[10^{-4},10^{-3}]$ are $0.9995$ and $2.0000$, respectively,
-consistent with \eqref{eq:atm-feedback-orders}.}
+\eqref{eq:atm-call} give the two value differences. The leading
+terms in \eqref{eq:atm-feedback-orders} are $24.8414c$ for
+feedback and $33.0794c^2$ for the lift. The respective log--log
+slopes on $[10^{-4},10^{-3}]$ are $0.9995$ and $2.0000$.}
 \label{fig:atm-feedback-orders}
 \end{figure}
 
@@ -2642,8 +2711,8 @@ class, the mixed-law global reconstruction and Gamma-gap
 identity, the explicit mixed-law call, and the
 strategy-independent combined stochastic coordinate.
 The symmetric at-the-money specialization further provides
-a closed value and delta, a small-impact expansion and a
-decomposition of the difference from Black--Scholes.
+a closed value and delta, with explicit leading coefficients
+for the terminal lift and the dynamic feedback premium.
 The classification concerns the specified mixing and scalar
 transformation class; broader contact transformations and
 other trading conventions are separate mathematical problems.
@@ -3102,7 +3171,7 @@ For smooth utilities define
 \]
 with derivatives evaluated at $(e_i,w_i)$.
 This formula follows from $U_{i,z}=FU_{i,c}$ there.
-Continuity and $A_i(y,0)=0$ imply the primitive order $r=1$.
+Continuity of $\partial_x A_i$ and $A_i(y,0)=0$ give $r=1$.
 For $N\geq3$, price displacement is of linear order;
 on the regular branch, inverse depth tends to a finite
 positive constant. For $N=2$, the primitive exponent $r=1$ resonates with
@@ -3112,12 +3181,26 @@ the homogeneous exponent $m=1$:
  g(q)\sim\frac{a_1+a_2}{4}\log(q_b/q).
  \label{eq:eq-duopoly}
 \end{equation}
-Thus $D=1/g\to0$: scaling resonance generates an endogenous
-zero-depth singularity at the common no-trade endpoint of
-the two-active-buyer clearing branch.
-Figure~\ref{fig:collective-scaling} illustrates the scaling
-regimes and compares finite-cutoff numerical branches for
-heterogeneous smooth-curvature primitives.
+Thus $D=1/g\to0$ at the common no-trade endpoint.
+With identical linear losses, converting the single-firm
+quantity in \cite[Eq.~(10)]{philpotthoang2010} to $q/2$
+gives the coefficient $a/2$. For heterogeneous losses the
+limiting shares $u_i\to1/2$ determine the coefficient in
+\eqref{eq:eq-duopoly}.
+
+Does the deviation from the leading logarithm converge?
+Write $L=\log(q_b/q)$ and
+$b=(a_1+a_2)/4$. For $C^2$ losses near the origin,
+Theorem~\ref{thm:eq-intercept} gives
+\[
+ g(q)=bL+C_*+O(L^{-1}) .
+\]
+The intercept $C_*$ depends on the branch. In
+Figure~\ref{fig:collective-scaling}(b) the vertical distance
+from $bL$ changes by less than $3\times10^{-5}$ between
+$L=100$ and $L=150$, while the distance itself is about $6.12$.
+The example following Theorem~\ref{thm:eq-intercept} shows
+how a $C^1$ loss can instead produce a $\log L$ correction.
 
 
 % ===== BEGIN figures/collective-scaling.tex =====
@@ -3138,7 +3221,7 @@ heterogeneous smooth-curvature primitives.
  \node[font=\scriptsize,align=center] at (axis cs:2.65,3.7) {$r>m$\\$y=\Theta(q^m)$};
  \node[font=\scriptsize,align=center] at (axis cs:4.4,1.7) {$r<m$\\$y=\Theta(q^r)$};
  \node[font=\scriptsize,anchor=west] at (axis cs:2.07,.68) {$(2,1)$};
- \node[font=\scriptsize,anchor=south east,rotate=36] at (axis cs:4.57,3.57) {$r=m$};
+ \node[font=\scriptsize,anchor=south,rotate=29] at (axis cs:4.35,3.40) {$r=m$};
 \end{axis}
 \end{tikzpicture}
 \end{minipage}\hfill
@@ -3157,11 +3240,11 @@ heterogeneous smooth-curvature primitives.
  \addplot[black,densely dashed,domain=0:150,samples=2] {.55*x};
  \addlegendentry{$0.55\log(q_b/q)$}
 \end{axis}
-\begin{axis}[at={(depth.north west)},anchor=north west,xshift=5mm,yshift=-6mm,
+\begin{axis}[at={(depth.north west)},anchor=north west,xshift=8mm,yshift=-5.5mm,
  width=3.1cm,height=2.6cm,xmin=0,xmax=20,ymin=.35,ymax=.85,
  axis lines=left,xtick={0,10,20},ytick={.4,.8},
  tick label style={font=\tiny},label style={font=\tiny},
- xlabel={$\log(q_b/q)$},title={Regular branches},title style={font=\scriptsize},
+ xlabel={$L$},title={Regular branches},title style={font=\scriptsize},
  axis background/.style={fill=white},clip=false]
  \addplot[black,thick] coordinates {(0,0.74375776) (0.1,0.74621253) (0.25,0.74943188) (0.5,0.75376249) (0.75,0.75706541) (1,0.75958274) (1.5,0.76295894) (2,0.76491137) (3,0.76668263) (4,0.76726203) (6,0.7675054) (8,0.76752746) (10,0.76752886) (12,0.76752882) (15,0.76752878) (20,0.76752877)};
  \addplot[black,densely dashed,thick] coordinates {(0,0.42133195) (0.1,0.42539406) (0.25,0.43014531) (0.5,0.43545822) (0.75,0.43862815) (1,0.44049378) (1.5,0.44217645) (2,0.44266561) (3,0.44273194) (4,0.44264649) (6,0.4425785) (8,0.44256782) (10,0.44256634) (12,0.44256614) (15,0.44256611) (20,0.44256611)};
@@ -3171,13 +3254,15 @@ heterogeneous smooth-curvature primitives.
 \end{tikzpicture}
 \end{minipage}
 \caption{Collective scaling and endogenous inverse depth.
-(a) $m=N-1$; the critical markers at integer $N$ separate the
+(a) For $m=N-1$, the critical markers at integer $N$ separate the
 power-law regimes of Theorem~\ref{thm:eq-primitive} and carry
 $y=\Theta(q^m\log(q_b/q))$. The filled marker is the smooth-curvature
 duopoly case $r=1$, $N=2$. (b) Finite-cutoff BVP solutions with
 heterogeneous losses $A_i(y,x)=a_i x+b_i x^2$ in normalized units.
 For $N=2$, $(a_1,a_2)=(0.8,1.4)$, the slope on the final plotted
-range $[100,150]$ is $0.550001$ (asymptotic coefficient $0.55$).
+range $[100,150]$ is $0.550001$. The dashed line plots the
+leading term $0.55L$. At $L=150$ the residual is $6.11779$,
+consistent with the finite intercept in \eqref{eq:eq-intercept}.
 The inset resolves the regular $N=3,4$ branches and their finite
 limits $0.767529$, $0.442566$. Parameters, endpoint approximations
 and cutoff checks are recorded in the computational companion.}
@@ -3634,6 +3719,107 @@ derivatives at zero gives \eqref{eq:eq-primitive}
 with $r=1$, so Theorems~\ref{thm:eq-primitive}
 and~\ref{thm:eq-scaling} give \eqref{eq:eq-duopoly}.
 \end{proof}
+
+\subsection{The intercept of inverse depth for two buyers}
+\label{subsec:eq-intercept}
+
+\begin{theorem}[Finite intercept for two buyers]
+\label{thm:eq-intercept}
+Consider an interior monotone branch as in
+Theorem~\ref{thm:eq-primitive} with $N=2$ and $r=1$.
+Suppose that, for all sufficiently small $y,x\ge0$,
+\begin{equation}
+ |A_i(y,x)-a_i x|\le K_{i,1}xy+K_{i,2}x^2,\qquad i=1,2,
+ \label{eq:eq-loss-remainder}
+\end{equation}
+for finite nonnegative constants $K_{i,1},K_{i,2}$ and
+$a_i>0$. Put $L=\log(q_b/q)$ and $b=(a_1+a_2)/4$.
+There is a finite constant $C_*$ such that, as $q\downarrow0$,
+\begin{equation}
+ \frac{y(q)}q=bL+C_*+b+O(L^{-1}),\qquad
+ g(q)=bL+C_*+O(L^{-1}).
+ \label{eq:eq-intercept}
+\end{equation}
+In particular, \eqref{eq:eq-loss-remainder} holds for $C^2$
+losses near the origin with $A_i(y,0)=0$ and
+$\partial_x A_i(0,0)=a_i$.
+\end{theorem}
+
+\begin{proof}
+For $C^2$ losses, integrate
+$\partial_x A_i(y,s)-\partial_x A_i(0,0)$ from $s=0$ to $x$.
+Bounds on the two second derivatives of $A_i$ involving $x$
+give \eqref{eq:eq-loss-remainder}.
+
+Write $h=y/q$, abbreviate $A_i=A_i(y,qu_i)$ along the branch,
+and let a dot denote $d/dL$. Since $L=-\xi$ and $m=1$,
+\eqref{eq:eq-normal} gives $\dot h=h-g=\mathcal A/q$.
+The individual equations imply
+$(1-\omega_i)(y-A_i)=qg u_i$. Summing over the two buyers
+therefore gives
+\[
+ \dot h=\sum_{i=1}^2 (1-\omega_i)\frac{A_i}{q},
+ \qquad 1-\omega_i=1-u_i+\dot u_i .
+\]
+By \eqref{eq:eq-duopoly}, $h\sim bL$. Both $A_i$ and
+$\mathcal A$ are $O(q)$, so \eqref{eq:eq-allocations} becomes
+\[
+ \dot u_i=2u_i-1+\rho_i(L),\qquad
+ \rho_i(L)=\frac{u_i(A_i-\mathcal A)}{y-A_i}=O(L^{-1}).
+\]
+Boundedness of $u_i$ gives
+$u_i-1/2=-\int_L^\infty e^{-2(s-L)}\rho_i(s)\,ds=O(L^{-1})$,
+and hence $\dot u_i=O(L^{-1})$.
+
+The allocation derivatives contribute an exact derivative
+to leading order. Indeed,
+$A_i/q=a_i u_i+O(Le^{-L})$ by \eqref{eq:eq-loss-remainder}
+and $q=q_b e^{-L}$. Since $u_1+u_2=1$,
+\begin{align*}
+ \frac{d}{dL}\left(h-\frac12\sum_i a_i u_i^2\right)
+ &= (a_1+a_2)u_1u_2+O(Le^{-L})\\
+ &= b-(a_1+a_2)(u_1-1/2)^2+O(Le^{-L}).
+\end{align*}
+The error relative to $b$ has tail integral $O(L^{-1})$.
+Also $\tfrac12\sum_i a_i u_i^2=b/2+O(L^{-1})$.
+Integration gives $h=bL+C+O(L^{-1})$ for a finite $C$.
+Returning to the exact formula for $\dot h$ gives
+$\dot h=b+O(L^{-1})$. Thus $g=h-\dot h$ has the stated
+expansion with $C_*=C-b$.
+\end{proof}
+
+\paragraph{A continuously differentiable counterexample.}
+Fix $a,\kappa,x_*>0$ and take identical losses independent of
+$y$. For $0<|x|<x_*e^{-2}$ set
+\[
+ A(x)=ax+\frac{\kappa x}{\log(x_*/|x|)},\qquad A(0)=0 .
+\]
+Writing $\ell=\log(x_*/|x|)$ gives
+$A'(x)=a+\kappa(\ell^{-1}+\ell^{-2})$ for $x\ne0$.
+Thus $A$ is $C^1$ with $A'(0)=a$ and
+$a\le A'\le a+\kappa$. The quasi-linear utilities
+\[
+ U_i(z,c)=c+F(z-e_i)-\int_0^{z-e_i}A(s)\,ds
+\]
+realize $M_i(S,x)=F-A(x)$. Choose slack constraints and a
+sufficiently small feasible band with
+$0<q_b/Y<1/[2(a+\kappa)]$ and $q_b<x_*e^{-2}$.
+Theorem~\ref{thm:eq-two-exist} gives a unique branch.
+Symmetry forces $x_1=x_2=q/2$. With
+$\ell_b=\log(2x_*/q_b)$, the aggregate equation yields
+\[
+ \dot h=\frac{A(q/2)}q=\frac a2+\frac{\kappa}{2(L+\ell_b)},
+ \qquad
+ h=\frac{Y}{q_b}+\frac a2 L+
+     \frac{\kappa}{2}\log\left(1+\frac L{\ell_b}\right).
+\]
+Consequently $g=h-\dot h$ satisfies
+\[
+ g(q)-\frac a2 L=\frac{\kappa}{2}\log L+O(1).
+\]
+The leading law \eqref{eq:eq-duopoly} holds, but the residual
+diverges. Continuous differentiability alone permits this
+additional log--log term.
 
 \paragraph{Scope.}
 The common no-trade reference, fixed active set, one-sided

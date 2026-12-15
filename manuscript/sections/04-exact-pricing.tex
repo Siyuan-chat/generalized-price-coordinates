@@ -1,13 +1,15 @@
 \section{Exact solvability of permanent-impact pricing equations}
 \label{sec:gpc-pricing}
 
-\paragraph{Forward reduction: the impact law is given.}
-The pricing benchmark identifies two trading-flow invariants.
-We ask when their linear combinations remain compatible with
-external price noise and yield a linear pricing equation.
-The result is a classification of impact laws within a
-specified transformation class, followed by global strict-gap
-reconstruction for strictly mixed impact.
+\paragraph{A hedge that moves the quote.}
+In the original variables a trade changes the quote and hence
+the delta that motivated the trade. Eliminating the trade leaves
+the reciprocal Gamma gap in \eqref{eq:general-impact-pricing}.
+The pricing benchmark suggests tracking two balances conserved
+by pure rebalancing. In those variables the leading coefficient
+of \eqref{eq:mixed-normal-form} tests compatibility with external
+noise. The inverse map must still reconstruct a positive quote,
+a strictly positive Gamma gap and a self-financing hedge.
 
 Consider the covered, zero-interest permanent-impact replication
 equation
@@ -57,8 +59,10 @@ where $D>0$. In particular
  R_{xx}=\frac{\Delta g}{L^3D},\qquad
  R_t=\frac{\Delta}{L}u_t.
 \]
-The last derivative is at fixed $x$, since the
-$u_{St}$ terms cancel. Substitution into
+For smooth $u$, the $u_{St}$ terms cancel in the derivative
+at fixed $x$. The proof of Theorem~\ref{thm:mixed-global}
+below gives this derivative for the strictly mixed transform
+under $C^{1,2}$ regularity. Substitution into
 \eqref{eq:general-impact-pricing} gives the exact normal form
 \begin{equation}
  R_t+\frac{a(S)^2L(S)^2}{2g(S)^2}R_{xx}
@@ -179,7 +183,8 @@ encoded by the curvature of $\log U$:
 
 \begin{theorem}[Global mixed-impact solution]
 \label{thm:mixed-global}
-Assume $\alpha,\beta,\nu>0$ and a terminal function
+Take $a(S)=\nu S$ and $g(S)=S(\alpha+\beta S)$ with
+$\alpha,\beta,\nu>0$. Assume a terminal function
 $H\in C^2((0,\infty))$ satisfying
 \[
  0<d_-\le D_T(S):=1-S(\alpha+\beta S)H''(S)
@@ -202,9 +207,9 @@ all $S>0$, is smooth, and satisfies
  \label{eq:mixed-gap-bound}
 \end{equation}
 The solution converges to $H$ locally in $C^2$ at maturity,
-and is unique in the classical class with a uniform positive
-lower and finite upper bound on $D$ and this terminal
-convergence.
+and is unique among classical $C^{1,2}$ solutions with this
+terminal convergence and a uniform positive lower and finite
+upper bound on $D$.
 \end{theorem}
 
 \begin{proof}
@@ -263,16 +268,30 @@ convergence. Strict monotonicity and the nonzero derivative
 of the terminal map then imply local convergence of the
 inverse maps and of $u,u_S,u_{SS}$.
 
-Finally, any classical solution in the stated class has
-$x(t,\cdot)$ increasing onto the real line, by $x_S=D/S$.
-Its transformed positive $U$ satisfies the linear terminal
-problem and $0<-U_x/U<1$. The values at the reference
-price are bounded on compact time intervals up to maturity
-by the assumed classical regularity and terminal convergence.
-This gives a uniform exponential growth bound for $U$ on
-the real line. The linear heat equation with drift has a
-unique solution in that growth class, namely
-\eqref{eq:mixed-semigroup}; reconstruction yields uniqueness.
+For uniqueness, any classical solution in the stated class has
+$x(t,\cdot)$ increasing onto the real line since $x_S=D/S$.
+Set $V(t,s)=\mathcal L(s)-u(t,s)$ using
+\eqref{eq:cost-potential-dual}. Then $V_s=z$, $sV_s-V=y$ and
+$x(t,s)=(\alpha+\beta s)V_s-\beta V$. At fixed $x$ put
+\[
+ F(t,s)=\frac{x+\beta V(t,s)}{\alpha+\beta s},\qquad
+ \partial_s F(t,s)=
+ \frac{\beta(x(t,s)-x)}{(\alpha+\beta s)^2}.
+\]
+The unique minimum equals $Z(t,x)$ at $S=S(t,x)$, which
+depends continuously on $(t,x)$ by monotone inversion.
+Bounding the time difference at the old and new minimizers
+as in the proof of Theorem~\ref{thm:strict-gap-pricing} gives
+$Z_t=-\beta u_t(t,S)/(\alpha+\beta S)$.
+Together with $Z_x=1/(\alpha+\beta S)$ and $S_x=S/D$ this gives
+\eqref{eq:mixed-viscous-hj} and hence \eqref{eq:mixed-heat} for
+$U=\exp(-\alpha Z)$. Local terminal convergence and monotone
+inversion yield $U(t,\cdot)\to U_T$ locally uniformly.
+Both $x(t,S_*)$ and $Z(t,x(t,S_*))$ remain bounded up to
+maturity. Integrating $0<-U_x/U<1$ from this reference gives
+a uniform exponential bound on $U$. The same heat equation
+comparison as in Theorem~\ref{thm:strict-gap-pricing} forces
+\eqref{eq:mixed-semigroup}, so reconstruction gives uniqueness.
 \end{proof}
 
 The reciprocal depth of the underlying idealized book is
@@ -280,4 +299,4 @@ $g(S)=S(\alpha+\beta S)$, so the corresponding density from
 Proposition~\ref{thm:micro-reduction} is
 $\ell(S)=1/[S(\alpha+\beta S)]$. The linearizability condition
 thus has a microstructural interpretation, rather than being
-a condition introduced solely to simplify a PDE. The mixed case next yields an explicit European call construction.
+a condition introduced solely to simplify a PDE. The mixed case next yields an explicit European call construction.\par

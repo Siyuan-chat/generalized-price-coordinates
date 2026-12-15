@@ -2,7 +2,9 @@
 
 A mathematical-finance research project on impact-adapted price coordinates, their microstructural foundations, and their applications to optimal execution, derivative pricing, and endogenous strategic market equilibrium.
 
-The private English methodology draft retains all mathematical results of the compiled baseline 012dc47. It reorganizes the exposition into five numbered sections and Appendix A. The revised draft requires a fresh full build and independent proof and priority review.
+[Single-file TeX](review/Generalized_Price_Coordinates_figures_full.tex) · [Compiled paper](review/Generalized_Price_Coordinates.pdf) · [Review notes](review/REVIEW_GUIDE.md) · [Reproduction instructions](reproduce/README.md)
+
+The private GPC I review draft has five sections and Appendix A. It gives the classical uniqueness arguments in Theorems 11 and 13, the fixed-maturity ATM lift coefficient in (63), and the two-buyer intercept and counterexample in Appendix A.5. The 43-page build preserves results 1–26 and adds Theorem 27. Independent proof and priority review remains open.
 
 ## Motivation
 
@@ -48,11 +50,11 @@ The integrated working draft is at [manuscript/main.tex](manuscript/main.tex).
 1. **Foundation:** independent derivation of the two coordinates from the least-resistance motivation and exact pure-impact law.
 2. **Microstructure:** finite-order matching, scalar closure, and the exact AFS correspondence.
 3. **Classical benchmarks:** Schneider–Lillo, Lorenz–Schied, and Loeper; specified comparisons rather than claims of full replacement of every original theorem.
-4. **Pricing** covers exact linearization in a specified class, global reconstruction and the covered call. [Section 3.5](manuscript/sections/04b-call-and-verification.tex#L349) derives the symmetric at-the-money value, its Black–Scholes limit and the contribution of hedging feedback.
+4. **Pricing** covers exact linearization in a specified class, global reconstruction and the covered call. [Section 3.5](manuscript/sections/04b-call-and-verification.tex#L349) derives the symmetric at-the-money value, its Black–Scholes limit and the leading coefficients of hedging feedback and the terminal lift.
 5. **Nonlinear market equilibrium:** endogenous reciprocal-depth coordinates, an aggregate normal form, exact integral response, comparison bounds and critical exponents for heterogeneous one-sided strategic clearing.
 6. **Discussion and conclusion:** levels of structure, suitability criteria, potential applications, and limitations.
 
-Appendix A verifies global-in-band optimality and proves boundary uniqueness and local existence under stated hypotheses. Section 4 does not establish unrestricted heterogeneous global equilibrium or information revelation.
+Appendix A verifies global-in-band optimality, proves boundary uniqueness and local existence, and gives a sufficient condition for a finite two-buyer intercept. Section 4 does not establish unrestricted heterogeneous global equilibrium or information revelation.
 
 Earlier sharp-friction research is preserved in [05-sharp-thresholds.tex](manuscript/sections/05-sharp-thresholds.tex) and associated repository files, but it is no longer part of the main manuscript. Its transient square-root sharp threshold remains open.
 
@@ -91,11 +93,13 @@ From the repository root, build the manuscript with pdfLaTeX and BibTeX
     cd ..
     python -m pip install -r reproduce/requirements.txt
     python reproduce/run.py --output results
+    python reproduce/figure_data.py --output results/figure_data.json
+    python reproduce/check_refinements.py --output results/refinements.json
 
 The manuscript is in `manuscript/main.pdf`. The call-comparison table uses the one-year
 rows of `results/call_gap.csv` with `alpha >= 0.001`.
 
-## Methodology revision
+## Methodology revision history
 
 The organizing protocol is rectification, potentialization/duality, and normal-form separation, with closure, integrability and admissibility diagnostics. The new section numbering is: 1 framework and microstructural closure (formerly 1–2); 2 classical benchmarks (formerly 3); 3 exact pricing (formerly 4); 4 endogenous response (formerly 5); 5 scope and obstructions (formerly 6). All classical derivations, the ATM call corollary and Appendix A are retained. The manuscript schematic is editable monochrome TikZ; no raster assets are required. See [methodology revision notes](review/METHODOLOGY_REVISION.md).
 
@@ -105,11 +109,11 @@ The refined manuscript names trading-flow invariants, relative-noise compatibili
 
 ## Mathematical audit baseline
 
-The manuscript title is **Generalized Price Coordinates**, without a subtitle. The final editorial pass standardizes heading levels and booktabs styling, sets the author byline, and updates recent preprint metadata. Mathematical statements, proofs and numerical values are unchanged by that pass. See [audit baseline notes](review/MATHEMATICAL_AUDIT_BASELINE.md). The manuscript remains private and unpublished pending mathematical and originality audit and a full build.
+The manuscript title is **Generalized Price Coordinates**, without a subtitle. The final editorial pass standardizes heading levels and booktabs styling, sets the author byline, and updates recent preprint metadata. Mathematical statements, proofs and numerical values are unchanged by that pass. See [audit baseline notes](review/MATHEMATICAL_AUDIT_BASELINE.md). The manuscript remains private pending independent mathematical and originality review.
 
 ## Section 1 mathematical and economic audit
 
-Propositions 1–6 and the AFS identification have received the first mathematical/financial audit. The revised foundations make the execution-price, signed settlement, dual potential, gross resource metrics, response/input-set closure and AFS domain distinctions explicit. The remaining benchmarks, pricing, strategic clearing and Appendix A are awaiting their own detailed audit. See [Section 1 audit record](review/SECTION_1_AUDIT.md).
+Propositions 1–6 and the AFS identification have received the first mathematical/financial audit. The revised foundations make the execution-price, signed settlement, dual potential, gross resource metrics, response/input-set closure and AFS domain distinctions explicit. See the current review guide for the subsequent changes to pricing and strategic clearing. See [Section 1 audit record](review/SECTION_1_AUDIT.md).
 
 ## Analytical illustrations and editorial revision
 

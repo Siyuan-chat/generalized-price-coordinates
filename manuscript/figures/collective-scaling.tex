@@ -15,7 +15,7 @@
  \node[font=\scriptsize,align=center] at (axis cs:2.65,3.7) {$r>m$\\$y=\Theta(q^m)$};
  \node[font=\scriptsize,align=center] at (axis cs:4.4,1.7) {$r<m$\\$y=\Theta(q^r)$};
  \node[font=\scriptsize,anchor=west] at (axis cs:2.07,.68) {$(2,1)$};
- \node[font=\scriptsize,anchor=south east,rotate=36] at (axis cs:4.57,3.57) {$r=m$};
+ \node[font=\scriptsize,anchor=south,rotate=29] at (axis cs:4.35,3.40) {$r=m$};
 \end{axis}
 \end{tikzpicture}
 \end{minipage}\hfill
@@ -34,11 +34,11 @@
  \addplot[black,densely dashed,domain=0:150,samples=2] {.55*x};
  \addlegendentry{$0.55\log(q_b/q)$}
 \end{axis}
-\begin{axis}[at={(depth.north west)},anchor=north west,xshift=5mm,yshift=-6mm,
+\begin{axis}[at={(depth.north west)},anchor=north west,xshift=8mm,yshift=-5.5mm,
  width=3.1cm,height=2.6cm,xmin=0,xmax=20,ymin=.35,ymax=.85,
  axis lines=left,xtick={0,10,20},ytick={.4,.8},
  tick label style={font=\tiny},label style={font=\tiny},
- xlabel={$\log(q_b/q)$},title={Regular branches},title style={font=\scriptsize},
+ xlabel={$L$},title={Regular branches},title style={font=\scriptsize},
  axis background/.style={fill=white},clip=false]
  \addplot[black,thick] coordinates {(0,0.74375776) (0.1,0.74621253) (0.25,0.74943188) (0.5,0.75376249) (0.75,0.75706541) (1,0.75958274) (1.5,0.76295894) (2,0.76491137) (3,0.76668263) (4,0.76726203) (6,0.7675054) (8,0.76752746) (10,0.76752886) (12,0.76752882) (15,0.76752878) (20,0.76752877)};
  \addplot[black,densely dashed,thick] coordinates {(0,0.42133195) (0.1,0.42539406) (0.25,0.43014531) (0.5,0.43545822) (0.75,0.43862815) (1,0.44049378) (1.5,0.44217645) (2,0.44266561) (3,0.44273194) (4,0.44264649) (6,0.4425785) (8,0.44256782) (10,0.44256634) (12,0.44256614) (15,0.44256611) (20,0.44256611)};
@@ -48,13 +48,15 @@
 \end{tikzpicture}
 \end{minipage}
 \caption{Collective scaling and endogenous inverse depth.
-(a) $m=N-1$; the critical markers at integer $N$ separate the
+(a) For $m=N-1$, the critical markers at integer $N$ separate the
 power-law regimes of Theorem~\ref{thm:eq-primitive} and carry
 $y=\Theta(q^m\log(q_b/q))$. The filled marker is the smooth-curvature
 duopoly case $r=1$, $N=2$. (b) Finite-cutoff BVP solutions with
 heterogeneous losses $A_i(y,x)=a_i x+b_i x^2$ in normalized units.
 For $N=2$, $(a_1,a_2)=(0.8,1.4)$, the slope on the final plotted
-range $[100,150]$ is $0.550001$ (asymptotic coefficient $0.55$).
+range $[100,150]$ is $0.550001$. The dashed line plots the
+leading term $0.55L$. At $L=150$ the residual is $6.11779$,
+consistent with the finite intercept in \eqref{eq:eq-intercept}.
 The inset resolves the regular $N=3,4$ branches and their finite
 limits $0.767529$, $0.442566$. Parameters, endpoint approximations
 and cutoff checks are recorded in the computational companion.}

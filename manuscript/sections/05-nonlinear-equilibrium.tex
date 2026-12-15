@@ -1,15 +1,16 @@
 \section{Endogenous response: aggregate normal form and critical liquidity}
 \label{sec:nonlinear-equilibrium}
 
-\paragraph{Inverse reduction: the impact law is endogenous.}
-The forward pricing problem takes $g$ as constitutive data.
-Here strategic behavior and market clearing determine the
-marginal response. The natural quantity coordinate is a
-comparative-static clearing variable, with $dS=-g\,dq$ for
-positive external selling, rather than a cumulative trading
-path. The inverse problem is to extract aggregate structure
-from heterogeneous coupled schedules without first solving
-each individual's equilibrium function.
+\paragraph{Who determines the coordinate?}
+In the preceding problem the impact law fixes the share
+coordinate before the hedge is chosen. At uniform-price clearing,
+each buyer faces a residual slope determined by the others.
+The first task is to find an aggregate quantity in which all
+those slopes can be compared. We then integrate the common
+operator, identify which forcing exponents obstruct the regular
+scaling and return to marginal depth. The coordinate
+$dS=-g\,dq$ here compares clearing states for different external
+sales. Each sale settles at its single clearing price.
 
 Demand- and supply-function competition has a substantial literature
 \cite{klemperermeyer1989,kyle1989,rostekyoon2025}.
@@ -435,7 +436,7 @@ For smooth utilities define
 \]
 with derivatives evaluated at $(e_i,w_i)$.
 This formula follows from $U_{i,z}=FU_{i,c}$ there.
-Continuity and $A_i(y,0)=0$ imply the primitive order $r=1$.
+Continuity of $\partial_x A_i$ and $A_i(y,0)=0$ give $r=1$.
 For $N\geq3$, price displacement is of linear order;
 on the regular branch, inverse depth tends to a finite
 positive constant. For $N=2$, the primitive exponent $r=1$ resonates with
@@ -445,12 +446,26 @@ the homogeneous exponent $m=1$:
  g(q)\sim\frac{a_1+a_2}{4}\log(q_b/q).
  \label{eq:eq-duopoly}
 \end{equation}
-Thus $D=1/g\to0$: scaling resonance generates an endogenous
-zero-depth singularity at the common no-trade endpoint of
-the two-active-buyer clearing branch.
-Figure~\ref{fig:collective-scaling} illustrates the scaling
-regimes and compares finite-cutoff numerical branches for
-heterogeneous smooth-curvature primitives.
+Thus $D=1/g\to0$ at the common no-trade endpoint.
+With identical linear losses, converting the single-firm
+quantity in \cite[Eq.~(10)]{philpotthoang2010} to $q/2$
+gives the coefficient $a/2$. For heterogeneous losses the
+limiting shares $u_i\to1/2$ determine the coefficient in
+\eqref{eq:eq-duopoly}.
+
+Does the deviation from the leading logarithm converge?
+Write $L=\log(q_b/q)$ and
+$b=(a_1+a_2)/4$. For $C^2$ losses near the origin,
+Theorem~\ref{thm:eq-intercept} gives
+\[
+ g(q)=bL+C_*+O(L^{-1}) .
+\]
+The intercept $C_*$ depends on the branch. In
+Figure~\ref{fig:collective-scaling}(b) the vertical distance
+from $bL$ changes by less than $3\times10^{-5}$ between
+$L=100$ and $L=150$, while the distance itself is about $6.12$.
+The example following Theorem~\ref{thm:eq-intercept} shows
+how a $C^1$ loss can instead produce a $\log L$ correction.
 
 \input{figures/collective-scaling}
 

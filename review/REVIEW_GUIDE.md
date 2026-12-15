@@ -1,5 +1,21 @@
 # Author review guide — 2026-12-15
 
+## Current GPC I review draft
+
+[Single-file TeX](Generalized_Price_Coordinates_figures_full.tex) · [43-page PDF](Generalized_Price_Coordinates.pdf) · [Checks](../reproduce/README.md)
+
+This revision follows the four-step manuscript in `9f854ba` and synchronizes its exposition with the modular sources. Results 1–26 and their labels are preserved. Theorem 27 follows the local existence result for two buyers. Theorem 24 retains its original statement and proof.
+
+| Location | What to verify |
+|---|---|
+| Theorem 11, pp. 16–17, and Theorem 13, pp. 20–21 | Strict coordinate monotonicity identifies the unique minimizer. Bounds at the two minimizing prices give the time derivative under $C^{1,2}$ regularity. Local terminal convergence and uniform exponential bounds support comparison on expanding strips. |
+| Section 3.5, pp. 27–28 | For fixed $v=\nu\sqrt{T-t}>0$, the symmetric strike mixture gives $K\varphi(v/2)c^2/(6v)+O_v(Kc^4)$ above Black–Scholes. The adjustment at expiry starts at $Kc/4$. |
+| Section 4.5, p. 34, and Appendix A.5, pp. 40–41 | Under (81), subtracting the allocation derivative leaves an integrable error relative to $b$. Equation (82) gives the branch-dependent intercept. The $C^1$ loss example preserves the leading logarithm and has an unbounded residual. |
+
+The single-file and modular builds agree page by page in extracted text. Both contain three figures, two tables and 29 references. The five original suites produced 587 records. The separate refinement checks cover the envelope algebra, nine high-precision strike integrals, symmetric branches and the two numerical cutoffs in Figure 3. Independent review of the proofs and priority remains open.
+
+## Historical review record
+
 **Numbering note:** The checks below use the original six-section numbering of the mathematical baseline `012dc47`. In the methodology revision, old Sections 1–2 become new Section 1, and old Sections 3–6 become new Sections 2–5. The theorem counter sequence and labels are retained; the first two theorems are restyled as propositions. The call-comparison table is now Table 2. The recorded 41-page build refers to the baseline, not the revised manuscript. See `METHODOLOGY_REVISION.md` for the editorial changes and unresolved technical review.
 
 The six-section structure follows revision 578c2e5. Section 4.5 now adds

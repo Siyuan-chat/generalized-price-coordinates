@@ -1,125 +1,139 @@
 \section*{Introduction}
 \addcontentsline{toc}{section}{Introduction}
-A change in the quoted price of an asset and the transaction
-resources needed to produce that change are different quantities.
-In a market with state-dependent liquidity, neither nominal price
-nor log price generally measures the response to executed shares
-or notional in its natural units. Order-book matching, cross-impact,
-optimal execution and illiquid derivative pricing therefore involve
-different representations of the relation between prices and trades
-\cite{alfonsi2010,schneiderlillo2019,lorenzschied2013,loeper2018}.
-The question of this paper is not which price scale is preferable,
-but which representation makes the relevant financial constraints,
-costs and governing operators explicit.
+Two order books show the same quote. An investor submits the
+same order to each. When do both orders end at the same price?
+When do the starting and ending quotes determine the amount
+paid? These questions ask what information a price must carry
+before it can be used as a coordinate for trading.
 
-We formulate generalized price coordinates (GPC) as a
-\emph{structural reduction protocol}. Its organizing principle is to expose constraints, invariants and
-operators through the choice of state representation. For the reversible scalar pure-impact law
-$dS=g(S)dQ$ and the marginal-notional convention $dX=S\,dQ$,
-the protocol has three operations:
-\begin{enumerate}
- \item \textbf{Rectification.} Normalize the response by
- $\Psi'(S)=1/g(S)$ and $\Phi'(S)=S/g(S)$, so that
- $d\Psi=dQ$ and $d\Phi=dX$ during pure impact. Test whether the
- chosen state closes under the relevant transitions.
- \item \textbf{Potentialization and duality.} When the execution
- convention permits, compose the two maps into
- $C=\Phi\circ\Psi^{-1}$. Its gradient is the marginal price
- and its curvature is marginal impact. Use these identities,
- or their reciprocity and variational analogues, to expose
- costs, inventory constraints and admissibility.
- \item \textbf{Normal-form separation.} Transform the governing
- equations, retaining the economic constraints, to isolate a
- simpler operator, a collective mode, or a variational problem
- from state-dependent response and heterogeneous forcing.
- Determine the conditions for exact reduction and reconstruction.
-\end{enumerate}
-The operations are model-dependent: the closure test determines
-which state can be rectified, and the execution or clearing rule
-determines the applicable potential and reconstruction.
+\paragraph{Primal obstruction.}
+In an order book the trader specifies a number of shares and
+the matching rule determines a sequence of execution prices.
+Cumulative depth and cost solve this problem for a fixed book
+shape \cite{alfonsi2010}. Queue and order-flow models
+\cite{contdelarrard2013,contkukanovstoikov2014} illustrate how
+a quote can leave other state variables undetermined.
+Even with a single-valued marginal response $g(S)$, equal
+price changes can consume different quantities. In a hedging
+problem the trade itself changes the next hedge through the
+quote. In a strategic auction the schedules that determine
+depth are among the unknowns. A useful coordinate has to
+respect the particular resource, state and settlement rule.
+
+\paragraph{Price-coordinate pullback.}
+The line-of-least-resistance intuition associated with Livermore
+through Lef\`evre \cite{lefevre1923} motivates asking how much
+flow a price move requires. The generalized-coordinate viewpoint
+of mechanics \cite{tong2015} suggests choosing the variable to
+fit that response. The mathematical requirement is operational.
+For continuous pure impact $dS=g(S)dQ$, $dX=S\,dQ$, a price
+increment must pull back to its share and notional costs. This
+fixes the generalized price coordinates (GPC) up to their origins,
+\[
+ \Psi'(S)=\frac1{g(S)},\qquad
+ \Phi'(S)=\frac{S}{g(S)}.
+\]
+Test closure first. If the residual book at one quote depends
+on the path, a single pair of price functions can discard
+information needed by the next order.
+
+\paragraph{Integrability and the remaining obstruction.}
+Under scalar closure, $C=\Phi\circ\Psi^{-1}$ satisfies
+$C'=\Psi^{-1}$. Its increments give execution notional under
+marginal settlement. The same calculation identifies what pure
+rebalancing leaves unchanged. If $\theta$ is the stock holding
+and $B$ the cash balance, $d\theta=dQ$ and $dB=-S\,dQ$ give
+\[
+ d(\Psi-\theta)=0,\qquad d(\Phi+B)=0 .
+\]
+External noise remains. In the pricing model the diffusion
+coefficient of a constant combination is
+$a(S)(c_0+c_1 S)/g(S)$ for constants $c_0,c_1$. Its price dependence is
+the obstruction to a constant leading coefficient in the
+transformation class below. In the inverse clearing problem
+the part we can integrate is instead a scalar aggregate
+operator. Its forcing still depends on the individual allocations.
+
+\paragraph{Pushforward and sharp thresholds.}
+Return to the original contract or auction. At constant relative
+volatility the compatibility condition selects
+$g(S)=\alpha S+\beta S^2$ within the specified class. Reconstructing
+the price and the hedge requires a positive Gamma gap and the
+stated cash convention. At the money, when $\alpha=\beta K=c$
+and time to maturity is fixed and positive, feedback gives the entire
+first-order premium over Black--Scholes. The terminal adjustment
+enters at second order. In strategic clearing the reconstructed
+inverse depth has a logarithmic singularity with two active
+buyers and smooth positive effective curvature. The same
+coordinate argument therefore yields different financial tests
+depending on what is endogenous.
 
 \begin{table}[!htbp]
 \centering
 \small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X
  >{\raggedright\arraybackslash}X
  >{\raggedright\arraybackslash}X
- >{\raggedright\arraybackslash}p{.20\linewidth}@{}}
+ >{\raggedright\arraybackslash}X@{}}
 \toprule
-Setting & Difficulty in the original representation &
-Response-adapted reduction & Exposed object \\
+Original question & Price coordinate & What remains to test & Reconstructed result\\
 \midrule
-AFS order book & State-dependent finite sweeps &
-Cumulative depth and notional; test scalar closure &
-Convex cost $C$ \\
-Cross-impact & Coupled transient response &
-Frozen-kernel round-trip reciprocity &
-Symmetric matrix $H$ \\
-Transient execution & Inventory dynamics and price drift &
-Cost potential and state-space relaxation &
-Quadratic functional \\
-Permanent-impact pricing & Nonlinear Gamma feedback &
-Delta-adjusted share/notional pair &
-Linear parabolic operator \\
-Strategic clearing & Coupled heterogeneous schedules &
-Endogenous quantity and normalized allocation &
-$\mathcal L_N=\partial_\xi-(N-1)$ \\
+Which book fills a finite order? &
+Cumulative depth and notional &
+Common residual density and admissible sizes &
+Execution price and cost, or a failure of closure\\
+Can a rapid round trip profit from cross-impact? &
+Short-time response in each trading direction &
+Reciprocity after cancellation of self terms &
+Linearity and symmetry under the benchmark assumptions\\
+Which inventory path minimizes execution cost? &
+Transient impact state and its cost potential &
+Terminal constraint and variational condition &
+Optimal state and conditions for implementation\\
+Can a hedge absorb its own price feedback? &
+Delta-adjusted share and cash coordinates &
+Noise compatibility and invertibility &
+Mixed impact family, covered price and hedge\\
+How does equilibrium depth scale? &
+Log quantity and allocation shares &
+Forcing relative to the exponent $N-1$ &
+Power laws and a critical logarithm\\
 \bottomrule
 \end{tabularx}
-\caption{Structural reductions developed in the paper. The first
-three rows calibrate the framework against established problems;
-the last two lead to the pricing classification and the endogenous
-aggregate analysis. The reductions are conditional on the
-model-specific assumptions developed below.}
+\caption{The four questions in a GPC reduction. The first three
+examples connect to established constructions and benchmarks.
+The final two concern exact pricing and endogenous response.}
 \label{tab:gpc-protocol}
 \end{table}
 
-The paper proceeds from calibration to discovery, as summarized
-in Table~\ref{tab:gpc-protocol}. Section~\ref{sec:gpc} derives
-the coordinates independently from a constitutive price law and
-identifies them with the finite matching map of a fixed-shape
-order book. Its closure criterion characterizes exactly when
-a price-only coordinate retains the information needed for a
-one-sided sweep. The two-sided counterexample and the distinction
-between impact and resilience specify what must be retained when
-this representation is insufficient.
+\paragraph{Scope of the comparison.}
+Table~\ref{tab:gpc-protocol} lays out the route from the original
+question to a test in economic units. Rectification, construction
+of a potential and separation of a simpler operator are tools
+within that argument. Which of them applies depends on the model.
+Section~\ref{sec:gpc} derives the coordinates and establishes
+when a one-sided sweep admits scalar closure.
+Section~\ref{sec:benchmarks} revisits the cross-impact restrictions
+of Schneider and Lillo \cite{schneiderlillo2019}, the transient
+execution problem of Lorenz and Schied \cite{lorenzschied2013}
+and the pricing equation of Loeper \cite{loeper2018}.
+Each comparison identifies the original assumptions it uses.
+The last supplies the transformation for the first application.
 
-Section~\ref{sec:benchmarks} calibrates the method against
-three established results: the cross-impact restrictions of
-Schneider and Lillo, the transient-impact execution problem
-of Lorenz and Schied, and the nonlinear pricing equation of
-Loeper. The alternative arguments expose, respectively,
-reciprocity, Hilbert-space variational structure, and the
-delta-adjusted coordinate pair. Each comparison states its
-precise overlap with the original theorem. The last benchmark
-supplies the transformation used in the first discovery problem.
+\paragraph{Reconstructing a hedge.}
+Section~\ref{sec:gpc-pricing} classifies compatible responses.
+For strictly mixed impact it constructs a global solution,
+recovers the price from a monotone scalar inversion and verifies
+a hedge under an explicit stochastic execution convention.
+At the symmetric strike and fixed $v=\nu\sqrt{T-t}>0$, feedback
+contributes $Kp(1-p)c+O_v(Kc^2)$ with $p=\mathcal N(v/2)$.
+The terminal lift contributes $K\varphi(v/2)c^2/(6v)+O_v(Kc^4)$,
+where $\mathcal N$ and $\varphi$ are the standard normal distribution
+function and density.
 
-\paragraph{The forward problem: prescribed response and exact
-solvability.}
-Section~\ref{sec:gpc-pricing} starts with a prescribed impact
-law. Under pure self-financing execution, the adjusted share
-and notional coordinates $z=\Psi(S)-\theta$ and $y=\Phi(S)+B$
-are \emph{trading-flow invariants}. Constant relative volatility
-selects the impact family $g(S)=\alpha S+\beta S^2$ through
-noise compatibility: a constant linear combination of these
-invariants has a price-independent diffusion coefficient.
-Within the specified transformation class this is precisely
-the condition for PDE linearizability. In the strictly mixed case the transformed
-equation yields a global strict-Gamma-gap reconstruction and a
-face-lifted call requiring only a monotone scalar inversion.
-The same representation isolates a strategy-independent
-coordinate under an explicit stochastic execution convention.
-Equal impact contributions at the strike, $\alpha=\beta K=c$,
-give closed at-the-money value and delta. For fixed positive
-maturity, the first-order Black--Scholes premium
-$Kp(1-p)c$, where $p=\mathcal N(\nu\sqrt{T-t}/2)$, comes
-entirely from hedging feedback; the terminal face-lift
-contributes only at order $Kc^2$.
-
-\paragraph{The inverse problem: endogenous response and
-aggregate structure.}
+\paragraph{Recovering depth from strategic demand.}
 Section~\ref{sec:nonlinear-equilibrium} reverses the direction
 of construction. Heterogeneous strategic demand determines
 inverse marginal depth rather than taking it as given. On a
@@ -131,18 +145,15 @@ bounds and critical scaling. \emph{Scaling resonance} occurs
 when its homogeneous exponent $N-1$ coincides with the
 forcing exponent. Smooth positive primitive curvature makes
 two active buyers critical, producing a logarithmic divergence
-of inverse depth. Appendix
-\ref{app:equilibrium} supplies equilibrium verification,
+of inverse depth. We give a sufficient condition for a
+finite intercept and a continuously differentiable example
+with a further log--log term. Appendix~\ref{app:equilibrium}
+supplies equilibrium verification,
 anchored uniqueness and local existence under explicit
 monotonicity and boundary assumptions. Symmetric inverse-supply
 equations and boundary-selection methods provide the classical
 starting point \cite{klemperermeyer1989,philpotthoang2010,holmberg2009}.
 
-The forward and inverse problems are distinct economic models.
-They test the same research principle in complementary directions:
-a response-adapted representation can identify a tractable
-operator given the constitutive law, or identify collective
-response when that law is itself an equilibrium outcome.
-Section~\ref{sec:conclusion} assembles closure, integrability and
-admissibility as diagnostic criteria and identifies open
-mathematical extensions.
+Section~\ref{sec:conclusion} returns to the initial question
+of state sufficiency and identifies which obstructions require
+additional state, further analysis or a different economic model.
