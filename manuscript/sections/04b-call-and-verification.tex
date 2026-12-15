@@ -136,9 +136,10 @@ coordinates used in the face-lift. Reconstruction gives
 precisely $\widehat H$ on the entire domain.
 \end{proof}
 
-In the dual coordinate the entire contact interval $[s_l,s_h]$
-maps to a single kink. Pricing at a quoted $S$ requires evaluating
-the normal distribution and inverting one monotone scalar function.
+For a book of density $\ell=1/g$, the contact conditions select
+the unique sweep that buys one share at a volume-weighted average
+price of $K$. Its entire interval $[s_l,s_h]$ maps to the single
+kink $x_0$ in the dual coordinate.
 
 \subsection{Stochastic trading-flow invariants and covered replication}
 \label{subsec:mixed-verification}
@@ -427,19 +428,18 @@ together. The expansion follows from the exact value along
 this particular family.
 
 \paragraph{Separating the terminal adjustment from hedging feedback.}
-For any strictly mixed call, let $C_{\rm BS}(t,S;k)$ denote the
-frictionless call with strike $k$, rate zero and volatility $\nu$.
-First keep the Black--Scholes dynamics and change only the terminal
-function to $\widehat H$. Its value is
+For strictly mixed impact, price $\widehat H$ under Black--Scholes
+dynamics at rate zero and volatility $\nu$. In terms of the
+call price $C_{\rm BS}(t,S;k)$ at strike $k$, this gives
 \begin{equation}
  C_{\rm lift}(t,S)=
  \int_{s_l}^{s_h} C_{\rm BS}(t,S;k)\,\frac{dk}{g(k)} .
  \label{eq:lift-benchmark}
 \end{equation}
 Indeed, $\widehat H(s)=\int_{s_l}^{s_h}(s-k)^+\,dk/g(k)$
-by the curvature and tangent conditions. The mixing measure has
-mass one and mean $K$ by the two contact equations.
-Convexity in strike therefore gives $C_{\rm lift}\ge C_{\rm BS}(t,S;K)$.
+by the curvature and tangent conditions. The one-share sweep
+in Section~\ref{subsec:mixed-call} gives unit mass and mean $K$,
+so convexity in strike yields $C_{\rm lift}\ge C_{\rm BS}(t,S;K)$.
 
 To isolate the effect of hedging feedback, set $\Gamma=u_{SS}$
 and rearrange \eqref{eq:general-impact-pricing} as
@@ -471,6 +471,17 @@ price avoids $(s_l,s_h)$ almost surely.
 
 \paragraph{The leading cost of the terminal lift.}
 Set $\alpha=\beta K=c$ and fix $v=\nu\sqrt{\tau}>0$.
+Since the sweep buys one share at an average price of $K$,
+its first moment about the strike is
+\[
+ \int_{s_l}^{s_h}(k-K)\,\frac{dk}{g(k)}
+ =\Phi(s_h)-\Phi(s_l)-K\bigl[\Psi(s_h)-\Psi(s_l)\bigr]=0.
+\]
+In the Taylor expansion of $C_{\rm BS}(t,K;k)$ about $k=K$,
+the linear term therefore integrates to zero in \eqref{eq:lift-benchmark}.
+On $[Ke^{-c},Ke^c]$, $|k-K|=O(Kc)$ and $\partial_{kk}C_{\rm BS}=O_v(1/K)$,
+so the remainder is $O_v(Kc^2)$.
+
 Write $\varphi$ for the standard normal density. With
 $k=Ke^{cz}$, the mixing measure in \eqref{eq:lift-benchmark}
 becomes $dz/(1+e^{cz})$ on $[-1,1]$. Define

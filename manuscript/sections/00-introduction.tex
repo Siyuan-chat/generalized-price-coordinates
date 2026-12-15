@@ -18,23 +18,24 @@ the quote used to compute its delta. At an auction the buyers
 themselves determine the depth they face.
 
 \paragraph{Measuring price in transaction units.}
-The line-of-least-resistance intuition associated with Livermore
-through Lef\`evre \cite{lefevre1923} suggests asking how much
-order flow a price move requires. The generalized coordinates
-of Lagrangian mechanics \cite{tong2015} suggest choosing the
-variable to fit that response. For continuous pure impact
-$dS=g(S)dQ$ and $dX=S\,dQ$, require one coordinate to record
-shares $Q$ and another to record notional $X$. This fixes their
-derivatives,
+How much order flow does a price move require? This question
+gives quantitative form to the line of least resistance
+associated with Jesse Livermore through Lef\`evre \cite{lefevre1923}.
+As in Lagrangian mechanics \cite{tong2015}, we choose
+coordinates that incorporate the constraints. In a sweep,
+price priority fixes the shares filled and marginal settlement
+fixes the payment. For continuous pure impact $dS=g(S)\,dQ$,
+recording shares $d\Psi=dQ$ and cash paid $d\Phi=S\,dQ=dX$
+uniquely determines the derivatives
 \[
  \Psi'(S)=\frac1{g(S)},\qquad
  \Phi'(S)=\frac{S}{g(S)}.
 \]
-For a one-sided sweep, a common $\Psi$ works precisely when
-every book has residual density $\Psi'$ over its accessible
-prices. Full price-only closure also requires the starting
-quote to determine which order sizes can be filled without
-exhausting the book.
+A reference quote fixes the additive constants. A common
+$\Psi$ works for one-sided sweeps precisely when each book
+has residual density $\Psi'$ over its accessible prices.
+For full closure the quote must also determine which order
+sizes can be filled without exhausting the book.
 
 \paragraph{What integrates and what remains.}
 The potential $C=\Phi\circ\Psi^{-1}$ has derivative
@@ -55,11 +56,11 @@ laws admit the pricing reduction below.
 For $a(S)=\nu S$, the compatibility test selects
 $g(S)=\alpha S+\beta S^2$. Recovering the hedge requires
 inverting the new coordinate and checking the Gamma constraint.
-In strategic clearing, buyers jointly determine $g$. Here
-the quantity coordinate isolates a linear aggregate equation
-whose forcing depends on individual allocations. The number
-of buyers determines the critical exponent at which the price
-response acquires a logarithmic factor.
+In a uniform-price auction, the clearing rule supplies the
+quantity coordinate $q(S)=\sum_i x_i(S)$ on a monotone branch.
+All $q$ shares settle at $S(q)$. In log quantity the price
+equation separates the exponent $N-1$ for $N$ buyers from
+the forcing due to their individual allocations.
 
 \begin{table}[!htbp]
 \centering

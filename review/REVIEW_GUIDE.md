@@ -4,7 +4,10 @@
 
 [Single-file TeX](Generalized_Price_Coordinates_figures_full.tex) · [39-page PDF](Generalized_Price_Coordinates.pdf) · [Checks](../reproduce/README.md)
 
-The opening question about two order books now leads to a test for a price-only state in Section 1.3. Section 1.4 treats the AFS correspondence, resilience and the two-sided counterexample. Section 2.2 keeps the completion of squares and the conditions for attainment together. Section 4 reverses the pricing problem by deriving depth from demand under uniform settlement. Section 5 returns to the opening question with three tests for a usable coordinate.
+The revision after `ddcadad` keeps the section order, result statements and proofs. The introduction and Section 5.3 connect Livermore’s resistance heuristic to the choice of generalized coordinates. The two applications use different settlement rules.
+
+- **Marginal execution.** At a fixed reference quote, one side of the AFS book gives the matching prototype in Section 1.4. Follow the share and cash increments to (39), the execution convention in (54)–(55) and the strike mixture in (61). The external price move precedes the order in the drift calculation. In Sections 3.3 and 3.5 the one-share sweep has average price $K$, so the first strike moment about $K$ vanishes. At positive maturity this cancels the linear Taylor term.
+- **Uniform-price clearing.** In Section 4.2, count each buyer’s depth in the other $N-1$ residual depths. The first-order conditions (65) identify those depths with $R_i$. This accounts for the factor in (68) and the coefficient in (71). The allocation equations (72) still determine the forcing jointly with the price.
 
 | Location | What to verify |
 |---|---|

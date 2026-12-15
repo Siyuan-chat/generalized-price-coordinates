@@ -403,21 +403,21 @@ $D\ge0$ is
 \[
   h\log\left(1+\frac{q}{ch}\exp(-D/h)\right).
 \]
-The increments differ between $D=0$ and $D=\varepsilon$.
-The bid stays fixed, so the two midpoint increments differ by
-half the difference in ask increments. The common midpoint
-conceals the depth that the next buyer will encounter.
+The bid stays fixed, so the midpoint rises by half this amount.
+The rise is smaller at $D=\varepsilon$ than at $D=0$.
 
-AFS Appendix A, Eqs.~(35)--(40), uses an auxiliary signed
-state with a collapsed spread. Its costs bound those of the
-original book from below and coincide with them along the
-optimal all-buy strategy. This equality at the optimizer
-explains how the two minimization problems can have the same
-value even though mixed-sign trading requires both depletion
-states.
+The auxiliary signed state with a collapsed spread in AFS
+Appendix A, Eqs.~(35)--(40), gives a lower cost bound attained
+by the optimal all-buy strategy. Mixed-sign trading still
+requires both depletion states.
 
-For a fixed one-sided book the depth identities are
-$\ell(S)=\zeta_Q(S)$ and $S\ell(S)=\zeta_X(S)$. Depth gives
-the marginal price by inversion and the payment by integration.
-Proposition~\ref{prop:micro-closure} determines when these
-calculations can be shared across books.
+One side of the AFS book at a fixed reference quote is the
+microstructural prototype. Resting depth fixes $\zeta_Q=\ell$
+and $\zeta_X=S\ell$. Proposition~\ref{prop:micro-closure} tests
+when one quote suffices. In Section~\ref{sec:gpc-pricing} the
+share and cash increments yield the invariants in
+\eqref{eq:trading-flow-invariants}, and $\ell$ becomes the strike
+density in \eqref{eq:lift-benchmark}. When the external move
+precedes the order, the second-order terms of the sweep and
+payment give the drift corrections in
+\eqref{eq:exact-flow-sde}--\eqref{eq:covered-wealth}.
