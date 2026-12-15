@@ -1,13 +1,13 @@
 # Generalized Price Coordinates II and III
 
-Private research drafts of 15 December 2026. Paper II is at version 0.5 and paper III is at version 0.7. Both use the notation and typesetting of the GPC review manuscript ([PDF](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/ae2ca83841885a0b96666aed699d6caf6115aa89/review/Generalized_Price_Coordinates.pdf) · [LaTeX](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/ae2ca83841885a0b96666aed699d6caf6115aa89/review/Generalized_Price_Coordinates_figures_full.tex)). The [series writing guide](../review/GPC_WRITING.md) follows each economic question through the change of coordinates and back. Theorem numbers are internal to each paper.
+Private research drafts of 15 December 2026. Paper II is at version 0.6 and paper III is at version 0.8. Both use the notation and typesetting of the GPC review manuscript ([PDF](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/ae2ca83841885a0b96666aed699d6caf6115aa89/review/Generalized_Price_Coordinates.pdf) · [LaTeX](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/ae2ca83841885a0b96666aed699d6caf6115aa89/review/Generalized_Price_Coordinates_figures_full.tex)). The [series writing guide](../review/GPC_WRITING.md) follows each economic question through the change of coordinates and back. Theorem numbers are internal to each paper.
 
 | Paper | Files | Starting point |
 | --- | --- | --- |
 | II · Cross-Impact and the Cost of Round Trips | [PDF](GPC-II/GPC_II_Cross_Impact.pdf) · [LaTeX](GPC-II/GPC_II_Cross_Impact.tex) | Page 2 for the main results, Section 2 for the local threshold, Section 3 for the domain test and Sections 4–5 for hidden states and memory |
 | III · Equilibrium with Entry and Capacity Constraints | [PDF](GPC-III/GPC_III_Equilibrium.pdf) · [LaTeX](GPC-III/GPC_III_Equilibrium.tex) | Page 2 for the main contributions, page 6 for notation, Sections 8–9 for small supply and the sharp count, Table 3 for feasibility and Section 11 for the capacity boundary |
 
-## What the two papers establish under their assumptions
+## Results and assumptions
 
 ### II · Closing an inventory
 
@@ -29,13 +29,13 @@ A strong profile must be optimal at every realized supply on the completed deman
 
 Use the price gap $y=P-S$ in $[0,Y]$ and distinct reservation gaps $d_i=P-F_i$ with $d_1=-\delta<0=d_2<d_3<\dots<d_N<Y<P$. Sections 8 and 9 distinguish two questions.
 
-#### With fixed positive caps, what happens at small supply?
+#### Small supply with fixed positive capacities
 
 Theorems 14 and 15 give one scalar integral per interval in the small-supply limit. Buyer 1 has the smallest limiting slope. From the fourth entry on, the minimum of the relative slope $D_0/p_1-1$ decreases strictly as the leading valuation gap $\delta$ widens. Strict signs decide feasibility at sufficiently small positive supply. Corollary 16 treats the local boundary at a finite transition. Figure 1 gives an example where the limiting slope is positive at every entry and at the terminal price but negative inside the final interval.
 
 Two and three buyers always admit a unique strong profile for sufficiently small positive supply under the hypotheses of Theorem 8. Theorems 9 and 11 give a four-buyer obstruction and feasible markets with arbitrarily many buyers. Under an immediate fourth-entry obstruction, Theorem 10 gives the full range $0<K_3\le K_{\max}(q_b)$ when the other caps are slack. Proposition 13 verifies a specific market for every $0<q_b\le0.001$. At the middle anchor in Table 1 the earlier cap is about 0.47% below the upper endpoint.
 
-#### Which capacities support a prescribed supply?
+#### Capacity design at a given supply
 
 Keep buyer 1 unconstrained and let the caps be chosen for the target $q=q_b$. They remain fixed in the auction. For every finite $N\ge4$ the worst-case minimum number of binding buyers is **$N-3$** at sufficiently small supply. The smallness range may depend on the market. Theorem 19 constructs a solution with buyers 1, 2 and $N$ unconstrained and
 
@@ -51,7 +51,7 @@ When $2d_j/\delta+3d_{j-1}/d_j<1$ for all $j=4,\ldots,N$, keep $K_1,K_2,K_N>q$. 
 
 Proposition 25 gives a separate finite sufficient condition. Table 2 uses heterogeneous nonlinear marginal losses, a common supply of 0.006 and up to 32 buyers. The column with one cap removed keeps the opening fixed. Theorem 20 excludes that market at the original supply for **all** openings.
 
-#### Can I test fixed capacities directly?
+#### Direct tests for fixed capacities
 
 Section 10 drops the restrictions on successive valuation gaps. The buyers have distinct reservation prices, fixed positive quantity limits and marginal values $F_i-A_i(y,x)$ as in Section 2.2. Take $A_i(y,x)\le Lx$ through the smaller of $K_i$ and $q$, put $e=Lq$, and use $q=q_b$. Table 3 lists the available tests.
 
@@ -84,7 +84,7 @@ Theorem 27 gives a larger region using the remaining supply at each entry. Neith
 
 **An exact test allowing overlapping entries.** Lemmas 31 and 32 recover the aggregate from a maximum over sorted sums and define a candidate for every opening. Theorem 33 uses one monotone inversion at the target supply, followed by an integral test and a surplus check on the whole band. It allows any fixed caps, including a binding first limit, under its stated supply bound. Theorem 34 covers arbitrary supply by a limit over denominator floors and tests on increasing subintervals. A singular endpoint can require infinitely many checks. All claims concern the specified uniform-price auction and a fixed terminal quantity.
 
-#### Where is the boundary when all middle limits vary?
+#### The boundary in the space of middle capacities
 
 Section 11 holds $K_1,K_2,K_N>q$ and varies $K=(K_3,\ldots,K_{N-1})$. Use the smooth primitives of Section 2.2 with $A_i(y,x)\le Lx$ through $q$ and the supply bound in equation (26), equivalent to $Lq\le\delta/[2+20(Y/d_3)^{3/2}]$. An ordered profile fills each middle buyer by the next entry $b_j=d_{j+1}$. Theorem 20 can force this ordering, for example when equation (18) holds at every entry from the fourth onwards. In that case the ordered set is the full feasible set for these limits.
 
@@ -141,7 +141,7 @@ For the direct bounds, `region(d, Y, q, loss=L)` returns Theorem 27's coefficien
 
 The boundary examples use $A_i=x$ and $P=10$. The reported capacities are shares of $q$ and contact coordinates are fractions of the respective entry intervals. The signed residuals are computed from cap events separately from the prescribed contact paths.
 
-The checks support specific calculations. Finite grids cannot certify a continuum of deviations, and direct integration does not establish a universal threshold.
+The scripts check the stated examples, asymptotic constants and finite comparisons. The proofs of the threshold and the optimality conditions cover the full classes of admissible strategies.
 
 ## Build the papers
 
@@ -165,9 +165,11 @@ done
 printf 'Built both PDFs in %s\n' "$out"
 ```
 
-## Editorial checks for II v0.5 and III v0.7
+## Editorial checks for II v0.6 and III v0.8
 
-The two PDFs have 14 and 46 pages. The revision preserves the text and numbering of all 50 theorem, lemma, proposition and corollary statements and their proofs. All five verification scripts reproduced the reference JSON files byte for byte. Both PDFs have embedded fonts. The page checks include $G_\eta$ in Proposition 4 of II (p. 6) and $\det J$ in equation (49) of III (p. 41).
+The two PDFs have 14 and 46 pages. The revision preserves the numbering and mathematical content of all 50 theorems, lemmas, propositions and corollaries. In II, $u_{\max}$ denotes the fastest feasible price speed and $m_1$ denotes the first moment of the decay measure. In III, Section 10.9 displays the identity $\operatorname{arsinh}(2)=\operatorname{artanh}(2/\sqrt{5})$ beside the series for $v$. Rational bounds using the first 90 terms and the positive tail give $0.32280670<v<0.32280671$.
+
+The TeX sources and rendered pages have been checked for question headings, unresolved references and missing glyphs. All five verification scripts reproduced the reference JSON files byte for byte. Both PDFs have embedded fonts. The page checks include $G_\eta$ in Proposition 4 of II (p. 6) and $\det J$ in equation (49) of III (p. 41).
 
 Both bibliographies cite GPC I as [7] at revision `ae2ca83`. The citations in II refer to Sections 1 and 5. Those in III refer to Sections 1 and 4 and Appendix A.
 

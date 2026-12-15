@@ -2,11 +2,15 @@
 
 Open with a decision that a trader, a hedger or an auction participant could face. State what the decision maker knows, what stays fixed and what would count as failure. Return to that decision in the last paragraph of the argument.
 
+In the abstract, name generalized price coordinates and identify the difficulty that motivates them. Describe the reduction before the result. A reader should be able to identify both the original family of paths, equations or constraints and the smaller calculation that replaces it. State the hypotheses that make the reduction exact.
+
+Write the opening and headings as statements. Use connected paragraphs for the economic motivation, comparisons with prior work and interpretation of formulas. Reserve numbered remarks for points a reader might cite separately, such as the origin of a sharp constant. Distinguish exact bounds from estimates in the sentence reporting each value. Give each symbol a consistent role within the paper.
+
 Use the four steps to plan the introduction and each major application. Keep their names out of the manuscript headings. Let the economic question lead to the choice of coordinates in connected paragraphs. Give the reader the main result and, when it helps, one governing identity. Introduce technical changes of variables with the model. A neutral heading such as *Main results* or *Main contributions* can group the theorem references. In the proofs, carry the same objects through the change of variables, the test and the reconstruction. Rectification, construction of a potential and separation of an operator are mathematical tools used within these steps.
 
 ## 1. Primal Obstruction
 
-What has already been solved in the original variables? Cite the closest argument at the level of a proposition, equation or example. Identify the first step at which its assumptions cease to apply here. A change in settlement convention or boundary condition can change the question.
+Summarize the available results in the original variables. Cite the closest argument at the level of a proposition, equation or example. Identify the first step at which its assumptions cease to apply here. A change in settlement convention or boundary condition can change the question.
 
 Give one example of information the natural variables conceal. A price loop can leave shares outstanding. A filled capacity at the next entry can conceal whether the buyer filled early or exactly on time. Write out the original objective or constraint that makes the difference consequential.
 
@@ -47,6 +51,6 @@ The rows refer to the [foundational manuscript](Generalized_Price_Coordinates.pd
 
 ## Final read
 
-A reader should be able to answer four questions from the first two pages. What would go wrong with the direct calculation? Why does the market mechanism select this coordinate? What exactly is left to check? What happens to the original decision at the boundary?
+From the first two pages a reader should be able to explain the failure of the direct calculation, the market rule that selects the coordinate, the remaining test and the consequence of reaching the boundary.
 
-Check every central proposition against those answers. If an introduction promises a single number, point to the proof of sufficiency and to the treatment of equality. If the paper promises a sharp threshold, point to its extremizing construction or limiting sequence. If the proposed reduction fails somewhere, use that example to identify the information a stronger model must retain.
+Check every central proposition against that account. If an introduction promises a single number, point to the proof of sufficiency and to the treatment of equality. If the paper promises a sharp threshold, point to its extremizing construction or limiting sequence. If the proposed reduction fails somewhere, use that example to identify the information a stronger model must retain.
