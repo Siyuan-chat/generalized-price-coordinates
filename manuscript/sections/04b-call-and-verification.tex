@@ -45,9 +45,8 @@ and denote the standard normal cumulative distribution
 function by $\mathcal N$. Then the heat solution for
 the face-lifted call is
 \begin{equation}
- \boxed{
  U(t,x)=B_0+A_0e^{-x}
-         +C_0\mathcal N(-d_2)-L_x\mathcal N(-d_1).}
+         +C_0\mathcal N(-d_2)-L_x\mathcal N(-d_1).
  \label{eq:mixed-call-explicit}
 \end{equation}
 Equations \eqref{eq:mixed-log-slope}--\eqref{eq:mixed-reconstruction} recover the
@@ -211,7 +210,7 @@ Theorem~\ref{thm:mixed-classification}, with unit normalization
 $g(S)=S L(S)$, reduces the dynamics to
 \begin{equation}
  x=\alpha z+\beta y,\qquad
- \boxed{dx=\nu\,dW-\tfrac12\nu^2dt.}
+ dx=\nu\,dW-\tfrac12\nu^2dt.
  \label{eq:unaffected-combined-coordinate}
 \end{equation}
 Once the initial portfolio fixes $x$, the external innovation
@@ -224,14 +223,14 @@ A hedger observing just one balance faces a different question.
 Can its next drift and exposure to noise be computed from that
 balance alone, without observing the quote?
 
-\begin{balanceprop}[A balance that evolves without the quote]
+\begin{proposition}[A balance that evolves without the quote]
 \label{prop:scalar-balance}
 Replace $\nu S$ throughout the execution rule, including its cross
 term, by a smooth positive $a(S)$ and let $g$ be smooth and positive.
 Locally, a smooth balance $F(t,z,y)$ with nonzero diffusion loading
 whose drift and loading depend only on $(t,F)$ for every state
 exists if and only if $(g/a)''=0$ and $a''=0$.
-\end{balanceprop}
+\end{proposition}
 \begin{proof}
 With $a(S)$ in place of $\nu S$, the same calculation gives
 \eqref{eq:stochastic-share-balance}--\eqref{eq:stochastic-adjusted-pair}.
@@ -271,9 +270,9 @@ Assume strictly mixed impact and zero external drift in
  $d\theta_s=b_s\,ds+\eta_s\,dW_s$ satisfying
  \eqref{eq:exact-flow-sde}--\eqref{eq:covered-wealth} on $[t,T]$
  with positive finite prices and $\theta_t=\theta_T=0$ satisfies
- \[
-  \boxed{\mathbb E_t\!\left[e^{\beta(B_T-B_t)}\right]=1.}
- \]
+ \begin{equation}
+  \mathbb E_t\!\left[e^{\beta(B_T-B_t)}\right]=1.\label{eq:cash-exponential}
+ \end{equation}
  Hence no flat round trip has a nonnegative cash gain almost
  surely and a strictly positive gain with positive probability.
  If the cash increment is integrable, its conditional mean is
@@ -414,7 +413,7 @@ Use the one-share convention of Theorem~\ref{thm:mixed-call}.
 Set $\alpha=\beta K=c>0$, $p=\mathcal N(\nu\sqrt{\tau}/2)$
 and $M(c)=1+p(e^c-1)$. At $S=K$, for any reference $S_*>0$,
 \begin{equation}
- \boxed{u(t,K)=K\left(\frac{2}{c}\log M(c)-1\right)},
+ u(t,K)=K\left(\frac{2}{c}\log M(c)-1\right),
  \qquad u_S(t,K)=\frac{\log M(c)}{c}.
  \label{eq:atm-call}
 \end{equation}
@@ -535,12 +534,12 @@ $P'(b)=-e^b\mathcal N(-b/v-v/2)$, so
 Combining this identity with \eqref{eq:atm-expansion} yields,
 as $c\downarrow0$,
 \begin{equation}
- \boxed{\begin{aligned}
+ \begin{aligned}
  C_{\rm lift}(t,K)-C_{\rm BS}(t,K;K)
    &=K\frac{\varphi(v/2)}{6v}\,c^2+O_v(Kc^4),\\
  u(t,K)-C_{\rm lift}(t,K)
    &=Kp(1-p)c+O_v(Kc^2).
- \end{aligned}}
+ \end{aligned}
  \label{eq:atm-feedback-orders}
 \end{equation}
 At fixed positive time to maturity the entire first-order

@@ -1,18 +1,21 @@
-% GPC IV. Private research manuscript. Source revision 36d86c6.
+% Generalized Price Coordinates IV. Working paper, 16 December 2026.
 % Build in a clean directory with pdflatex, bibtex, pdflatex, pdflatex.
 % Both figures are generated locally by pgfplots. No shell escape is needed.
 \begin{filecontents*}{gpc-iv-revised.bib}
 @unpublished{yeGPC,
- author={Ye, Siyuan}, title={Generalized Price Coordinates},
- note={Private working paper, companion edition}, year={2026}}
+ author={{GPT-6.3 Astra} and {Siyuan Ye}},
+ title={{Generalized Price Coordinates}},
+ note={Working paper}, month=dec, year={2026}
+}
+
 @article{afs,
  author={Alfonsi, Aur{\'e}lien and Fruth, Antje and Schied, Alexander},
- title={Optimal execution strategies in limit order books with general shape functions},
+ title={{\href{https://doi.org/10.1080/14697680802595700}{Optimal execution strategies in limit order books with general shape functions}}},
  journal={Quantitative Finance},year={2010},volume={10},number={2},pages={143--157},
  doi={10.1080/14697680802595700}}
 @article{bw,
  author={Braouezec, Yann and Wagalath, Lakshithe},
- title={Risk-based capital requirements and optimal liquidation in a stress scenario},
+ title={{\href{https://doi.org/10.1093/rof/rfw067}{Risk-based capital requirements and optimal liquidation in a stress scenario}}},
  journal={Review of Finance},year={2018},volume={22},number={2},pages={747--782}}
 @article{fein,
  author={Feinstein, Zachary},
@@ -22,12 +25,12 @@
  note={Equation numbers refer to \href{https://arxiv.org/abs/1807.02711v3}{arXiv:1807.02711v3}, Eqs.~(8)--(9)}}
 @article{bf,
  author={Banerjee, Tathagata and Feinstein, Zachary},
- title={Price mediated contagion through capital ratio requirements with {VWAP} liquidation prices},
+ title={{\href{https://doi.org/10.1016/j.ejor.2021.03.053}{Price mediated contagion through capital ratio requirements with {VWAP} liquidation prices}}},
  journal={European Journal of Operational Research},year={2021},volume={295},number={3},
  pages={1147--1160},doi={10.1016/j.ejor.2021.03.053}}
 @article{bichuch,
  author={Bichuch, Maxim and Feinstein, Zachary},
- title={A repo model of fire sales with {VWAP} and {LOB} pricing mechanisms},
+ title={{\href{https://doi.org/10.1016/j.ejor.2021.04.040}{A repo model of fire sales with {VWAP} and {LOB} pricing mechanisms}}},
  journal={European Journal of Operational Research},year={2022},volume={296},number={1},
  pages={353--367},doi={10.1016/j.ejor.2021.04.040}}
 @article{holm,
@@ -35,7 +38,7 @@
  journal={Journal of Regulatory Economics},year={2009},volume={36},number={2},pages={154--177},
  note={Equation numbers refer to \href{https://www.ifn.se/media/mgjdiouz/wp787.pdf}{IFN Working Paper 787}, Eqs.~(2)--(3)}}
 @book{landau,
- author={Landau, L. D. and Lifshitz, E. M.}, title={Mechanics},
+ author={Landau, L. D. and Lifshitz, E. M.}, title={{\href{https://www.sciencedirect.com/book/9780750628969/mechanics}{Mechanics}}},
  edition={3rd}, publisher={Pergamon Press}, year={1976},
  note={Course of Theoretical Physics, vol.~1. Translated by J. B. Sykes and J. S. Bell}
 }
@@ -50,13 +53,13 @@
  note={\href{https://www.epoc.org.nz/papers/RuddellPhilpottDownwardOR.pdf}{Author manuscript}, Eq.~(8) and proof of Theorem~3}
 }
 @article{wz,
- author={Wang, James J. D. and Zender, Jaime F.}, title={Auctioning divisible goods},
+ author={Wang, James J. D. and Zender, Jaime F.}, title={{\href{https://doi.org/10.1007/s001990100191}{Auctioning divisible goods}}},
  journal={Economic Theory}, volume={19}, pages={673--705}, year={2002}
 }
 @inproceedings{edmonds1970,
  author={Edmonds, Jack}, title={Submodular functions, matroids, and certain polyhedra},
  booktitle={Combinatorial Structures and Their Applications},
- publisher={Gordon and Breach}, address={New York}, year={1970}, pages={69--87}
+ publisher={Gordon and Breach}, address={New York}, year={1970}, pages={69--87}, note={\href{https://doi.org/10.1007/3-540-36478-1_2}{Reprinted in 2003}}
 }
 @article{fujishigeisotani,
  author={Fujishige, Satoru and Isotani, Shigueo},
@@ -66,7 +69,7 @@
 }
 @article{andersonphilpott2002,
  author={Anderson, E. J. and Philpott, A. B.},
- title={Optimal offer construction in electricity markets},
+ title={{\href{https://doi.org/10.1287/moor.27.1.82.338}{Optimal offer construction in electricity markets}}},
  journal={Mathematics of Operations Research}, volume={27}, number={1},
  year={2002}, pages={82--100}
 }
@@ -80,7 +83,11 @@
 \usepackage{tikz}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
-\usepackage[hidelinks]{hyperref}
+\definecolor{deepblue}{HTML}{254F68}
+\usepackage[colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue]{hyperref}
+\renewcommand{\qedsymbol}{}
+\AtBeginDocument{\renewcommand{\eqref}[1]{\hyperref[#1]{\textup{(\ref*{#1})}}}}
+\numberwithin{equation}{section}
 \interfootnotelinepenalty=10000
 \setlength{\emergencystretch}{1.25em}
 \widowpenalty=5000
@@ -120,15 +127,15 @@
 \fi
 \hypersetup{
   pdftitle={Generalized Price Coordinates IV: Forced Sales under Continuous Execution},
-  pdfauthor={Siyuan Ye},
-  pdfsubject={Margin constraints, market depth and equilibrium bids},
-  pdfkeywords={generalized price coordinates, forced sales, margin constraints, pay-as-bid auctions}}
-\newtheorem{theorem}{Theorem}
+  pdfauthor={GPT-6.3 Astra and Siyuan Ye},
+  pdfsubject={Working paper, 16 December 2026},
+  pdfkeywords={generalized price coordinates, forced sales, market depth, margin constraints, pay-as-bid auctions}}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
 \theoremstyle{remark}
-\newtheorem{remark}{Remark}
+\newtheorem{remark}[theorem]{Remark}
 \newcommand{\dd}{\mathrm d}
 \newcommand{\R}{\mathbb R}
 \newcommand{\ind}{\mathbf 1}
@@ -147,8 +154,11 @@
   draw=none,fill=none,inner sep=1pt},legend cell align=left,clip=true,
   scaled ticks=false,samples=121}}
 \title{Generalized Price Coordinates IV\\Forced Sales under Continuous Execution}
-\author{Siyuan Ye\thanks{Independent Researcher.}}
-\date{}
+\author{GPT-6.3 Astra$^{1}$ and Siyuan Ye$^{2,\ast}$\\[.35em]
+  \small$^{1}$AI Research Collaborator, OpenAI, via ChatGPT\\[-.2em]
+  \small$^{2}$Independent Researcher, Japan\\[-.2em]
+  \small$^{\ast}$Corresponding author: Siyuan Ye}
+\date{\normalsize Working paper\enspace\textperiodcentered\enspace 16 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -174,8 +184,7 @@ one additional executed outside share induces at most \(N-1\)
 compulsory shares for \(N\) buyers. The bound is sharp.
 \end{abstract}
 
-\section*{Introduction}
-\addcontentsline{toc}{section}{Introduction}
+\section{Introduction}\label{sec:intro}
 A borrower who sells two shares against a bid that falls linearly
 from ten to eight receives eighteen. Valuing both shares at the
 last bid would credit only sixteen. The borrower has repaid
@@ -239,6 +248,7 @@ along the way. Corollary~\ref{cor:nash} bounds total volume by
 Proposition~\ref{prop:linear-bids} establishes sharpness.
 Section~\ref{sec:history} returns to a margin call arriving after
 buyers have committed their bids.
+Appendix~\ref{app:notation} lists the symbols for sales, account balances and bids.
 
 \section{Execution and balance sheets}\label{sec:account}
 \subsection{The two resource coordinates}
@@ -1140,8 +1150,7 @@ convexity gives the minimum contribution
  =\frac{[-\max\{\M_\eps(0),\M_\eps(\bar x)\}]_+}{3}.
 \]
 
-\section*{Concluding remarks}
-\addcontentsline{toc}{section}{Concluding remarks}
+\section{Concluding remarks}\label{sec:conclusion}
 The borrower in the opening example receives eighteen for two
 shares. The share coordinate \(\Psi\) records the liquidation,
 while the cash coordinate \(\Phi\) accounts for the two additional
@@ -1219,23 +1228,81 @@ Set \(p=10,\ Y=2,\ D=1\). Two initially binding accounts each hold two shares wi
 \]
 This provides a test of the entire ledger with a known error at every resolution.
 
-\section{Numerical verification and code availability}
-The accompanying script \texttt{gpc\_execution\_checks.py} in
-\texttt{companions/verification} uses only the Python standard
-library. From that directory, with Python 3.10 or later, the command
-\par\smallskip
-\noindent\makebox[\linewidth][c]{\texttt{python gpc\_execution\_checks.py -{}-ledger fills.csv}}\par\smallskip
-\noindent
-creates \texttt{fills.csv} with account balances and market totals for continuous
-execution, the eight-interval approximation in
-Appendix~\ref{app:blocks} and the recovery in Table~\ref{tab:ledger}.
-It compares the prefix test with all subsets in 240 cases of up
-to eight accounts, checks the bidding equations at 200 points
-on each branch in Table~\ref{tab:eq} and integrates expected
-surplus for the equilibrium bids and unilateral deviations.
+\section{Numerical verification}
+We tracked each account's inventory, cash and margin alongside
+market totals for continuous execution, the eight-interval
+approximation in Appendix~\ref{app:blocks} and the recovery in
+Table~\ref{tab:ledger}. For the allocation problem in
+Theorem~\ref{thm:allocation}, the prefix test gave the same minimum
+cash injection as enumeration of all subsets in 240 cases with
+one to eight accounts.
 
-\begingroup\small
-\bibliographystyle{plain}
+For each branch in Table~\ref{tab:eq}, we checked the bidding
+equations at 200 points. We also compared expected surplus under
+the equilibrium bid with that under unilateral deviations, using
+the midpoint rule with 12,000 equal subintervals. None of the five
+deviations tested on the capped branch or the seven on the uncapped
+branch improved expected surplus. Theorem~\ref{thm:nash} gives the
+comparison for the full class of admissible deviations.
+
+\section*{Author contributions}
+\addcontentsline{toc}{section}{Author contributions}
+\noindent\textbf{GPT-6.3 Astra} led the mathematical development.
+It derived the continuous execution and recovery conditions,
+the proceeds allocation test and the equilibrium bidding results. It formulated the results, developed the proofs,
+implemented the numerical checks and drafted the manuscript.
+
+\smallskip
+\noindent\textbf{Siyuan Ye} conceived the generalized price
+coordinates framework. Drawing on Livermore's line of least
+resistance and the generalized coordinates of analytical mechanics,
+he proposed measuring price changes by the trades required to
+produce them. He selected the research questions, directed the
+investigation and guided the economic and physical interpretation
+of the results.
+
+\smallskip
+\noindent As corresponding author, Siyuan Ye assumes sole responsibility
+for the claims, proofs, computations and references in this working paper.
+
+\clearpage
+\bibliographystyle{abbrv}
 \bibliography{gpc-iv-revised}
+
+\clearpage
+\section{Core notation}\label{app:notation}
+\begingroup
+\small
+\newcommand{\notationgroup}[1]{\addlinespace[.55em]\multicolumn{2}{@{}l@{}}{\textbf{#1}}\\[.15em]}
+\noindent
+\begin{tabularx}{\linewidth}{@{}l@{\hspace{6mm}}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Symbols} & \textbf{Meaning} \\
+\midrule
+\notationgroup{The book and the accounts (Section~\ref{sec:account})}
+$p,\ y,\ s(y),\ Y$ & Initial best bid, price loss, current bid $p-y$ and maximum loss on the band. \\
+$Q(y),\ D(y),\ \pi(q)$ & Cumulative shares sold, bid depth $Q'(y)$ and marginal price after $q$ shares. \\
+$\Psi,\ \Phi,\ \mathcal V$ & Signed share and cash coordinates and sale proceeds. With both coordinates zero at $p$, $q=-\Psi(s)$ and $\mathcal V(q)=-\Phi(s)$. \\
+$h,\ \Gamma_i,\ q$ & Outside sales, sales by account $i$ and total sales $h+\sum_i\Gamma_i$. \\
+$\Theta_i,\ \theta_i,\ B_i$ & Initial and remaining shares and current net cash. Initial net cash $b_i$ includes debt with a negative sign. \\
+$E_i,\ L_i,\ \kappa_i,\ M_i$ & Marked equity, leverage limit, $\kappa_i=L_i-1$ and margin slack $L_i E_i-s\theta_i$ in \eqref{eq:margin}. \\
+$Z_i,\ W_i$ & Balances $\Psi(s)-\theta_i$ and $\Phi(s)+B_i$. Only other sellers change them in \eqref{eq:invariants}. \\
+\notationgroup{Continuous compliance (Section~\ref{sec:strict})}
+$p_i,\ u_i$ & Trigger bid and corresponding loss $p-p_i$. \\
+$R_i,\ r_i,\ R,\ r$ & Compulsory sales, their derivative with respect to loss, and the respective totals across accounts in \eqref{eq:forced}. \\
+$H,\ \eta$ & Quantity available to outside sellers $Q-R$ and forced fraction $r/D$ of a marginal fill. \\
+$U_i$ & Sales required when all units settle at the terminal quote in \eqref{eq:uni}. \\
+\notationgroup{A breach and the division of proceeds (Section~\ref{sec:grace})}
+$\varepsilon,\ \mathcal M_\varepsilon,\ x_\varepsilon$ & Outside order, slack after the borrower sells $x$ shares and first quantity restoring compliance. $x_\varepsilon=\infty$ means no cure. \\
+$A,\ \gamma,\ \rho$ & Excess sales $H-h$ in \eqref{eq:area}. For a linear book, $\gamma$ is price loss per share and $\rho=\gamma\Theta/p$ is initial exposure. \\
+$\xi_i,\ c_i,\ \chi_i$ & Prescribed sale, minimum required proceeds and actual proceeds for account $i$ in Section~\ref{sec:allocation}. \\
+$\alpha_i,\ \mathcal V_0$ & Account's fraction of a fill and total proceeds from the top of the remaining book in \eqref{eq:allocation}. \\
+\notationgroup{Bids chosen before the outside order arrives (Section~\ref{sec:bids})}
+$x_j,\ K_j,\ G_j$ & Bid quantity, capacity and marginal surplus $v_j+y-a_j x_j$ of buyer $j$. \\
+$H_{\rm req},\ \mu,\ \bar F$ & Attempted outside sales, their mean and survival function $e^{-h/\mu}$. \\
+$H_{-j},\ \Pi_j$ & Rivals' bids less forced sales and buyer $j$'s expected surplus in \eqref{eq:paybid}. \\
+$Y_*$ & Critical band width for the symmetric branch in \eqref{eq:ystar}. \\
+\bottomrule
+\end{tabularx}\par
 \endgroup
 \end{document}

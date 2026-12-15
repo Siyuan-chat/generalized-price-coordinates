@@ -1,14 +1,15 @@
-% GPC II. Private research manuscript. Source revision 36d86c6.
+% Generalized Price Coordinates II. Working paper, 16 December 2026.
 % Build from a clean directory with pdflatex, bibtex, pdflatex, pdflatex.
 \begin{filecontents*}{gpc-ii-revised.bib}
 @unpublished{yeGPC,
- author={Ye, Siyuan}, title={Generalized Price Coordinates},
- note={Private working paper, companion edition}, year={2026}
+ author={{GPT-6.3 Astra} and {Siyuan Ye}},
+ title={{Generalized Price Coordinates}},
+ note={Working paper}, month=dec, year={2026}
 }
 
 @article{schneiderlillo2019,
   author  = {Schneider, Michael and Lillo, Fabrizio},
-  title   = {Cross-impact and no-dynamic-arbitrage},
+  title   = {{\href{https://doi.org/10.1080/14697688.2018.1467033}{Cross-impact and no-dynamic-arbitrage}}},
   journal = {Quantitative Finance},
   year    = {2019},
   volume  = {19},
@@ -35,24 +36,24 @@
 
 @article{james,
  author={James, Matthew R.},
- title={A partial differential inequality for dissipative nonlinear systems},
+ title={{\href{https://doi.org/10.1016/0167-6911(93)90074-G}{A partial differential inequality for dissipative nonlinear systems}}},
  journal={Systems \& Control Letters},volume={21},number={4},pages={315--320},year={1993},
  doi={10.1016/0167-6911(93)90074-G}
 }
 @article{aks,
  author={Alfonsi, Aur{\'e}lien and Kl{\"o}ck, Florian and Schied, Alexander},
- title={Multivariate transient price impact and matrix-valued positive definite functions},
+ title={{\href{https://doi.org/10.1287/moor.2015.0761}{Multivariate transient price impact and matrix-valued positive definite functions}}},
  journal={Mathematics of Operations Research},year={2016},
  volume={41}, number={3},pages={914--934},doi={10.1287/moor.2015.0761}
 }
 @phdthesis{bilarev,
  author={Bilarev, Todor},
- title={Feedback Effects in Stochastic Control Problems with Liquidity Frictions},
+ title={{\href{https://doi.org/10.18452/19592}{Feedback Effects in Stochastic Control Problems with Liquidity Frictions}}},
  school={Humboldt-Universit{\"a}t zu Berlin},year={2018},
  doi={10.18452/19592}
 }
 @book{landau,
- author={Landau, L. D. and Lifshitz, E. M.}, title={Mechanics},
+ author={Landau, L. D. and Lifshitz, E. M.}, title={{\href{https://www.sciencedirect.com/book/9780750628969/mechanics}{Mechanics}}},
  edition={3rd}, publisher={Pergamon Press}, year={1976},
  note={Course of Theoretical Physics, vol.~1. Translated by J. B. Sykes and J. S. Bell}
 }
@@ -70,7 +71,16 @@
 \usepackage{tikz}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
-\usepackage[hidelinks]{hyperref}
+\definecolor{deepblue}{HTML}{254F68}
+\usepackage[colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue]{hyperref}
+\renewcommand{\qedsymbol}{}
+\AtBeginDocument{\renewcommand{\eqref}[1]{\hyperref[#1]{\textup{(\ref*{#1})}}}}
+\numberwithin{equation}{section}
+\hypersetup{
+  pdftitle={Generalized Price Coordinates II: Cross-Impact and the Cost of Round Trips},
+  pdfauthor={GPT-6.3 Astra and Siyuan Ye},
+  pdfsubject={Working paper, 16 December 2026},
+  pdfkeywords={generalized price coordinates, cross-impact, round trips, price manipulation, market resilience}}
 \interfootnotelinepenalty=10000
 \setlength{\emergencystretch}{1.25em}
 \widowpenalty=5000
@@ -100,22 +110,23 @@
   \pdfglyphtounicode{contintegraltext}{222E}
   \pdfglyphtounicode{contintegraldisplay}{222E}
 \fi
-\newtheorem{theorem}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{valuation}{Proposition}
-\renewcommand{\thevaluation}{\thetheorem a}
 \newtheorem{lemma}[theorem]{Lemma}
 \theoremstyle{remark}
-\newtheorem{remark}{Remark}
+\newtheorem{remark}[theorem]{Remark}
 \newcommand{\dd}{\mathrm d}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Sym}{\operatorname{sym}}
 \newcommand{\Nm}[1]{\lVert#1\rVert}
 \newcommand{\tr}{\operatorname{tr}}
 \title{Generalized Price Coordinates II\\Cross-Impact and the Cost of Round Trips}
-\author{Siyuan Ye\thanks{Independent Researcher.}}
-\date{}
+\author{GPT-6.3 Astra$^{1}$ and Siyuan Ye$^{2,\ast}$\\[.35em]
+  \small$^{1}$AI Research Collaborator, OpenAI, via ChatGPT\\[-.2em]
+  \small$^{2}$Independent Researcher, Japan\\[-.2em]
+  \small$^{\ast}$Corresponding author: Siyuan Ye}
+\date{\normalsize Working paper\enspace\textperiodcentered\enspace 16 December 2026}
 \begin{document}
 \maketitle
 
@@ -140,8 +151,7 @@ and a sharp fixed-horizon bound for a nonlinear function of
 matrix-valued decay modes.
 \end{abstract}
 
-\section*{Introduction}
-\addcontentsline{toc}{section}{Introduction}
+\section{Introduction}\label{sec:intro}
 A dealer who has brought every quote back to its opening level
 may still need to buy shares to cover a short position. A dealer
 who has closed every position may leave a displaced quote.
@@ -243,6 +253,7 @@ rates, Theorem~\ref{thm:A8} gives the sharp condition
 bound of size \(\kappa\) and a tangential leading term.
 Section~\ref{sec:checks} compares the asymptotic costs with
 direct integration of the original cash flows.
+Appendix~\ref{app:notation} lists the notation for each recovery model.
 
 \section{Share closure and relative execution cost}\label{sec:cost}
 \subsection{The fixed-reference criterion}\label{sec:ref}
@@ -400,9 +411,8 @@ on the rate and on the horizon.
 \begin{theorem}[Local critical infimum]\label{thm:A11}
 For every \(T>0\),
 \begin{equation}
-  \boxed{\displaystyle
-       \inf\{\rho\ge0:\rho\text{ is locally safe}\}
-                =\frac{V}{4}\Nm{\nabla k(0)} .} \label{eq:A.11}
+  \inf\{\rho\ge0:\rho\text{ is locally safe}\}
+                =\frac{V}{4}\Nm{\nabla k(0)} . \label{eq:A.11}
 \end{equation}
 Strictly above this value a single ball works for every horizon. Strictly below it
 there are negative-cost share loops of arbitrarily short duration and arbitrarily
@@ -728,7 +738,7 @@ Freeze \(x\), write \(w=x^\mathsf{T}Ax\), and allow an infeasible
 displacement to cost \(+\infty\). The rate constraint gives the
 following pointwise duality between execution and valuation.
 
-\begin{valuation}[Local valuation]\label{prop:local-value}
+\begin{proposition}[Local valuation]\label{prop:local-value}
 For \(\rho,V>0\) under the assumptions of Theorem~\ref{thm:A3},
 put \(\mathcal H(x,p)=V\Nm{G^\mathsf{T}p-x}-\rho x^\mathsf{T}p\).
 Then
@@ -738,7 +748,7 @@ Then
  (x^\mathsf{T}A\xi+\rho w\tau)
      =\sup_{\mathcal H(x,p)\le0}p^\mathsf{T}\xi .
 \]
-\end{valuation}
+\end{proposition}
 \begin{proof}
 At \(x=0\) both sides vanish. Otherwise \(w>0\).
 The vector \(p=A^\mathsf T x\) gives \(\mathcal H(x,p)=-\rho w\)
@@ -818,9 +828,8 @@ In particular \(b(r)=O(r)\) near zero. The trading cap is \(\Nm v\le V\).
 \begin{theorem}[Exact recovery threshold]\label{thm:A5}
 For safety over all finite horizons the critical rate is
 \begin{equation}
- \boxed{\displaystyle
  \rho_c=V\sup_{0<r<R}\min\left\{\frac{|b(r)|}{r},\
-               \inf_{0<s\le r}\frac{m(s)}s\right\}.} \label{eq:A.5}
+               \inf_{0<s\le r}\frac{m(s)}s\right\}. \label{eq:A.5}
 \end{equation}
 \end{theorem}
 \begin{proof} The radial equation is \(\dot r=a v_r+b v_\theta-\rho r\). The
@@ -1082,8 +1091,7 @@ D=\tr(P_2D)/2>0\). The circle average of \(e^\mathsf{T}De\) is \(\bar D\). On it
 \(v=-VJe\) with \(e=q/\Nm q\). The radial pieces have vanishing duration and
 bounded scaled integrands. The inventory identity therefore gives
 \begin{equation}
-       \boxed{\displaystyle
-       \lim_{j\to\infty}\nu^2 C_j=TV^2\bar D\,(\rho-\kappa V).}
+       \lim_{j\to\infty}\nu^2 C_j=TV^2\bar D\,(\rho-\kappa V).
        \label{eq:A.9}
 \end{equation}
 Below the threshold a finite member has strictly negative cost. At or above it the
@@ -1167,10 +1175,9 @@ cannot identify the nonlinear response.
 
 \section{Numerical verification and concluding remarks}
 \label{sec:checks}
-The accompanying script \texttt{check\_cross\_impact.py}
-in \texttt{companions/verification} checks the quadratic decomposition
-symbolically for an arbitrary first derivative of \(G\) and
-evaluates the two integrals in the endpoint proof. For
+We verified the quadratic decomposition symbolically for an
+arbitrary first derivative of \(G\) and evaluated the two integrals
+in the proof of Proposition~\ref{thm:A13}. For
 Table~\ref{tab:cash} we set \(\lambda=V=1\) and fix \(s_0\)
 far enough inside the positive quadrant to contain both price
 paths. We integrate the state equation and \(x^\mathsf{T}v\)
@@ -1253,8 +1260,67 @@ recovery. The fixed-horizon test uses closed inventories even when
 terminal memory persists. Both the offset circle and the repeated
 rotations require arbitrarily rapid changes of direction. The
 sharp threshold with a bound on turning speed remains open.
-\begingroup\small
-\bibliographystyle{plain}
+
+\section*{Author contributions}
+\addcontentsline{toc}{section}{Author contributions}
+\noindent\textbf{GPT-6.3 Astra} led the mathematical development.
+It developed the round-trip cost decomposition, the recovery
+thresholds and the storage test for unobserved states. It formulated the results, developed the proofs,
+implemented the numerical checks and drafted the manuscript.
+
+\smallskip
+\noindent\textbf{Siyuan Ye} conceived the generalized price
+coordinates framework. Drawing on Livermore's line of least
+resistance and the generalized coordinates of analytical mechanics,
+he proposed measuring price changes by the trades required to
+produce them. He selected the research questions, directed the
+investigation and guided the economic and physical interpretation
+of the results.
+
+\smallskip
+\noindent As corresponding author, Siyuan Ye assumes sole responsibility
+for the claims, proofs, computations and references in this working paper.
+
+\clearpage
+\bibliographystyle{abbrv}
 \bibliography{gpc-ii-revised}
+
+\clearpage
+\appendix
+\section{Core notation}\label{app:notation}
+\begingroup
+\small
+\newcommand{\notationgroup}[1]{\addlinespace[.55em]\multicolumn{2}{@{}l@{}}{\textbf{#1}}\\[.15em]}
+\noindent
+\begin{tabularx}{\linewidth}{@{}l@{\hspace{6mm}}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Symbols} & \textbf{Meaning} \\
+\midrule
+\notationgroup{Trading and the cost of a round trip (Section~\ref{sec:cost})}
+$S,\ s_0,\ x$ & Vector of quotes, initial benchmark and displacement $x=S-s_0$. \\
+$U,\ T$ & Admissible open price domain and trading horizon. \\
+$Q,\ v,\ V$ & Cumulative signed shares, rate $\dot Q=v$ and bound on $\lVert v\rVert$ when imposed. Closure means $\Delta Q=0$. \\
+$C,\ \rho$ & Signed execution cost $\int_0^T S^{\mathsf T}v\,dt$ and speed of recovery toward $s_0$. A negative cost on a round trip gives a profit. \\
+$G(S),\ A(S)$ & Instantaneous price response and its inverse. The dynamics are $\dot S=G(S)v-\rho x$. \\
+$\omega,\ \beta$ & Share form $A\,dS$ and relative cost form $x^{\mathsf T}\omega$ along a quote path. \\
+$w,\ H_0,\ \zeta$ & Recovery weight $x^{\mathsf T}Ax$, radial potential and remainder in $\beta=dH_0+\zeta$. See \eqref{eq:A.1} for the cost decomposition. \\
+\notationgroup{Local and global rate tests (Section~\ref{sec:local})}
+$b(x),\ k(x),\ c$ & Coefficients $b=A^{\mathsf T}x$ of $\beta$, scalar curl $\partial_1 b_2-\partial_2 b_1$ in two dimensions and gradient $\nabla k(0)$. \\
+$\rho_c$ & Critical recovery rate. The local infimum \eqref{eq:A.11} leaves safety at equality to a separate test. \\
+$\gamma,\ l,\ e$ & Oriented price loop, arc length and unit tangent in Section~\ref{sec:domain}. A quote loop need not close the share position. \\
+$u_{\max}(S,e)$ & Fastest feasible speed in direction $e$ under the trading cap. It sets the recovery charge in \eqref{eq:A.4}. \\
+\notationgroup{Unobserved state and storage (Section~\ref{sec:storage})}
+$z,\ \Omega$ & Full state and its domain. Several states may produce one quote. \\
+$F(z),\ b(z),\ h(z)$ & Control response, recovery field and quote displacement. Here $\dot z=F(z)v-\rho b(z)$ and $S=s_0+h(z)$. \\
+$c_T$ & Relative cost $\int_0^T h(z)^{\mathsf T}v\,dt$. It equals $C$ at share closure. \\
+$H(z),\ p$ & Storage function and gradient of a smooth test from below in \eqref{eq:A.6}. The increase of $H$ cannot exceed relative cost. \\
+\notationgroup{Mixtures on a prescribed horizon (Section~\ref{sec:mix})}
+$a,\ \mu,\ M(a)$ & Positive decay parameter, mixing measure and positive semidefinite matrix weight. \\
+$X_a,\ L$ & Transient mode with decay rate $\rho a$ and linear quote response $\int M(a)X_a\,d\mu(a)$. \\
+$D,\ z$ & First matrix moment $\int aM(a)\,d\mu(a)$ and recovery-weighted state $D^{-1}\int aM(a)X_a\,d\mu(a)$. \\
+$N(z),\ \kappa$ & Nonlinear part of the quote and coefficient in the bound $\lVert N(z)\rVert\le\kappa z^{\mathsf T}Dz$ of Theorem~\ref{thm:A8}. \\
+$K,\ m_1,\ \lambda$ & Scalar kernel, first moment $-K'(0+)$ and strength of the nonlinear term in the isotropic threshold \eqref{eq:A.10}. \\
+\bottomrule
+\end{tabularx}\par
 \endgroup
 \end{document}

@@ -1,14 +1,15 @@
-% GPC III. Private research manuscript. Source revision 36d86c6.
+% Generalized Price Coordinates III. Working paper, 16 December 2026.
 % Build from a clean directory with pdflatex, bibtex, pdflatex, pdflatex.
 \begin{filecontents*}{gpc-iii-revised.bib}
 @unpublished{yeGPC,
- author={Ye, Siyuan}, title={Generalized Price Coordinates},
- note={Private working paper, companion edition}, year={2026}
+ author={{GPT-6.3 Astra} and {Siyuan Ye}},
+ title={{Generalized Price Coordinates}},
+ note={Working paper}, month=dec, year={2026}
 }
 
 @article{klemperermeyer1989,
   author  = {Klemperer, Paul D. and Meyer, Margaret A.},
-  title   = {Supply function equilibria in oligopoly under uncertainty},
+  title   = {{\href{https://doi.org/10.2307/1913707}{Supply function equilibria in oligopoly under uncertainty}}},
   journal = {Econometrica},
   year    = {1989},
   volume  = {57},
@@ -19,7 +20,7 @@
 
 @article{andersonhu2008,
   author  = {Anderson, Edward J. and Hu, Xinmin},
-  title   = {Finding supply function equilibria with asymmetric firms},
+  title   = {{\href{https://doi.org/10.1287/opre.1070.0489}{Finding supply function equilibria with asymmetric firms}}},
   journal = {Operations Research},
   year    = {2008},
   volume  = {56},
@@ -30,30 +31,30 @@
 
 @article{holmberg2009,
  author = {Holmberg, P{\"a}r},
- title = {Numerical calculation of an asymmetric supply function equilibrium with capacity constraints},
+ title = {{\href{https://doi.org/10.1016/j.ejor.2008.10.029}{Numerical calculation of an asymmetric supply function equilibrium with capacity constraints}}},
  journal = {European Journal of Operational Research},
  year = {2009}, volume = {199}, number = {1}, pages = {285--295},
  doi = {10.1016/j.ejor.2008.10.029}
 }
 
 @article{holmberg07,
- author={Holmberg, P{\"a}r},title={Supply function equilibrium with asymmetric capacities and constant marginal costs},
+ author={Holmberg, P{\"a}r},title={{\href{https://doi.org/10.5547/ISSN0195-6574-EJ-Vol28-No2-3}{Supply function equilibrium with asymmetric capacities and constant marginal costs}}},
  journal={The Energy Journal},year={2007},volume={28},number={2},
  doi={10.5547/ISSN0195-6574-EJ-Vol28-No2-3}
 }
 @techreport{anderson11,
- author={Anderson, Edward J.},title={Supply Function Equilibria Always Exist},
+ author={Anderson, Edward J.},title={{\href{https://hdl.handle.net/2123/8157}{Supply Function Equilibria Always Exist}}},
  institution={University of Sydney},type={OME Working Paper},number={04/2011},year={2011}
 }
 @techreport{baldickhogan,
   author={Baldick, Ross and Hogan, William},
-  title={Capacity constrained supply function equilibrium models of electricity markets: Stability, non-decreasing constraints, and function space iterations},
+  title={{\href{https://www.pserc.cornell.edu/empire/pwp089.pdf}{Capacity constrained supply function equilibrium models of electricity markets: Stability, non-decreasing constraints, and function space iterations}}},
   institution={University of California Energy Institute},
   number={PWP-089},year={2002},note={Revised August 2002},
   url={https://www.pserc.cornell.edu/empire/pwp089.pdf}
 }
 @book{landau,
- author={Landau, L. D. and Lifshitz, E. M.}, title={Mechanics},
+ author={Landau, L. D. and Lifshitz, E. M.}, title={{\href{https://www.sciencedirect.com/book/9780750628969/mechanics}{Mechanics}}},
  edition={3rd}, publisher={Pergamon Press}, year={1976},
  note={Course of Theoretical Physics, vol.~1. Translated by J. B. Sykes and J. S. Bell}
 }
@@ -76,7 +77,16 @@
 \usepackage{tikz}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
-\usepackage[hidelinks]{hyperref}
+\definecolor{deepblue}{HTML}{254F68}
+\usepackage[colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue]{hyperref}
+\renewcommand{\qedsymbol}{}
+\AtBeginDocument{\renewcommand{\eqref}[1]{\hyperref[#1]{\textup{(\ref*{#1})}}}}
+\numberwithin{equation}{section}
+\hypersetup{
+  pdftitle={Generalized Price Coordinates III: Equilibrium with Entry and Capacity Constraints},
+  pdfauthor={GPT-6.3 Astra and Siyuan Ye},
+  pdfsubject={Working paper, 16 December 2026},
+  pdfkeywords={generalized price coordinates, uniform-price auctions, entry, capacity constraints, equilibrium}}
 \interfootnotelinepenalty=10000
 \setlength{\emergencystretch}{1.25em}
 \widowpenalty=5000
@@ -116,20 +126,23 @@
   \pdfglyphtounicode{bracehtipupleft}{0020}
   \pdfglyphtounicode{bracehtipupright}{0020}
 \fi
-\newtheorem{theorem}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
 \theoremstyle{remark}
-\newtheorem{remark}{Remark}
+\newtheorem{remark}[theorem]{Remark}
 \newcommand{\dd}{\mathrm d}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Sym}{\operatorname{sym}}
 \newcommand{\Nm}[1]{\lVert#1\rVert}
 \newcommand{\tr}{\operatorname{tr}}
 \title{Generalized Price Coordinates III\\Equilibrium with Entry and Capacity Constraints}
-\author{Siyuan Ye\thanks{Independent Researcher.}}
-\date{}
+\author{GPT-6.3 Astra$^{1}$ and Siyuan Ye$^{2,\ast}$\\[.35em]
+  \small$^{1}$AI Research Collaborator, OpenAI, via ChatGPT\\[-.2em]
+  \small$^{2}$Independent Researcher, Japan\\[-.2em]
+  \small$^{\ast}$Corresponding author: Siyuan Ye}
+\date{\normalsize Working paper\enspace\textperiodcentered\enspace 16 December 2026}
 \begin{document}
 \maketitle
 
@@ -158,8 +171,7 @@ an earlier fill comes from the adjustment of the opening allocation
 needed to clear the same total supply.
 \end{abstract}
 
-\section*{Introduction}
-\addcontentsline{toc}{section}{Introduction}
+\section{Introduction}\label{sec:intro}
 Reducing one buyer's capacity can prevent another buyer from
 reaching an unchanged limit. In a five-buyer uniform-price
 auction, the third buyer fills exactly as the fourth enters,
@@ -198,7 +210,7 @@ of partial allocations.
 To retain the information needed for a deviation, we work on the
 completed demand graph, including every partial fill at a block.
 We use the term \emph{generalized price coordinate} (GPC)
-\cite[Sections~1 and~4]{yeGPC} for a way of measuring a price
+\cite[Sections~2 and~5]{yeGPC} for a way of measuring a price
 change in traded units. We derive the coordinate here directly
 from a buyer's deviation.
 Here an extra unit purchased by a rival is a unit the deviating
@@ -220,7 +232,7 @@ capacity move an earlier boundary.
 The first question is whether two different profiles can clear
 the same supply at the price floor. Comparison on the completed
 graph rules this out (Theorem~\ref{thm:B2}).
-Sections~1--8 develop the comparison, give the clearing and
+Sections~\ref{sec:graph}--\ref{sec:many} develop the comparison, give the clearing and
 rationing rules under which it tests ex post optimality
 (Theorem~\ref{thm:B12}), and show why a fourth entry can defeat
 feasibility even at small supply. In the small-supply limit a
@@ -237,7 +249,7 @@ the exact tests in Theorems~\ref{thm:one} and~\ref{thm:any} for
 profiles continuous after the opening. Both allow overlapping
 entries, and the latter allows a singular terminal price. A block
 at a later entry can make the opening alone insufficient to
-determine supply. The appendix gives a four-buyer example.
+determine supply. Appendix~\ref{app:blocks} gives a four-buyer example.
 
 Section~\ref{sec:boundary} returns to the one percent cut.
 For ordered contacts, Theorems~\ref{thm:sign}--\ref{thm:allfibres}
@@ -246,6 +258,7 @@ capacity. If the entry count forces this order, the results cover
 the full region of middle capacities with the first two and last
 limits slack. Proposition~\ref{thm:over} treats regular local
 boundaries when entries overlap.
+Appendix~\ref{app:notation} collects the notation for the graph, the entry tests and the capacity region.
 
 \section{A uniform-price auction on a completed graph}\label{sec:graph}
 \subsection{Clearing and feasible deviations}
@@ -323,11 +336,11 @@ fills in that block by an ordinary positive depth. Graph time
 keeps the two increments \(\dd y=h\,\dd t\) and
 \(\dd Q=\sum_i\dot x_i\,\dd t\) separately. Lemma~\ref{thm:B1}
 then singles out the price-coordinate identity
-\begin{equation*}
+\begin{equation}
  g_i\,\dd(Q-x_i)=x_i\,\dd y
       \qquad(0<x_i<K_i).
- \tag{G1}\label{eq:opponents}
-\end{equation*}
+ \label{eq:opponents}
+\end{equation}
 Where \(g_i>0\), the density of an interior buyer's opponents
 is \(R_i=x_i/g_i\). At a cap their actual increment is at least
 \(R_i\,\dd y\). The distinction between equality and this inequality
@@ -456,7 +469,7 @@ undetermined.
 \paragraph{Why active quantity has to restart at a contact.}
 The opponent coordinate in \eqref{eq:opponents} survives a switch.
 The proofs below use it directly in the price gap \(y\).
-For comparison with \cite[Section~4]{yeGPC}, we show here how
+For comparison with \cite[Section~5]{yeGPC}, we show here how
 aggregate active quantity simplifies the calculation between
 switches and why it must be reset at a cap.
 Take a smooth piece with fixed limits,
@@ -470,20 +483,20 @@ gives \(\dd Q=-\mathcal D\,\dd S\). For positive active quantity
 \]
 with a fixed positive share unit \(m_*\). Summing \eqref{eq:opponents}
 gives \((n-1)\mathcal D=\sum_{i\in I}R_i\). Hence
-\begin{equation*}
+\begin{equation}
  \underbrace{(\partial_\xi-(n-1))}_{\mathcal L_n}y
         =-(n-1)\mathcal A_I,\qquad
  \partial_\xi \sigma_i=1-\sigma_i-R_i/\mathcal D.
- \tag{G2}\label{eq:activeoperator}
-\end{equation*}
+ \label{eq:activeoperator}
+\end{equation}
 Indeed \(\partial_\xi y=m/\mathcal D=(n-1)(y-\mathcal A_I)\).
 If \(y_0\) is the price gap at the starting active quantity
 \(m_0>0\), the aggregate part integrates exactly to
-\begin{equation*}
+\begin{equation}
  y(m)=\left(\frac m{m_0}\right)^{n-1}y_0
    -(n-1)m^{n-1}\int_{m_0}^{m}\mathcal A_I(s)s^{-n}\,\dd s .
- \tag{G3}\label{eq:activeintegral}
-\end{equation*}
+ \label{eq:activeintegral}
+\end{equation}
 Here \(\mathcal A_I(s)\) is evaluated along the allocation path.
 The integrating factor removes the aggregate scaling derivative.
 It leaves the endogenous forcing, the slope inequalities and the
@@ -731,7 +744,7 @@ There are at most \(N-1\) entries after the initial buyer and
 which openings pass the interval tests and which terminal
 quantities they attain. In the full class a later block can
 change the terminal quantity at the same opening and the same
-caps, as the appendix shows. This is consistent with uniqueness
+caps, as Appendix~\ref{app:blocks} shows. This is consistent with uniqueness
 at a fixed terminal quantity.
 
 \section{Small external supply}\label{sec:small}
@@ -1054,7 +1067,7 @@ residual \((q-x_1(0))^+\) dominates all others and is implemented by bidding
 exactly that amount at zero. This proves the converse.
 \end{proof}
 
-\section{A finite example and reproducible checks}\label{sec:finite}
+\section{A finite example and numerical checks}\label{sec:finite}
 The preceding sign argument is asymptotic in supply. Here the quantity
 range can be specified without invoking a limiting sign or a numerical
 root. Use \(P=2\), \(Y=0.0301\), \(A_i(y,x)=x\), and
@@ -1220,15 +1233,15 @@ and contact location refer to the tighter market.}
 \end{tabular}
 \end{table}
 
-The accompanying code in \texttt{companions/verification}
-uses SciPy's adaptive DOP853 solver on smooth pieces.
-For Table~\ref{tab:anchors}, \texttt{check\_equilibrium.py}
-compares contacts and entry slopes with the maximum step set
-first to \(1/96\) and then to \(1/192\) of the integration
-interval. Relative and absolute tolerances are \(10^{-12}\)
-and \(10^{-14}\). The program checks cap slack and
-the ordering of allocations and evaluates the exclusion bound
-in rational arithmetic. Across the three tighter profiles, the
+For Table~\ref{tab:anchors} we integrated each smooth piece with
+SciPy's adaptive DOP853 solver, using relative and absolute
+tolerances of \(10^{-12}\) and \(10^{-14}\). Halving the maximum
+step from \(1/96\) to \(1/192\) of the integration interval changed
+the contact gaps by less than \(10^{-10}\) and the slopes at
+the fourth entry, divided by \(r\), by less than \(10^{-9}\)
+in all three tighter profiles.
+We checked cap slack and the ordering of allocations and evaluated
+the exclusion bound in rational arithmetic. Across the three tighter profiles, the
 largest payoff gain in 2,544,838 feasible deviations sampled on
 the completed graph is below \(10^{-14}\).
 
@@ -1715,10 +1728,9 @@ after every contact, including contacts arbitrarily close to entry.
 For every fixed market as above, take \(q>0\) sufficiently small,
 keep \(K_1,K_2,K_N>q\), and choose any positive capacities satisfying
 \begin{equation}
- \boxed{\displaystyle
-  \frac{K_j}{q}\le
+ \frac{K_j}{q}\le
   \frac{\delta(d_{j+1}-d_j)}
-       {2(\delta+Y)(\delta+2Y)}\qquad(3\le j<N).}
+       {2(\delta+Y)(\delta+2Y)}\qquad(3\le j<N).
  \label{eq:box}
 \end{equation}
 A unique strong profile exists. Each middle buyer first reaches
@@ -2283,10 +2295,9 @@ Such a bound exists by smoothness. If \(K_1>q\), buyer 1 stays interior.
 Suppose \(K_1>q\), \(e<\delta\). In every strong profile, for
 \(0\le a<b\le Y\),
 \begin{equation}
- \boxed{\displaystyle
  \sum_{\substack{i\ge2,\ d_i\ge a\\ x_i(b)=K_i}} K_i
  \ \le\ \frac{b-a}{\delta+b-e}
- \left(q-\sum_{\substack{i\ge2\\ x_i(a)=K_i}} K_i\right).}
+ \left(q-\sum_{\substack{i\ge2\\ x_i(a)=K_i}} K_i\right).
  \label{eq:tail}
 \end{equation}
 This test does not require the contact dates as inputs when combined
@@ -2355,9 +2366,8 @@ For the first two capacities assume
 \end{equation}
 Any \(K_N>0\) is allowed. A unique strong profile exists if
 \begin{equation}
- \boxed{\displaystyle
  0<K_j\le (q-\Sigma_{j-1})\frac{\Delta_j}{2B_j+\Delta_j}
-       \qquad (3\le j<N).}
+       \qquad (3\le j<N).
  \label{eq:direct}
 \end{equation}
 Buyers 1 and 2 stay below their limits. Every middle buyer reaches
@@ -2489,9 +2499,8 @@ Theorems~\ref{thm:B6} and~\ref{thm:B2} finish the proof.
 For \(N\ge4\), under \eqref{eq:directsmall} and \eqref{eq:persistent}, with
 arbitrary \(K_N>0\), a simpler sufficient condition is
 \begin{equation}
- \boxed{\displaystyle
  0<\frac{K_j}{q}\le
- \frac{2(d_{j+1}-d_j)}{4\delta+11Y}\qquad(3\le j<N).}
+ \frac{2(d_{j+1}-d_j)}{4\delta+11Y}\qquad(3\le j<N).
  \label{eq:simple}
 \end{equation}
 \end{corollary}
@@ -2532,9 +2541,8 @@ For \(j=3,\ldots,N-1\), write \(a=d_j,\ b=d_{j+1}\) and put
 Here \(0<\beta_j<1/2\) and \(\alpha_j\) has price units. Define
 the dimensionless maximum
 \begin{equation}
- \boxed{\displaystyle
  \mathcal M(K)=\max_{3\le j<N}
- \frac{\delta(K_j+\beta_j\Sigma_{j-1})}{q\,\alpha_j}.}
+ \frac{\delta(K_j+\beta_j\Sigma_{j-1})}{q\,\alpha_j}.
  \label{eq:score}
 \end{equation}
 For \(2e<\delta\), using \(\varepsilon,C\) from
@@ -2655,7 +2663,7 @@ and strictly increasing, with \(k(a)=0\).
 If \(b\notin J\), no positive \(K_m\) admits an ordered profile.
 Otherwise \(J=[c_*,b]\) and the exact set of such capacities is
 \begin{equation}
- \boxed{\quad [k(c_*),k(b)]\cap(0,\infty).\quad}
+ [k(c_*),k(b)]\cap(0,\infty).
  \label{eq:slice}
 \end{equation}
 The lower endpoint can equal the upper endpoint.
@@ -2949,9 +2957,9 @@ An empty set means failure. A strong profile continuous after
 the opening exists
 \emph{if and only if}
 \begin{equation}
- \boxed{\quad 0<u_\lambda<K_1,\qquad T_\lambda(u_\lambda)=q,
+ 0<u_\lambda<K_1,\qquad T_\lambda(u_\lambda)=q,
  \qquad\eqref{eq:pass}\text{ holds to }Y
-                    \text{ at }u_\lambda .\quad}
+                    \text{ at }u_\lambda .
  \label{eq:one}
 \end{equation}
 In particular \(K_1\ge q\) and \(3Lq\le\delta\) allow
@@ -3258,11 +3266,10 @@ Table~\ref{tab:aux} also includes a first-buyer contact with
 The two four-buyer tests use the gaps and bands of
 Sections~\ref{sec:finite} and~\ref{sec:many}, respectively,
 with \(q=0.0005\) and \(q=0.0001\) and all caps slack.
-The program \texttt{check\_capacity.py} uses \(\lambda=1/2\)
-and the change \(y=a+(b-a)t^2\) on each entry interval. It repeats
-the inversion with maximum steps \(1/9\) and \(1/23\) in \(t\).
-It locates a crossing of the auxiliary terminal total in these
-examples. At a plateau the leftmost inverse in \eqref{eq:inverse}
+We set \(\lambda=1/2\) and used \(y=a+(b-a)t^2\) on each
+entry interval. We ran the inversion twice, with maximum steps
+of \(1/9\) and \(1/23\) in \(t\). In all eight examples the
+auxiliary terminal total crossed the target. At a plateau the leftmost inverse in \eqref{eq:inverse}
 is essential. The sampled minimum tests the second term of
 \eqref{eq:defect}. Neither the ceiling nor the floor binds at
 the sampled prices of these eight candidates.
@@ -3294,9 +3301,9 @@ Direct exclusion & 0.942004 & $-0.145400$ & \((3,0.00377)\)\\
 Restarting the allocation equations \eqref{eq:B.5} at the
 recovered openings and contact times gave a maximum absolute
 discrepancy below \(5\times10^{-10}\) in contact and terminal
-quantities divided by \(q\). The script checks the prefix maximum
-against full subset enumeration in 140 rational cases. Separate
-tests exercise a flat terminal map and a binding denominator floor.
+quantities divided by \(q\). In 140 cases with rational inputs,
+the prefix maximum agreed with full subset enumeration. We also
+tested a flat terminal map and a binding denominator floor.
 
 \section{The boundary in capacity space}\label{sec:boundary}
 
@@ -3338,7 +3345,7 @@ The difference from the fixed cap measures the integrated slack
 in the cap inequality. Define
 \begin{equation}
  h_j(K)=\frac{K_j-Q(b_j)+\omega_j(b_j)}q,\qquad
- \boxed{\ \mathcal H(K)=\max_{3\le j<N}h_j(K).\ }
+ \mathcal H(K)=\max_{3\le j<N}h_j(K).
  \label{eq:deadline}
 \end{equation}
 
@@ -3423,8 +3430,8 @@ Then \(L_c\) is lower triangular with diagonal
 \(a_j=x_j'(c_j-)>0\) and strictly negative entries below the
 diagonal. Both \(v,p\) are strictly positive. The Jacobian is
 \begin{equation}
- \boxed{\quad J=D_c\mathcal B_q=L_c+vp^\mathsf T,\qquad
- \det J=\left(\prod_j a_j\right)(1+p^\mathsf T L_c^{-1}v)>0 .\quad}
+ J=D_c\mathcal B_q=L_c+vp^\mathsf T,\qquad
+ \det J=\left(\prod_j a_j\right)(1+p^\mathsf T L_c^{-1}v)>0 .
  \label{eq:jac}
 \end{equation}
 All principal minors are positive. Each face has a local
@@ -3520,12 +3527,11 @@ In addition to the hypotheses of Theorem~\ref{thm:sign}, suppose
 There is no further restriction on \(Y/\delta\).
 In the inverse contact coordinates on the entire ordered region,
 \begin{equation}
- \boxed{\quad
  \frac{\partial c_j}{\partial K_h}
    \begin{cases}
       >0,&h\le j,\\
       <0,&h>j .
-   \end{cases}\quad}
+   \end{cases}
  \label{eq:orientation}
 \end{equation}
 Fixing all but any one middle capacity leaves an empty set or
@@ -3716,8 +3722,8 @@ The supply bound, \eqref{eq:marginalbound} and the entry count all
 hold. Use fractions \(\theta_j=(c_j-d_j)/(b_j-d_j)\)
 and capacity shares \(\kappa_j=K_j/q\). At
 \(\theta=(0.6,1,0.55)\) the only binding deadline is that of
-buyer 4. The program \texttt{check\_boundary.py} integrates quantities
-and their derivatives with a step limit of \(1/16\) of each piece.
+buyer 4. We integrated quantities and their derivatives with
+a maximum step of \(1/16\) of the length of each piece.
 The computed shares and outward normal, normalized to
 unit coefficient on \(K_4\) (the middle component), are
 \[
@@ -3893,8 +3899,8 @@ a moving budget requires accounting for changes in the sequence
 of contacts. It also remains open how these boundaries change
 when buyers maximize expected payoffs across supplies.
 
-\section*{Appendix. Different terminal quantities at the same opening}
-\addcontentsline{toc}{section}{Appendix. Different terminal quantities at the same opening}
+\appendix
+\section{Different terminal quantities at the same opening}\label{app:blocks}
 
 Take \(P=10,\ Y=3,\ d=(-1,0,1,2)\), \(A_i(y,x)=x\) and
 \(K_1=K_4=1\). Buyer 1 opens with \(r=10^{-3}\) shares and
@@ -3944,15 +3950,72 @@ term \((1+a)c/(1+y)\) makes the increase in \(U\) strict.
 Hence \(Q(Y)\) strictly increases even with the opening and
 all limits fixed. For \(b=0,r/2,r\) the totals are approximately
 \(0.01002820,\ 0.01086336,\ 0.01169871\), respectively.
-The script \texttt{check\_entry\_blocks.py} compares the integral
-iteration with direct integration in shares. All three totals
+We checked these totals by iterating the integral equations and
+independently integrating the equations in shares. All three totals
 satisfy \(3Lq<\delta\) with \(L=1\). The block at \(y=1\)
 and uniqueness in Theorem~\ref{thm:B2} rule out any strong
 profile continuous after the opening at these same anchors.
 
+\section*{Author contributions}
+\addcontentsline{toc}{section}{Author contributions}
+\noindent\textbf{GPT-6.3 Astra} led the mathematical development.
+It developed the comparison on completed graphs, the entry
+and capacity tests and the analysis of the feasibility boundary. It formulated the results, developed the proofs,
+implemented the numerical checks and drafted the manuscript.
+
+\smallskip
+\noindent\textbf{Siyuan Ye} conceived the generalized price
+coordinates framework. Drawing on Livermore's line of least
+resistance and the generalized coordinates of analytical mechanics,
+he proposed measuring price changes by the trades required to
+produce them. He selected the research questions, directed the
+investigation and guided the economic and physical interpretation
+of the results.
+
+\smallskip
+\noindent As corresponding author, Siyuan Ye assumes sole responsibility
+for the claims, proofs, computations and references in this working paper.
+
 \clearpage
-\begingroup\small\raggedright
-\bibliographystyle{plain}
+\bibliographystyle{abbrv}
 \bibliography{gpc-iii-revised}
+
+\clearpage
+\section{Core notation}\label{app:notation}
+\begingroup
+\small
+\newcommand{\notationgroup}[1]{\addlinespace[.55em]\multicolumn{2}{@{}l@{}}{\textbf{#1}}\\[.15em]}
+\noindent
+\begin{tabularx}{\linewidth}{@{}l@{\hspace{6mm}}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Symbols} & \textbf{Meaning} \\
+\midrule
+\notationgroup{Clearing and deviations (Section~\ref{sec:graph})}
+$P,\ y,\ Y$ & Top price, price drop and band width. All units trade at the clearing price $S=P-y$. \\
+$q,\ Q(y),\ q_b$ & Outside supply, total demand $\sum_i x_i(y)$ and terminal target $Q(Y)$. Later sections use $q$ for the fixed target. \\
+$x_i,\ K_i$ & Cumulative demand and capacity of buyer $i$. A jump fills in a common proportion at its quoted price. \\
+$M_i,\ g_i$ & Marginal valuation and surplus per share $g_i=M_i(P-y,x_i)-(P-y)$. \\
+$t,\ h,\ W_i$ & Clock along the completed graph, price-drop rate $\dot y$ and combined rate of rival purchases $\sum_{j\ne i}\dot x_j$. \\
+$\mathcal F_i,\ R_i$ & Optimality expression $W_i g_i-hx_i$ and required rival depth $x_i/g_i$ when $g_i>0$. See \eqref{eq:B.1} and \eqref{eq:opponents}. \\
+\notationgroup{Entry, slopes and contacts (Section~\ref{sec:switch})}
+$F_i,\ d_i,\ \delta$ & Valuation at zero, entry gap $P-F_i$ and lead $F_1-P$. Thus $d_1=-\delta$ and $d_2=0$. \\
+$s_i,\ A_i$ & Distance $y-d_i$ past entry and marginal valuation loss $F_i-M_i(P-y,x_i)$. The surplus is $s_i-A_i$. \\
+$u,\ r,\ X_i$ & Opening block $x_1(0)$, scale $r=u/\delta$ and scaled shares $X_i=x_i/r$ in Section~\ref{sec:small}. \\
+$I,\ C,\ \mathcal D$ & Interior buyers, capped buyers and aggregate slope $Q'(y)$ on a smooth piece. The interior slopes follow \eqref{eq:B.5}. \\
+$p_i,\ D_r$ & Scaled ratio $X_i/g_i$ and aggregate scaled slope in the small-supply test. $D_0$ denotes its limiting counterpart. \\
+$c_j,\ b_j$ & First contact with capacity $K_j$ and next entry $d_{j+1}$ for a middle buyer $3\le j<N$. \\
+\notationgroup{Testing a fixed set of capacities (Section~\ref{sec:general})}
+$E,\ H_i$ & Entered buyers and their total capacity excluding buyer $i$. \\
+$\omega_i,\ F_E$ & Accumulated rival quantity required by the auxiliary construction and the map recovering total purchases in \eqref{eq:maxF}. \\
+$\lambda,\ R_i^\lambda$ & Positive floor parameter and ratio with denominator bounded below by $\lambda s_i$ in \eqref{eq:guardR}. \\
+$T_\lambda(u),\ u_\lambda$ & Candidate terminal total at opening $u$ and first opening reaching the target in \eqref{eq:inverse}. \\
+$\mathcal E_{\lambda,b}$ & Integral measuring failures of the slope conditions up to $b$. The test \eqref{eq:pass} also checks surplus. \\
+\notationgroup{Boundary of the capacity region (Section~\ref{sec:boundary})}
+$K,\ \mathcal F_q^{\rm ord}$ & Middle capacities and the region admitting an ordered profile at supply $q$. \\
+$h_j,\ \mathcal H$ & Signed shortfall at the next entry and maximum over middle buyers in \eqref{eq:deadline}. A positive maximum excludes ordered contacts. \\
+$\mathcal B_q,\ J$ & Map from contact locations to capacities at fixed supply and its Jacobian in \eqref{eq:jac}. \\
+$\Gamma(K)$ & Smallest slope margin on the regular pieces in \eqref{eq:regular-margin}, allowing overlapping entries. \\
+\bottomrule
+\end{tabularx}\par
 \endgroup
 \end{document}

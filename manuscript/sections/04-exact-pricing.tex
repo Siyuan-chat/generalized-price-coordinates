@@ -110,9 +110,9 @@ with nonzero spatial derivative of $X$ along the transformed
 graph. A transformation to a linear parabolic equation with
 coefficients depending only on $(\tilde t,X)$, allowing an
 inhomogeneous term, exists as an operator identity if and only if
-\[
- \boxed{\ (g/a)''=0,\qquad a'''=0\ } .
-\]
+\begin{equation}
+ (g/a)''=0,\qquad a'''=0 .\label{eq:contact-test}
+\end{equation}
 An operator identity here requires that after eliminating $u_t$
 by \eqref{eq:general-impact-pricing}, the transformed equation
 hold for every admissible $(t,S,u,u_S,u_{SS})$ in the local
@@ -123,8 +123,8 @@ on $(t,z,y)$, so $\mathcal TX=\mathcal TU=0$ with
 $\theta=p_0$, $B=u-Sp_0$. For $a(S)=\nu S$ with $\nu>0$,
 compatibility on the full positive axis is equivalent to
 \begin{equation}
- \boxed{g(S)=\alpha S+\beta S^2,\qquad
-         \alpha,\beta\ge0,\quad \alpha+\beta>0.}
+ g(S)=\alpha S+\beta S^2,\qquad
+         \alpha,\beta\ge0,\quad \alpha+\beta>0.
  \label{eq:mixed-impact-family}
 \end{equation}
 \end{theorem}
@@ -259,7 +259,7 @@ take $Z(t,x)=z(t,S(t,x))$. Equation
 For $\alpha>0$ the Cole--Hopf transformation
 \begin{equation}
  U=\exp(-\alpha Z),\qquad
- \boxed{U_t+\tfrac12\nu^2(U_{xx}+U_x)=0}
+ U_t+\tfrac12\nu^2(U_{xx}+U_x)=0
  \label{eq:mixed-heat}
 \end{equation}
 is an invertible scalar change on its positive image.
@@ -327,7 +327,7 @@ of $x_T$. Then the solution of
 For every $t<T$, the reconstruction is globally defined for
 all $S>0$, is smooth, and satisfies
 \begin{equation}
- \boxed{\min(d_-,1)\le1-g(S)u_{SS}(t,S)\le\max(d_+,1).}
+ \min(d_-,1)\le1-g(S)u_{SS}(t,S)\le\max(d_+,1).
  \label{eq:mixed-gap-bound}
 \end{equation}
 The solution converges to $H$ locally in $C^2$ at maturity,
