@@ -1,0 +1,898 @@
+% Private companion draft 0.3, 15 December 2026. GPC reference 1320696.
+% Build from a clean directory with pdflatex, bibtex, pdflatex, pdflatex.
+\begin{filecontents*}{gpc-ii-refs.bib}
+@unpublished{yeGPC,
+ author={Ye, Siyuan}, title={Generalized Price Coordinates},
+ note={Private working paper, revision 1320696}, year={2026}
+}
+
+@article{schneiderlillo2019,
+  author  = {Schneider, Michael and Lillo, Fabrizio},
+  title   = {Cross-impact and no-dynamic-arbitrage},
+  journal = {Quantitative Finance},
+  year    = {2019},
+  volume  = {19},
+  number  = {1},
+  pages   = {137--154},
+  doi     = {10.1080/14697688.2018.1467033},
+  url     = {https://arxiv.org/abs/1612.07742}
+}
+
+@misc{hey2026cross,
+ author = {Hey, Natascha and Mastromatteo, Iacopo and Muhle-Karbe, Johannes},
+ title = {Concave Cross Impact},
+ year = {2026}, note = {Working paper, SSRN revision 18 July 2026},
+ doi = {10.2139/ssrn.5046242},
+ url = {https://ssrn.com/abstract=5046242}
+}
+
+@misc{lee2026,
+ author = {Lee, Minhyeok},
+ title = {Price manipulation in nonlinear transient impact models: rigidity before memory and complete positivity after memory},
+ year = {2026}, note = {Preprint, arXiv:2609.02447v1, 2 September 2026},
+ url = {https://arxiv.org/abs/2609.02447}
+}
+
+@article{james,
+ author={James, Matthew R.},
+ title={A partial differential inequality for dissipative nonlinear systems},
+ journal={Systems \& Control Letters},volume={21},number={4},pages={315--320},year={1993},
+ doi={10.1016/0167-6911(93)90074-G}
+}
+@article{aks,
+ author={Alfonsi, Aur{\'e}lien and Kl{\"o}ck, Florian and Schied, Alexander},
+ title={Multivariate transient price impact and matrix-valued positive definite functions},
+ journal={Mathematics of Operations Research},year={2016},
+ volume={41}, number={3},pages={914--934},doi={10.1287/moor.2015.0761}
+}
+@phdthesis{bilarev,
+ author={Bilarev, Todor},
+ title={Feedback Effects in Stochastic Control Problems with Liquidity Frictions},
+ school={Humboldt-Universit{\"a}t zu Berlin},year={2018},
+ doi={10.18452/19592}
+}
+\end{filecontents*}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=28mm]{geometry}
+\usepackage{array,tabularx,booktabs,graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sym}{\operatorname{sym}}
+\newcommand{\Nm}[1]{\lVert#1\rVert}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Generalized Price Coordinates II\\Cross-Impact and the Cost of Round Trips}
+\author{Siyuan Ye\thanks{Independent Researcher.}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A price loop may leave a position to unwind. For state-dependent cross-impact,
+we identify the one-form governing execution cost after inventory is closed.
+Without a common trading-rate bound, its closedness characterizes the absence
+of manipulation at a fixed reference under linear recovery. With two assets,
+a rate limit \(V\) and identity response at the reference, write \(k\) for the
+density of its exterior derivative. On every prescribed positive horizon
+the infimum of locally safe recovery rates is \(V\|\nabla k(0)\|/4\).
+An inventory circle through the origin attains the leading bound. Analytic
+symmetric positive definite responses agreeing through second order can
+give different outcomes at equality. We distinguish local safety from a test
+on a fixed domain, give a storage characterization for a latent state, and
+obtain a sharp threshold for a class of nonlinear readouts of matrix-valued
+memory mixtures.
+\end{abstract}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+A round trip in shares ends with zero net purchases. A round trip in
+prices ends at the initial quote. The two constraints can disagree even
+in smooth markets. In generalized price coordinates (GPC),
+the row forms of the inverse response measure share displacements
+\cite[Section~5]{yeGPC}. Here we contract them against the displacement
+from the reference quote. The resulting scalar form determines the
+execution cost to leading order after the residual position is closed.
+
+The impact law and the location of its nonlinearity matter. Schneider
+and Lillo \cite[Lemmas~3.5 and~3.9]{schneiderlillo2019} study rate laws
+and transient kernels. Hey, Mastromatteo and Muhle-Karbe
+\cite{hey2026cross} consider nonlinear impact factors. Bilarev
+\cite[Theorem~5.1.4]{bilarev} gives a trade-space potential test for
+asymptotically instantaneous round trips. Lee
+\cite[Theorems~8.1--8.2 and Remark~8.3]{lee2026} treats remote compensation,
+linear state dynamics and the reachable-state restriction of a fixed cap.
+We first keep the response field in price space, then study enlarged
+state spaces separately.
+
+The main local calculation is in Section~\ref{sec:local}.
+The proof identifies a cubic primitive and the part of cost that can
+circulate. A pair of reflected programs isolates a fifth-order effect at
+the critical rate. Section~\ref{sec:domain} fixes the domain before testing
+all finite horizons. These quantifiers matter when the local infimum
+fails to be attained. The final sections give the separate memory
+results and reproducible checks. All results concern the stated
+deterministic models. This working paper is subject to independent
+proof and priority review.
+
+\section{Share closure and relative execution cost}\label{sec:cost}
+\subsection{The fixed-reference criterion}\label{sec:ref}
+Let \(U\subset\R^n_{++}\) be open and convex, \(s_0\in U\), \(x=S-s_0\),
+\(G\in C^1(U;\mathrm{GL}_n)\), \(A=G^{-1}\) and \(\Sym A\succ0\).
+Here \(\Sym A=(A+A^\mathsf{T})/2\). Fix a scalar \(\rho\ge0\) and use
+\[
+ \dot S=G(S)v-\rho x,\qquad S(0)=s_0,\qquad
+ \dot Q=v,\qquad C=\int_0^T S^\mathsf{T}v\,\dd t.
+\]
+Controls are measurable and essentially bounded on their finite horizons. In this
+subsection there is no common rate bound. Paths remain in \(U\). Trading is
+self-financing with cash increment \(-S^\mathsf{T}v\,\dd t\). Holdings may have
+either sign. A share round trip has \(\int v\,\dd t=0\), with free terminal quote.
+Safety means \(C\ge0\) on all such trips. The model has no fees, spread, exogenous
+price noise or other constraints. Use fixed units for the Euclidean norms.
+
+Define the vector of share forms \(\omega=A\,\dd S\), the scalar cost form
+\(\beta=x^\mathsf{T}\omega\), and \(w=x^\mathsf{T}Ax\). For any controlled path,
+\begin{equation}
+ C-s_0^\mathsf{T}\Delta Q=\int_S\beta+\rho\int_0^T w(S_t)\,\dd t. \label{eq:A.1}
+\end{equation}
+\begin{theorem}[Fixed reference]\label{thm:A1}
+For each fixed \(\rho\ge0\) and any prescribed \(T>0\), safety is equivalent to
+\(\dd\beta=0\) on \(U\).
+
+\end{theorem}
+\begin{proof} If \(\beta=\dd H\) with \(H(s_0)=0\), straight-line integration gives
+\(H(s_0+x)=\int_0^1 t x^\mathsf{T} A(s_0+tx)x\,\dd t\ge0\). Closedness gives this
+primitive by convexity of \(U\). Apply \eqref{eq:A.1}.
+
+Conversely, suppose \(\dd\beta\) is nonzero on an oriented coordinate plane at
+some interior point. Take a square \(\Sigma\) there of side \(\epsilon\). Write
+\[
+       b=\int_\Sigma\dd\beta,\qquad m=\int_\Sigma\dd\omega.
+\]
+First set \(\rho=0\). Move along a straight access path from \(s_0\), traverse the
+boundary in the orientation giving relative cost \(-|b|\), then retrace the access
+path in price space. Each leg is realized by \(v=A\dot S\). By Stokes' theorem,
+inventory is now \(\pm m\) and price is \(s_0\). Trade the opposite share vector
+along a straight line in inventory space. If \(\Nm{G}\le M\) near \(s_0\), the
+displacement after fraction \(u\) of this correction is at most \(Mu\Nm m\) for
+small \(m\). Hence
+\begin{equation}
+                C\le -|b|+\tfrac12 M\Nm m^2 . \label{eq:A.2}
+\end{equation}
+The first term is negative of order \(\epsilon^2\), the second \(O(\epsilon^4)\).
+Fix a strict witness and parametrize it on the unit interval. For finite \(\rho\),
+run its entire share schedule in time \(\eta\) with rates scaled by \(1/\eta\). In
+normalized time the drift is \(-\eta\rho x\). Continuous dependence on a compact
+neighborhood of the pure path gives uniform convergence of prices and convergence
+of cost. Inventory closes exactly. For small \(\eta<T\) use zero rates for the
+rest of the horizon. Convexity keeps the subsequent recovery in \(U\).
+\end{proof}
+
+\subsection{Changing the reference price}
+The scalar cost form carries two contributions,
+\begin{equation}
+ \dd\beta_{s_0}
+   =\sum_i \dd S_i\wedge\omega_i+
+      \sum_i(S_i-s_{0,i})\,\dd\omega_i. \label{eq:A.3}
+\end{equation}
+The first term detects the skew part of the inverse response. The second contracts
+the row derivatives against the displacement. Testing a single benchmark only
+tests their sum.
+
+\begin{corollary}[Multiple benchmarks]\label{thm:A2}
+Hold \(G\) and \(U\) fixed, starting the market at its own recovery center in each
+test. Safety without a common rate limit at \(n+1\) affinely independent centers
+is equivalent to \(A=\nabla^2 L\) for a strictly convex potential with positive
+definite Hessian on \(U\). It then holds at every center.
+
+\end{corollary}
+\begin{proof} Subtract \eqref{eq:A.3} for the different centers and apply
+Theorem~\ref{thm:A1}. The differences span \(\R^n\), so each \(\dd\omega_i=0\).
+The remaining wedge sum vanishes precisely when \(A\) is symmetric. Integrate the
+rows and then the resulting gradient field on the convex domain. The converse
+follows from \eqref{eq:A.3} and Theorem~\ref{thm:A1}. In these coordinates the
+cost primitive is
+\[
+ H(S)=L(s_0)-L(S)-\nabla L(S)^\mathsf{T}(s_0-S).
+\]
+Positive definiteness makes \(\nabla L\) injective by strict monotonicity.
+\end{proof}
+
+\paragraph{Two ways to distinguish the tests.}
+In two dimensions write \(J(x_1,x_2)=(-x_2,x_1)\). For the fixed center \(s_0\), put
+\[
+ A(S)=I+(Jx)(Jx)^\mathsf{T}.
+\]
+This smooth matrix is positive definite and \(x^\mathsf{T}A=x^\mathsf{T}\), so
+\(\beta=\dd(\Nm{x}^2/2)\). Yet
+\(\dd\omega_1=-3x_2\,\dd x_1\wedge\dd x_2\) and
+\(\dd\omega_2=3x_1\,\dd x_1\wedge\dd x_2\).
+Share displacement depends on the path while the anchored cost remains safe.
+
+Conversely a constant \(A=I+cJ\) with \(c\ne0\) has closed rows and positive
+symmetric part. Its cost form has nonzero exterior derivative at the center. Even
+a common positive rate limit cannot suppress all sufficiently small, fast oriented
+loops in this example, as shown in Section~\ref{sec:domain}.
+
+\paragraph{Interpretation.} At one reference, the relevant flux is the scalar
+integral in \eqref{eq:A.2}. Testing across references recovers the individual
+share forms and reciprocity. A change of reference here changes the initial
+condition and recovery center while keeping the response field fixed in absolute
+price coordinates.
+
+\paragraph{Scope of the obstruction.}
+The compression argument requires the ability to execute the same share program
+arbitrarily quickly. A speed limit removes precisely this step. A calendar-time
+resilience threshold can then depend on the feasible speed and the subset of the
+state space that a trader can reach.
+
+\section{Local safety under a trading-rate limit}\label{sec:local}
+\subsection{The critical infimum in two dimensions}
+Return to the model in Section~\ref{sec:ref}. Use \(x=S-s_0\in\R^2\), \(\Nm v\le
+V\), assume \(G\) is \(C^2\) near \(s_0\) and \(G(s_0)=I\). Write
+\[
+ \beta=b(x)^\mathsf{T}\dd x,\qquad b(x)=G(s_0+x)^{-\mathsf T}x,\qquad
+ k(x)=\partial_1 b_2-\partial_2 b_1,\qquad c=\nabla k(0).
+\]
+Here \(k\) is the scalar density of the exterior derivative of the relative cost
+form. It vanishes at zero. For a given \(T>0\), call \(\rho\) locally safe if
+there is a ball about \(s_0\) in which every share round trip of duration \(T\)
+staying in that ball costs at least zero.
+
+\begin{theorem}[Local critical infimum]\label{thm:A11}
+For every \(T>0\),
+\begin{equation}
+  \boxed{\displaystyle
+       \inf\{\rho\ge0:\rho\text{ is locally safe}\}
+                =\frac{V}{4}\Nm{\nabla k(0)} .} \label{eq:A.11}
+\end{equation}
+Strictly above this value a single ball works for every horizon. Strictly below it
+there are negative-cost share loops of arbitrarily short duration and arbitrarily
+small displacement. Equality requires additional information.
+
+\end{theorem}
+\begin{proof} Choose oriented orthonormal coordinates with \(c=(4\lambda,0)\),
+where \(\lambda=\Nm c/4\). Write \(G(s_0+x)=I+L(x)+O(\Nm x^2)\) with \(L\) linear.
+The quadratic part \(B(x)=-L(x)^\mathsf{T}x\) of \(b\) has curl \(4\lambda x_1\).
+Define
+\[
+           R(x)=(-2x_1x_2,\ x_1^2-x_2^2)^\mathsf{T}.
+\]
+Then \(\Nm{R(x)}=\Nm x^2\), and its curl is \(4x_1\). Thus \(B-\lambda R=\nabla
+P_3\) for a homogeneous cubic, for example \(P_3=x^\mathsf{T}(B-\lambda R)/3\) by
+radial integration. With \(H=\Nm x^2/2+P_3\), locally nonnegative,
+\[
+  x-G^\mathsf{T}\nabla H=\lambda R(x)+O(\Nm x^3),\qquad
+  x^\mathsf{T}\nabla H=\Nm x^2+O(\Nm x^3).
+\]
+Consequently
+\[
+   x^\mathsf{T}v-\dot H
+      \ge(\rho-\lambda V)\Nm x^2-O((\rho+V)\Nm x^3) .
+\]
+For \(\rho>\lambda V\) the right side is nonnegative on a sufficiently small ball.
+Integration from zero proves safety there. The argument separates the cubic
+primitive from the contribution of the curl.
+
+\par\smallskip\noindent\emph{Sharpness.}\enspace Use the closed inventory curve of
+duration \(l=2\pi/V\)
+\[
+          q(s)=(\cos(Vs)-1,\ \sin(Vs))^\mathsf{T},\qquad
+          u=q',\qquad R(q)^\mathsf{T}u=-V\Nm q^2 .
+\]
+The last identity follows by substitution. Run \(v(t)=u(t/\epsilon)\) for time
+\(\epsilon l\). The rate is exactly \(V\) and the final share displacement is
+zero. The scaled price solves \(x_\epsilon'=\epsilon[G(s_0+x_\epsilon)u-\rho
+x_\epsilon]\) in \(s\). Uniformly on this fixed interval,
+\(x_\epsilon=\epsilon q+O(\epsilon^2)\)
+by integration and a local Lipschitz bound. In particular,
+\(H(x_\epsilon(l))=O(\epsilon^4)\). The preceding cost decomposition now gives
+\begin{equation}
+  C_\epsilon=\epsilon^3(\rho-\lambda V)
+                  \int_0^l\Nm q^2\,\dd s+O(\epsilon^4). \label{eq:A.12}
+\end{equation}
+A strict negative coefficient survives at small \(\epsilon\). Waiting at zero rate
+pads any prescribed horizon and keeps the quote in the same ball. This proves
+Theorem~\ref{thm:A11}.
+\end{proof}
+
+\paragraph{Units.} For a symmetric positive definite reference response \(G_0\),
+the transformation \(x=G_0^{-1/2}(S-s_0)\), \(u=G_0^{1/2}v\) preserves relative
+cost. Formula \eqref{eq:A.11} then uses the transformed form and the cap \(\Nm
+u\le V\). A Euclidean cap in the old units generally becomes an ellipsoid.
+
+\subsection{An analytic symmetric response attaining the bound}
+Set \(\lambda>0\) and on a small disk define
+\[
+   M(x)=\begin{pmatrix}-3x_2& x_1\\ x_1&-x_2\end{pmatrix},\qquad
+   G(s_0+x)=I-\lambda M(x).
+\]
+The matrix is symmetric positive definite throughout a sufficiently small disk,
+\(M(x)x=R(x)\), and \(c=(4\lambda,0)\). The storage estimate is exact with \(H=\Nm
+x^2/2\),
+\[
+        x^\mathsf{T}v-\dot H=\rho\Nm x^2+\lambda R(x)^\mathsf{T}v .
+\]
+This proves safety on the entire disk for \(\rho\ge\lambda V\). The shrinking
+circle proves failure below it for every positive horizon. The response is affine
+in the price displacement while the induced price dynamics are bilinear in price
+and trade rate.
+
+\paragraph{Interpretation of the coefficient.}
+For any closed planar inventory path with speed bounded by \(V\), the cubic
+gradient integrates to zero. The leading signed cost of the quadratic term is
+therefore bounded in absolute value by \(\lambda V\int\Nm q^2\). The offset circle
+attains the bound. Centering this particular circle at the origin instead would
+cancel the circulation of a homogeneous quadratic vector field.
+
+\paragraph{Two different sharpness arguments.} Figure~\ref{fig:circles} compares
+the paths. The centered circles in Section~\ref{sec:mix} target the odd,
+tangential leading term \eqref{eq:A.7}. The offset circle here targets the even
+quadratic term of a smooth response. These readouts have different symmetry.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.37cm,y=1.37cm,>=stealth, font=\small]
+\begin{scope}
+\draw[->,thin] (-1.45,0)--(1.44,0) node[right] {$q_1$};
+\draw[->,thin] (1,-1.23)--(1,1.24) node[above] {$q_2$};
+\draw[thick] (0,0) circle (1);
+\draw[thick,->] (20:1) arc (20:62:1);
+\draw[thick,->] (195:1) arc (195:245:1);
+\fill (1,0) circle (1.45pt) node[below right] {$0$};
+\fill (0,0) circle (1.15pt) node[below] {$(-1,0)$};
+\node at (0,-1.51) {(a) Offset circle};
+\end{scope}
+\begin{scope}[xshift=6cm]
+\draw[->,thin] (-1.4,0)--(1.44,0) node[right] {$q_1$};
+\draw[->,thin] (0,-1.23)--(0,1.24) node[above] {$q_2$};
+\draw[thick] (0,0) circle (1);
+\draw[thick,->] (158:1) arc (158:115:1);
+\draw[thick,->] (338:1) arc (338:295:1);
+\draw[very thick,->] (.09,.055)--(.85,.055);
+\draw[very thick,->] (.85,-.055)--(.09,-.055);
+\fill (0,0) circle (1.45pt) node[below left] {$0$};
+\fill (1,0) circle (1.15pt) node[above right] {$(1,0)$};
+\node at (0,-1.51) {(b) Centered circle};
+\end{scope}
+\end{tikzpicture}
+\caption{Inventory programs in units of their radius. In (a) the circle
+itself returns to the initial inventory. In (b) the trader goes out and
+back along the same radius. The radial arrows are separated for
+visibility. The two programs test different symmetries of the cost.}
+\label{fig:circles}
+\end{figure}
+
+\subsection{The critical endpoint}\label{sec:endpoint}
+\begin{proposition}[Different outcomes with matching derivatives]\label{thm:A13}
+Fix \(\lambda>0\). With \(M\) from the preceding example, set
+\[
+           G_\eta(s_0+x)=I-\lambda(1+\eta\Nm x^2)M(x)
+                  \quad(\eta\ge0).
+\]
+On a sufficiently small common disk, \(G_0\) and any chosen \(G_\eta\) are
+analytic and symmetric positive definite. Their derivatives through order two
+agree at the center. At \(\rho=\lambda V\), \(G_0\) is safe and \(G_\eta\) fails
+local safety whenever
+\begin{equation}
+     \eta>\lambda^2\left(\frac53+\frac{2\pi^2}{9}\right).
+     \label{eq:etabound}
+\end{equation}
+This is a sufficient condition for the specific witness below.
+
+\end{proposition}
+\begin{proof} Safety for \(\eta=0\) follows from the preceding example. Use the
+circle \(q\) in the proof of Theorem~\ref{thm:A11} on \([0,l]\), then concatenate
+its reflected time reversal \(-q(2l-s)\) on \([l,2l]\). Denote this combined
+inventory by \(Q\), and \(u=Q'\). On the second part the rate is the time-reversed
+first rate with the same sign. Hence \(\Nm u=V\) and
+\[
+           \Phi_u(Q)=0,\qquad
+           \Phi_u(z)=V\Nm z^2+R(z)^\mathsf{T}u\ge0.
+\]
+For each fixed rate this is a positive semidefinite quadratic form, so its
+bilinear term with \(Q\) vanishes. Run this combined program in time \(2\epsilon
+l\) as in the single-circle proof. At fixed \(\eta\), uniform expansion of the
+integral equation gives
+\[
+ x_\epsilon=\epsilon Q+\epsilon^2 w+O_\eta(\epsilon^3),
+ \qquad w'=-\lambda M(Q)u-\rho Q,\qquad w(0)=0 .
+\]
+Indeed substitution matches the first two orders, and the residual is
+\(O_\eta(\epsilon^3)\) on the fixed scaled interval. The forcing of \(w\) on the
+second half is the negative time reversal of the first, so \(w(2l)=0\). The
+terminal quadratic storage is now \(O_\eta(\epsilon^6)\).
+
+At equality the exact dissipation identity with storage \(\Nm x^2/2\) is
+\[
+ x^\mathsf{T}v-\dot H=\lambda\Phi_v(x)
+                  +\lambda\eta\Nm x^2 R(x)^\mathsf{T}v.
+\]
+The null direction gives
+\(\Phi_u(x_\epsilon)=\epsilon^4\Phi_u(w)+O_\eta(\epsilon^5)\). It follows that
+\[
+ \lim_{\epsilon\downarrow0}\frac{C_\epsilon}{\lambda\epsilon^5}
+     =\int_0^{2l}\Phi_u(w)\,\dd s
+       -\eta V\int_0^{2l}\Nm Q^4\,\dd s .
+\]
+The integrals on the two halves coincide. On the first half set
+\(\theta=Vs\), \(c=\cos\theta\), \(s_\theta=\sin\theta\).
+Integration of the linear forcing gives
+\[
+        w=\lambda(s_\theta c-\theta,-(1-c)^2)^\mathsf{T}.
+\]
+It follows that
+\begin{align*}
+  \lambda^{-2}\int_0^l\Phi_u(w)\,\dd s
+   &=\int_0^{2\pi}\!\!\left[(1+c)\theta^2
+     +2\theta s_\theta(1-3c)+(1-c)(3c-1)^2\right]\dd\theta\\
+   &=20\pi+\tfrac83\pi^3,\qquad
+      V\int_0^l\Nm Q^4\,\dd s=12\pi .
+\end{align*}
+Hence the limit is \(24\pi[\lambda^2(5/3+2\pi^2/9)-\eta]\).
+Under \eqref{eq:etabound} fix \(\eta\) before shrinking the program
+inside the disk. Both halves close inventory exactly.
+\end{proof}
+
+\paragraph{Consequence.} The local infimum in \eqref{eq:A.11} need not be
+attained. For a fixed disk and horizon, strict negative cost persists over a
+neighborhood of the rate. This is compatible with the all-horizons endpoint result
+in Corollary~\ref{thm:A4}, where the state domain is fixed.
+
+\section{Global tests on a fixed price domain}\label{sec:domain}
+\subsection{An oriented-curve criterion}
+Fix \(\Nm v\le V\) with \(0<V<\infty\). Safety now ranges over \emph{all finite
+horizons}. For \(\rho>0\) consider any nonconstant rectifiable price loop based at
+\(s_0\), parametrized by arc length \(l\) with unit tangent \(e\) almost
+everywhere. At each point set
+\[
+ k(S,e)=\sup\{u>0:\ \Nm{A(S)(ue+\rho x)}\le V\}.
+\]
+Use \(k=0\) for an empty set. Retain loops with \(k>0\) almost everywhere and
+\(\int\dd l/k<\infty\). The largest feasible speed is measurable by the quadratic
+inequality in \(u\).
+
+\begin{theorem}[Rate-constrained safety]\label{thm:A3}
+Safety holds if and only if every retained oriented loop \(\gamma\) satisfies
+\begin{equation}
+   \oint_\gamma\beta+\rho\int_\gamma \frac{w}{k(S,e)}\,\dd l\ \ge 0. \label{eq:A.4}
+\end{equation}
+\end{theorem}
+\begin{proof} A feasible traversal has moving speed at most \(k\). Waiting adds
+nonnegative cost in \eqref{eq:A.1}. The arc-length change of variable bounds
+relative cost below by \eqref{eq:A.4}, with equality for the clock \(t(l)=\int_0^l
+k^{-1}\,\dd l\). Indeed \(k\) is bounded above on the compact loop, so this clock
+has a Lipschitz inverse and yields the stated speed almost everywhere.
+
+Any negative share trip can be continued at zero rate until its quote is
+arbitrarily close to \(s_0\), then returned on a straight price segment of
+duration one with arbitrarily small rate and relative cost. Thus it gives a
+negative price loop. Conversely, after a negative price loop with inventory \(m\),
+append \(v=-m/L\) for time \(L\). Starting at the center, variation of constants
+gives \(\sup\Nm x\le M\Nm m/(\rho L)\) while \(\Nm G\le M\) on a small ball. A
+first-exit argument keeps the path there for large \(L\). This closes inventory at
+relative cost of magnitude at most \(M\Nm m^2/(\rho L)\).
+\end{proof}
+
+\begin{corollary}[Three possible thresholds]\label{thm:A4}
+The safe rates form an upper interval with endpoint \(\rho_c\), taken as
+\(+\infty\) for the empty set. It includes every finite endpoint. For \(V>0\),
+\[
+ \rho_c=\begin{cases}
+ 0 & \dd\beta\equiv0,\\
+ +\infty & G(s_0)\ne G(s_0)^\mathsf{T},\\
+ \text{strictly positive and finite} & \text{otherwise}.
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof} A strict witness at a positive rate \(\rho\) can be slowed by a
+factor \(1/c\) at rate \(c\rho\), \(0<c<1\). Both speed and rate scale by \(c\).
+Strict witnesses persist under small changes of \(\rho\) by continuous dependence.
+At zero recovery any pure-flow witness can be slowed to meet the cap. For a skew
+part at the center, a small loop of size \(\epsilon\) there has oriented cost of
+order \(-\epsilon^2\) and can run at a small fixed price speed with recovery cost
+\(O(\rho\epsilon^3)\). Apply Theorem~\ref{thm:A3}. Otherwise \(A_0=A(s_0)\succ0\)
+is symmetric. For large \(\rho\) the drift keeps every path inside a fixed small
+ball. There, for \(G\) with Lipschitz constant \(L_G\),
+\[
+ x^\mathsf{T} v-\tfrac{\dd}{\dd t}(x^\mathsf{T}A_0 x/2)
+ \ge(\rho\lambda_{\min}(A_0)-V\Nm{A_0}L_G)\Nm x^2.
+\]
+This proves the claim together with Theorem~\ref{thm:A1}.
+\end{proof}
+
+\subsection{A two-asset family with an explicit threshold}
+Use a disk \(\Nm{x}<R\) about \(s_0\) inside the positive quadrant. In the moving
+orthonormal frame \(e_r=x/r,\ e_\theta=Je_r,\ r=\Nm{x}>0\), let the response be
+\[
+ G=\begin{pmatrix} a(r)&b(r)\\ b(r)&d(r)\end{pmatrix}\succ0,
+ \qquad m(r)=\sqrt{a(r)^2+b(r)^2}.
+\]
+Require a \(C^1\) extension in Cartesian coordinates with \(G(s_0)=a_0I,\ a_0>0\).
+In particular \(b(r)=O(r)\) near zero. The trading cap is \(\Nm v\le V\).
+
+\begin{theorem}[Exact recovery threshold]\label{thm:A5}
+For safety over all finite horizons the critical rate is
+\begin{equation}
+ \boxed{\displaystyle
+ \rho_c=V\sup_{0<r<R}\min\left\{\frac{|b(r)|}{r},\
+               \inf_{0<s\le r}\frac{m(s)}s\right\}.} \label{eq:A.5}
+\end{equation}
+\end{theorem}
+\begin{proof} The radial equation is \(\dot r=a v_r+b v_\theta-\rho r\). The
+maximal outward speed is \(Vm-\rho r\). Since \(m(s)/s\to\infty\) at zero, the
+infimum in \eqref{eq:A.5} is attained. Reaching \(r>0\) in finite time requires
+this maximum to be strictly positive up to and including \(r\). A zero is a
+barrier by scalar comparison and local Lipschitz continuity. Conversely the
+maximizing polar control \(V(a,b)/m\) reaches every such \(r\) in finite time. Its
+angular velocity is \(Vb(a+d)/(rm)\), bounded near zero, so it defines a path from
+the center.
+
+With \(H(r)=\int_0^r s/a(s)\,\dd s\), the cost identity becomes
+\[
+           x^\mathsf{T}v-\dot H=\frac{r}{a(r)}\bigl(\rho r-b(r)v_\theta\bigr).
+\]
+If \(\rho\) is at least the right side of \eqref{eq:A.5}, every reachable radius
+satisfies \(\rho r\ge V|b|\). This proves safety, including equality.
+
+Below that value choose a reachable radius with \(\rho r<V|b|\). Choose
+\(v_\theta\) with the sign of \(b\) and magnitude just above \(\rho r/|b|\), then
+\(v_r=(\rho r-bv_\theta)/a<0\). The speed cap holds by strict slack. The angular
+velocity \((b v_r+d v_\theta)/r\) is nonzero by continuity for \(\rho>0\), and by
+\(d-b^2/a>0\) for \(\rho=0\). Each full revolution has strictly negative relative
+cost, since \(x^\mathsf{T}v=rv_r<0\). Reach the circle, repeat enough revolutions,
+and return to the center using the negative of the outward polar control. Access
+and return have fixed finite costs. Follow this negative excursion by its
+reflection \((x,v)\mapsto(-x,-v)\). Since \(G(s_0+x)=G(s_0-x)\), inventory cancels
+and relative cost doubles.
+\end{proof}
+
+\paragraph{Smooth example.} Set \(a=d=1\), \(b=\lambda r^2/(\ell^2+r^2)\),
+\(0<\lambda<1,\ 0<\ell<R\). The Cartesian cross term is
+\(\lambda[x(Jx)^\mathsf{T}+(Jx)x^\mathsf{T}]/(\ell^2+r^2)\). Since \(m\ge1>|b|\),
+reachability does not bind in \eqref{eq:A.5}. The maximum of \(|b|/r\) occurs at
+\(\ell\), giving \(\boldsymbol{\rho_c=V\lambda/(2\ell)}\).
+
+\section{A storage criterion for hidden states}\label{sec:storage}
+The weak characterization of storage functions in dissipative systems is classical
+\cite{james}. Here the rate cap and the share constraint are explicit. Let the
+state \(z\) range in an open set \(\Omega\subset\R^m\) containing zero. The number
+of assets is \(n\). Use locally Lipschitz \(F,b,h\), with \(b(0)=h(0)=0\), and set
+\[
+ \dot z=F(z)v-\rho b(z),\qquad S=s_0+h(z),\qquad
+ \Nm v\le V,\qquad c_T=\int_0^T h(z)^\mathsf{T}v\,\dd t .
+\]
+Paths stay in \(\Omega\). A round trip starts at \(z=0\) and satisfies \(\int_0^T
+v\,\dd t=0\). Its actual execution cost equals \(c_T\). Here \(V>0,\rho>0\) and
+the horizon ranges over all finite durations. Assume that the unforced flow of
+\(-b\) stays in \(\Omega\) and converges to zero from every state. Near zero
+assume a \(C^1\) positive definite Lyapunov function \(W\) with \(\nabla W\cdot
+b>0\) off zero. No rank condition is placed on \(F\).
+
+\begin{lemma}[Removing terminal inventory]\label{thm:A6}
+Round-trip safety is equivalent to \(c_T\ge0\) for every path from zero, with
+arbitrary final inventory.
+
+\end{lemma}
+\begin{proof} Suppose \(c_T<0\) and inventory \(m_0\ne0\) remains. Choose a
+compact sublevel neighborhood of zero on which \(\Nm h\,\Nm{m_0}<-c_T/2\). Such
+neighborhoods can be cut out inside a ball by taking the sublevel below the
+minimum of \(W\) on its boundary. Wait at zero rate until strictly inside. Apply
+\(v=-m_0/L\) for duration \(L\). For sufficiently large \(L\), the cap holds and
+\(\dot W<0\) on the sublevel boundary by compactness. The correction costs less
+than \(-c_T/2\) in absolute value and closes the inventory. The converse is
+immediate.
+\end{proof}
+
+\paragraph{A pointwise inequality including unreachable states.}
+Let \(H:\Omega\to[0,\infty]\) be lower semicontinuous with \(H(0)=0\). At a finite
+point let \(p\in D^-H(z)\) mean the gradient of a \(C^1\) function touching \(H\)
+from below locally. Consider
+\begin{equation}
+           V\Nm{F(z)^\mathsf{T}p-h(z)}\le\rho\, b(z)^\mathsf{T}p
+           \quad(p\in D^-H(z)). \label{eq:A.6}
+\end{equation}
+\begin{theorem}[Constrained storage characterization]\label{thm:A7}
+Round-trip safety is equivalent to existence of such an \(H\) satisfying
+\eqref{eq:A.6} at every finite point.
+
+\end{theorem}
+\begin{proof} \par\smallskip\noindent\emph{Necessity.}\enspace Define \(H(z)\) as
+the supremum of \(-c_T\) over all paths from \(z\), including duration zero. It is
+lower semicontinuous by continuous dependence along each fixed path with compact
+image in \(\Omega\). Lemma~\ref{thm:A6} gives \(H(0)=0\). Concatenation gives
+\(H(z(t))-H(z(0))\le c_t\) from any finite point. A lower test at the initial
+state and a constant rate imply
+\(p^\mathsf{T}(Fv-\rho b)\le h^\mathsf{T}v\).
+Taking the supremum over the rate ball gives \eqref{eq:A.6}.
+
+\par\smallskip\noindent\emph{Sufficiency.}\enspace Fix a path \(x(t)\) from a
+finite point and a closed compact tube \(K\subset\Omega\) of positive radius about
+its image. Use the regularization
+\[
+    H_\epsilon(t)=\min_{z\in K}
+         \left[H(z)+\frac{\Nm{x(t)-z}^2}{2\epsilon}\right].
+\]
+The minimum is attained. This function is Lipschitz in time for each
+\(\epsilon>0\), by uniform Lipschitz bounds for the finite competitors. Wherever
+the time derivative exists, differentiation with any fixed active minimizer gives
+the derivative. At an interior minimizer \(p=(x-z)/\epsilon\) is a lower test
+gradient at \(z\), by subtracting the quadratic penalty from the minimum. Thus,
+for a uniform Lipschitz constant \(L\) of the controlled vector fields on \(K\),
+\[
+ \dot H_\epsilon\le h(z)^\mathsf{T}v+L\Nm{x-z}^2/\epsilon
+                 \le V\max_K\Nm h +2L H_\epsilon .
+\]
+Let \(d>0\) be the distance of the path from \(\partial K\). Up to the first time
+\(H_\epsilon\) reaches \(d^2/(2\epsilon)\) all minimizers are interior. Gronwall's
+inequality and \(H_\epsilon(0)\le H(x(0))\) give a uniform bound, preventing that
+time for small \(\epsilon\). Hence minimizers approach \(x(t)\) uniformly. Lower
+semicontinuity and the uniform bound force \(H(x(t))<\infty\) at each time.
+Comparing to the competitor \(x(t)\) now gives \(H_\epsilon(t)\to H(x(t))\) and
+\(\Nm{x-z}^2/\epsilon\to0\) pointwise.
+
+Integrating the first inequality and using dominated convergence yields
+\(H(x(T))-H(x(0))\le c_T\). To avoid a measurable selection, bound the error using
+\(\Nm{x-z}=O(\sqrt\epsilon)\) and the largest squared penalty over minimizers. The
+latter is upper semicontinuous in time by compactness and closedness of the
+minimizing graph. Starting from zero gives safety.
+\end{proof}
+
+\begin{corollary}[Variational endpoint]\label{thm:A7.1}
+Define \(\Gamma(H)\) as the supremum over the finite lower tests in \eqref{eq:A.6} of
+\[
+           \frac{\Nm{F^\mathsf{T}p-h}}{b^\mathsf{T}p}.
+\]
+Use \(+\infty\) for a negative denominator or a positive numerator over zero, and
+zero for \(0/0\). For positive recovery rates the critical endpoint is
+\[
+                  \rho_c= V\inf_H\Gamma(H).
+\]
+\end{corollary}
+\begin{proof} Theorem~\ref{thm:A7} gives safety above this infimum and failure
+below it. A strict witness persists under small parameter changes, since its path
+has compact image in \(\Omega\). Hence every finite positive endpoint is safe and
+the infimum there is attained. Zero recovery requires a separate test. For the
+price model see Sections~\ref{sec:ref} and~\ref{sec:domain}.
+\end{proof}
+
+\section{Fixed horizons and mixtures of decay rates}\label{sec:mix}
+\subsection{Matrix-valued modes and a nonlinear readout}
+Positive matrix kernels have been studied for linear transient impact \cite{aks}.
+We add a nonlinear readout to a recovery-weighted state. Fix \(T,V>0\),
+\(\rho\ge0\) and \(n\ge2\). Let \(\mu\) be a positive measure on \(a>0\) and
+\(M(a)\) measurable symmetric positive semidefinite matrices. Assume
+\[
+ \int(1+a)\Nm{M(a)}\,\dd\mu(a)<\infty,\qquad D=\int aM(a)\,\dd\mu(a)\succ0 .
+\]
+Use absolute time, zero prehistory and the same self-financing, capped trading
+convention as in Theorem~\ref{thm:A3}. This model defines price displacements on
+all of \(\R^n\). One may restrict quotes to any open neighborhood of a positive
+vector \(s_0\) for the theorem below. Put
+\begin{align*}
+ \dot X_a &=v-\rho a X_a,\quad X_a(0)=0,\qquad
+ L=\int M(a)X_a\,\dd\mu(a),\\
+ z&=D^{-1}\int aM(a)X_a\,\dd\mu(a),\qquad S=s_0+L+N(z).
+\end{align*}
+Thus \(\dot L=(\int M\,\dd\mu)v-\rho Dz\). The nonlinear term reads the state in
+the recovery drift. It can differ from a function of \(L\) alone.
+
+\begin{theorem}[Sharp bound for a nonlinear cross term]\label{thm:A8}
+Suppose \(\Nm{N(z)}\le\kappa z^\mathsf{T}Dz\) everywhere for some \(\kappa>0\),
+with \(N\) continuous and \(C^{1,1}\) near zero. Suppose a fixed two-plane admits
+a quarter turn \(J\) such that, uniformly over its unit vectors \(e\),
+\begin{equation}
+             N(se)=\kappa s^2(e^\mathsf{T}De)Je+o(s^2)
+             \qquad(s\downarrow0). \label{eq:A.7}
+\end{equation}
+For each prescribed \(T>0\), all share round trips of duration \(T\) have
+nonnegative cost if and only if \(\rho\ge\kappa V\).
+
+\end{theorem}
+\begin{proof} \par\smallskip\noindent\emph{Sufficiency.}\enspace Write
+\(E=\frac12\int X_a^\mathsf{T}M(a)X_a\,\dd\mu(a)\) and \(B=\int
+aX_a^\mathsf{T}M(a)X_a\,\dd\mu(a)\). Expanding the nonnegative integral of
+\(a(X_a-z)^\mathsf{T}M(a)(X_a-z)\) gives \(B\ge z^\mathsf{T}Dz\). Since
+\(\Nm{X_a}\le VT\), the moment assumption permits integration of the mode energy
+identities. Consequently
+\[
+ C=E(T)+\rho\int_0^T B\,\dd t+\int_0^T N(z)^\mathsf{T}v\,\dd t
+      \ \ge\ E(T)+(\rho-\kappa V)\int_0^T B\,\dd t .
+\]
+The inequality holds also at the threshold. Necessity uses a sequence of exact
+round trips on the same horizon.
+
+\par\smallskip\noindent\emph{Necessity.}\enspace Fix a unit vector \(e_1\) on the
+chosen plane. For integers \(j\ge1\) put \(\nu=(2+2\pi j)/T\). Write
+\(q(t)=\int_0^t v(s)\,\dd s\). Use a constant speed \(V\) on three consecutive
+pieces.
+\begin{enumerate}
+\item Move from \(0\) to \(Ve_1/\nu\) in time \(1/\nu\).
+\item Move around the circle \(\Nm q=V/\nu\) with \(v=-\nu Jq\) for \(j\) full turns.
+\item Return to zero on the radial segment in time \(1/\nu\).
+\end{enumerate}
+There is no final position error. The two radial pieces keep the small circle
+centered at zero inventory. For each fixed \(a\), integration by parts gives
+\begin{equation}
+ X_a(t)=q(t)-\rho a\int_0^t e^{-\rho a(t-s)}q(s)\,\dd s,\quad
+ \nu\Nm{X_a-q}_\infty\le V,\quad
+ \nu\Nm{X_a-q}_\infty\longrightarrow0 . \label{eq:A.8}
+\end{equation}
+Indeed the primitive of \(q\) is uniformly \(O(V/\nu^2)\) by the full turns and
+the short radial legs. A second integration by parts bounds the last error before
+multiplication by \(\nu\) by \(O(\rho a V/\nu^2)\) at fixed \(a\). The middle
+bound follows from the kernel mass, including at \(\rho=0\).
+
+\par\smallskip\noindent\emph{Passing to the mixture.}\enspace Dominated
+convergence using \eqref{eq:A.8} and both moment bounds gives
+\[
+ \nu\Nm{z-q}_\infty\to0,\qquad \nu^2 E(T)\to0,\qquad
+ \nu^2\Nm{B-q^\mathsf{T}Dq}_\infty\to0 .
+\]
+The last estimate uses \(\nu\Nm{X_a}_\infty\le2V\). Also \(DN(0)=0\), so local
+Lipschitz continuity of \(DN\) gives \(\nu^2\Nm{N(z)-N(q)}_\infty\to0\). All quote
+displacements are \(O(1/\nu)\), hence the paths fit any fixed open quote
+neighborhood for large \(j\).
+
+Let \(P_2\) be the orthogonal projection onto the plane, and put \(\bar
+D=\tr(P_2D)/2>0\). The circle average of \(e^\mathsf{T}De\) is \(\bar D\). On it
+\(v=-VJe\) with \(e=q/\Nm q\). The radial pieces have vanishing duration and
+bounded scaled integrands. The exact mode energy identity therefore gives
+\begin{equation}
+       \boxed{\displaystyle
+       \lim_{j\to\infty}\nu^2 C_j=TV^2\bar D\,(\rho-\kappa V).}
+       \label{eq:A.9}
+\end{equation}
+Below the threshold a finite member has strictly negative cost. At or above it the
+energy bound applies to every admissible path.
+\end{proof}
+
+\paragraph{Structure.} No simultaneous diagonalization of the matrices is used. In
+general, a bound on \(N\) alone gives only the sufficient side. The tangential
+behavior in \eqref{eq:A.7} supplies a direction along which that bound can be
+approached.
+
+\paragraph{When the leading term is less restrictive.}
+Keep the regularity of Theorem~\ref{thm:A8} and replace \eqref{eq:A.7} by
+\(N(se)=s^2 n(e)+o(s^2)\) uniformly on the unit circle in this plane. Let
+\(\langle\cdot\rangle\) denote its angular average. Applying the proof in both
+orientations gives the necessary bound for safety
+\[
+           \rho\ \ge\ V\,\frac{|\langle n(e)^\mathsf{T}Je\rangle|}{\bar D}.
+\]
+The numerator measures the circulation of the leading nonlinear term. In two
+dimensions, \(N(z)=\lambda\Nm z Jz\) gives the lower bound \(2\lambda V/\tr D\),
+while Theorem~\ref{thm:A8}'s energy argument gives the sufficient bound \(\lambda
+V/\lambda_{\min}(D)\). They agree for isotropic \(D\).
+
+\subsection{An isotropic mixture}
+Specialize to two assets with \(M(a)=I\), \(M_0=\int\dd\mu>0\),
+\(A=\int a\,\dd\mu\in(0,\infty)\) and \(J(x_1,x_2)=(-x_2,x_1)\). The unscaled
+linear kernel \(K(t)=\int e^{-at}\,\dd\mu\) satisfies \(K(0)=M_0\), \(-K'(0+)=A\).
+The weighted state is \(z=A^{-1}\int a X_a\,\dd\mu\).
+
+\begin{corollary}[Cross terms with a quadratic leading size]\label{thm:A10}
+Let \(N(z)=\lambda f(\Nm z)Jz\), with \(\lambda>0\), \(|f(r)|\le r\) and
+\(f(r)/r\to1\) as \(r\downarrow0\). Assume \(N\) has the regularity in
+Theorem~\ref{thm:A8}. Then
+\begin{equation}
+               \rho_c=\frac{\lambda V}{A}
+                      =\frac{\lambda V}{-K'(0+)} . \label{eq:A.10}
+\end{equation}
+\end{corollary}
+\begin{proof} Take \(\kappa=\lambda/A\) in Theorem~\ref{thm:A8}. Both \(f(r)=r\)
+and \(f(r)=r/(1+r/\ell)\), \(\ell>0\), qualify. For the latter,
+\(\Nm{DN}\le2\lambda\ell\), so \(2\lambda\ell<M_0\) even ensures a positive
+definite symmetric part of the instantaneous response \(M_0I+DN(z)\).
+\end{proof}
+
+\paragraph{Changing the order of the cross term.}
+Take \(N(z)=\lambda\Nm z^\alpha Jz\) with \(\alpha>0\).
+\begin{itemize}
+\item For \(0<\alpha<1\) no finite \(\rho\) protects even a fixed horizon. In
+\eqref{eq:A.8}, \(\nu z\) approaches \(\nu q\) uniformly. Homogeneity, uniform
+continuity on bounded sets and the circle orientation give
+\(\nu^{1+\alpha}C_j\to-\lambda T V^{2+\alpha}\). The linear cost is
+\(O(\nu^{-2})\).
+\item For \(\alpha=1\), \eqref{eq:A.10} is exact. The readout is \(C^{1,1}\) at
+zero and generally has no second derivative there.
+\item For \(\alpha>1\) there is a finite, positive threshold over \emph{all}
+horizons. Indeed \(\Nm z\le VM_0/(\rho A)\) for \(\rho>0\) by integrating the mode
+bounds. The energy argument gives safety when
+\[
+                \rho\ \ge\ \lambda^{1/\alpha} M_0^{(\alpha-1)/\alpha} V/A .
+\]
+At zero recovery every \(X_a=q\), and one oriented circle with radial access and
+return has negative cost. This persists for small positive rates by dominated
+convergence. Slowing both \(v\) and \(\rho\) by the same factor preserves cost and
+inventory, and strict witnesses persist under small parameter changes. The
+displayed bound need not be sharp.
+\end{itemize}
+
+\par\smallskip\noindent\emph{A control example.}\enspace With one mode of unit
+mass, replacing the cross term by \(\lambda\Nm z z\) gives the same magnitude.
+Here \(z=X_a\) and the quote displacement is the gradient of \(\Nm
+z^2/2+\lambda\Nm z^3/3\) in \(z\). The associated recovery term is nonnegative, so
+all rates are safe. Orientation matters even at the same order of growth.
+
+\paragraph{Limit of the inference.} Equation \eqref{eq:A.10} fixes the
+normalization of the recovery-weighted state and the coefficient \(\lambda\).
+Changing the spectrum changes this state. The formula does not identify a general
+nonlinear kernel from its initial slope.
+
+\section{Numerical checks and scope}
+\label{sec:checks}
+The companion program checks the quadratic decomposition for a
+symbolic first derivative of \(G\) and integrates the two elementary
+terms in the endpoint proof. Separately, it integrates the original
+state equation and relative cash flow with \(\lambda=V=1\).
+Table~\ref{tab:cash} uses the inventory programs of Theorem~\ref{thm:A11} and
+Proposition~\ref{thm:A13}.
+The integrator evaluates \(x^\mathsf{T}v\) directly, without substituting
+the storage estimate or the asymptotic coefficient. Both programs return
+inventory to zero and stay inside the positive definite region. A fixed
+reference quote sufficiently far from the boundary of the positive
+quadrant is understood.
+
+\begin{table}[htbp]
+\centering
+\caption{Scaled execution cost. The first two columns of costs use
+a single offset circle with \(\eta=0\). The last two use the reflected
+pair at \(\rho=1\). Limits follow from \eqref{eq:A.12} and the endpoint expansion.}
+\label{tab:cash}
+\begin{tabular}{rrrrr}
+\toprule
+ &\multicolumn{2}{c}{\(C/\epsilon^3\)}
+ &\multicolumn{2}{c}{\(C/\epsilon^5\)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\(\epsilon\) & \(\rho=0.8\) & \(\rho=1.2\) & \(\eta=0\) & \(\eta=5\)\\
+\midrule
+0.01000 & $-2.32063$ & 2.70339 & 284.66356 & $-92.54179$\\
+0.00500 & $-2.41772$ & 2.60820 & 287.83608 & $-89.21367$\\
+0.00250 & $-2.46570$ & 2.56070 & 289.43054 & $-87.57590$\\
+0.00125 & $-2.48954$ & 2.53697 & 290.22984 & $-86.76520$\\
+\midrule
+Limit & $-2.51327$ & 2.51327 & 291.03052 & $-85.96060$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the memory model choose \(T=V=\kappa=1\), modes \(0.45,2.35\)
+with unit weights, and matrices
+\[
+     M_1=\begin{pmatrix}1&0.3\\0.3&0.9\end{pmatrix},\qquad
+     M_2=\begin{pmatrix}0.8&-0.25\\-0.25&1.6\end{pmatrix}.
+\]
+These matrices do not commute. For \(z\ne0\) take
+\(N(z)=(z^\mathsf{T}Dz)Jz/\|z\|\) and set \(N(0)=0\).
+We use closed-form mode responses with direct quadrature at
+128 rotations. For \(\rho\) equal to \(0.8\), \(1\) and \(1.2\), respectively,
+we obtain the scaled costs \(-0.64633\), \(0.00194\) and \(0.65021\).
+The limits for \(\nu^2C\) from \eqref{eq:A.9} are
+\(-0.64950\), zero and \(0.64950\).
+These checks exercise finite examples. They cannot certify the full
+mixture class or the absence of other profitable strategies.
+
+\paragraph{Scope.}
+The local infimum uses a bound on trading speed, with no bound on
+how quickly the direction may change. The result does not assert
+safety outside a sufficiently small neighborhood. The storage
+criterion allows hidden states but uses arbitrarily long horizons.
+The fixed-horizon mixture theorem relies on the specific sector
+and directional assumptions of \eqref{eq:A.7}. Additional spread, latency,
+inventory constraints, stochastic drivers and other memory laws
+require their own tests.
+\bibliographystyle{plain}
+\bibliography{gpc-ii-refs}
+\end{document}

@@ -62,6 +62,7 @@ No claim is made that a price follows a mechanical least-action principle or spo
 
 ## Repository
 
+- [GPC II and III](companions/README.md) contain the cross-impact and equilibrium papers, their PDFs and reproducible checks.
 - [ROADMAP.md](ROADMAP.md): research milestones and acceptance criteria.
 - [AGENTS.md](AGENTS.md): research and verification rules for collaborating agents.
 
