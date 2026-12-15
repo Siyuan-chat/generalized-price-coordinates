@@ -1,112 +1,61 @@
 \section{Scope, obstructions and open problems}
 \label{sec:conclusion}
 
-The opening order-book question has a conditional answer. If
-the accessible residual depths agree, the same order gives
-the same endpoint under the specified matching rule. Marginal
-settlement then recovers the notional from a potential difference.
-With a hidden book state the same quote can lead to
-different fills. The pricing and clearing problems illustrate
-the next distinction. A closed coordinate may leave a
-price-dependent diffusion coefficient or an allocation-dependent
-forcing. Only after testing those terms can the inverse map
-give a hedge or a liquidity law.
+\subsection{Three tests for a price coordinate}
 
-\subsection{Diagnostic criteria and obstructions}
+\paragraph{I. Is the quote a sufficient state?}
+For a one-sided sweep, compare residual depth over the entire
+accessible interval and check which sizes can trade
+(Proposition~\ref{prop:micro-closure}). A common reversible
+coordinate also requires the two directions to agree where
+both are feasible.
 
-\paragraph{I. State closure.}
-Proposition~\ref{prop:micro-closure} characterizes scalar
-quantity-normalized closure of a one-sided sweep by equality
-of the residual density with the derivative of a common
-coordinate on the accessible interval. This establishes
-response closure on common admissible inputs; a complete
-price-only state must also determine the admissible input
-set. Two books sharing a quote or even its initial depth can
-have different finite-order responses. A two-sided book, a moving reference price or
-resilience may require additional state. Even when a
-one-sided map closes, direction-dependent coefficients
-cannot be rectified by one common unit-response coordinate
-unless they agree where both directions are admissible.
-A price transformation cannot recover microscopic
-information lost in the projection.
+\paragraph{II. Do the increments integrate?}
+For a smooth nonsingular response
+$d\boldsymbol S=G(\boldsymbol S)d\boldsymbol Q$, a local share
+coordinate exists exactly when every row of
+$G^{-1}d\boldsymbol S$ is closed nearby. Necessity follows by
+differentiation. On a small ball the Poincar\'e lemma and the
+inverse function theorem give sufficiency. Global inversion
+requires exactness and injectivity. A cost potential requires
+a further test on the settlement form.
 
-\paragraph{II. Integrability and potentials.}
-For a smooth nonsingular multivariate pure-flow response
-$d\boldsymbol S=G(\boldsymbol S)d\boldsymbol Q$, an exact
-local coordinate satisfying $d\boldsymbol\Psi=d\boldsymbol Q$
-exists if and only if each row one-form of
-$G^{-1}d\boldsymbol S$ is closed in a neighborhood.
-Necessity follows from the coordinate differentials;
-sufficiency follows from the Poincar\'e lemma on a local
-ball and the inverse function theorem. A global coordinate
-also requires exactness and injectivity on the domain.
-This is an integrability criterion, not an arbitrage
-criterion: the existence of a cost potential, execution
-settlement, temporal response and admissible round trips
-impose their own conditions. The reciprocity benchmark
-illustrates the restriction in a frozen, linear response
-regime.
-
-\paragraph{III. Economic closure and reconstruction.}
-In the dynamic pure-impact setting the signed execution
-amount is a notional integral, with the convex potential
-measuring benchmark-relative impact through its Bregman
-divergence. Coordinate boundaries and resource distances
-measure gross transaction resources, distinct from funding
-requirements and economic loss. In the static
-strategic game the quantity coordinate is the realized
-clearing supply; uniform-price settlement $qS(q)$ differs
-from the integral of the marginal price. The aggregate
-operator separates the preference forcing but does not
-close the individual equilibrium equations. In stochastic
-pricing a coordinate linearization must be accompanied by
-the inverse map, the Gamma restriction, the continuous
-trading convention and covered settlement. The mathematical
-reduction preserves a specified problem only when these
-economic and analytic requirements are retained.
+\paragraph{III. Can the trader implement the result?}
+Reconstruct the trade under its payment rule. A sweep costs
+$\int S\,dQ$, whereas an auction settles at $qS(q)$. For a
+hedge, verify the Gamma gap, financing and delivery. For an
+auction, recover feasible allocations and test each buyer's
+residual optimum.
 
 \subsection{Open mathematical problems}
 
-\paragraph{Nonintegrable multi-asset response.}
-When the row forms of $G^{-1}d\boldsymbol S$ are not closed,
-the integral of these forms can be nonzero around a loop
-in price space. A natural problem is to characterize the
-resulting local path dependence and its relation, under
-explicit execution and resilience assumptions, to cost
-potentials and admissible round-trip costs. Nonintegrability
-alone does not establish price manipulation or arbitrage.
+\paragraph{Multi-asset response and recovery.}
+When the share forms fail to integrate, a price loop can leave
+an inventory to unwind. After accounting for the cost of that
+final trade, which recovery laws and trading-rate limits ensure
+nonnegative costs for every admissible round trip?
 
-\paragraph{Rectification in augmented stochastic states.}
-If response depends on inventory, queue state, time or
-memory, a natural coordinate may live in an enlarged
-state space. A moving coordinate has additional
-time or state differential terms, and a stochastic change
-of variables must use the appropriate It\^o or
-Stratonovich calculus. Identifying the state and the
-compatibility conditions that separate own-order motion
-from the remaining dynamics is an open extension of the
-scalar closure and exact-flow constructions.
+\paragraph{Additional state variables.}
+Which queue, inventory or memory variables must a trader retain
+to predict the next quote and payment? In a moving stochastic
+coordinate, which drift and quadratic-variation terms survive
+the cancellation of own-order motion?
 
-\paragraph{Beyond the specified pricing transformation.}
-The mixed linear--quadratic classification fixes a
-particular mixing of the adjusted coordinate pair and
-a scalar dependent-variable transformation, under
-constant relative volatility. Determining the larger
-class of impact and volatility laws admitting useful
-contact transformations, together with global inverse
-and admissibility conditions, is a distinct problem.
-Likewise, the aggregate equilibrium reduction invites
-extensions to changing active sets and signed allocations;
-the present results characterize the stated one-sided
-interior branch.
+\paragraph{Other pricing and clearing mechanisms.}
+Beyond the transformations in Theorem~\ref{thm:mixed-classification},
+which pricing equations admit a global inverse and an admissible
+hedge? In strategic clearing, how do the aggregate equations
+join when buyers enter, reach capacity or switch sides?
 
 \subsection{Conclusion}
 
-The primitive variable determines what has to be reconstructed.
-For a finite sweep it is a payment. For a derivative it is an
-admissible hedge and its value. For strategic clearing it is a
-family of schedules that pass residual optimality. GPC is useful
-when the price-coordinate calculation exposes a test that is
-harder to isolate in those original variables. A sharp result
-requires both directions, including an attainable boundary case
-or a proof of failure when the test is violated.
+Return to the two books at the same ask. Every common admissible
+buy reaches the same last price precisely when cumulative depth
+agrees at every accessible price. Under price priority and
+marginal settlement, that agreement also fixes the payment.
+
+Generalized price coordinates expose what still has to be
+determined, from the noise left after rebalancing to the
+valuation losses that set auction depth. The decisive step is
+to return to the original variables and recover the actual
+payment, a hedge that delivers, or schedules that clear.

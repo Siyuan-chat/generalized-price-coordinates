@@ -1,41 +1,21 @@
-\section{Structural benchmarks: reciprocity, variational reduction,
-and exact linearization}
+\section{Three classical benchmarks for price coordinates}
 \label{sec:benchmarks}
 
-A useful reduction protocol should recover known results while
-making the mechanism of their proofs more explicit. We use
-three benchmarks from distinct mathematical settings.
-Figure~\ref{fig:benchmark-paths} contrasts the principal
-original proof route with the response-adapted route.
-The first isolates reciprocity in a multivariate frozen-response
-limit, the second uses a convex impact potential to reduce a
-dynamic execution problem to Hilbert-space optimization, and
-the third constructs a paired-coordinate linearization.
-They test different parts of the protocol: they are not
-three instances of a single scalar coordinate identity.
+The three benchmarks in Figure~\ref{fig:benchmark-paths} ask
+what a trading rule must preserve. Reversing a short round trip
+isolates reciprocity. Liquidating a position imposes a linear
+constraint on the impact state. Rebalancing a hedge conserves
+two adjusted balances, which turn a nonlinear pricing equation
+into a heat equation.
 
 \input{figures/benchmark-paths}
-
-Recent execution work treats concave transient impact
-\cite{hey2025,hey2026cross}, stochastic matrix-valued impact
-and resilience \cite{ackermann2026}, and the order of
-nonlinearity and memory in manipulation restrictions \cite{lee2026}.
-The benchmarks below use the stated frozen-kernel, drift and
-strict-Gamma-gap assumptions, rather than these broader
-model classes.
 
 \input{sections/03a-cross-impact}
 \input{sections/03b-execution}
 \input{sections/03c-pricing}
 
-\paragraph{From calibration to discovery.}
-Reciprocity constrains an effective response before it can be
-integrated into a coordinate or potential. The execution
-benchmark makes a dynamic cost problem quadratic in its
-impact state, with drift regularity arising through duality.
-The pricing benchmark identifies the adjusted share and cash
-coordinates that remove the delta feedback from the leading
-transformed equations. In the next section we retain this last
-construction but release the assumption of pure quadratic
-impact: the compatibility of the resulting normal form
-becomes a classification problem for the response law.
+\paragraph{Which other impact laws admit this reduction?}
+In the pricing benchmark, pure trading cancels from both
+adjusted balances. The remaining question is whether the
+external price noise has a constant coefficient in the new
+coordinate. We now use that test to determine the impact law.

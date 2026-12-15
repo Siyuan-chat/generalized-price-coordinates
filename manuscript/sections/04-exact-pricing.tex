@@ -20,11 +20,12 @@ equation
 \end{equation}
 Here $a(S)>0$ is the absolute volatility of the external price
 innovation, and $g>0$ is the time-independent marginal share impact.
-The equation itself is established prior work; see Bouchard, Loeper
-and Zou \cite[Eq.~(11)]{bouchardloeperzou2017} and Loeper
-\cite{loeper2018}. We first work at the PDE level. A compatible
-continuous self-financing convention and a verification result are
-specified below.
+Bouchard, Loeper and Zou \cite[Eq.~(11)]{bouchardloeperzou2017}
+and Loeper \cite{loeper2018} derive permanent-impact pricing
+equations of this form. We first classify the impact laws
+for which a transformation linearizes the PDE. Section~\ref{subsec:mixed-verification}
+specifies the execution and delivery rules for the reconstructed
+hedge.
 
 \subsection{Trading-flow invariants and the two-coordinate normal form}
 
@@ -39,8 +40,7 @@ $B$ the cash balance. Therefore
  \label{eq:trading-flow-invariants}
 \end{equation}
 These are exact first integrals of the pure trading flow.
-For a covered delta hedge, $\theta=u_S$ and $B=u-Su_S$;
-the invariant pair becomes
+For a covered delta hedge, $\theta=u_S$ and $B=u-Su_S$ give
 \begin{equation}
  z=\Psi(S)-u_S,\qquad y=\Phi(S)+u-Su_S.
  \label{eq:adjusted-coordinate-pair}
@@ -70,10 +70,9 @@ under $C^{1,2}$ regularity. Substitution into
  \qquad R_x=\frac{p+qS}{L(S)} .
  \label{eq:mixed-normal-form}
 \end{equation}
-The fractional-linear relation for $R_x$ uniquely recovers $S$
-because $\Delta\ne0$. Thus \eqref{eq:mixed-normal-form} is an
-equivalence of local differential equations on the strict-gap
-region, not just a sufficient solution ansatz.
+Since $\Delta\ne0$, the fractional-linear relation for $R_x$
+determines $S$ uniquely. The two local PDEs are therefore
+equivalent wherever the Gamma gap is positive.
 
 \paragraph{Noise compatibility.}
 The normal-form diffusion coefficient is
@@ -84,11 +83,11 @@ At constant relative volatility $a(S)=\nu S$, a price-independent
 nonzero diffusion coefficient requires
 $g(S)=\kappa S(c+dS)$ with $\kappa>0$.
 Absorbing the scale into the mixing coefficients yields
-$g(S)=\alpha S+\beta S^2$.
-The following theorem proves that this compatibility of trading-flow
-invariance and relative noise is also necessary and sufficient for
-linearizability within the specified class.
+$g(S)=\alpha S+\beta S^2$, where $\alpha$ has units of inverse
+shares and $\beta$ of inverse notional. The same compatibility
+test characterizes linearizability.
 
+\begin{samepage}
 \begin{theorem}[Linearizability under constant relative volatility]
 \label{thm:mixed-classification}
 Suppose $a(S)=\nu S$ with $\nu>0$ constant, and $g$ is positive
@@ -105,15 +104,14 @@ operators up to a nonzero multiplier, if and only if
          \alpha,\beta\ge0,\quad \alpha+\beta>0.}
  \label{eq:mixed-impact-family}
 \end{equation}
-The coefficients have the respective reciprocal-share and
-reciprocal-notional units. The transformation class in the statement fixes the scope of the classification.
 \end{theorem}
+\end{samepage}
 
 \begin{proof}
-A scalar point transformation $U=F(R)$ does not change the ratio
-of the principal spatial coefficient to the time coefficient
-in \eqref{eq:mixed-normal-form}: it only adds a lower-order
-term from $F''$. At a fixed time, $S,u,u_S$ can be varied
+The scalar change $U=F(R)$ preserves the ratio of the leading
+spatial coefficient to the time coefficient in
+\eqref{eq:mixed-normal-form}, since $F''$ contributes only
+a lower-order term. At a fixed time, $S,u,u_S$ can be varied
 independently as local jets. At any fixed $S$, the affine map
 from $(u,u_S)$ to $(z,y)$ is invertible, so $x$ and $R$ can be
 held fixed while $S$ varies over $(0,\infty)$. Also $D$ can be
@@ -122,8 +120,8 @@ of the transformed operator, with coefficients independent
 of the solution and its derivatives, requires
 $\nu^2 S^2L^2/(2g^2)$ to be independent of $S$.
 Positivity yields $g(S)=\kappa S(c+dS)$ with $\kappa>0$.
-Since $L>0$ on all positive prices, $c,d\ge0$ and they
-are not both zero. This proves necessity.
+Since $L>0$ on all positive prices, $c,d\ge0$ and $c+d>0$.
+This proves necessity.
 
 For sufficiency, write $L(S)=\alpha+\beta S$ and choose
 $x=\alpha z+\beta y$. Then $x_S=D/S$. If $\beta>0$,
@@ -144,14 +142,16 @@ is an invertible scalar change on its positive image.
 For $\alpha=0$, \eqref{eq:mixed-viscous-hj} is already
 linear and is the Loeper case of
 Section~\ref{sec:pricing-benchmark}, up to normalization.
-If $\beta=0$ and $\alpha>0$, instead take
+If $\beta=0$ and $\alpha>0$, take
 $Y(t,x)=y(t,S(t,x))$ with $x=\alpha z$.
 Then $Y_x=S/\alpha$ and
 $Y_t+\nu^2(Y_{xx}-Y_x)/2=0$, also linear.
 \end{proof}
 
-For strictly mixed coefficients $\alpha,\beta>0$, the
-two coordinates are explicitly
+The endpoint $\beta=0$ gives the exponential price response
+$T_q(s)=s e^{\alpha q}$ familiar from large-trader pricing
+\cite{jonssonkeppomeng2004}. For strictly mixed coefficients
+$\alpha,\beta>0$ the coordinates are
 \begin{equation}
  \Psi(S)=\frac1\alpha\log\frac{S(\alpha+\beta S_*)}
                                   {S_*(\alpha+\beta S)},
@@ -172,8 +172,7 @@ The transform and its inverse can therefore be written
  \label{eq:mixed-reconstruction}
 \end{align}
 The inverse is well defined when $0<w<1$ and $w_x<0$.
-The singularity of the original pricing equation is then
-encoded by the curvature of $\log U$:
+The curvature of $\log U$ then determines the Gamma gap through
 \begin{equation}
  D=\frac{w(1-w)}{-w_x}.
  \label{eq:mixed-gamma-ratio}
@@ -262,9 +261,8 @@ reconstruction inverts \eqref{eq:adjusted-coordinate-pair}.
 Since $S_x=S/D$, the reverse chain rule from
 \eqref{eq:mixed-viscous-hj} proves the original PDE.
 Gaussian approximation to the identity gives local
-convergence of $U,U_x,U_{xx}$ to their terminal values;
-the exponential growth bounds justify differentiation and
-convergence. Strict monotonicity and the nonzero derivative
+convergence of $U,U_x,U_{xx}$ to their terminal values. The
+exponential growth bounds justify differentiation and convergence. Strict monotonicity and the nonzero derivative
 of the terminal map then imply local convergence of the
 inverse maps and of $u,u_S,u_{SS}$.
 
@@ -294,9 +292,8 @@ comparison as in Theorem~\ref{thm:strict-gap-pricing} forces
 \eqref{eq:mixed-semigroup}, so reconstruction gives uniqueness.
 \end{proof}
 
-The reciprocal depth of the underlying idealized book is
-$g(S)=S(\alpha+\beta S)$, so the corresponding density from
-Proposition~\ref{thm:micro-reduction} is
-$\ell(S)=1/[S(\alpha+\beta S)]$. The linearizability condition
-thus has a microstructural interpretation, rather than being
-a condition introduced solely to simplify a PDE. The mixed case next yields an explicit European call construction.\par
+Theorem~\ref{thm:mixed-classification} also identifies a book
+shape. By Proposition~\ref{thm:micro-reduction}, its density is
+$\ell(S)=1/[S(\alpha+\beta S)]$. This same density determines
+the interval on which the Gamma constraint changes a call payoff.
+

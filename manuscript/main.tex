@@ -17,37 +17,29 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-State-dependent liquidity separates price displacement from
-transaction displacement. We develop generalized price coordinates
-(GPC) by identifying the impediment in the economic variables,
-measuring price changes in the units of the underlying transaction,
-separating the integrable part from the remaining constraint,
-and reconstructing the financial outcome. Exact quantity-normalized closure
-identifies when a one-sided sweep admits a common price coordinate,
-and three classical benchmarks expose reciprocity, variational
-structure and PDE linearization. In the forward problem, the
-share and cash balances define trading-flow invariants.
-Compatibility with constant relative volatility selects
-$g(S)=\alpha S+\beta S^2$ within a specified transformation class,
-giving global strict-Gamma-gap reconstruction and explicit covered
-call pricing. At the money, for $\alpha=\beta K=c$ and fixed
-positive maturity, the leading Black--Scholes premium
-$Kp(1-p)c$, with $p=\mathcal N(\nu\sqrt{T-t}/2)$ and
-$\mathcal N$ the standard normal distribution function, comes
-entirely from dynamic hedging feedback. We derive the
-quadratic coefficient of the terminal face-lift premium.
-In the inverse problem, strategic clearing endogenizes liquidity.
-An aggregate constant-coefficient operator separates market
-structure from heterogeneous preference forcing. Scaling resonance
-between its characteristic exponent $N-1$ and the primitive
-valuation-loss exponent produces logarithmic corrections, including
-vanishing depth for two active buyers with positive effective
-curvature. For twice continuously differentiable valuation
-losses, inverse depth has a finite intercept after subtraction
-of its leading logarithm. We establish equilibrium verification,
-anchored uniqueness and local existence under stated hypotheses.
-Closure, integrability and economic reconstruction delimit the
-framework.
+How many shares does it take to move a quote, and what does
+the trade cost? Generalized price coordinates measure price
+changes in shares and cash. We characterize when one price
+coordinate records the quantity of every admissible one-sided
+order-book sweep. Three classical benchmarks reveal
+cross-impact reciprocity, a quadratic execution cost and a
+linear pricing equation.
+
+Under constant relative volatility, linear mixing of the trading-flow
+invariants followed by a scalar transformation linearizes the pricing
+equation precisely for positive impact laws $g(S)=\alpha S+\beta S^2$
+with nonnegative coefficients. For strictly mixed impact we
+construct global solutions and price a covered call explicitly.
+At the money, with equal impact contributions at the strike and
+fixed positive time to maturity, hedging feedback accounts for
+the entire first-order premium over Black--Scholes. The terminal
+adjustment enters at second order.
+
+Strategic clearing with $N$ buyers yields an aggregate equation
+with characteristic exponent $N-1$. For two buyers this exponent
+resonates with locally linear valuation losses, making inverse
+depth diverge logarithmically. For $C^2$ losses with positive
+slopes, subtracting the leading logarithm leaves a finite intercept.
 \end{abstract}
 \input{sections/00-introduction}
 \input{sections/01-foundations}

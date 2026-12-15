@@ -1,10 +1,9 @@
-\subsection{Nonlinear option pricing: the two-coordinate transformation}
+\subsection{Linearizing the pricing equation with two coordinates}
 \label{sec:pricing-benchmark}
 
-Loeper \cite{loeper2018} derives a nonlinear Black--Scholes
-equation in a model of permanent market impact. We take that
-replication equation as given, rather than inferring its
-stochastic trading conventions from our finite-variation model.
+We start from Loeper's replication equation for permanent impact
+\cite{loeper2018}. The question is which combination of the hedge
+and the price removes its nonlinear feedback.
 With constant volatility $\sigma>0$, zero interest rate and
 impact parameter $\lambda>0$, it reads
 \begin{equation}
@@ -29,9 +28,9 @@ suggests the pair
  y=\lambda(\Phi+u-Su_S).
  \label{eq:loeper-coordinate-pair}
 \end{equation}
-The adjustments are the share and cash components of the
-delta decomposition; the calculation below establishes the
-PDE transformation independently of this motivation.
+The pair incorporates the stock and cash components of the
+delta hedge. The derivatives $z_S$ and $y_S$ contain the same
+Gamma gap, which cancels in their ratio.
 
 \begin{proposition}[Coordinate linearization]
 \label{prop:loeper-linearization}
@@ -59,13 +58,12 @@ Consequently,
 This proves the equivalence.
 \end{proof}
 
-The pair $(z,y)$ yields Eq.~(53) of Loeper \cite{loeper2018}
-directly, without constructing the Legendre duals.
-Nonconstant local volatility generally introduces a coefficient
-depending on $1/Z_y$.
-
-The same construction gives a global solution and Gamma
-estimate on the following strict-gap payoff class.
+The adjusted balances give Eq.~(53) of Loeper
+\cite{loeper2018} directly. With local volatility $\sigma(t,S)$,
+the transformed coefficient becomes $\sigma^2(t,1/Z_y)/2$,
+which generally depends on the unknown gradient. For constant
+volatility the heat kernel gives a global solution and controls
+the Gamma gap.
 
 \begin{theorem}[Strict-gap constant-volatility solution]
 \label{thm:strict-gap-pricing}
@@ -130,8 +128,8 @@ The bounds on $-h_y/h$ yield the stated Gamma bounds.
 The linear equation and these identities establish the
 nonlinear PDE. The reconstruction at maturity is exactly
 $H$. Gaussian approximation to the identity gives local
-convergence of $Z,Z_y,Z_{yy}$ to their terminal values;
-the exponential growth bounds justify the convolution
+convergence of $Z,Z_y,Z_{yy}$ to their terminal values.
+The exponential growth bounds justify the convolution
 limits. The strictly monotone inverse maps converge locally,
 and the reconstruction and derivative identities give
 local $C^2$ convergence of $u$ to $H$.
@@ -174,9 +172,6 @@ followed by letting the multiple decrease to zero, gives equality
 of the two transforms. Reconstruction then gives uniqueness.
 \end{proof}
 
-The argument recovers the existence, uniqueness and Gamma
-estimates in the stated constant-volatility, uniform strict-gap
-regime of Loeper's Theorem~5.6(i)--(ii) \cite{loeper2018} via $(z,y)$.
-Terminal degeneracy, broader growth classes, higher-derivative
-estimates, variable volatility and replication admissibility
-require separate analysis.
+This recovers the existence, uniqueness and Gamma estimates
+of Loeper's Theorem~5.6(i)--(ii) \cite{loeper2018} for constant
+volatility and a uniform strict gap.

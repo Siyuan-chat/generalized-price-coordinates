@@ -1,14 +1,15 @@
-\subsection{Transient impact: execution as a quadratic state problem}
+\subsection{Optimal execution in the impact state}
 \label{sec:execution-benchmark}
 
-Lorenz and Schied \cite{lorenzschied2013}, Theorem 1, solve a
-transient-impact execution problem with general price drift.
-Their proof constructs and verifies a remaining-cost function.
-Here the quadratic cost potential removes the need to guess
-that function. We retain the unit-impact normalization and
-semimartingale execution convention of their model.
+What does liquidation cost when impact decays during the trade?
+In multi-asset models the state may have to track stochastic
+matrices for both impact and resilience \cite{ackermann2026}.
+In the scalar exponential model of Lorenz and Schied
+\cite[Theorem~1]{lorenzschied2013}, one impact state makes
+both the liquidation constraint and the cost explicit. We use
+their unit-impact normalization and semimartingale convention.
 
-Let $I$ denote bounded adapted cadlag inventory, with
+Let $I$ denote bounded adapted c\`adl\`ag inventory, with
 $I_{0-}=x$ and $I_T=0$. The impact state satisfies
 \[
  de_t=dI_t-\rho e_t\,dt,\qquad e_{0-}=0,\quad \rho>0.
@@ -16,9 +17,9 @@ $I_{0-}=x$ and $I_T=0$. The impact state satisfies
 The unaffected price is $S^0=S_0+M+A$, where $M$ is a
 square-integrable martingale starting at zero and $A$ is
 predictable finite variation starting at zero, with square-integrable
-total variation. We use the usual filtration, trivial initial
-sigma-field and no terminal drift atom ($A_T=A_{T-}$).
-The execution cost includes the original covariation terms:
+total variation. We use the usual filtration, a trivial initial
+sigma-field and the terminal convention $A_T=A_{T-}$.
+Including covariation, the execution cost is
 \[
  J(I)=\mathbb E\left[\int S^0_{-}\,dI+[S^0,I]_T+
               \int e_-\,dI+\tfrac12[I]_T\right].
@@ -33,9 +34,9 @@ the unaffected price, gives
                  -\int_0^T I_{t-}\,dA_t\right].
  \label{eq:execution-energy}
 \end{equation}
-In particular, this is not an application of the finite-variation
-chain rule to a stochastic path. The quadratic variation term in
-the original cost is essential. Inventory is recovered from
+The quadratic variation in the cost supplies the jump and
+continuous corrections in the chain rule for $e^2/2$.
+Integrating the state equation gives
 \begin{equation}
  I_t=x+e_t+\rho\int_0^t e_s\,ds,\qquad
  e_T+\rho\int_0^T e_t\,dt=-x=:q.
@@ -97,62 +98,47 @@ The second equality uses conditional expectation and the
 linear constraint. Expanding the quadratic functional yields
 \eqref{eq:execution-gap}, proving existence and uniqueness.
 
-For the infimum claim, truncate the interior optimal state
-and take backward moving averages (extending by zero before
-time zero). These bounded continuous adapted finite-variation
-processes approximate it in $L^2(dt\,d\mathbb P)$ by truncation
-and translation continuity. For each approximating state $e^n$
-set $e_T^n=q-\rho\int_0^T e_t^n\,dt$ by a terminal jump.
-This converges in terminal $L^2$ by the constraint. The
-reconstructed inventories are bounded finite variation and
-liquidate exactly. The gap identity proves convergence of
-their costs. Equality in that identity proves the attainment
-criterion; cadlag versions that agree almost everywhere in
-interior time agree indistinguishably on $[0,T)$.
+Truncate the interior optimum and take backward moving averages,
+extending by zero to negative times. Truncation and translation
+continuity give bounded adapted finite-variation approximants
+$e^n\to e^*$ in $L^2(dt\,d\mathbb P)$. The terminal jump to
+$e_T^n=q-\rho\int_0^T e_t^n\,dt$ enforces liquidation and
+converges in $L^2$. Reconstruction and \eqref{eq:execution-gap}
+give the infimum and the attainment criterion. Two c\`adl\`ag
+versions agreeing almost everywhere in interior time are
+indistinguishable on $[0,T)$.
 \end{proof}
 
-For comparison with Lorenz--Schied's notation, put
+\paragraph{Inventory and value.}
+To compare with Lorenz--Schied, put
 \[
- Z_t=-\mathbb E[A_T+\rho\int_0^T A_s\,ds\mid\mathcal F_t],
- \qquad \varphi(t)=\frac1{2+\rho(T-t)}.
+ \gamma(t)=\frac1{2+\rho(T-t)},\qquad
+ Z_t=-\mathbb E[A_T+\rho\int_0^T A_s\,ds\mid\mathcal F_t].
 \]
-Then $m_0=\varphi(0)(-2x-Z_0)$ and $dm=-\varphi\,dZ$.
-Substitution in \eqref{eq:execution-solution} and
-\eqref{eq:execution-constraint} recovers their inventory formula
-(Eq.~(11)) on its attainment domain. In particular, for bounded
-$\alpha$ the martingale $m$ is bounded by integration by parts
-against the deterministic weight. The remaining issue of
-attainment is regularity: an interior representative must
-extend to a bounded cadlag inventory of the required class,
-including a left limit at maturity. The relaxed optimum by
-itself does not guarantee such an inventory.
+Then $m_0=\gamma(0)(-2x-Z_0)$ and $dm=-\gamma\,dZ$.
+Equations \eqref{eq:execution-solution} and
+\eqref{eq:execution-constraint} give their Eq.~(11) whenever
+the inventory has an admissible bounded c\`adl\`ag version
+with a left limit at maturity. For bounded $\alpha$, integration
+by parts against $\gamma$ bounds $m$.
 
-The value formula also follows directly. Write
+Set $h=I-e$ and
+$Y_t=Z_t+\rho\int_0^t A_s\,ds+(1+\rho(T-t))A_t$.
+Then $dh=\rho e\,dt$, $dY=dZ+(\gamma^{-1}-1)\alpha\,dt$,
+$h_0=x$, $h_T=-e_T$ and $Y_T=0$.
+Using $\gamma'=\rho\gamma^2$, the product rule for
+$\gamma h(h+Y)$ completes the square in \eqref{eq:execution-energy}.
+With $\chi_t=\gamma(t)Y_t/2-\alpha_t/(2\rho)$ this gives
 \[
- h_t=I_t-e_t,\qquad
- Y_t=Z_t+\rho\int_0^t A_s\,ds+
-             (1+\rho(T-t))A_t.
+ J(e)=-xS_0+\gamma(0)x(x+Z_0)
+       +\rho\,\mathbb E\int_0^T
+         \big[(e_t+\gamma(t)h_t+\chi_t)^2-\chi_t^2\big]\,dt .
 \]
-We have $dh=\rho e\,dt$, $h_0=x$, $h_T=-e_T$, $Y_0=Z_0$,
-$Y_T=0$, and
-$dY=dZ+(1/\varphi-1)\alpha\,dt$. Applying the product rule to
-$\varphi h^2+\varphi hY$ and using
-$\varphi'=\rho\varphi^2$ completes the square in
-\eqref{eq:execution-energy}. Consequently,
-\[
-\begin{split}
- J(e)={}&-xS_0+\varphi(0)(x^2+xY_0)
-   -\rho\,\mathbb E\int_0^T
-       (\varphi Y/2-\alpha/(2\rho))^2\,dt\\
- &+\rho\,\mathbb E\int_0^T
-       (e+\varphi h+\varphi Y/2-\alpha/(2\rho))^2\,dt .
-\end{split}
-\]
-The stochastic integral has zero expectation for bounded
-inventories; the identity extends by $L^2$ approximation.
-For the optimal state, $R=m+2\varphi h+\varphi Y-A$ satisfies
-$R_0=0$ and $dR=\rho\varphi R\,dt$, so the last square vanishes.
-The first line is the value in their Eq.~(9).
+The martingale term has zero expectation for bounded inventories,
+and $L^2$ approximation extends the identity to the relaxation.
+At the optimum $R=m+2\gamma h+\gamma Y-A$ satisfies $R_0=0$
+and $dR=\rho\gamma R\,dt$. Thus the squared residual
+$(R/2)^2$ vanishes, giving their Eq.~(9).
 
 \begin{proposition}[Drift regularity obstruction]
 \label{prop:execution-obstruction}
@@ -162,39 +148,29 @@ predictable square-integrable density, the infimum over bounded
 finite-variation inventories is minus infinity.
 \end{proposition}
 \begin{proof}
-Take a bounded elementary adapted inventory perturbation $V$
-with zero initial pretrade and terminal inventory. Its state
-perturbation is
+A bounded elementary adapted perturbation $V$ with
+$V_{0-}=V_T=0$ produces
 \[
  \delta e_t=V_t-\rho\int_0^t e^{-\rho(t-s)}V_s\,ds,\qquad
  \delta e_T=-\rho\int_0^T\delta e_s\,ds .
 \]
-The convolution inequality and Cauchy--Schwarz bound its
-quadratic energy by $C\|V\|_{L^2(dt\,d\mathbb P)}^2$.
-Fix a feasible bounded finite-variation baseline.
-If the total cost had a finite lower bound, the quadratic
-polynomial obtained by adding $cV$, for arbitrary real $c$,
-would have its linear coefficient bounded by a constant times
-$\|V\|_2$ (minimize over $c$). The mixed impact term already
-has that bound. Hence
-\[
- \left|\mathbb E\int V_-\,dA\right|\le C'\|V\|_2 .
-\]
-The left-limit processes of these elementary inventories
-include bounded simple predictable tests, dense in predictable
-$L^2$. Riesz representation therefore supplies a predictable
-$\alpha\in L^2$ representing this functional by
-$\mathbb E\int V_-\alpha\,dt$. Rectangle tests show that
-$A-\int\alpha\,dt$ is a martingale. It is predictable,
-integrable and of finite variation, hence constant, and its
-initial value is zero. This contradicts the assumed absence
-of a density.
+Convolution and Cauchy--Schwarz bound its quadratic energy by
+$C\|V\|_2^2$ in $L^2(dt\,d\mathbb P)$. Fix a bounded
+finite-variation liquidation $I$. A finite lower bound on
+$J(I+cV)$ uniform in $c,V$ would bound the linear coefficient
+of this quadratic in $c$ by $C'\|V\|_2$. The mixed impact
+term already satisfies this bound, so
+$\left|\mathbb E\int V_-\,dA\right|\le C''\|V\|_2$.
+The processes $V_-$ include the bounded simple predictable tests.
+By density and Riesz representation, a predictable $\alpha\in L^2$
+represents the functional as $\mathbb E\int V_-\alpha\,dt$.
+Rectangle tests then make $A-\int\alpha\,dt$ a predictable
+martingale of integrable variation starting at zero. It vanishes
+identically, contradicting the hypothesis.
 \end{proof}
 
-Thus the regularity dichotomy and the finite-value formula
-arise from a quadratic potential and Hilbert-space duality.
-The comparison uses the convention $A_T=A_{T-}$.
-Attainment in either original inventory class requires an
-admissible bounded c\`adl\`ag representative of the inventory
-reconstructed from \eqref{eq:execution-solution}, with the
-regularity required by that class.
+The boundary convention $A_T=A_{T-}$ places all drift exposure
+before liquidation. Under this convention a predictable $L^2$
+density characterizes a finite infimum. Attainment also requires
+the inventory reconstructed from \eqref{eq:execution-solution}
+to belong to the chosen trading class.

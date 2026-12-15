@@ -1,12 +1,11 @@
 \subsection{An explicit European call construction}
 \label{subsec:mixed-call}
 
-The smooth-payoff theorem does not directly apply to a vanilla
-call. We now give a separate solution for a one-share European
-call with strike $K>0$ and payoff $H(S)=(S-K)^+$.
-Units are chosen so that the contract quantity is one share.
-The non-strict terminal Gamma restriction $H''\le 1/g$
-must be understood distributionally and the call kink violates it.
+For a European call on one share with strike $K>0$, the payoff
+$H(S)=(S-K)^+$ has distributional curvature $\delta_K$.
+This atom violates the terminal bound $H''\le 1/g$.
+The terminal adjustment spreads the unit mass across a price
+interval with density $1/g$ and mean $K$.
 Following the usual face-lift construction in Gamma-constrained
 pricing (see \cite{bouchardloeperzou2017}), use the dual cost
 potential $\mathcal L=C^*$ on positive prices from
@@ -101,10 +100,9 @@ lognormal put expectation in \eqref{eq:mixed-call-explicit}.
 For global reconstruction, the weak derivative of $U_T$
 is strictly negative away from the single kink, and
 $U_T+U_T'>0$ there. Positive Gaussian convolution therefore
-gives $0<w=-U_x/U<1$. Moreover, in the sense of
-distributions $U_T''+U_T'$ is a positive point mass:
-each smooth branch has $U_T''+U_T'=0$, and at $x_0$
-the first derivative jumps upwards. Thus at positive
+gives $0<w=-U_x/U<1$. On each smooth branch
+$U_T''+U_T'=0$. The upward jump of $U_T'$ at $x_0$ therefore
+makes the distribution $U_T''+U_T'$ a positive point mass. Thus at positive
 time to expiry $U_{xx}+U_x>0$ everywhere and
 \[
  -w_x= \frac{U_{xx}+U_x}{U}+w(1-w)>w(1-w)>0 .
@@ -129,8 +127,8 @@ and $U$ converges locally uniformly everywhere.
 For a price outside $[s_l,s_h]$ the inverse map tends
 to the respective low or high branch. For a price inside
 the interval, monotonicity and convergence at points
-on either side of $x_0$ imply convergence to $x_0$;
-this also holds at the endpoints. The limiting inverse
+on either side of $x_0$ imply convergence to $x_0$, including
+at the endpoints. The limiting inverse
 is continuous in $S$, including the flat interval, so
 convergence is locally uniform by monotonicity. At $x_0$
 the limiting values of $z,y$ are the common tangent
@@ -138,21 +136,23 @@ coordinates used in the face-lift. Reconstruction gives
 precisely $\widehat H$ on the entire domain.
 \end{proof}
 
-This is a closed expression in the dual coordinate,
-requiring only the standard normal distribution and
-one monotone scalar inversion in the original price.
-The Gamma constraint replaces the call kink by the terminal
-face-lift $\widehat H$ on $[s_l,s_h]$. The stochastic verification
-below specifies when the constructed solution can actually
-be implemented as a covered hedge.
+In the dual coordinate the entire contact interval $[s_l,s_h]$
+maps to a single kink. Pricing at a quoted $S$ requires evaluating
+the normal distribution and inverting one monotone scalar function.
 
 \subsection{Stochastic trading-flow invariants and covered replication}
 \label{subsec:mixed-verification}
 
-We now specify a continuous execution model in which the
-preceding PDE solution supports an exact covered replication
-statement. This also distinguishes the original deterministic
-coordinate identities from stochastic calculus. Let $W$ be
+The way a hedge is financed and settled determines the terminal
+condition. Becherer and Bilarev \cite{bechererbilarev2024} account
+for initial and terminal liquidation under transient multiplicative
+impact. When trading changes the payoff itself, execution costs
+can lead to an implicit terminal condition \cite{itkin2026}.
+Here the trader starts with the covered position at the impacted
+quote and delivers the call physically. We verify that the
+permanent-impact dynamics carry that position to delivery.
+
+Let $W$ be
 a Brownian motion, the bank account have zero interest, and
 $\theta$ be a continuous It\^o share position with
 $d\theta=b_tdt+\eta_tdW_t$. Use a zero-drift external
@@ -182,12 +182,9 @@ while marking the newly bought shares at the final
 price contributes $qT_q(s)$. Their difference is
 $g(s)q^2/2+o(q^2)$, yielding \eqref{eq:covered-wealth}.
 Equations \eqref{eq:exact-flow-sde}--\eqref{eq:covered-wealth}
-define the continuous execution model. The expansion motivates
-its drift convention; a discrete-to-continuous convergence
-theorem would require additional hypotheses. For continuous
-trading limits under alternative conventions see
-\cite{bouchardloeperzou2016,bouchardloeperzou2017}; for the
-role of settlement see \cite{bechererbilarev2024}.
+define the continuous execution model. For discrete-to-continuous
+limits under other drift conventions see
+\cite{bouchardloeperzou2016,bouchardloeperzou2017}.
 
 For an arbitrary strategy, use the trading-flow invariants
 $z=\Psi(S)-\theta$ and $y=\Phi(S)+B$ from
@@ -205,7 +202,7 @@ Indeed the $d\theta$ terms cancel in $dz$ and the
 remaining quadratic terms combine into the external
 variance. For $dy$ use
 $dB=-S\,d\theta-d[S,\theta]+g\eta^2dt/2$
-from \eqref{eq:covered-wealth}; the additional
+from \eqref{eq:covered-wealth}. The additional
 term is $(d[S]-2g\,d[S,\theta]+g^2d[\theta])/(2g)$.
 For $L(S)=\alpha+\beta S$, the diffusion coefficient of
 $x=\alpha z+\beta y$ is $\nu S L(S)/g(S)$, and its drift is
@@ -215,21 +212,21 @@ $x=\alpha z+\beta y$ is $\nu S L(S)/g(S)$, and its drift is
 \]
 The noise-compatibility condition of
 Theorem~\ref{thm:mixed-classification}, with unit normalization
-$g(S)=S L(S)$, makes both coefficients constant:
+$g(S)=S L(S)$, reduces the dynamics to
 \begin{equation}
  x=\alpha z+\beta y,\qquad
  \boxed{dx=\nu\,dW-\tfrac12\nu^2dt.}
  \label{eq:unaffected-combined-coordinate}
 \end{equation}
-Thus the initial portfolio-adjusted coordinate evolves
-independently of subsequent rebalancing. The two trading-flow
-invariants are constant when $\nu=0$; under relative noise their
-compatible combination has autonomous Brownian dynamics.
+Once the starting portfolio fixes $x$, the external innovation
+alone determines its path. With $\nu=0$ both balances are
+constant. With relative noise their compatible combination
+follows a Brownian motion with drift.
 
 \begin{proposition}[Covered replication and absence of flat round-trip arbitrage]
 \label{prop:mixed-replication}
-In \eqref{eq:exact-flow-sde}--\eqref{eq:covered-wealth},
-with strictly mixed impact and zero external drift:
+Assume strictly mixed impact and zero external drift in
+\eqref{eq:exact-flow-sde}--\eqref{eq:covered-wealth}.
 \begin{enumerate}
  \item For a nonnegative convex terminal payoff $H\in C^2((0,\infty))$
  satisfying the strict-gap hypotheses of
@@ -284,7 +281,7 @@ give, for every compact $J\subset\mathbb R$ and $\tau=T-t$,
 \]
 Indeed, the differentiated convolution has the form
 $\mathbb E[\xi U_T''(x+\nu^2\tau/2+\nu\sqrt{\tau}\xi)]/
-(\nu\sqrt{\tau})$, with $\xi$ standard normal; the
+(\nu\sqrt{\tau})$, with $\xi$ standard normal. The
 exponential growth bound controls the numerator uniformly
 on $J$. The heat equation then gives the same order for
 $U_{xt}$. Local $C^2$ terminal convergence, positivity of
@@ -319,18 +316,17 @@ the stochastic coefficients are locally bounded there.
 On earlier compact time intervals smoothness and the
 strict gap suffice. Hence the strategy extends to
 maturity. If $x_T<x_0$, the terminal price is below
-$s_l<K$, the position is zero, and $u=0$; if $x_T>x_0$,
+$s_l<K$, the position is zero, and $u=0$. If $x_T>x_0$,
 the terminal price is above $s_h>K$, the position is
 one, and $u=S_T-K$. The cash balance $B=V-\theta S$
-has exactly the two stated values. This proves physical
-delivery without a further rebalancing trade. The
-face-lift interval is not visited at expiry with
-positive probability in this constructed hedge.
+has exactly the two stated values, so the final holdings
+implement physical delivery. Since $x_T=x_0$ has probability
+zero, $S_T$ almost surely lies outside $[s_l,s_h]$.
 Before expiry $D<1$ implies $u_t<0$, and the terminal
 face-lift majorizes the nonnegative payoff, so marked
 wealth is nonnegative. The smooth-payoff and call hedges
-therefore satisfy a zero lower bound on marked wealth;
-pathwise local square integrability suffices for the
+therefore satisfy a zero lower bound on marked wealth.
+Pathwise local square integrability suffices for the
 stochastic integrals in the stated execution model.
 
 For the round-trip statement, for an arbitrary admissible
@@ -362,17 +358,16 @@ are equal, since both are true martingales with equal
 initial value. This contradiction proves the claim.
 \end{proof}
 
-The verification applies to an endowed covered hedge at
-the impacted quote, with physical delivery for the call.
-Opening the hedge from zero inventory at an unaffected
-quote requires the exact block matching map, its execution
-cost and its coordinate-domain feasibility. Cash settlement
-after liquidation and minimal superhedging under an exogenous
-Gamma cap are distinct pricing problems. The round-trip
-result concerns continuous strategies with the stated flat
-initial and terminal positions.
+\paragraph{Initial endowment and settlement.}
+The covered value prices the endowed hedge at the impacted quote.
+Starting from zero shares at an unaffected quote adds an opening
+block trade, with cost and feasibility determined by
+\eqref{eq:finite-transition}. Cash settlement would also require
+a liquidation rule. A prescribed external Gamma cap changes
+the admissible hedging strategies. The round-trip comparison
+uses flat initial and terminal positions.
 
-\subsection{At-the-money pricing: first-order hedging feedback}
+\subsection{Hedging feedback and the at-the-money premium}
 \label{subsec:atm-limit}
 
 At a strike where the two terms of $g$ contribute equally,
@@ -519,10 +514,10 @@ To gauge the assumed impact, consider a separate one-share
 purchase from $K$ with no external price move. By
 \eqref{eq:mixed-psi-phi}, the final quote is
 $T_1(K)=Ke^c/(2-e^c)\simeq123.5064$ (finite for $c<\log 2$).
-This is a large-impact example in normalized units.
-At the money $D\simeq0.71682$, so the initial instantaneous
-relative volatility of the hedged stock is $\nu/D\simeq27.90\%$.
-The input $\nu$ measures external innovations.
+The input $\nu=20\%$ measures external volatility. At the money
+the Gamma gap is $D\simeq0.71682$, so hedging feedback amplifies
+the stock's initial instantaneous relative volatility to
+$\nu/D\simeq27.90\%$.
 
 \begin{table}[!ht]
 \centering
@@ -551,42 +546,17 @@ In Table~\ref{tab:call-gap}, $C_{\rm BS}=C_{\rm BS}(t,S;K)$ and excess means
 $100(u/C_{\rm BS}-1)$. At $S=100$ and $c=0.1$, feedback accounts
 for $86.82\%$ of the gap under this decomposition. Reducing both
 impact coefficients by a factor of $100$ reduces the relative
-gap to $0.31\%$. The comparison uses the same numerical quote
-under two dynamics and an endowed initial hedge in the impact
-model. The comparison is a synthetic sensitivity test. Figure~\ref{fig:atm-feedback-orders}
-visualizes the terminal lift, the transformed kink, and the
-distinct orders in \eqref{eq:atm-feedback-orders}.
+gap to $0.31\%$. This synthetic sensitivity test compares the
+models at the same current quote, with an endowed hedge in the
+impact model. Figure~\ref{fig:atm-feedback-orders} shows how the
+contact interval maps to a single kink and how the two premiums
+separate as impact decreases.
 
 \input{figures/atm-feedback}
 
-\paragraph{Position relative to prior work.}
-General permanent-impact replication PDEs, convex
-face-lifting and the pure quadratic Loeper linearization
-are prior work. Exponential share-impact pricing is
-also established in earlier large-trader literature,
-including Jonsson, Keppo and Meng \cite{jonssonkeppomeng2004}
-and the multiplicative-impact framework of
-\cite{bechererbilarev2024}. The specific contributions
-investigated here are the necessity of the mixed
-linear--quadratic law for the stated GPC transformation
-class, the mixed-law global reconstruction and Gamma-gap
-identity, the explicit mixed-law call, and the
-strategy-independent combined stochastic coordinate.
-The symmetric at-the-money specialization further provides
-a closed value and delta, with explicit leading coefficients
-for the terminal lift and the dynamic feedback premium.
-The classification concerns the specified mixing and scalar
-transformation class; broader contact transformations and
-other trading conventions are separate mathematical problems.
-
-The effective-coordinate treatment of transient multiplicative impact
-and initial and terminal liquidation in \cite{bechererbilarev2024}
-uses a transient rather than the present permanent-impact
-execution model and explicitly treats initial and terminal
-liquidation.
-The recent preprint \cite{itkin2026} addresses replication when
-hedging changes the payoff, deriving nonlinear pricing equations
-with implicit terminal conditions under execution costs. The
-present result concerns the specified covered permanent-impact
-model, its explicit transformation class and face-lift; it does not
-establish equivalence to those execution or settlement conventions.
+At $c=0.1$, pricing the lifted payoff at external volatility
+adds just $0.32653$ to the at-the-money value. The hedge
+generates the remaining $2.15001$ along its path through
+\eqref{eq:call-feedback}. The relative importance of this
+feedback grows as $c$ decreases, precisely because the two
+contributions enter at different orders.

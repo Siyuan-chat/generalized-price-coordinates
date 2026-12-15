@@ -2,17 +2,31 @@
 
 ## Current GPC I review draft
 
-[Single-file TeX](Generalized_Price_Coordinates_figures_full.tex) · [43-page PDF](Generalized_Price_Coordinates.pdf) · [Checks](../reproduce/README.md)
+[Single-file TeX](Generalized_Price_Coordinates_figures_full.tex) · [39-page PDF](Generalized_Price_Coordinates.pdf) · [Checks](../reproduce/README.md)
 
-This revision follows the four-step manuscript in `9f854ba` and synchronizes its exposition with the modular sources. Results 1–26 and their labels are preserved. Theorem 27 follows the local existence result for two buyers. Theorem 24 retains its original statement and proof.
+The opening question about two order books now leads to a test for a price-only state in Section 1.3. Section 1.4 treats the AFS correspondence, resilience and the two-sided counterexample. Section 2.2 keeps the completion of squares and the conditions for attainment together. Section 4 reverses the pricing problem by deriving depth from demand under uniform settlement. Section 5 returns to the opening question with three tests for a usable coordinate.
 
 | Location | What to verify |
 |---|---|
-| Theorem 11, pp. 16–17, and Theorem 13, pp. 20–21 | Strict coordinate monotonicity identifies the unique minimizer. Bounds at the two minimizing prices give the time derivative under $C^{1,2}$ regularity. Local terminal convergence and uniform exponential bounds support comparison on expanding strips. |
-| Section 3.5, pp. 27–28 | For fixed $v=\nu\sqrt{T-t}>0$, the symmetric strike mixture gives $K\varphi(v/2)c^2/(6v)+O_v(Kc^4)$ above Black–Scholes. The adjustment at expiry starts at $Kc/4$. |
-| Section 4.5, p. 34, and Appendix A.5, pp. 40–41 | Under (81), subtracting the allocation derivative leaves an integrable error relative to $b$. Equation (82) gives the branch-dependent intercept. The $C^1$ loss example preserves the leading logarithm and has an unbounded residual. |
+| Theorem 11, pp. 15–16, and Theorem 13, pp. 18–19 | Strict coordinate monotonicity identifies the unique minimizer. Bounds at the two minimizing prices give the time derivative under $C^{1,2}$ regularity. Local terminal convergence and uniform exponential bounds support comparison on expanding strips. |
+| Theorem 12, pp. 17–18 | The classification uses constant relative volatility, linear mixing of the invariants and a scalar transformation. Section 3.1 gives the units of the two impact coefficients. |
+| Section 3.5, pp. 24–26 | For fixed $v=\nu\sqrt{T-t}>0$, (63) gives a terminal lift premium of $K\varphi(v/2)c^2/(6v)+O_v(Kc^4)$ in the symmetric case. The adjustment at expiry starts at $Kc/4$. Table 2 and Figure 2 separate the lift from feedback. |
+| Theorem 23 and Figure 3, p. 32 | Under (78), subtracting the leading logarithm from inverse depth gives a finite intercept in (79). The figure reports residuals at finite values of $L$. |
+| Appendix A.5, pp. 37–38 | Subtracting an exact allocation derivative leaves an integrable error. In the $C^1$ counterexample the leading logarithm survives while the residual grows like $\log L$. |
 
-The single-file and modular builds agree page by page in extracted text. Both contain three figures, two tables and 29 references. The five original suites produced 587 records. The separate refinement checks cover the envelope algebra, nine high-precision strike integrals, symmetric branches and the two numerical cutoffs in Figure 3. Independent review of the proofs and priority remains open.
+### Crosswalk from the [43-page draft](https://github.com/Siyuan-chat/generalized-price-coordinates/tree/c3dfaf54b5e630aacb962fb39aad41f72f382547)
+
+The finite-intercept statement now follows (77) in Section 4.5. The proof and counterexample remain in Appendix A.5. The TeX labels are unchanged. Results 1–22 and equations (1)–(77) retain their numbers.
+
+| Previous | Current | Topic |
+|---|---|---|
+| Theorem 27, (81)–(82) | Theorem 23, (78)–(79) | Remainder bound and two-buyer intercept |
+| Proposition 23 | Proposition 24 | Optimality within the price band |
+| Theorem 24, (78) | Theorem 25, (80) | Uniqueness with a boundary anchor |
+| Theorem 25, (79)–(80) | Theorem 26, (81)–(82) | Regular branches for three or more buyers |
+| Theorem 26 | Theorem 27 | Local two-buyer branches |
+
+The modular source, the merged source and a standalone copy of the merged file produced identical text and page renderings across 39 pages. The manuscript contains 27 numbered results, three figures, two tables and 29 references. Five suites passed with 587 records. The refinement checks cover the envelope algebra, nine strike integrals, symmetric branches and the finite cutoffs in Figure 3. Independent review of proofs and priority remains open.
 
 ## Historical review record
 

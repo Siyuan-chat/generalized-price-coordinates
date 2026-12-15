@@ -46,8 +46,8 @@ supply distribution on the support with well-defined
 expected utility.
 \end{proof}
 
-Monotonicity on the entire relevant feasible deviation
-set, rather than only on the candidate curve, is needed.
+The sign argument uses monotonicity of $M_i$ throughout
+the interval between the candidate and deviating purchases.
 
 \subsection{Boundary uniqueness}
 
@@ -82,26 +82,23 @@ $\sum_i x_i(Y)=q_b$.
 \end{theorem}
 \begin{proof}
 For the difference $\boldsymbol\Delta$ of two solutions,
-the mean value formula gives $\boldsymbol\Delta'=BL
-\boldsymbol\Delta$, with $L$ diagonal and strictly positive.
+the mean value formula gives $\boldsymbol\Delta'=B\Lambda
+\boldsymbol\Delta$, with $\Lambda$ diagonal and strictly positive.
 The quadratic form
 \[
  E=\tfrac12\boldsymbol\Delta^{\mathsf T}B^{-1}\boldsymbol\Delta
    =\tfrac12\left[(\boldsymbol1^{\mathsf T}\boldsymbol\Delta)^2
                           -\|\boldsymbol\Delta\|^2\right]
 \]
-satisfies $E'=\boldsymbol\Delta^{\mathsf T}L\boldsymbol\Delta
+satisfies $E'=\boldsymbol\Delta^{\mathsf T}\Lambda\boldsymbol\Delta
 \geq0$ on $(0,Y]$. By continuity $E(0)=0$, whereas the
 common aggregate boundary gives $E(Y)=-\|\boldsymbol\Delta(Y)\|^2/2
 \leq0$. Thus $E$ is identically zero. Strict positivity
-of $L$ implies $\boldsymbol\Delta=0$ on the interior
+of $\Lambda$ implies $\boldsymbol\Delta=0$ on the interior
 and continuity gives equality at zero.
-No regularity of $L$ at zero is needed.
+The argument uses the coefficients on $(0,Y]$ and
+continuity of the schedules at the endpoint.
 \end{proof}
-
-Two distinct branches cannot share a positive-deviation
-aggregate anchor on their common domain. The common
-zero boundary does not determine the second anchor.
 
 \subsection{Regular local branches for three or more buyers}
 
@@ -109,34 +106,34 @@ Assume each $A_i$ is $C^2$ in a neighborhood of the
 origin, with $A_i(y,0)=0$, $\partial_xA_i(0,0)=a_i>0$,
 and the previous monotonicity and feasibility hypotheses.
 Assume a smooth extension to an open neighborhood of
-the origin for use of the unstable-manifold theorem;
-economically used quantities remain in the feasible set.
+the origin for the unstable-manifold theorem. Restrict the
+resulting schedules to feasible quantities.
 Define
 \[
- z_i=x_i/y,\qquad t=\log(y/y_{\rm ref}),\qquad
- \widehat R_i(y,z_i)=\frac{z_i}{1-A_i(y,yz_i)/y},
+ \zeta_i=x_i/y,\qquad t=\log(y/y_{\rm ref}),\qquad
+ \widehat R_i(y,\zeta_i)=\frac{\zeta_i}{1-A_i(y,y\zeta_i)/y},
 \]
-where $y_{\rm ref}>0$ is fixed. Here $z_i$ has units of
-quantity per price and $t$ is a dimensionless parameter,
-not market time. Since
+where $y_{\rm ref}>0$ is fixed. Here $\zeta_i$ has units of
+quantity per price and $t$ measures log price displacement.
+Since
 \[
- \frac{A_i(y,yz_i)}y=
- z_i\int_0^1\partial_x A_i(y,\theta yz_i)\,d\theta,
+ \frac{A_i(y,y\zeta_i)}y=
+ \zeta_i\int_0^1\partial_x A_i(y,\theta y\zeta_i)\,d\theta,
 \]
 the extended function is $C^1$ near points with
-$1-a_i z_i>0$, and $\widehat R_i(0,z_i)=z_i/(1-a_i z_i)$.
+$1-a_i \zeta_i>0$, and $\widehat R_i(0,\zeta_i)=\zeta_i/(1-a_i \zeta_i)$.
 Equation \eqref{eq:eq-price-ode} is equivalent to
 \begin{equation}
  \dot y=y,\qquad
- \dot{\boldsymbol z}=B\widehat{\boldsymbol R}(y,\boldsymbol z)
-                     -\boldsymbol z .
+ \dot{\boldsymbol{\zeta}}=B\widehat{\boldsymbol R}(y,\boldsymbol{\zeta})
+                     -\boldsymbol{\zeta} .
  \label{eq:eq-desingular}
 \end{equation}
 
-At a positive equilibrium $(0,\boldsymbol z^*)$ of this
-system, let $Z^*=\sum_i z_i^*$, $g_0=1/Z^*$, and
-$\alpha_i=z_i^*/Z^*$. Multiplication by $B^{-1}$ gives
-$z_i^*/(1-a_i z_i^*)=Z^*-z_i^*$, hence
+At a positive equilibrium $(0,\boldsymbol{\zeta}^*)$ of this
+system, let $\mathcal D_0=\sum_i \zeta_i^*$, $g_0=1/\mathcal D_0$, and
+$\alpha_i=\zeta_i^*/\mathcal D_0$. Multiplication by $B^{-1}$ gives
+$\zeta_i^*/(1-a_i \zeta_i^*)=\mathcal D_0-\zeta_i^*$, hence
 \begin{equation}
  g_0=\frac{a_i\alpha_i(1-\alpha_i)}{1-2\alpha_i},
  \qquad
@@ -149,15 +146,15 @@ to $1/2$ as $g_0$ runs from zero to infinity, so
 $\sum_i\alpha_i=1$ has a unique finite positive solution
 for $N\geq3$, and none for $N=2$.
 
-At this equilibrium the $z$-block of the linearization
-is $BL-I$, with
+At this equilibrium the $\zeta$-block of the linearization
+is $B\Lambda-I$, with
 \[
- L=\operatorname{diag}(\ell_i),\qquad
- \ell_i=(1-a_i z_i^*)^{-2}
+ \Lambda=\operatorname{diag}(\ell_i),\qquad
+ \ell_i=(1-a_i \zeta_i^*)^{-2}
  =((1-\alpha_i)/\alpha_i)^2.
 \]
-Since $BL$ is similar to $L^{1/2}BL^{1/2}$, its inertia
-is that of $B$: one positive and $N-1$ negative
+Since $B\Lambda$ is similar to $\Lambda^{1/2}B\Lambda^{1/2}$, it has the
+same inertia as $B$, with one positive and $N-1$ negative
 eigenvalues. Its positive eigenvalue $\lambda_+$ satisfies
 \[
  \sum_i\frac{\ell_i}{\lambda_++\ell_i}=N-1 .
@@ -180,40 +177,38 @@ For $N\geq3$ under these assumptions, suppose budget and
 holding conditions permit the one-sided local branch
 near the no-trade allocation. There exist
 $\varepsilon,\eta>0$ such that for every $0<Y<\varepsilon$
-and $|q_b/Y-Z^*|<\eta$ there is an interior monotone
+and $|q_b/Y-\mathcal D_0|<\eta$ there is an interior monotone
 branch on $[0,Y]$ with total quantity $q_b$ at $Y$.
 It is unique under Theorem~\ref{thm:eq-unique}, and
-$x_i(y)=z_i^*y+o(y)$, $y(q)\sim g_0 q$, $g(q)\to g_0$.
+$x_i(y)=\zeta_i^*y+o(y)$, $y(q)\sim g_0 q$, $g(q)\to g_0$.
 \end{theorem}
 \begin{proof}
 The hyperbolic equilibrium of \eqref{eq:eq-desingular}
 has a two-dimensional local unstable manifold.
-Its tangent space contains the positive $z$ eigenvector
+Its tangent space contains the positive $\zeta$ eigenvector
 with $y$-component zero, as well as a direction with
 nonzero $y$-component. Indeed the invariant subspace
 $y=0$ has only one unstable direction. Thus the map
-$(y,\boldsymbol z)\mapsto(y,\sum_i z_i)$ has nonsingular
+$(y,\boldsymbol{\zeta})\mapsto(y,\sum_i \zeta_i)$ has nonsingular
 differential on the unstable tangent space.
 The inverse function theorem gives a local chart
-containing a rectangle about $(0,Z^*)$.
+containing a rectangle about $(0,\mathcal D_0)$.
 Each anchor in a sufficiently small rectangle selects
 a point of the manifold at $y=Y$ whose backward orbit
 stays in a local neighborhood and converges to the
 equilibrium. The $y$-component remains positive at
 finite backward times. Shrink the neighborhood so
-that $z_i>0$, $1-A_i(y,yz_i)/y>0$, and
+that $\zeta_i>0$, $1-A_i(y,y\zeta_i)/y>0$, and
 $(B\widehat{\boldsymbol R})_i>0$, all of which hold
-at the equilibrium. Thus $x_i=yz_i$ is positive and
+at the equilibrium. Thus $x_i=y\zeta_i$ is positive and
 strictly increasing in $y$ throughout the feasible
 branch. Convergence gives the $x_i$ asymptotics,
-and $\sum_i x_i'\to Z^*$ yields the inverse-depth limit.
+and $\sum_i x_i'\to \mathcal D_0$ yields the inverse-depth limit.
 The boundary uniqueness theorem applies.
 \end{proof}
 
-Under Proposition~\ref{prop:eq-optimal}, the resulting
-branches verify pointwise equilibria rather than only
-stationary solutions. Existence for other anchors is
-a separate question.
+Proposition~\ref{prop:eq-optimal} verifies these branches as
+pointwise equilibria under its feasibility assumptions.
 
 \subsection{Singular local branches for two buyers}
 
@@ -229,23 +224,23 @@ monotonicity conditions above. Take $Y>0$ sufficiently
 small that the construction stays in that neighborhood
 and is feasible, and let $s_0=q_b/Y$ satisfy
 $0<s_0<1/(2a_+)$.
-Use reverse parameter $\tau=\log(Y/y)$ and $z_i=x_i/y$.
+Use reverse parameter $\tau=\log(Y/y)$ and $\zeta_i=x_i/y$.
 Then
 \[
- \frac{dz_1}{d\tau}=z_1-\widehat R_2,\qquad
- \frac{dz_2}{d\tau}=z_2-\widehat R_1,\qquad
+ \frac{d\zeta_1}{d\tau}=\zeta_1-\widehat R_2,\qquad
+ \frac{d\zeta_2}{d\tau}=\zeta_2-\widehat R_1,\qquad
  y=Ye^{-\tau}.
 \]
 Until a component leaves the nonnegative region the
-sum $s=z_1+z_2$ satisfies
+sum $s=\zeta_1+\zeta_2$ satisfies
 \[
  -2a_+s^2\leq s'\leq-\frac{a_-}{2}s^2 .
 \]
-Indeed, $A_i(y,yz_i)/y$ lies between $a_-z_i$
-and $a_+z_i$, so $s'=-\sum_i(\widehat R_i-z_i)$.
+Indeed, $A_i(y,y\zeta_i)/y$ lies between $a_-\zeta_i$
+and $a_+\zeta_i$, so $s'=-\sum_i(\widehat R_i-\zeta_i)$.
 In the region $s\leq s_0$ the denominators exceed $1/2$
 and the right side is nonpositive, keeping the sum
-in this region. Use $s^2/2\leq\sum_i z_i^2\leq s^2$
+in this region. Use $s^2/2\leq\sum_i \zeta_i^2\leq s^2$
 to obtain the two bounds. In particular $s$ cannot
 vanish in finite time and a surviving solution has
 $s=\Theta((1+\tau)^{-1})$.
@@ -260,7 +255,7 @@ the critical asymptotic \eqref{eq:eq-duopoly}.
 \end{theorem}
 \begin{proof}
 Shoot backward from the line of initial configurations
-$z_1(0)=h$, $z_2(0)=s_0-h$, $0\leq h\leq s_0$.
+$\zeta_1(0)=h$, $\zeta_2(0)=s_0-h$, $0\leq h\leq s_0$.
 Configurations whose trajectories leave the nonnegative
 quadrant in finite time through the first or second axis
 form disjoint relatively open sets. At either axis
@@ -276,7 +271,7 @@ of the vector field for finite $\tau$.
 Connectedness of the initial interval implies that
 the two disjoint relatively open exit sets cannot
 cover it. A remaining initial point stays strictly
-positive for every finite $\tau$, and $x_i=yz_i\to0$.
+positive for every finite $\tau$, and $x_i=y\zeta_i\to0$.
 Moreover $x_1'=R_2>0$, $x_2'=R_1>0$ in the $y$ variable.
 This is the required branch, unique by
 Theorem~\ref{thm:eq-unique}. Continuity of the primitive
@@ -285,32 +280,10 @@ with $r=1$, so Theorems~\ref{thm:eq-primitive}
 and~\ref{thm:eq-scaling} give \eqref{eq:eq-duopoly}.
 \end{proof}
 
-\subsection{The intercept of inverse depth for two buyers}
+\subsection{Proof of the finite intercept and a counterexample}
 \label{subsec:eq-intercept}
 
-\begin{theorem}[Finite intercept for two buyers]
-\label{thm:eq-intercept}
-Consider an interior monotone branch as in
-Theorem~\ref{thm:eq-primitive} with $N=2$ and $r=1$.
-Suppose that, for all sufficiently small $y,x\ge0$,
-\begin{equation}
- |A_i(y,x)-a_i x|\le K_{i,1}xy+K_{i,2}x^2,\qquad i=1,2,
- \label{eq:eq-loss-remainder}
-\end{equation}
-for finite nonnegative constants $K_{i,1},K_{i,2}$ and
-$a_i>0$. Put $L=\log(q_b/q)$ and $b=(a_1+a_2)/4$.
-There is a finite constant $C_*$ such that, as $q\downarrow0$,
-\begin{equation}
- \frac{y(q)}q=bL+C_*+b+O(L^{-1}),\qquad
- g(q)=bL+C_*+O(L^{-1}).
- \label{eq:eq-intercept}
-\end{equation}
-In particular, \eqref{eq:eq-loss-remainder} holds for $C^2$
-losses near the origin with $A_i(y,0)=0$ and
-$\partial_x A_i(0,0)=a_i$.
-\end{theorem}
-
-\begin{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:eq-intercept}]
 For $C^2$ losses, integrate
 $\partial_x A_i(y,s)-\partial_x A_i(0,0)$ from $s=0$ to $x$.
 Bounds on the two second derivatives of $A_i$ involving $x$
@@ -382,16 +355,6 @@ Consequently $g=h-\dot h$ satisfies
 \[
  g(q)-\frac a2 L=\frac{\kappa}{2}\log L+O(1).
 \]
-The leading law \eqref{eq:eq-duopoly} holds, but the residual
-diverges. Continuous differentiability alone permits this
-additional log--log term.
-
-\paragraph{Scope.}
-The common no-trade reference, fixed active set, one-sided
-trade, interiority and anchor ranges are substantive
-assumptions. To continue a branch beyond its constructed
-interval, the vector field \eqref{eq:eq-price-ode} must
-remain regular and the solution must remain feasible
-and monotone. Constraints, changes in participation,
-signed allocations or endogenous belief states require
-additional analysis.
+The slope in \eqref{eq:eq-duopoly} survives, but the residual
+diverges. Thus continuous differentiability of the losses
+alone allows a second logarithm.

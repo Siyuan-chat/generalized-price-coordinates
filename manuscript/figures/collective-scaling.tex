@@ -47,18 +47,17 @@
 \end{axis}
 \end{tikzpicture}
 \end{minipage}
-\caption{Collective scaling and endogenous inverse depth.
-(a) For $m=N-1$, the critical markers at integer $N$ separate the
-power-law regimes of Theorem~\ref{thm:eq-primitive} and carry
-$y=\Theta(q^m\log(q_b/q))$. The filled marker is the smooth-curvature
-duopoly case $r=1$, $N=2$. (b) Finite-cutoff BVP solutions with
-heterogeneous losses $A_i(y,x)=a_i x+b_i x^2$ in normalized units.
-For $N=2$, $(a_1,a_2)=(0.8,1.4)$, the slope on the final plotted
-range $[100,150]$ is $0.550001$. The dashed line plots the
-leading term $0.55L$. At $L=150$ the residual is $6.11779$,
-consistent with the finite intercept in \eqref{eq:eq-intercept}.
-The inset resolves the regular $N=3,4$ branches and their finite
-limits $0.767529$, $0.442566$. Parameters, endpoint approximations
-and cutoff checks are recorded in the computational companion.}
+\caption{Collective scaling and inverse depth.
+(a) The critical line $r=m=N-1$ carries the logarithm in
+Theorem~\ref{thm:eq-primitive}. The filled point is the
+two-buyer case with positive marginal losses.
+(b) For $A_i(y,x)=a_i x+b_i x^2$, the two-buyer solution uses
+$F=1$, $(a_1,a_2)=(0.8,1.4)$, $(b_1,b_2)=(0.3,0.1)$, $Y=0.05$ and
+$q_b=0.0075$. The dashed line is $0.55L$ with $L=\log(q_b/q)$.
+The secant slope on $[100,150]$ is $0.550001$ and
+$g-0.55L=6.11779$ at $L=150$. The inset shows the regular
+limits $0.767529$ and $0.442566$ for $N=3,4$.
+The script \texttt{reproduce/figure\_data.py} in the source
+distribution generates all three curves and checks the cutoffs.}
 \label{fig:collective-scaling}
 \end{figure}

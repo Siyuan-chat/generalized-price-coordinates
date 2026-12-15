@@ -4,11 +4,11 @@ A mathematical-finance research project on impact-adapted price coordinates, the
 
 [Single-file TeX](review/Generalized_Price_Coordinates_figures_full.tex) · [Compiled paper](review/Generalized_Price_Coordinates.pdf) · [Review notes](review/REVIEW_GUIDE.md) · [Reproduction instructions](reproduce/README.md)
 
-The private GPC I review draft has five sections and Appendix A. It gives the classical uniqueness arguments in Theorems 11 and 13, the fixed-maturity ATM lift coefficient in (63), and the two-buyer intercept and counterexample in Appendix A.5. The 43-page build preserves results 1–26 and adds Theorem 27. Independent proof and priority review remains open.
+When do two order books with the same quote give the same fill? The 39-page GPC I manuscript starts there, then asks how hedging changes a price and how competing buyers determine depth. For equal impact contributions at the strike and fixed positive time to maturity, (63) separates the at-the-money premium into first-order hedging feedback and a second-order terminal adjustment. [Theorem 23](manuscript/sections/05-nonlinear-equilibrium.tex#L435) identifies when subtracting the two-buyer logarithm leaves a finite intercept. Figure 3 illustrates the result on the same page.
 
 ## Motivation
 
-The project starts with the trading intuition associated with Jesse Livermore: prices move along the line of least resistance (Edwin Lefèvre, *Reminiscences of a Stock Operator*, 1923, a literary account modeled on Livermore). This is a motivation, not a mathematical law or an independently authenticated quotation from Livermore.
+Edwin Lefèvre’s *Reminiscences of a Stock Operator* (1923), a literary account modeled on Jesse Livermore, describes prices moving along the line of least resistance. This intuition motivates a question about liquidity. How much order flow does a given price move require?
 
 Taking inspiration from generalized coordinates in Lagrangian mechanics, we consider a phenomenological, overdamped approximation to transaction-driven price movement. Instead of choosing nominal or log price a priori, we seek coordinates adapted to the mechanism generating price changes.
 
@@ -33,7 +33,7 @@ $$
 C'(e)=P(e),\qquad C''(e)=g(P(e))>0.
 $$
 
-These identities are foundational mathematical constructions, not claims of novel integration techniques.
+The slope of the potential is the marginal price. Its increment is the cash paid for a sweep.
 
 ## Microstructural correspondence
 
@@ -41,7 +41,7 @@ Alfonsi, Fruth and Schied (AFS, 2010) describe a general-shape limit order book 
 
 Then Ψ coincides with cumulative depth and Φ with the integrated transaction notional measured from the reference state. The excess impact-cost potential is C(e) - S_* e.
 
-This correspondence must be made precise before extending it to both sides of the book, stochastic reference prices, finite orders, and resilience. The AFS cumulative-depth and cost formulas are prior work.
+The AFS formulas identify the resources consumed by a sweep. Resilience governs how the book changes between sweeps. Two-sided trading can leave different residual books at the same midprice.
 
 ## Manuscript and research program
 
@@ -49,17 +49,17 @@ The [modular source](manuscript/main.tex) and the [single-file LaTeX source](rev
 
 The [four-step writing guide](review/GPC_WRITING.md) connects the three papers. Each argument starts with a difficulty in the original variables, derives the price coordinate, separates what can be integrated from what must still be checked and reconstructs the result in economic units.
 
-1. **Framework and microstructural closure** derives the share and notional coordinates, finite-order matching and the correspondence with AFS.
+1. **Framework and microstructural closure** derives the share and notional coordinates. Section 1.3 tests when the quote determines a sweep. Section 1.4 connects matching to AFS and examines resilience and two-sided books.
 2. **Classical benchmarks** revisit the results of Schneider–Lillo, Lorenz–Schied and Loeper.
-3. **Pricing** covers exact linearization, global reconstruction and the covered call. [Section 3.5](manuscript/sections/04b-call-and-verification.tex#L375) gives the symmetric at-the-money value, its Black–Scholes limit and the leading coefficients of feedback and the terminal lift.
+3. **Pricing** covers exact linearization, global reconstruction and the covered call. [Section 3.5](manuscript/sections/04b-call-and-verification.tex#L370) gives the symmetric at-the-money value, its Black–Scholes limit and the leading coefficients of feedback and the terminal lift.
 4. **Strategic clearing** derives the aggregate equation, comparison bounds and critical exponents for heterogeneous buyers.
 5. **Scope and open problems** identify the conditions for closure, integrability and economic reconstruction.
 
-Appendix A verifies global-in-band optimality, proves boundary uniqueness and local existence, and gives a sufficient condition for a finite two-buyer intercept. Section 4 does not establish unrestricted heterogeneous global equilibrium or information revelation.
+Appendix A verifies optimality within the price band, proves uniqueness for a given boundary anchor and constructs local branches. [Appendix A.5](manuscript/sections/appendix-equilibrium.tex#L283) proves Theorem 23 and constructs a continuously differentiable loss for which the residual diverges.
 
 Earlier sharp-friction research is preserved in [05-sharp-thresholds.tex](manuscript/sections/05-sharp-thresholds.tex) and associated repository files, but it is no longer part of the main manuscript. Its transient square-root sharp threshold remains open.
 
-No claim is made that a price follows a mechanical least-action principle or spontaneously moves toward a lower-resistance direction. Impact resistance and price recovery are separate mechanisms. The pure-impact coordinates do not automatically linearize stochastic dynamics, directional asymmetry, rate-dependent impact or history dependence.
+Section 5 gives three tests for extending the method. Does the quote contain enough information? Do the increments integrate? Can the resulting trade, hedge or allocation be implemented?
 
 ## Repository
 

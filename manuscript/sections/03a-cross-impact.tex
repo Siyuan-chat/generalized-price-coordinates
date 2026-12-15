@@ -1,11 +1,15 @@
-\subsection{Cross-impact: reciprocity forces linearity}
+\subsection{How reciprocity forces linear cross-impact}
 \label{sec:cross-impact-benchmark}
 
 Schneider and Lillo \cite{schneiderlillo2019}, Lemmas 3.2, 3.5
 and 3.9, derive oddness, linearity and symmetry restrictions in
 a multivariate transient-impact model with regular decay kernels.
-Here a single short-time reciprocity argument yields the linear
-symmetric response under an explicit channel normalization.
+For transient impact, the restrictions on a round trip depend on
+how nonlinearity interacts with memory \cite{lee2026}. Models
+with concave impact illustrate this dependence
+\cite{hey2025,hey2026cross}. We isolate the instantaneous
+restriction by shrinking the trading horizon until only the
+initial kernel values enter the cost.
 
 Let $v:[0,T]\to\mathbb R^n$ be a deterministic piecewise constant
 signed share rate. The expected impact cost in their model is
@@ -19,9 +23,8 @@ each $f_{ij}$ is finite valued, and $f_{ij}(0)=0$.
 The latter condition means that an inactive channel generates
 no impact. Positive nonunit values $G_{ij}(0)=c_{ij}$ can be
 absorbed by replacing $G_{ij}$ by $G_{ij}/c_{ij}$ and
-$f_{ij}$ by $c_{ij}f_{ij}$; the symmetry conclusion then applies
-to the normalized effective coefficients. There is no spread
-or additional execution fee.
+$f_{ij}$ by $c_{ij}f_{ij}$. Symmetry then applies to these
+normalized coefficients. We set the spread and fees to zero.
 Suppose $J_T(v)\geq0$ for every such round trip
 $\int_0^T v(t)\,dt=0$ and arbitrarily short horizons.
 
@@ -64,18 +67,15 @@ Finally $F(qb)_i=f_{ij}(q)$ for $b$ the $j$th standard basis
 vector by the channel normalization. This proves the claim.
 \end{proof}
 
-The geometry is particularly transparent in the frozen-kernel
-limit. With cumulative share vector $Q$, the response is
-$dS=H\,dQ$; the impact cost one-form $Q^\top H\,dQ$ is exact,
-with potential $Q^\top H Q/2$. If $H$ is invertible,
-$H^{-1}(S-S_0)$ is the vector analogue of the share coordinate
-constructed in Section~\ref{sec:gpc}.
-Symmetry is the integrability condition. The proof gives
-necessary restrictions only, not sufficient conditions on the
-full transient kernel, and does not imply positive
-semidefiniteness of $H$. Singular $H$ need not admit an
-invertible price coordinate. If $f_{ij}(0)=0$ is omitted, the
-argument identifies the aggregate response $F$ rather than
-each channel separately: constant offsets whose row sums vanish
-are invisible in the frozen limit. Thus the comparison with
-the cited lemmas is restricted to the stated normalization.
+In the frozen limit the cumulative share vector $Q$ moves
+prices by $dS=H\,dQ$. Symmetry makes the cost form
+$Q^\top H\,dQ$ exact, with potential $Q^\top H Q/2$.
+For invertible $H$, $H^{-1}(S-S_0)$ recovers the shares.
+
+\paragraph{What reversal identifies.}
+The test measures the antisymmetric part of the response.
+Every symmetric $H$ gives zero frozen cost on a round trip,
+even if $H$ has a negative eigenvalue. Costs over positive
+horizons also depend on the decay kernels. The normalization
+$f_{ij}(0)=0$ identifies the individual channels, since adding
+constants with zero row sums leaves the aggregate $F$ unchanged.

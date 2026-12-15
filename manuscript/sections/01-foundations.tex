@@ -18,15 +18,15 @@ with $S(t)\in I$, satisfying
  dS=g(S)\,dQ,\qquad dX=S\,dQ .
  \label{eq:pure-impact}
 \end{equation}
-These are Lebesgue--Stieltjes identities. Positive (negative)
-$Q$ increments denote aggressive purchases (sales); $Q$ excludes
-unexecuted order submissions and cancellations. The signed
-notional $X$ is a settlement flow, positive for purchases;
-it is not aggregate capital inflow. For a single active trader,
+These are Lebesgue--Stieltjes identities for executed trades.
+Purchases increase $Q$ and sales decrease it. Unfilled orders
+and cancellations leave $Q$ unchanged. The signed notional $X$
+records settlement from the aggressor's perspective, positive
+for purchases. For a single active trader,
 when $Q$ records that trader's own trades and fees and other
 cash flows are absent, inventory and cash increments satisfy
 $d\theta=dQ$ and $dB=-dX$. The response $g=dS/dQ$ has units
-of price per share; its reciprocal $\zeta_Q(S)=1/g(S)$ is
+of price per share. Its reciprocal $\zeta_Q(S)=1/g(S)$ is
 local quantity depth and $\zeta_X(S)=S/g(S)$ is local
 notional depth (currency per unit price). The reference $S_*$
 fixes normalization. The idealized reversible mechanism uses
@@ -68,7 +68,7 @@ $1/g$ or $S/g$ at every $p$. Normalization fixes the constant.
 \label{cor:flow}
 For $S(0)=s_0\in I$ and a continuous finite-variation input $Q$,
 a price path exists on $[0,T]$ exactly when
-$\Psi(s_0)+Q(t)-Q(0)\in J_Q$ for all $t$, and is then unique:
+$\Psi(s_0)+Q(t)-Q(0)\in J_Q$ for all $t$. In that case the unique path is
 \begin{equation}
  S(t)=\Psi^{-1}(\Psi(s_0)+Q(t)-Q(0)).
  \label{eq:explicit-share}
@@ -89,11 +89,11 @@ On the common admissible domain, the pure-impact flow
 $T_q(s)=\Psi^{-1}(\Psi(s)+q)$ satisfies
 $T_{q_2}\circ T_{q_1}=T_{q_1+q_2}$ and $T_q^{-1}=T_{-q}$.
 Quantity and notional inputs are two descriptions of the same
-trajectory, linked by \eqref{eq:exact-increments}. The image
-intervals $J_Q,J_X$ encode distinct resource boundaries:
-a finite limiting quantity displacement need not imply a
-finite limiting notional requirement. Portfolio, funding
-and execution constraints further restrict admissible paths.
+trajectory, linked by \eqref{eq:exact-increments}. Their ranges
+$J_Q,J_X$ record different resource boundaries. A finite
+quantity can exhaust a book whose total notional is infinite.
+Portfolio, funding and execution constraints further restrict
+admissible paths.
 
 \subsection{Convex potential and resource geometry}
 \label{subsec:potential}
@@ -127,25 +127,22 @@ A finite pure-impact traversal from $e_a$ to $e_b$ has
  \Delta X=C(e_b)-C(e_a)=\int_{e_a}^{e_b}P(v)\,dv .
  \label{eq:finite-transition}
 \end{equation}
-The adverse execution cost relative to the initial quote is the
-convex-potential divergence
+For a purchase or sale, the excess cost relative to execution
+at the starting quote is the Bregman divergence of $C$,
 \begin{equation}
  \mathcal K(e_a,e_b)=C(e_b)-C(e_a)-P(e_a)(e_b-e_a)\ge0,
  \label{eq:bregman}
 \end{equation}
-with equality exactly when $e_a=e_b$; $\mathcal K(0,e)=G(e)$.
-This Bregman divergence measures the impact component of
-execution cost relative to the initial marginal quote, for
-both purchases and sales. Unlike the signed settlement
-potential $C$, it is nonnegative. Locally, for $e+q\in J_Q$,
+with equality exactly when $e_a=e_b$. Taking $e_a=0$ gives
+$\mathcal K(0,e)=G(e)$. For a small trade with $e+q\in J_Q$,
 \[
  \mathcal K(e,e+q)=\tfrac12 g(P(e))q^2+o(q^2)
  \qquad(q\to0).
 \]
-This identifies quadratic impact cost as the local curvature
-of the general convex potential. Signed notional increments
-telescope along a reversible pure-impact path; the
-divergences relative to successive initial quotes need not.
+The local quadratic cost is set by the curvature of $C$.
+Along a reversible path, signed notional increments telescope.
+Rebasing each trade at its own opening quote accumulates
+nonnegative costs, including on a round trip.
 
 \paragraph{Convex duality.}
 Extend $C$ by $+\infty$ off $J_Q$ for the purpose of defining
@@ -175,7 +172,7 @@ $S_-=\inf I$, $S_+=\sup I$, one has
  \label{eq:domain}
 \end{equation}
 An infinite endpoint integral precludes approach to that endpoint
-with bounded notional displacement; a finite integral gives its
+with bounded notional displacement. A finite integral gives the
 limiting resource requirement.
 
 \begin{proposition}[Minimum transaction-resource distance]
@@ -205,12 +202,11 @@ with line elements
  d\ell_Q=\frac{|dS|}{g(S)},\qquad
  d\ell_X=\frac{S|dS|}{g(S)}.
 \]
-Monotone paths attain the resource minima regardless of
-execution schedule. Gross resources refer to the variation
-of the modeled flow; they do not recover market-wide gross
-turnover from netted opposing flows. Gross notional is
-distinct from the benchmark-relative impact cost $\mathcal K$,
-funding requirements and investment profit and loss.
+Monotone paths attain the minima under every execution schedule.
+Both metrics measure variation of the modeled flow. Netting
+opposing orders before computing variation can hide turnover.
+Gross notional, the impact cost $\mathcal K$ and funding needs
+measure different aspects of the trade.
 
 For $g(S)=kS^p$, $k>0$, the notional coordinate is
 \begin{equation}

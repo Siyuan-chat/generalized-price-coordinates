@@ -6,67 +6,59 @@ When do the starting and ending quotes determine the amount
 paid? These questions ask what information a price must carry
 before it can be used as a coordinate for trading.
 
-\paragraph{Primal obstruction.}
-In an order book the trader specifies a number of shares and
-the matching rule determines a sequence of execution prices.
-Cumulative depth and cost solve this problem for a fixed book
-shape \cite{alfonsi2010}. Queue and order-flow models
-\cite{contdelarrard2013,contkukanovstoikov2014} illustrate how
-a quote can leave other state variables undetermined.
-Even with a single-valued marginal response $g(S)$, equal
-price changes can consume different quantities. In a hedging
-problem the trade itself changes the next hedge through the
-quote. In a strategic auction the schedules that determine
-depth are among the unknowns. A useful coordinate has to
-respect the particular resource, state and settlement rule.
+\paragraph{The state problem.}
+The best ask tells a buyer where the first share trades.
+The depth available from that price onward determines where
+the last share trades. A fixed book shape supplies that information
+\cite{alfonsi2010}. With changing queues, even two books with
+the same best ask and the same volume at that price can give
+different fills \cite{contdelarrard2013,contkukanovstoikov2014}.
+The same question arises in other settings. A hedge changes
+the quote used to compute its delta. At an auction the buyers
+themselves determine the depth they face.
 
-\paragraph{Price-coordinate pullback.}
+\paragraph{Measuring price in transaction units.}
 The line-of-least-resistance intuition associated with Livermore
-through Lef\`evre \cite{lefevre1923} motivates asking how much
-flow a price move requires. The generalized-coordinate viewpoint
-of mechanics \cite{tong2015} suggests choosing the variable to
-fit that response. The mathematical requirement is operational.
-For continuous pure impact $dS=g(S)dQ$, $dX=S\,dQ$, a price
-increment must pull back to its share and notional costs. This
-fixes the generalized price coordinates (GPC) up to their origins,
+through Lef\`evre \cite{lefevre1923} suggests asking how much
+order flow a price move requires. The generalized coordinates
+of Lagrangian mechanics \cite{tong2015} suggest choosing the
+variable to fit that response. For continuous pure impact
+$dS=g(S)dQ$ and $dX=S\,dQ$, require one coordinate to record
+shares $Q$ and another to record notional $X$. This fixes their
+derivatives,
 \[
  \Psi'(S)=\frac1{g(S)},\qquad
  \Phi'(S)=\frac{S}{g(S)}.
 \]
-Test closure first. If the residual book at one quote depends
-on the path, a single pair of price functions can discard
-information needed by the next order.
+For a one-sided sweep, a common $\Psi$ works precisely when
+every book has residual density $\Psi'$ over its accessible
+prices. The starting quote must also determine the
+admissible order sizes if it is to encode feasibility.
 
-\paragraph{Integrability and the remaining obstruction.}
-Under scalar closure, $C=\Phi\circ\Psi^{-1}$ satisfies
-$C'=\Psi^{-1}$. Its increments give execution notional under
-marginal settlement. The same calculation identifies what pure
-rebalancing leaves unchanged. If $\theta$ is the stock holding
-and $B$ the cash balance, $d\theta=dQ$ and $dB=-S\,dQ$ give
+\paragraph{What integrates and what remains.}
+The potential $C=\Phi\circ\Psi^{-1}$ has derivative
+$C'=\Psi^{-1}$, so its increments give the cash cost of
+marginal execution. A trader who finances a purchase from
+cash changes holdings by $d\theta=dQ$ and cash by $dB=-S\,dQ$.
+Pure rebalancing therefore preserves two balances,
 \[
  d(\Psi-\theta)=0,\qquad d(\Phi+B)=0 .
 \]
-External noise remains. In the pricing model the diffusion
-coefficient of a constant combination is
-$a(S)(c_0+c_1 S)/g(S)$ for constants $c_0,c_1$. Its price dependence is
-the obstruction to a constant leading coefficient in the
-transformation class below. In the inverse clearing problem
-the part we can integrate is instead a scalar aggregate
-operator. Its forcing still depends on the individual allocations.
+External price noise still moves these balances. If its
+diffusion coefficient is $a(S)$, the combination with weights
+$c_0,c_1$ has diffusion coefficient $a(S)(c_0+c_1S)/g(S)$.
+Whether this expression is constant determines which impact
+laws admit the pricing reduction below.
 
-\paragraph{Pushforward and sharp thresholds.}
-Return to the original contract or auction. At constant relative
-volatility the compatibility condition selects
-$g(S)=\alpha S+\beta S^2$ within the specified class. Reconstructing
-the price and the hedge requires a positive Gamma gap and the
-stated cash convention. At the money, when $\alpha=\beta K=c$
-and time to maturity is fixed and positive, feedback gives the entire
-first-order premium over Black--Scholes. The terminal adjustment
-enters at second order. In strategic clearing the reconstructed
-inverse depth has a logarithmic singularity with two active
-buyers and smooth positive effective curvature. The same
-coordinate argument therefore yields different financial tests
-depending on what is endogenous.
+\paragraph{From coordinates to financial thresholds.}
+For $a(S)=\nu S$, the compatibility test selects
+$g(S)=\alpha S+\beta S^2$. Recovering the hedge requires
+inverting the new coordinate and checking the Gamma constraint.
+In strategic clearing, buyers jointly determine $g$. Here
+the quantity coordinate isolates a linear aggregate equation
+whose forcing depends on individual allocations. The number
+of buyers determines the critical exponent at which the price
+response acquires a logarithmic factor.
 
 \begin{table}[!htbp]
 \centering
@@ -99,7 +91,7 @@ Mixed impact family, covered price and hedge\\
 How does equilibrium depth scale? &
 Log quantity and allocation shares &
 Forcing relative to the exponent $N-1$ &
-Power laws and a critical logarithm\\
+Power laws, a critical logarithm and its intercept\\
 \bottomrule
 \end{tabularx}
 \caption{The four questions in a GPC reduction. The first three
@@ -108,52 +100,45 @@ The final two concern exact pricing and endogenous response.}
 \label{tab:gpc-protocol}
 \end{table}
 
-\paragraph{Scope of the comparison.}
-Table~\ref{tab:gpc-protocol} lays out the route from the original
-question to a test in economic units. Rectification, construction
-of a potential and separation of a simpler operator are tools
-within that argument. Which of them applies depends on the model.
-Section~\ref{sec:gpc} derives the coordinates and establishes
-when a one-sided sweep admits scalar closure.
+\paragraph{From order books to classical models.}
+Table~\ref{tab:gpc-protocol} follows each market question through
+the choice of coordinates to the test that determines the outcome.
+Section~\ref{sec:gpc} derives the coordinates and the closure test.
 Section~\ref{sec:benchmarks} revisits the cross-impact restrictions
 of Schneider and Lillo \cite{schneiderlillo2019}, the transient
 execution problem of Lorenz and Schied \cite{lorenzschied2013}
-and the pricing equation of Loeper \cite{loeper2018}.
-Each comparison identifies the original assumptions it uses.
-The last supplies the transformation for the first application.
+and the pricing equation of Loeper \cite{loeper2018}. The last
+calculation supplies the trading-flow invariants for the first
+application.
 
 \paragraph{Reconstructing a hedge.}
 Section~\ref{sec:gpc-pricing} classifies compatible responses.
 For strictly mixed impact it constructs a global solution,
 recovers the price from a monotone scalar inversion and verifies
 a hedge under an explicit stochastic execution convention.
-At the symmetric strike and fixed $v=\nu\sqrt{T-t}>0$, feedback
+At the money with $\alpha=\beta K=c$ and fixed
+$v=\nu\sqrt{T-t}>0$, feedback
 contributes $Kp(1-p)c+O_v(Kc^2)$ with $p=\mathcal N(v/2)$.
 The terminal lift contributes $K\varphi(v/2)c^2/(6v)+O_v(Kc^4)$,
 where $\mathcal N$ and $\varphi$ are the standard normal distribution
 function and density.
 
 \paragraph{Recovering depth from strategic demand.}
-Section~\ref{sec:nonlinear-equilibrium} reverses the direction
-of construction. Heterogeneous strategic demand determines
-inverse marginal depth rather than taking it as given. On a
-one-sided interior clearing branch, the quantity coordinate
-and normalized allocations separate the aggregate operator
-$\mathcal L_N=\partial_\xi-(N-1)$ from an endogenous preference
-forcing. The operator's integral representation yields comparison
-bounds and critical scaling. \emph{Scaling resonance} occurs
-when its homogeneous exponent $N-1$ coincides with the
-forcing exponent. Smooth positive primitive curvature makes
-two active buyers critical, producing a logarithmic divergence
-of inverse depth. We give a sufficient condition for a
-finite intercept and a continuously differentiable example
-with a further log--log term. Appendix~\ref{app:equilibrium}
-supplies equilibrium verification,
-anchored uniqueness and local existence under explicit
-monotonicity and boundary assumptions. Symmetric inverse-supply
-equations and boundary-selection methods provide the classical
-starting point \cite{klemperermeyer1989,philpotthoang2010,holmberg2009}.
-
-Section~\ref{sec:conclusion} returns to the initial question
-of state sufficiency and identifies which obstructions require
-additional state, further analysis or a different economic model.
+Section~\ref{sec:nonlinear-equilibrium} derives inverse depth
+from the demand schedules. In log quantity $\xi$ the aggregate
+operator is $\mathcal L_N=\partial_\xi-(N-1)$.
+When the valuation-loss exponent matches $N-1$, integration
+produces a logarithm. For two buyers with marginal loss slopes
+$a_1,a_2>0$, Theorem~\ref{thm:eq-intercept} shows that
+$C^2$ losses yield
+\[
+ g(q)=\frac{a_1+a_2}{4}\log(q_b/q)+C_*+
+ O\bigl(1/\log(q_b/q)\bigr)
+ \qquad(q\downarrow0),
+\]
+where $q_b$ fixes the aggregate boundary and $C_*$ depends on
+the branch. A $C^1$ example in Appendix~\ref{subsec:eq-intercept}
+has a further log--log term. Appendix~\ref{app:equilibrium}
+also proves optimality in the price band, uniqueness at a given
+anchor and local existence under the stated assumptions.
+Section~\ref{sec:conclusion} returns to the opening order books.
