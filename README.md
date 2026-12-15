@@ -45,7 +45,9 @@ This correspondence must be made precise before extending it to both sides of th
 
 ## Manuscript and research program
 
-The integrated working draft is at [manuscript/main.tex](manuscript/main.tex).
+The illustrated author-review version is available as a [PDF](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/9f854ba16caf23038906d9832c19b5545244a603/review/Generalized_Price_Coordinates.pdf) and [self-contained LaTeX source](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/9f854ba16caf23038906d9832c19b5545244a603/review/Generalized_Price_Coordinates_figures_full.tex). Its section numbering is used in Papers II and III. The [modular working draft](manuscript/main.tex) follows the six-section layout below.
+
+The [four-step writing guide](review/GPC_WRITING.md) connects the three papers. Each argument starts with a difficulty in the original variables, derives the price coordinate, separates what can be integrated from what must still be checked and reconstructs the result in economic units.
 
 1. **Foundation:** independent derivation of the two coordinates from the least-resistance motivation and exact pure-impact law.
 2. **Microstructure:** finite-order matching, scalar closure, and the exact AFS correspondence.
@@ -95,5 +97,5 @@ From the repository root, build the manuscript with pdfLaTeX and BibTeX
     python -m pip install -r reproduce/requirements.txt
     python reproduce/run.py --output results
 
-The manuscript is in `manuscript/main.pdf`. Table 1 uses the one-year
+The modular build writes `manuscript/main.pdf`. Table 1 uses the one-year
 rows of `results/call_gap.csv` with `alpha >= 0.001`.

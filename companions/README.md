@@ -1,11 +1,11 @@
 # Generalized Price Coordinates II and III
 
-Private research drafts of 15 December 2026. Paper II is at version 0.3 and paper III is at version 0.5. Both papers use the typesetting and notation of the [GPC review manuscript](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/1320696208c9982c335462433e671ca75468dbf7/review/Generalized_Price_Coordinates_figures_full.tex). Their theorem numbers are internal to each paper. The main manuscript is unchanged.
+Private research drafts of 15 December 2026. Paper II is at version 0.4 and paper III is at version 0.6. Both use the notation and typesetting of the GPC review manuscript ([PDF](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/9f854ba16caf23038906d9832c19b5545244a603/review/Generalized_Price_Coordinates.pdf) · [LaTeX](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/9f854ba16caf23038906d9832c19b5545244a603/review/Generalized_Price_Coordinates_figures_full.tex)). The [series writing guide](../review/GPC_WRITING.md) follows each economic question through the change of coordinates and back. Theorem numbers are internal to each paper.
 
 | Paper | Files | Starting point |
 | --- | --- | --- |
 | II · Cross-Impact and the Cost of Round Trips | [PDF](GPC-II/GPC_II_Cross_Impact.pdf) · [LaTeX](GPC-II/GPC_II_Cross_Impact.tex) | Theorem 1 for the cost form, Theorem 3 and Proposition 4 for the local threshold |
-| III · Equilibrium with Entry and Capacity Constraints | [PDF](GPC-III/GPC_III_Equilibrium.pdf) · [LaTeX](GPC-III/GPC_III_Equilibrium.tex) | Section 10 for direct capacity bounds and the exact interval, Table 3 for the general test, Sections 8–9 for small supply and the sharp count |
+| III · Equilibrium with Entry and Capacity Constraints | [PDF](GPC-III/GPC_III_Equilibrium.pdf) · [LaTeX](GPC-III/GPC_III_Equilibrium.tex) | Section 11 for the capacity boundary, equations (G1)–(G3) for the transformation, Table 3 for general feasibility and Sections 8–9 for small supply and the sharp count |
 
 ## What the two papers establish under their assumptions
 
@@ -13,7 +13,9 @@ Private research drafts of 15 December 2026. Paper II is at version 0.3 and pape
 
 The initial price is the recovery center. A closed price path can leave inventory to unwind. At a fixed center and without a common rate cap, Theorem 1 tests the scalar relative execution-cost form after the inventory correction. Row-wise closedness of the share forms alone does not decide this test.
 
-For two assets with identity response at the center, a Euclidean trading-rate bound $V$ and linear recovery, write $k$ for the density of the exterior derivative of the relative cost form. The local infimum of safe recovery rates is $V \|\nabla k(0)\|/4$ on each prescribed positive horizon. In the symmetric family of Proposition 4, the unperturbed response is safe at equality. A reflected pair of inventory circles yields negative cost there when
+For two assets with identity response at the center, a Euclidean trading-rate bound $V$ and linear recovery, write $k$ for the density of the exterior derivative of the relative cost form. The local infimum of safe recovery rates is $V \|\nabla k(0)\|/4$ on each prescribed positive horizon. In the leading quadratic cost field, removing the radial primitive alone leaves a worst-direction coefficient of $1/3$. Optimizing the cubic potential lowers it to $1/4$. A closed inventory circle realizes this value. Equality requires a separate analysis.
+
+In the symmetric family of Proposition 4, the unperturbed response is safe at equality. A reflected pair of inventory circles yields negative cost there when
 
 $$
 \eta > \lambda^2 \left(\frac{5}{3}+\frac{2\pi^2}{9}\right).
@@ -82,6 +84,29 @@ Theorem 27 gives a larger region using the remaining supply at each entry. Neith
 
 **An exact test allowing overlapping entries.** Lemmas 31 and 32 recover the aggregate from a maximum over sorted sums and define a candidate for every opening. Theorem 33 uses one monotone inversion at the target supply, followed by an integral test and a surplus check on the whole band. It allows any fixed caps, including a binding first limit, under its stated supply bound. Theorem 34 covers arbitrary supply by a limit over denominator floors and tests on increasing subintervals. A singular endpoint can require infinitely many checks. All claims concern the specified uniform-price auction and a fixed terminal quantity.
 
+#### Where is the boundary when all middle limits vary?
+
+Section 11 holds $K_1,K_2,K_N>q$ and varies $K=(K_3,\ldots,K_{N-1})$. Use the smooth primitives of Section 2.2 with $A_i(y,x)\le Lx$ through $q$ and the supply bound in equation (26), equivalent to $Lq\le\delta/[2+20(Y/d_3)^{3/2}]$. An ordered profile fills each middle buyer by the next entry $b_j=d_{j+1}$. Theorem 20 can force this ordering, for example when equation (18) holds at every entry from the fourth onwards. In that case the ordered set is the full feasible set for these limits.
+
+**From fills to prices.** In the provisional construction freeze each middle buyer at the earlier of its first cap contact and $b_j$, even if it falls short. Adjust the opening to hit $Q(Y)=q$. The quantity of opponents in equation (G1) has an integral that can continue even after a fill. Define
+
+$
+\omega_j(b_j)=Q(d_j)+\int_{d_j}^{b_j}\frac{x_j(y)}{y-d_j-A_j(y,x_j(y))}\,dy,\qquad
+\mathcal H(K)=\max_{3\le j<N}\frac{K_j-Q(b_j)+\omega_j(b_j)}{q}.
+$
+
+| Value in Theorem 35 | Meaning in the positive orthant |
+| --- | --- |
+| $\mathcal H<0$ | Interior. Every middle limit is reached strictly early. |
+| $\mathcal H=0$ | Boundary. The maximizing indices give all simultaneous contact and entry pairs. |
+| $\mathcal H>0$ | Exterior of the ordered region. At least one limit is missed. |
+
+**Back to capacities.** In Theorem 36 the derivative from contact prices to capacities is lower triangular at a fixed opening. Fixing supply adds a rank-one term. Rows of the inverse give outward normals. Faces are locally $C^1$ and real analytic under analytic losses. The global sign test requires one opening match and price integration. It is an implicit description.
+
+If $\partial_x A_i\le L$ for buyers 1 and 2 through $q$, Theorem 37 proves that fixing all but any one middle capacity leaves an interval, possibly a singleton, or the empty set. It uses the same supply restriction at every band width. At the six-buyer point in Table 5, buyer 4 fills exactly at the fifth entry. Increasing $K_3$ by 0.1% or decreasing $K_5$ by 0.1% separately destroys feasibility. At that point the entry count forces the order.
+
+**Overlapping entries.** A missed contact may be feasible when the order is optional. Proposition 38 gives a different local test using the minimum depth margin along a regular sequence of events. Theorems 33 and 34 remain the general feasibility tests. A global description of singular boundary points under overlap is open.
+
 ## Reproduce the checks
 
 From the repository root, use Python 3.12 with the [recorded dependencies](verification/requirements.txt). The reference run used Python 3.12.16. Run with assertions enabled. No external data are needed.
@@ -94,6 +119,7 @@ python3 companions/verification/check_cross_impact.py > /tmp/gpc-ii.json
 python3 companions/verification/check_equilibrium.py > /tmp/gpc-iii.json
 python3 companions/verification/check_many_buyers.py > /tmp/gpc-iii-many.json
 python3 companions/verification/check_capacity.py > /tmp/gpc-iii-capacity.json
+python3 companions/verification/check_boundary.py > /tmp/gpc-iii-boundary.json
 python3 companions/verification/check_many_buyers.py --figure > /tmp/gpc-iii-figure1.txt
 python3 companions/verification/check_many_buyers.py --region > /tmp/gpc-iii-figure2.txt
 ```
@@ -102,15 +128,18 @@ Each script checks its own tolerances and prints JSON by default. The two option
 
 | Check | How to interpret the result |
 | --- | --- |
-| [II · code](verification/check_cross_impact.py) · [reference output](verification/cross_impact.json) | SymPy checks the cubic decomposition and both endpoint integrals. Direct integration of prices and cash at two step sizes checks the signs for four scales. At the critical rate with unit speed and unit intensity, the scaled costs at the smallest scale are 290.22984 and −86.76520 for perturbations 0 and 5. |
+| [II · code](verification/check_cross_impact.py) · [reference output](verification/cross_impact.json) | SymPy checks the radial and optimized cubic decompositions and both endpoint integrals. Direct integration of prices and cash at two step sizes checks the signs for four scales. At the critical rate with unit speed and unit intensity, the scaled costs at the smallest scale are 290.22984 and −86.76520 for perturbations 0 and 5. |
 | II · memory | Two noncommuting matrices drive the mode response. Direct quote integration at two quadrature orders tests 8, 32 and 128 revolutions. The code also checks terminal inventory. The three scaled costs at 128 revolutions are −0.64633, 0.00194 and 0.65021. |
 | [III · code](verification/check_equilibrium.py) · [reference output](verification/equilibrium.json) | Exact fractions check the exclusion bound and the scalar barriers after tightening. A numerical sweep tests 44 three-buyer parameter choices. Two integration resolutions check the cap contact and entry slopes in one tighter market at three openings. |
 | III · deviations | The comparison uses the same opening in both markets. The loose column describes an inadmissible formal continuation. At the center opening the first normalized slope changes from −0.117249 to +0.086421. The feasible residual grid contains 2,544,838 tests across the three tighter profiles. The largest sampled payoff gain is below the tolerance of 1e−14. |
 | [III · N buyers](verification/check_many_buyers.py) · [reference output](verification/many_buyers.json) | Scalar quadrature and the limiting allocation equations agree within $2\times10^{-12}$ on the tested points for 3, 4, 6, 10, 19 and 32 buyers. Rational intervals certify the interior failure in Section 8.4. The estimated critical gap uses ordinary numerical minimization. |
 | III · capacity shares | At fixed supply the checks invert contact paths for the four-buyer endpoint and the two boundaries in Figure 2. Additional runs locate capacity hits in nonlinear markets with 4, 5, 8, 16 and 32 buyers. The last run has 29 contacts. |
 | [III · capacity tests](verification/check_capacity.py) · [reference output](verification/capacity.json) | The script compares sorted sums with all subsets in 140 rational cases, checks both analytical bounds, and evaluates the four sections of Figure 3. Eight auxiliary paths at two step limits are compared with the original allocation equations at the recovered openings and contacts. Other checks exercise a plateau and a binding denominator floor. |
+| [III · capacity boundary](verification/check_boundary.py) · [reference output](verification/boundary.json) | SymPy checks the backward weights and the ratio equation. Eight markets with 4, 5, 6 and 8 buyers test 70 principal minors, a triple tie and both sides of one face. The largest column error relative to the column maximum was below $10^{-8}$ against finite differences from the original allocation solver. Two cases use $Y/\delta=1$ and $4.5$. |
 
 For the direct bounds, `region(d, Y, q, loss=L)` returns Theorem 27's coefficients multiplying remaining supply. For the two-sided comparison, `score(d, Y, q, k, loss=L)` takes the full list of shares `k = K/q` with the first two above one. Check the supply and forced-contact flags before interpreting the returned thresholds. The numerical path examples use linear losses and isolated terminal crossings. They do not implement a finite decision procedure for Theorem 34.
+
+The boundary examples use $A_i=x$ and $P=10$. The reported capacities are shares of $q$ and contact coordinates are fractions of the respective entry intervals. The signed residuals are computed from cap events separately from the prescribed contact paths.
 
 The checks support specific calculations. Finite grids cannot certify a continuum of deviations, and direct integration does not establish a universal threshold.
 
@@ -140,4 +169,4 @@ printf 'Built both PDFs in %s\n' "$out"
 
 1. **Cross-impact.** Compare the fixed cap and compensation arguments with [Lee, Theorems 8.1–8.2 and Remark 8.3](https://arxiv.org/abs/2609.02447) and the trade-space criterion of [Bilarev, Theorem 5.1.4](https://doi.org/10.18452/19592). Reconcile the nonlinear state and admissible strategies with the full revised text of [Hey, Mastromatteo and Muhle-Karbe](https://doi.org/10.2139/ssrn.5046242). The comparison to that revision remains incomplete.
 2. **Equilibrium.** Match the boundary and deviation rules against [Anderson and Hu, Lemma 3, Theorem 7 and p. 21 of the working paper](https://www.ceem.unsw.edu.au/sites/default/files/migration_files/ceem/publication-documents/asymmetric_sfe31.pdf) and [Ruddell, Philpott and Downward, Theorem 4](https://www.epoc.org.nz/papers/RuddellPhilpottDownwardOR.pdf). Compare the interior obstruction with [Baldick and Hogan, Sections 6.3–6.5](https://www.pserc.cornell.edu/empire/pwp089.pdf). The buyer-to-seller transformation alone cannot identify the two auctions. Expected-payoff equilibrium, variable terminal prices and moving budget limits require separate analysis.
-3. **Proof review.** Seek independent scrutiny of the fifth-order expansion and the fixed-horizon memory limit in II, and of singular entry, graph completion, the capacity bounds, ordered intervals, the auxiliary comparison and the limiting inversion in III. Resolve priority and update the GPC cross-references against the release manuscript before describing the results as new.
+3. **Proof review.** Seek independent scrutiny of the fifth-order expansion and the fixed-horizon memory limit in II, and of singular entry, graph completion, the capacity bounds, the auxiliary comparison, the limiting inversion, the backward weights at coincident events and the local overlap argument in III. Resolve priority and update the GPC cross-references against the release manuscript before describing the results as new.

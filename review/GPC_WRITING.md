@@ -1,0 +1,52 @@
+# Writing a GPC paper
+
+Open with a decision that a trader, a hedger or an auction participant could face. State what the decision maker knows, what stays fixed and what would count as failure. Return to that decision in the last paragraph of the argument.
+
+Use the following four steps in the introduction and again within each major application. In the introduction, give the reader the decisive identity and the economic answer before the technical roadmap. In the proofs, carry the same objects through the change of variables, the test and the reconstruction. Rectification, construction of a potential and separation of an operator are mathematical tools used within these steps.
+
+## 1. Primal Obstruction
+
+What has already been solved in the original variables? Cite the closest argument at the level of a proposition, equation or example. Identify the first step at which its assumptions cease to apply here. A change in settlement convention or boundary condition can change the question.
+
+Give one example of information the natural variables conceal. A price loop can leave shares outstanding. A filled capacity at the next entry can conceal whether the buyer filled early or exactly on time. Write out the original objective or constraint that makes the difference consequential.
+
+## 2. Price-Coordinate Pullback
+
+Derive the coordinate from the resource or constraint that the mechanism actually measures. Specify orientation, origin, units and domain. Give the differential identity in both sets of variables. If a quote alone loses information, retain the missing state, a completed graph, or the part of the history that affects the next move.
+
+Explain the gain in one equation. For example, holding the opening fixed and prescribing the price of each contact makes earlier fills independent of later contact prices. A market with unknown switching points now has a triangular derivative. If prior work already uses price, identify exactly what the extra coordinate changes.
+
+## 3. Integrability vs. Obstruction
+
+Integrate the part that is exact. Write the term left over, what is held fixed when computing it, and any remaining inversion or path search. A useful scalar test needs both directions of the argument. Show why a feasible outcome passes it and how passing the test produces an admissible outcome.
+
+Distinguish three claims that require different evidence.
+
+- An invariant is unchanged under a specified class of motions.
+- A scalar criterion decides a specified question. Any strictly increasing rescaling that fixes zero preserves a sign criterion. Retain the maximizing components if the identity of the binding constraint matters.
+- Uniqueness requires a normalization and a class of alternatives. If the scalar decides only strict cases or the proof needs several constraints, say exactly what is unresolved.
+
+## 4. Pushforward & Sharp Threshold
+
+Reconstruct a trade, hedge or equilibrium in the original variables. Reimpose inventory closure, cash accounting, the terminal supply or whatever condition the transformation set aside. State how a reader can recognize each side of the threshold, including equality. Supply a witness for sharpness, or state which side is only a bound.
+
+End with a comparative static or a counterexample. Change one input, recompute all endogenous quantities and show the economic effect. Distinguish a local boundary from a global description, an implicit equation from an elementary formula, and a sign proof from a numerical check.
+
+## Applying the four steps
+
+The rows refer to the [foundational manuscript](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/9f854ba16caf23038906d9832c19b5545244a603/review/Generalized_Price_Coordinates.pdf) and [Papers II and III](../companions/README.md). Symbols are local to each application.
+
+| Application | Primal obstruction | Price-coordinate pullback | Integrable part and remaining test | Reconstruction and boundary |
+| --- | --- | --- | --- | --- |
+| I · Book | A quote need not determine the next fill. | Require unit displacement per share and per unit of notional. | Integrate $1/g$ and $S/g$ after testing scalar closure. | Invert cumulative depth on its range. Check that the observed book and settlement rule give the stated cost. |
+| I · Hedge | A trade changes the quote used to compute the hedge. | Use $\Psi-\theta$ and $\Phi+B$ for holdings $\theta$ and cash $B$. | Pure trading cancels. External diffusion must still satisfy the compatibility test for the chosen transformation. | Verify the Gamma gap and reconstruct the hedge. In the symmetric at-the-money case the feedback premium is first order and the terminal adjustment is second order. |
+| I · Depth | Preferences and market depth are jointly unknown. | Normalize allocations and take log quantity. | Integrate the aggregate operator while retaining the allocation-dependent forcing. | Compare its characteristic exponent with the forcing exponent. Two active buyers can give logarithmic divergence of inverse depth. |
+| II · Round trips | A closed price path may require further trading. | Subtract the initial quote times the share displacement. Use the relative cost form $\beta$. | Remove an exact differential. With a speed bound, optimize the leading remainder and compare it with recovery. | Close inventory with a circle. The two-asset critical infimum has coefficient $1/4$. Higher terms can decide equality. |
+| III · Ordered contacts | Fixed supply changes the opening after a capacity change. | Keep the opening block. Prescribe the first contact prices and integrate the opponent quantity equation past each cap. | Match supply and test the maximum signed slack at the next entries. Retain all tied buyers. | Invert the triangular derivative plus its rank-one correction. Cutting a later limit can move the market outside an earlier face. |
+| III · Overlapping entries | A missed contact need not violate equilibrium. | Follow active and frozen buyers over each price interval. | Test the whole interval. At regular profiles the least depth margin controls local feasibility. | Recheck the event sequence and the terminal match. A transverse isolated minimum gives a local normal. Singular events require separate analysis. |
+
+## Final read
+
+A reader should be able to answer four questions from the first two pages. What would go wrong with the direct calculation? Why does the market mechanism select this coordinate? What exactly is left to check? What happens to the original decision at the boundary?
+
+Check every central proposition against those answers. If an introduction promises a single number, point to the proof of sufficiency and to the treatment of equality. If the paper promises a sharp threshold, point to its extremizing construction or limiting sequence. If the proposed reduction fails somewhere, use that example to identify the information a stronger model must retain.

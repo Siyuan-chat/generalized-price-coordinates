@@ -17,6 +17,11 @@ def algebra():
     def curl(p):
         return sp.diff(p[1], x)-sp.diff(p[0], y)
     c1, c2 = [sp.diff(curl(B), s) for s in X]
+    # Compare the radial primitive with the optimized cubic below.
+    radial = X.dot(B)/3
+    rem = sp.Matrix([-y,x])*(c1*x+c2*y)/3
+    assert all(sp.expand(sp.diff(radial,s)+rem[i]-B[i]) == 0 for i,s in enumerate(X))
+    assert sp.expand(9*rem.dot(rem)-(c1*x+c2*y)**2*X.dot(X)) == 0
     R = sp.Matrix([-2*x*y, x*x-y*y])
     # Under an oriented rotation carrying e_1 to e_2, R maps to (x^2-y^2,2xy).
     R2 = sp.Matrix([x*x-y*y, 2*x*y])

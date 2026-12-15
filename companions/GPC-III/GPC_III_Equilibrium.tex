@@ -1,9 +1,9 @@
-% Private companion draft 0.5, 15 December 2026. GPC reference 1320696.
+% Private companion draft 0.6, 15 December 2026. GPC reference 9f854ba.
 % Build from a clean directory with pdflatex, bibtex, pdflatex, pdflatex.
-\begin{filecontents*}{gpc-iii-refs-v05.bib}
+\begin{filecontents*}{gpc-iii-refs-v06.bib}
 @unpublished{yeGPC,
  author={Ye, Siyuan}, title={Generalized Price Coordinates},
- note={Private working paper, revision 1320696}, year={2026}
+ note={Private working paper, revision 9f854ba}, year={2026}
 }
 
 @article{klemperermeyer1989,
@@ -79,98 +79,134 @@
 \maketitle
 
 \begin{abstract}
-We study uniform-price clearing of price-inelastic supply among
-buyers with distinct reservation prices. A comparison on completed
-demand graphs gives uniqueness at a prescribed total quantity at
-the bottom of a fixed price band. For arbitrary distinct entry prices
-and fixed capacities, a maximum of affine functions recovers the
-aggregate from individual variables. A monotone terminal inversion
-and an integral test characterize feasibility. A limiting version
-allows zero terminal surplus. We also give explicit inequalities
-that guarantee or exclude equilibrium. When successive entries
-force earlier contacts, the two bounds on a weighted capacity
-maximum converge to the same threshold on a narrow band.
-With fixed positive capacities,
-the small-supply limit reduces to one scalar integral per interval.
-The highest-valued buyer has the smallest limiting slope. For
-four or more buyers the minimum relative slope from the fourth
-entry onward decreases strictly with the leading valuation gap.
-An example with positive endpoint slopes fails in the interior.
-We then ask how many capacities must bind to support a prescribed
-small supply. Keeping the highest-valued buyer unconstrained,
-the sharp worst-case count for \(N\ge4\) is \(N-3\).
-We give a sufficient region for the capacities, a necessary count
-at each entry and a finite family attaining both bounds.
-Under ordered contacts the penultimate buyer's feasible capacities
-at fixed earlier limits form an interval when nonempty. Its
-lower endpoint can be positive. Under successive entry restrictions we characterize
-the entire capacity region for any finite \(N\). For \(N\ge5\),
-tightening just one cap can eliminate equilibrium. The results
-use optimality at every supply realization under a specified
-rationing and deviation rule.
+Can a smaller capacity destroy equilibrium in a uniform-price
+auction? At fixed total supply it can. A buyer who fills earlier
+changes the opening allocation, and an earlier entrant may then
+miss a required contact. We use generalized price coordinates
+(GPC) to keep track of this adjustment. On the completed price
+graph, each interior buyer's opponents accumulate quantity at a
+known rate conditional on the allocation. Integrating that rate
+past a cap gives a signed test at the next entry. For ordered
+contacts at bounded supply one maximum distinguishes the interior, boundary and
+exterior of the full vector of middle capacities. The derivative
+from contact prices to capacities is triangular at a fixed opening.
+Fixing supply adds one rank-one term. Under a marginal loss bound
+every one-capacity section is an interval or empty, and we
+identify which faces can bound it from either side. If entry
+conditions force the contact order, these results describe all
+feasible middle capacities. For arbitrary distinct entry prices
+and fixed positive caps, a monotone inversion and an integral
+test allow overlapping entries. We also derive a scalar quadrature
+at small supply and the sharp worst-case count of binding buyers
+when the highest-valued buyer is unconstrained. All results
+concern a specified auction with a fixed lower-price quantity
+and optimality at every supply realization.
 \end{abstract}
 
 \section*{Introduction}
 \addcontentsline{toc}{section}{Introduction}
-The number of buyers willing to trade can change across the
-prices at which a market clears. Even if the price equations are
-regular on every open piece, a new buyer changes the strategic
-response of the incumbents. A continuous match of the quantities
-can require a negative slope. We ask when a monotone profile exists
-and how it changes as the total quantity at the bottom of the price
-band varies.
+Consider five buyers at a uniform price. Suppose the third buyer must
+finish buying by the time the fourth enters.
+The fourth faces the same restriction at the fifth entry.
+Suppose both fill exactly at their respective deadlines. Can
+the market still absorb the same supply after a one percent
+cut to the fourth capacity? In Figure~\ref{fig:region} the answer
+is no. The third capacity is unchanged. The adjustment to the
+opening quantity prevents that buyer from filling in time.
+This is a question about the boundary of a set of capacity
+vectors. It cannot be decided by adding up the capacities.
 
-The problem belongs to the supply-function literature initiated by
-Klemperer and Meyer \cite{klemperermeyer1989}. In the quasilinear case
-our buyer model has a direct seller formulation. With \(p=P-S\) and
-marginal value \(F_i-A_i(x)\), set
-\(C_i'(x)=P-F_i+A_i(x)\), \(C_i(0)=0\).
-The payoff increment is \(px-C_i(x)\). A common shift of \(p\) and
-marginal costs leaves it unchanged. The boundary, rationing rule
-and permissible deviations must also be matched.
+\paragraph{Primal obstruction.}
+In supply-function competition \cite{klemperermeyer1989}, a
+participant chooses an entire schedule. Optimality at one
+price depends on the slopes of the other schedules. In the
+quasilinear buyer model with marginal values \(F_i-A_i(x)\),
+set \(p=P-S\), \(C_i'(x)=P-F_i+A_i(x)\), \(C_i(0)=0\).
+The payoff increment is \(px-C_i(x)\). This gives the seller
+equations. The price boundary, rationing rule and deviation
+menu must also agree for the auctions to coincide.
 
-Baldick and Hogan \cite[Sections~6.3--6.5]{baldickhogan} show how
-solutions of the supply equations can lose monotonicity. Our interior
-example holds the auction boundary fixed and bounds a negative
-slope between two positive endpoint slopes by rational intervals.
-Anderson and Hu \cite{andersonhu2008} analyze asymmetric strong
-equilibria. Their
+Holmberg \cite{holmberg07} treats unequal capacities at common
+constant marginal cost. In an asymmetric market Holmberg
+\cite{holmberg2009} combines integration of the schedule equations
+with a search for an end condition. Anderson and Hu
+\cite{andersonhu2008} derive active-set conditions. Their
 \href{https://www.ceem.unsw.edu.au/sites/default/files/migration_files/ceem/publication-documents/asymmetric_sfe31.pdf}{working
-paper}
-gives active-set equations and a conditional ordering in Theorem~7,
-and discusses ordering and an opening restriction for inelastic
-demand on p.~21. Holmberg \cite{holmberg07} treats unequal capacities
-with common constant marginal costs. Holmberg \cite{holmberg2009}
-uses numerical integration and a search for a terminal condition
-under asymmetry. Here the total at the bottom of the band is
-prescribed. The auxiliary terminal map in Section~\ref{sec:general}
-is defined even when the proposed slopes violate monotonicity. Anderson \cite{anderson11} gives an existence
-construction for a duopoly with restrictions on demand curvature.
-The quadratic comparison here starts from \cite[Appendix~A, Theorem~24]{yeGPC}.
-We extend the comparison to differing switch locations and keep
-the lower-price quantity as an explicit anchor.
+paper} gives a conditional ordering in Theorem~7, discusses
+inelastic demand on p.~21 and also discretizes demand shocks.
+Anderson \cite{anderson11} constructs duopoly equilibria under
+restrictions on demand curvature. The monotonicity issue studied
+by Baldick and Hogan \cite[Sections~6.3--6.5]{baldickhogan}
+persists even with an exact terminal match. Figure~\ref{fig:dip}
+exhibits an interior violation despite positive endpoint slopes.
 
-We consider two comparisons. One can keep capacities fixed and
-study small trades. One can also choose capacities to support a
-specified aggregate quantity. In the first comparison, increasing the
-gap between the two highest valuations lowers the first buyer's slope
-relative to its valuation ratio after the third entry. In the second, a buyer who reaches capacity
-leaves the marginal competition at the next entry. This distinction
-leads to a sharp worst-case count for any finite number of buyers.
-When each entry forces the preceding buyer to reach capacity, the
-contact prices parametrize the entire feasible region. Reducing a later
-capacity can prevent an earlier buyer from reaching its own cap by
-the next entry.
+Here the lowest price and the quantity absorbed there are fixed.
+A capacity tells us how many shares a buyer may take. It does
+not say at which price that buyer ceases to influence the
+marginal equations. Comparing two proposed equilibria is harder
+still, because the prices of their entries, blocks and contacts
+need not line up on a common quantity axis.
 
-Sections~\ref{sec:graph}--\ref{sec:entry} develop comparison and
-continuation. Sections~\ref{sec:small}--\ref{sec:four} analyze the
-first four entries. Section~\ref{sec:auction} specifies the auction
-rule and Section~\ref{sec:finite} gives a finite four-buyer example.
-Section~\ref{sec:many} develops the scalar test and the valuation
-boundary. Section~\ref{sec:design} gives the sharp count and the contact map.
-Section~\ref{sec:general} gives direct inequalities and an exact
-test that permits overlapping entries and a binding first capacity.
-This working paper is subject to independent proof and priority review.
+\paragraph{Price-coordinate pullback.}
+The supply equations already use price. The extra step in
+generalized price coordinates (GPC) is to measure a displacement
+in the quantity units of the mechanism that governs it
+\cite[Sections~1 and~4]{yeGPC}. Put \(y=P-S\), let \(x_i\)
+be purchases, \(Q=\sum_i x_i\) and \(g_i\) the buyer's marginal
+surplus. A buyer moving along its residual demand faces changes
+in \emph{opponent} quantity. At an interior optimum,
+\[
+      \dd(Q-x_i)=\frac{x_i}{g_i}\,\dd y .
+\]
+A common parametrization retains the opening block where \(y\)
+alone cannot distinguish different fills. On a smooth piece the
+logarithm of the active quantity recovers the aggregate GPC
+operator \(\mathcal L_n=\partial_\xi-(n-1)\).
+For the boundary problem we instead prescribe the price \(c_j\)
+at which buyer \(j\) fills. Requiring each middle buyer to fill
+by the next entry gives a product of price intervals. At a
+fixed opening the earlier coordinates are independent of later
+choices. This triangular dependence is lost if one starts with
+the final capacity vector and silently holds the opening fixed.
+
+\paragraph{Integrability and the remaining obstruction.}
+For an entrant at \(d_j=P-F_j\), integrate \(x_j/g_j\)
+from \(d_j\), starting at aggregate purchases \(Q(d_j)\).
+Call the result \(\omega_j\). Before contact it is exactly
+\(Q-x_j\). Continuing the integral afterwards keeps the slack
+in the optimality inequality that actual purchases discard.
+At the next entry \(b_j\), the signed difference
+\(K_j-Q(b_j)+\omega_j(b_j)\) is negative for an early fill,
+zero for an exact tie and positive for a missed fill on the
+provisional path of Section~\ref{sec:boundary}. Its maximum
+after normalization is a single test for the ordered region.
+When entries overlap, a missed fill can be harmless. The
+obstruction then lies in depth relative to required opponent
+growth over the entire price interval.
+
+\paragraph{Pushforward and sharp thresholds.}
+At the prescribed supply the opening must adjust with all
+contact prices. Theorem~\ref{thm:jac} identifies its contribution
+to the derivative as a rank-one term. Inverting the derivative
+gives every face normal in capacity units. Under the marginal loss
+bound of Theorem~\ref{thm:allfibres}, raising an earlier limit
+and cutting a later one can both move the market out through
+the same face. The same proof identifies the possible endpoints
+when any one capacity varies. These statements concern the
+entire feasible region when the count of surviving buyers forces
+the order, and otherwise describe its ordered part.
+
+Sections~\ref{sec:graph}--\ref{sec:entry} derive the graph
+equations, comparison and singular entry rule.
+Sections~\ref{sec:small}--\ref{sec:finite} treat the first entries,
+auction implementation and a finite example.
+Section~\ref{sec:many} gives a scalar quadrature at small supply.
+Sections~\ref{sec:design}--\ref{sec:general} give the sharp
+worst-case count \(N-3\) for \(N\ge4\) with buyer 1 unconstrained,
+direct capacity bounds and the general feasibility test.
+Section~\ref{sec:boundary} derives the boundary and also treats
+regular points outside the ordered case. Independent proof and
+priority review remain open.
 
 \section{A uniform-price auction on a completed graph}\label{sec:graph}
 \subsection{Clearing and feasible deviations}
@@ -229,7 +265,64 @@ constant. Integrate on the feasible interval, which is connected because \(r\)
 decreases weakly and \(K_i\) increases weakly.
 \end{proof}
 
+\paragraph{Where GPC enters the equations.}
+An inverse schedule \(S(Q)\) assigns one price to an entire
+opening block. Differentiating it cannot describe the different
+fills in that block by an ordinary positive depth. Graph time
+keeps the two increments \(\dd y=h\,\dd t\) and
+\(\dd Q=\sum_i\dot x_i\,\dd t\) separately. Lemma~\ref{thm:B1}
+then singles out the price-coordinate identity
+\begin{equation*}
+ g_i\,\dd(Q-x_i)=x_i\,\dd y
+      \qquad(0<x_i<K_i).
+ \tag{G1}\label{eq:opponents}
+\end{equation*}
+Where \(g_i>0\), the density of an interior buyer's opponents
+is \(R_i=x_i/g_i\). At a cap their actual increment is at least
+\(R_i\,\dd y\). The distinction between equality and this inequality
+will give the signed boundary test in \eqref{eq:deadline}.
+
+For comparison with the endogenous share coordinate of
+\cite[Section~4]{yeGPC}, take a smooth piece with fixed limits,
+interior set \(I\) of size \(n\ge2\), frozen amount \(K_C\),
+and depth \(\mathcal D=Q'>0\). The decreasing-price orientation
+gives \(\dd Q=-\mathcal D\,\dd S\). For positive active quantity
+\(m=Q-K_C\) put
+\[
+ u_i=x_i/m,\qquad \xi=\log(m/m_*),\qquad
+ \mathcal A_I=y-\left(\sum_{i\in I}u_i/g_i\right)^{-1}
+\]
+with a fixed positive share unit \(m_*\). Summing \eqref{eq:opponents}
+gives \((n-1)\mathcal D=\sum_{i\in I}R_i\). Hence
+\begin{equation*}
+ \underbrace{(\partial_\xi-(n-1))}_{\mathcal L_n}y
+        =-(n-1)\mathcal A_I,\qquad
+ \partial_\xi u_i=1-u_i-R_i/\mathcal D.
+ \tag{G2}\label{eq:activeoperator}
+\end{equation*}
+Indeed \(\partial_\xi y=m/\mathcal D=(n-1)(y-\mathcal A_I)\).
+If \(y_0\) is the price gap at the starting active quantity
+\(m_0>0\), the aggregate part integrates exactly to
+\begin{equation*}
+ y(m)=\left(\frac m{m_0}\right)^{n-1}y_0
+   -(n-1)m^{n-1}\int_{m_0}^{m}\mathcal A_I(s)s^{-n}\,\dd s .
+ \tag{G3}\label{eq:activeintegral}
+\end{equation*}
+Here \(\mathcal A_I(s)\) is evaluated along the allocation path.
+The integrating factor removes the aggregate scaling derivative.
+It leaves the endogenous forcing, the slope inequalities and the
+switch prices to determine. Uniform-price payment is \(SQ\) at
+clearing. The integral in \eqref{eq:activeintegral} carries no
+marginal-execution cash interpretation.
+
 \subsection{Comparison on a common graph}
+The comparison of \cite[Appendix~A]{yeGPC} uses a common
+interior branch. Here the same price may be a contact on one
+profile and an ordinary point on another. The useful pairing is
+between the difference in allocations and the difference in
+opponent increments in \eqref{eq:opponents}. Both are defined
+on the common graph before any active sets are selected.
+
 Assume the same primitives, caps and price band for two strong profiles. Let
 \(B>0\) bound all positive \(g_i\) from above. In common graph time set
 \(\Delta=x-\tilde x\), \(D=\sum_i\Delta_i\) and \(E=(D^2-\Nm{\Delta}^2)/2\).
@@ -340,12 +433,20 @@ and must be retained in \eqref{eq:B.3}.
 The identity is local. For \(k=1\) its left side vanishes, so it cannot determine
 the jump in depth. Both sides must still satisfy feasibility and optimality.
 
-\par\smallskip\noindent\emph{Relation to the GPC operator.}\enspace With fixed
-caps, subtract the frozen quantities before applying the interior aggregate
-equation in log quantity. With moving caps, summing the slope equations over the
-\(n\) interior buyers gives \((n-1)\mathcal
-D=\sum_{i\,\mathrm{interior}}R_i-\sum_{j\,\mathrm{capped}}K'_j\). The active count
-alone therefore misses a term.
+\paragraph{Changing the active quantity.}
+When buyer \(j\) fills a fixed limit, \(Q\) stays continuous
+while \(m^+=m^--K_j\). Thus a single log-quantity origin cannot
+be carried through the contact unchanged. Restart
+\eqref{eq:activeintegral} at \(m^+\), preserving \(y\) and all
+allocations. An entrant starts at zero, so it changes the
+operator index without subtracting any shares. An opponent
+coordinate \(Q-x_i\) for a persistent buyer is continuous through
+both events. This is why it is useful for comparison across
+different lists of switches. With moving caps the correct sum is
+\[
+ (n-1)\mathcal D=\sum_{i\in I}R_i-\sum_{j\ \mathrm{capped}}K'_j .
+\]
+The number of active buyers alone then cannot specify the update.
 
 \subsection{Regularity under fixed capacities}\label{sec:fixed}
 Here and in Section~\ref{sec:entry} take \(N\ge2\) buyers as in Lemma~\ref{thm:B1}
@@ -401,6 +502,11 @@ substitution formula. This also excludes a singular continuous part.
 
 \section{Continuation through entry and saturation}\label{sec:entry}
 \subsection{A singular entry equation}
+The denominator in \eqref{eq:opponents} vanishes for a new
+buyer. Its purchase vanishes too. Dividing the purchase by
+distance from the entry price extracts the one finite slope
+that the interior equations can inherit.
+
 At \(y_*=d_e\), let \(k\ge1\) incumbents remain interior immediately to the right.
 Drop any buyers who simultaneously reach fixed caps. Let \(X\) denote the
 incumbent quantities, \(X_*\) their entry values, \(t=y-y_*\), \(x_e=tz\),
@@ -453,6 +559,13 @@ gives the claimed derivatives.
 \end{proof}
 
 \subsection{Reduction to the initial quantity}
+Equation \eqref{eq:activeintegral} can be used until the next
+unknown contact. For computation it is simpler to carry the
+same quantities in the common price variable. Differentiating
+\eqref{eq:opponents} gives the system below. Its sign conditions
+are precisely the restrictions on returning from an integrated
+candidate to a monotone economic schedule.
+
 For \(u>0\), define the following continuation. Record a terminal quantity only if
 all of the tests below pass. Call the set of these initial blocks \(\mathcal U\).
 \begin{enumerate}
@@ -1008,6 +1121,12 @@ asks which capacities support it. We address the first question here and
 the second in Section~\ref{sec:design}.
 
 \subsection{Integrating the aggregate equation}
+The active operator \eqref{eq:activeoperator} leaves an unknown
+preference forcing at finite supply. In the small-supply limit
+the surplus of each buyer reduces to a known price distance.
+Multiplying the opponent equation by that distance lets all
+buyers share a single primitive of the depth.
+
 Work in the limiting system \eqref{eq:B.6}. Consider an interval
 \([a,b]\) with \(n\ge2\) interior buyers \(I\) and no further event
 in its interior. Take right limits at \(a\) and left limits at \(b\).
@@ -2467,6 +2586,12 @@ that fails the equilibrium test. The construction avoids a search
 over contact orders and over disconnected sets of admissible
 openings. Its central operation is algebraic.
 
+The relevant GPC quantity is again \(Q-x_i\). At a cap the
+opponent inequality in Lemma~\ref{thm:B1} leaves the freedom
+to continue integrating the equality rate as a lower bound.
+This separates accumulation of the required quantity from
+selection of the active set.
+
 On a piece with entered list \(E=\{1,\ldots,n\}\), let
 \(H_i=\sum_{j\in E\setminus\{i\}}K_j\). Associate a variable
 \(\omega_i\) with each entered buyer. Before that buyer reaches capacity,
@@ -2627,6 +2752,21 @@ test passes to \(b\) when
  \label{eq:pass}
 \end{equation}
 The second requirement checks the denominator floor explicitly.
+
+For a fixed candidate the two remaining requirements in
+\eqref{eq:pass} can equivalently be checked by a single
+nonnegative quantity,
+\[
+ \mathcal V_{\lambda,b}=\mathcal E_{\lambda,b}
+  +\frac{q}{Y^2}\int_0^b
+     \max_{i\in E}(\lambda s_i-g_i(y,x_i))^+\,\dd y.
+\]
+Each term has share units. Continuity on the price pieces,
+with one-sided limits at entry, gives the equivalence at zero.
+This obstruction is evaluated after matching the terminal total.
+It detects failure but contains no signed distance to the
+boundary. Section~\ref{sec:boundary} obtains a sign by exploiting
+the structure of ordered contacts.
 
 \begin{theorem}[One inversion at positive supply]\label{thm:one}
 For arbitrary fixed positive caps let
@@ -2996,28 +3136,551 @@ tests exercise a flat terminal map and a binding denominator floor.
 These checks compare implementations. The claims about all prices
 and all openings rely on the proofs.
 
-\section{Scope and further questions}
-For fixed capacities the results distinguish the choice of a
-target quantity from the choice of a profile that clears it.
-Theorem~\ref{thm:any} covers arbitrary distinct reservation gaps
-and positive supplies in the specified auction. It leaves open a
-finite decision procedure at singular terminal prices.
-Theorems~\ref{thm:tail}, \ref{thm:direct} and~\ref{thm:score} give direct inequalities
-on the primitives. They do not give a closed formula for the entire
-feasible set. The contact map of Theorem~\ref{thm:region} describes
-its boundary when successive entries force the preceding contacts.
-Theorem~\ref{thm:slice} gives an interval in the last middle capacity
-under ordered contacts. A description of all coordinate sections
-with overlapping entries remains open.
+\section{The boundary in capacity space}\label{sec:boundary}
 
-The sharp count \(N-3\) keeps buyer 1 unconstrained and allows
-capacity choices to depend on the target supply. The general test
-admits a cap on buyer 1, but the sharp count with this freedom
-remains open. The scalar quadrature and leading-gap order in
-Section~\ref{sec:many} concern the small-supply limit.
-Moving budget limits can release earlier contacts. Expected-payoff
-optimality, free terminal prices and selection of the supply anchor
-require separate results.
+Fix the band, the valuations and the terminal supply \(q=q_b\).
+How does a change in just one capacity move the remaining buyers
+towards or away from their limits? The contact map in
+Section~\ref{sec:design} tells us how to draw the region at small
+supply. A test on a given vector \(K\) and the direction of the
+inward side of each face require its inverse. We derive both
+from the price coordinates.
+
+Throughout Sections~\ref{loc:signed}--\ref{loc:fibres}
+take \(N\ge4\), \(K_1,K_2,K_N>q\), and vary the whole vector of
+middle capacities \(K=(K_3,\ldots,K_{N-1})\) in the positive
+orthant, keeping the loss functions fixed. Use the regularity of
+Section~\ref{sec:fixed} through quantity \(q\) for every buyer
+with \(A_i(y,x)\le Lx\) there. Set \(e=Lq\), assume
+\eqref{eq:directsmall} and write \(b_j=d_{j+1}\).
+Let \(\mathcal F_q^{\rm ord}\) be the set admitting an ordered
+profile. This is the full feasible region whenever the entry
+count in Theorem~\ref{thm:count} forces those contacts, for example
+under \eqref{eq:last} at every entry from the fourth onward.
+All boundaries below are relative to the positive orthant.
+A final subsection treats regular points with overlapping entries.
+
+\subsection{A signed quantity at the next entry}\label{loc:signed}
+Use the provisional path of Theorem~\ref{thm:direct}. Each middle
+buyer stops at its cap or at \(b_j\), whichever comes first. At a
+missed contact the buyer stays frozen at the amount actually bought.
+Choose the opening so that \(Q(Y)=q\). On \(d_j<y<b_j\)
+measure opponent demand by
+\[
+ \omega_j(y)=Q(d_j)+\int_{d_j}^y R_j(t)\,\dd t,\qquad
+ R_j=\frac{x_j}{y-d_j-A_j(y,x_j)} .
+\]
+The integral continues after a cap. Up to a contact,
+\(Q-\omega_j=x_j\). Thereafter \(Q-\omega_j\) records the
+quantity implied by continued equality in the opponent equation.
+The difference from the fixed cap measures the integrated slack
+in the cap inequality. Define
+\begin{equation}
+ h_j(K)=\frac{K_j-Q(b_j)+\omega_j(b_j)}q,\qquad
+ \boxed{\ \mathcal H(K)=\max_{3\le j<N}h_j(K).\ }
+ \label{eq:deadline}
+\end{equation}
+
+\begin{theorem}[One scalar for the whole ordered region]\label{thm:sign}
+The provisional opening exists and is unique for every positive
+\(K\). The function \(\mathcal H\) is continuous and
+\begin{equation}
+ \begin{array}{rcl}
+ \operatorname{int}\mathcal F_q^{\rm ord}&=&\{\mathcal H<0\},\\
+ \partial\mathcal F_q^{\rm ord}&=&\{\mathcal H=0\},\\
+ (\mathcal F_q^{\rm ord})^c&=&\{\mathcal H>0\}.
+ \end{array}
+ \label{eq:sign}
+\end{equation}
+At a boundary point the zero components \(h_j\) identify exactly
+the buyers whose first cap contact coincides with the next entry.
+\end{theorem}
+\begin{proof}
+The bounds and opening argument in Theorem~\ref{thm:direct}
+precede its capacity test. For two different openings and common
+limits, the larger path has larger persistent quantities and
+larger total up to the first time either reaches \(q\). On each
+three-buyer piece the off-diagonal derivatives are positive.
+If one path fills the current limit first, it is the larger
+path. Until the other freezes, its entrant's positive slope is
+subtracted from both persistent slopes and the depth, as in
+Theorem~\ref{thm:slice}. Thus the initial total difference
+cannot decrease. This gives uniqueness. The same argument works
+for common prescribed freeze prices. Continuous dependence on
+caps or prices follows from transverse incoming slopes, including
+at a tie with the next entry, and the uniform small and large
+opening bounds used in Theorem~\ref{thm:direct}.
+
+At a missed contact \(q h_j=K_j-x_j(b_j)>0\). At a genuine
+contact \(c_j\le b_j\),
+\begin{equation}
+ q h_j=-\int_{c_j}^{b_j}(\mathcal D-R_j)\,\dd y .
+ \label{eq:slack}
+\end{equation}
+The integrand is strictly positive on the open piece by the
+provisional construction. This proves continuity and the sign
+test for membership, including equality. The ordinary unused
+capacity \(K_j-x_j(b_j)\) would vanish for every early contact
+as well.
+
+To see that every tie is a boundary, prescribe the contact
+vector \(c\in\mathcal C_+\) from Section~\ref{sec:design}.
+The same construction works with those times fixed, since its
+bounds only use the presence of at most one additional interior
+buyer at a time. Write \(B_j(u,c)=x_j(c_j)\) in shares, let
+\(T(u,c)=Q(Y)\), and define
+\[
+  T(u(c),c)=q,\qquad \mathcal B_q(c)=B(u(c),c).
+\]
+The map extends continuously to the compact box \(\mathcal C\)
+by omission at \(c_j=d_j\). It is injective by anchored uniqueness
+in the reduced market and strict incoming slopes. Its positive
+image is exactly \(\mathcal F_q^{\rm ord}\), by the two directions
+of the sign test. Invariance of domain applied to the open box
+and to the inverse on any interior ball identifies the relative
+boundary with the images of its upper faces, as in
+Theorem~\ref{thm:region}. This argument extends the contact
+description to the explicit range \eqref{eq:directsmall}.
+\end{proof}
+
+\subsection{How a contact price moves the capacity boundary}
+At a fixed opening, changing a later contact cannot affect
+earlier purchases. Fixing total supply changes this calculation
+through just one number, the opening \(u\). In the next result
+\(B\) denotes the vector of contact quantities just defined.
+Its derivative at fixed \(u\) is denoted by \(L_c\), distinct
+from the bound \(L\) on losses.
+
+\begin{theorem}[Boundary normals and the supply adjustment]\label{thm:jac}
+On the positive box, including one-sided derivatives at any
+number of simultaneous contact and entry pairs, put
+\[
+ L_c=\partial_c B,\qquad v=\partial_u B,\qquad
+ p^\mathsf T=-\partial_c T/\partial_u T .
+\]
+Then \(L_c\) is lower triangular with diagonal
+\(a_j=x_j'(c_j-)>0\) and strictly negative entries below the
+diagonal. Both \(v,p\) are strictly positive. The Jacobian is
+\begin{equation}
+ \boxed{\quad J=D_c\mathcal B_q=L_c+vp^\mathsf T,\qquad
+ \det J=\left(\prod_j a_j\right)(1+p^\mathsf T L_c^{-1}v)>0 .\quad}
+ \label{eq:jac}
+\end{equation}
+All principal minors are positive. Each face has a local
+\(C^1\) defining equation \(c_j(K)-b_j=0\) with outward normal
+\begin{equation}
+ n_j^\mathsf T=e_j^\mathsf T J^{-1},\qquad
+ J^{-1}=L_c^{-1}-
+ \frac{(L_c^{-1}v)(p^\mathsf T L_c^{-1})}{1+p^\mathsf T L_c^{-1}v}.
+ \label{eq:normal}
+\end{equation}
+Here \(e_j\) is the coordinate vector for buyer \(j\).
+Incident normals are independent, and \(n_{jj}>0\),
+\(n_{jh}<0\) for \(h>j\). With real analytic losses the local
+face equations are real analytic. The maximum in
+\eqref{eq:deadline} need not be differentiable at a tie.
+\end{theorem}
+
+\begin{proof}
+\emph{Dependence at entry.}
+On ordinary pieces the flow is \(C^1\) in the initial data and
+terminal price. At a singular entry keep the exponent \(\lambda\)
+in the contraction of Lemma~\ref{thm:B5} fixed at the base data,
+including in the definition of its remainder. The integral map
+on continuous functions is \(C^1\) in the data and the function,
+since the extended quotient is \(C^1\) and the weight is
+integrable. Its derivative in the function has norm below one
+on a sufficiently small ball. Differentiating the fixed point
+therefore gives \(C^1\) dependence, also in the starting
+incumbent data. If a freeze coincides with the next entry,
+extend the intervening two-buyer flow to short signed lengths.
+The entrant is still started at its fixed reservation price.
+This gives a local extension of the ordered formulas, with no
+economic meaning assigned to negative lengths. For analytic
+losses the same contraction works on a small complex neighborhood
+of the data, with the real exponent fixed. The iterates converge
+locally uniformly there. Ordinary analytic flows and evaluation
+at positive contact lengths give analytic dependence.
+
+\emph{Varying the opening.}
+Increasing \(u\) at fixed contact prices propagates positive
+derivatives of the persistent quantities. Buyer 2 starts with
+a strictly increasing entry slope. Every subsequent entrant has
+positive slope derivative by the implicit entry equation. The
+linearized interior system preserves positivity because its
+off-diagonal entries are positive. During two-buyer pieces
+the same comparison holds. Thus \(v>0\), and the derivative
+of depth is nonnegative on each piece. In particular \(T_u\ge1\).
+
+\emph{Varying one contact.}
+At fixed opening a displacement \(\dd c_j\) adds
+\(a_j\dd c_j\) to the frozen allocation. In the two persistent
+quantities the changes at a common later price start at
+\(-a_j\dd c_j\) each. Indeed, by the opponent equations the
+two slopes after contact exceed the two incoming slopes by
+exactly \(a_j\). The total variation therefore starts at
+\(-a_j\dd c_j\). All later active variations are negative for a
+positive delay, by the same linearized comparison and entry
+equation. The variation of depth is nonpositive from then on.
+This gives the signs of \(L_c\) and \(T_{c_j}\le-a_j\).
+
+Implicit differentiation of \(T=q\) gives \eqref{eq:jac}.
+Every principal submatrix of \(L_c\) has nonnegative inverse
+with positive diagonal, by forward substitution. The determinant
+identity for a rank-one update applies also to each principal
+submatrix. The inverse function theorem now gives the local
+coordinates, including at corners via the signed extension.
+Compactness and injectivity exclude any other part of the
+contact box from a sufficiently small neighborhood. The feasible
+side has \(c_j(K)\le b_j\). Formula \eqref{eq:normal} follows by
+multiplication. Positivity of the diagonal cofactors and strict
+negativity above the diagonal in the inverse prove the stated
+signs. Independence follows from invertibility.
+\end{proof}
+
+\subsection{Every one-capacity section}\label{loc:fibres}
+
+For the last middle buyer Theorem~\ref{thm:slice} only had to
+control earlier contacts. A change in any other limit can also
+move \emph{later} contacts. To see in which direction, carry
+the terminal supply constraint back along the price interval.
+The two weights it assigns to the persistent buyers can be
+compared to the two rates of opponent demand in \eqref{eq:opponents}.
+
+\begin{theorem}[Orientation and all coordinate sections]\label{thm:allfibres}
+In addition to the hypotheses of Theorem~\ref{thm:sign}, suppose
+\begin{equation}
+       \partial_x A_i(y,x)\le L\qquad
+       (i=1,2,\quad 0\le y\le Y,\quad 0\le x\le q).
+       \label{eq:marginalbound}
+\end{equation}
+There is no further restriction on \(Y/\delta\).
+In the inverse contact coordinates on the entire ordered region,
+\begin{equation}
+ \boxed{\quad
+ \frac{\partial c_j}{\partial K_h}
+   \begin{cases}
+      >0,&h\le j,\\
+      <0,&h>j .
+   \end{cases}\quad}
+ \label{eq:orientation}
+\end{equation}
+Fixing all but any one middle capacity leaves an empty set or
+an interval, possibly a singleton. A positive lower endpoint
+must lie on a face \(c_j=b_j\) with \(j<h\), and the upper
+endpoint on one with \(j\ge h\). All positive endpoints are
+included. On face \(j\) the locally critical \(K_j\) decreases
+with any earlier capacity and increases with any later one,
+holding the other coordinates fixed.
+\end{theorem}
+
+\begin{proof}
+\emph{Relative sensitivity of opponent demand.}
+Write \(a=\partial_x R_1,\ b=\partial_x R_2\) along the path.
+For \(y>0\) put \(t=\delta/y\) and \(E(y)=1+3t/4\). We first show
+\begin{equation}
+     \sqrt{b/a}\le E(y)<b/a .
+     \label{eq:envelope}
+\end{equation}
+Indeed \(1/s_i\le\partial_xR_i=1/g_i+x_i A_{i,x}/g_i^2
+\le s_i/(s_i-Lx_i)^2\) for \(i=1,2\). Since \(e=Lq\le\delta/22\),
+\[
+ \frac ba\ge\frac{(\delta+y-e)^2}{y(\delta+y)}
+ \ge 1+(1-2e/\delta)t>E(y).
+\]
+Also \(w=Lx_2/y\le\min\{1/21,t/22\}\) by the slope bound
+\(x_2'\le q/(\delta-e)\) and \(x_2\le q\). Thus
+\(wE\le t/22+3t/84<t/4\), giving
+\(\sqrt{b/a}\le\sqrt{1+t}/(1-w)\le E\).
+
+\emph{Forward variations.}
+Vary \(K_h\) at unit rate, keeping the terminal supply fixed.
+Let \(P_i\) be the variation of \(x_i\) at a common price in
+each piece. On a three-buyer piece put \(z=P_j\) for the
+entrant and \(f=\partial_xR_j\). By \eqref{eq:B.5},
+\begin{equation}
+ (P_1-P_2)'=bP_2-aP_1,\qquad
+ 2z'=aP_1+bP_2-fz .
+ \label{eq:vary}
+\end{equation}
+The first equation also holds on two-buyer pieces. At entry
+\(z(d_j+)=0\). At a middle contact the persistent variations
+each change by \(P_j^- -{\bf1}_{\{j=h\}}\), by the hitting
+equation and the slope change in Theorem~\ref{thm:jac}.
+Their difference is continuous. These rules also apply if the
+two-buyer interval has zero length, by the extension in that theorem.
+
+\emph{Backward weights.}
+After contact \(h\), all remaining limits are fixed and the
+frozen variations sum to one. Carry the row of terminal weights
+\((1,1,1)\) on buyers \(1,2,N\) backwards, so that
+\begin{equation}
+       r_1P_1+r_2P_2+r_j z=-1,
+       \qquad 1\le r_2/r_1\le E(y).
+       \label{eq:dual}
+\end{equation}
+Omit the last term on two-buyer pieces. We prove both assertions.
+In the backward direction, denoted by a dot, use
+\(\dot r_1=a r_2,\ \dot r_2=b r_1\) on a two-buyer piece.
+On a three-buyer piece use
+\[
+ 2\dot r_1=a(r_2+r_j-r_1),\quad
+ 2\dot r_2=b(r_1+r_j-r_2),\quad
+ 2\dot r_j=f(r_1+r_2-r_j).
+\]
+At a contact traversed backwards keep \(r_1,r_2\) and set
+\(r_j=r_1+r_2\) on the incoming side. At an entry drop \(r_j\).
+These are the transposes of the forward equations and contact
+rules. They preserve the pairing in \eqref{eq:dual}.
+
+The three weights satisfy the triangle inequalities. They hold
+at the terminal price and at every backward restart. At equality
+the largest weight has zero derivative while the other two
+increase. All weights therefore stay positive and nondecreasing
+backwards. Up to each entry, \(a,b\) are bounded and
+\(r_j\le r_1+r_2\), so Gronwall bounds the persistent weights
+and hence the third. All have finite limits despite the singular
+\(f\), and \(z\to0\) justifies dropping its weight.
+
+Put \(R=r_2/r_1\). On two-buyer pieces \(\dot R=b-aR^2\).
+On three-buyer pieces
+\[
+ 2\dot R=(b-aR)\frac{r_j}{r_1}-(R-1)(b+aR).
+\]
+At \(R=1\) the derivative is positive. At \(R=E\) the factor
+\(b-aR\) is positive, so \(r_j/r_1\le1+R\) gives
+\(\dot R\le b-aR^2\le0\) by \eqref{eq:envelope}.
+Since \(E\) increases backwards and the ratio is continuous at
+events, this proves the bounds in \eqref{eq:dual}.
+
+\emph{Why later contacts move to the right.}
+The opening derivative is positive, since
+\(p^\mathsf T J^{-1}=p^\mathsf T L_c^{-1}/
+(1+p^\mathsf T L_c^{-1}v)\) is positive componentwise.
+Up to contact \(h\) the active variations are nonnegative by
+comparison at fixed earlier caps. Moreover \(P_1\ge P_2\)
+initially and up to that contact, since
+\((P_1-P_2)'=(b-a)P_2-a(P_1-P_2)\).
+The contact itself preserves the difference.
+
+Thereafter, as long as each additional active variation \(z\)
+is nonpositive, either all active variations are nonpositive
+or \(P_1\ge P_2\). Indeed the nonpositive cone is preserved by
+the cooperative linear equations, entry and the later contact
+rules. At a singular entry this follows also by differentiating
+the order-preserving entry flow. Outside this cone,
+\(P_1-P_2\le0\) would require \(P_2>0\), and hence a strictly
+positive derivative of the difference. It cannot cross downwards.
+
+At any subsequent entry, or at a first return to \(z=0\),
+\eqref{eq:dual} now gives \(aP_1+bP_2<0\).
+This is immediate if both are nonpositive. Otherwise
+\(P_2<0\) and \(P_1<-(r_2/r_1)P_2\), so it follows from
+\eqref{eq:envelope}. At entry the variation of the incoming
+slope has precisely this sign, by differentiating
+\(2z_*+z_* /(1-\partial_x A_j(d_j,0)z_*)=R_1+R_2\)
+for the entry slope \(z_*\). Hence \(z\) starts negative.
+Equation \eqref{eq:vary} excludes a first return, including at
+the incoming end of the piece. Induction over entries gives
+\(P_j(c_j-)<0\) for every later middle buyer. Differentiating
+\(x_j(c_j)=K_j\) gives
+\(\partial c_j/\partial K_h=-P_j(c_j-)/a_j>0\).
+Theorem~\ref{thm:jac} supplies the other signs.
+
+\emph{From local signs to an interval.}
+Take two feasible points differing only in \(K_h\).
+The one with larger \(K_h\) must have strictly larger opening.
+Otherwise the comparison in Theorem~\ref{thm:slice}, now with a
+smaller cap at \(h\) on the path starting weakly higher, gives
+strictly larger terminal supply on that path. At every earlier
+buyer the higher opening therefore yields strictly earlier
+contact, by the common-cap comparison up to the first of the
+two hits. In particular, at a feasible point with a smaller
+feasible value on the same line, no face \(j<h\) can bind.
+
+If a gap lay between two feasible values, its right endpoint
+would be feasible by relative closedness. Only faces \(j\ge h\)
+could bind there. By \eqref{eq:orientation}, a small decrease
+in \(K_h\) moves strictly inside all of them at once, contradicting
+the gap. The endpoint claims follow from the same argument in
+both directions, using \(K_h\le q\) in the ordered region.
+Finally, implicit differentiation on a face gives
+\(\partial K_j/\partial K_h=-n_{jh}/n_{jj}\) for \(h\ne j\).
+\end{proof}
+
+\paragraph{A six-buyer boundary.}
+For \(A_i=x,\ P=10,\ q=10^{-5},\ Y=0.051\) take
+\[
+ d=(-1,0,0.0004,0.002,0.010,0.050).
+\]
+The supply bound, \eqref{eq:marginalbound} and the entry count all
+hold. Use fractions \(\theta_j=(c_j-d_j)/(b_j-d_j)\)
+and capacity shares \(\kappa_j=K_j/q\). At
+\(\theta=(0.6,1,0.55)\) the only binding deadline is that of
+buyer 4. The computed shares and outward normal, normalized to
+unit fourth component, are
+\[
+ \kappa\simeq(0.00050547,0.00389522,0.01024975),\qquad
+ n_4\simeq(0.332245,1,-0.005948).
+\]
+Thus an increase in buyer 3's limit and a decrease in buyer 5's
+limit both point outside the feasible region. To first order the
+fourth limit can be raised by about \(0.00595\) units per unit of
+additional fifth capacity at fixed third capacity. The exact
+signs follow from \eqref{eq:orientation}. The numbers are local
+estimates at the unrounded point.
+
+\begin{table}[htbp]
+\centering
+\caption{Direct evaluation of \(10^6\mathcal H\) after a relative
+change in one capacity at the six-buyer boundary. Positive values
+exclude equilibrium. The opening is recomputed in every column.}
+\label{tab:normal}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Capacity varied & Decrease by \(0.1\%\) & Increase by \(0.1\%\)\\
+\midrule
+\(K_3\) & \(-0.33250\) & \(0.16794\)\\
+\(K_4\) & \(-7.71548\) & \(3.89522\)\\
+\(K_5\) & \(0.06099\) & \(-0.12068\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The computation in Table~\ref{tab:normal} locates contacts by
+events and integrates the opponent ratios. A separate calculation
+prescribes contact prices and propagates the variational equations.
+In eight tests with \(4,5,6,8\) buyers the largest column error
+against finite differences of the original allocation solver,
+relative to the column maximum, was below \(10^{-8}\).
+The tests include a corner with three binding deadlines and
+check all 70 nonempty principal minors across the eight matrices.
+Two further price bands in these tests have \(Y/\delta=1\)
+and \(4.5\), respectively. Only the first of these uses the
+sufficient condition \eqref{eq:last} to force the order.
+The numerical comparisons illustrate the local geometry.
+They do not certify the signs on a continuum.
+
+\subsection{Regular boundary points with overlapping entries}\label{loc:over}
+The signed quantity at \(b_j\) has a precise limitation. A buyer
+can still be interior there in an equilibrium, as in the long-band
+example of Section~\ref{sec:general}. In that case a missed deadline
+alone cannot exclude the market. The price coordinate offers a
+second test, based on the least depth margin over the price band.
+
+Keep \(K_1,K_2,K_N>q\) and the common smooth losses through
+\(q\) with \(2e<\delta\). Drop the ordering, the derivative bound
+\eqref{eq:marginalbound} and the remaining supply restriction. Fix a strong
+profile at \(K^0\). Suppose contacts are distinct, occur strictly
+inside the band away from entries and have strictly positive
+incoming slopes. All other buyers end strictly below their
+limits. Continue the formal equations with this same sequence
+of events, temporarily allowing negative slopes. At a proposed
+contact use the first local root of \(x_j=K_j\) near the original
+contact. Choose the opening to hold \(Q(Y)=q\). For each piece
+use the affine parametrization of its price interval by
+\(0\le t\le1\). For all entered buyers on that piece, including
+frozen ones, use the one-sided limits of its own formulas and set
+\begin{equation}
+ \Gamma(K)=\min_{\text{pieces},\ i,\ 0\le t\le1}
+       \{\mathcal D(y(t);K)-R_i(y(t);K)\}.
+ \label{eq:regular-margin}
+\end{equation}
+
+\begin{proposition}[A local boundary without a contact order restriction]\label{thm:over}
+In a neighborhood of \(K^0\) the indicated continuation exists
+uniquely near the original opening. A strong profile exists
+exactly where \(\Gamma\ge0\). In particular \(\Gamma>0\) is
+interior. If \(\Gamma(K^0)=0\) is attained at a unique piece,
+buyer and price, suppose the minimum is either interior with
+positive second price derivative, or an endpoint with strictly
+positive derivative into the piece. For an endpoint take the
+one-sided margin to be \(C^1\) jointly in \(t,K\) up to that
+endpoint. If its minimized value has nonzero capacity gradient,
+the boundary is locally a \(C^1\) hypersurface with outward
+normal \(-\nabla_K\Gamma\).
+\end{proposition}
+
+\begin{proof}
+The surplus bound of Theorem~\ref{thm:one} keeps the regular
+equations away from zero denominators after entry. Use the
+entry argument of Theorem~\ref{thm:jac} and transverse contact
+roots. At a contact of buyer \(j\) with \(k\ge2\) persistent
+buyers, differentiating the hitting equation and using
+\eqref{eq:B.3} gives, at a common price, the variation
+\[
+ \delta x_i^+=\delta x_i^-+
+      \frac{\delta x_j^--\delta K_j}{k-1}
+       \quad(i\ \text{persistent}),\qquad
+ \delta x_j^+=\delta K_j.
+\]
+For variation of the opening alone, all active variations stay
+nonnegative. Between events the off-diagonal coefficients
+are positive. At entry the new slope increases with the sum
+of incumbent ratios. At a fixed-cap contact the displayed
+update preserves the order and cannot decrease the sum of the
+variations. Between events the derivative of depth in the
+opening is nonnegative as well. Hence \(T_u\ge1\).
+The implicit function theorem gives the local opening. Strict
+incoming slopes and compact separation away from the prescribed
+contacts prevent earlier hits on the continued pieces.
+
+We must exclude another sequence of equilibria nearby. Along
+any sequence of feasible capacities converging to \(K^0\), the
+post-opening schedules are uniformly Lipschitz. In fact
+\(x_i'\le R_1\le q/(\delta-e)\) for \(i\ne1\) and
+\(x_1'\le R_2\le q/(\delta-2e)\). Take a uniformly convergent
+subsequence on \([0,Y]\) with its post-block value at zero
+and weakly converging derivatives against integrable tests.
+On the open sets \(x_i<K_i^0\) and \(x_i>0\), respectively,
+the inequalities \(\mathcal F_i\le0\) and \(\mathcal F_i\ge0\)
+pass to the limit by testing on compact subintervals in price.
+The initial block still involves only buyer 1 and satisfies
+the graph test. Thus the limit is the original strong profile
+by Theorems~\ref{thm:B2} and~\ref{thm:B6}. In particular the
+openings converge. Uniqueness of entry and transverse continuation
+then force precisely the specified events. This excludes a
+second local source of feasible profiles.
+
+The sign conditions of Theorem~\ref{thm:B6} now reduce to
+\eqref{eq:regular-margin}. All other tests persist locally,
+including positivity just after entry by the positive entry
+slopes. The minimum is continuous by compactness on the fixed
+parameter intervals. Under the stated strictness a minimizing
+endpoint stays fixed in \(t\), or an interior minimum continues
+by the implicit function theorem. Differentiation gives the
+gradient at the minimizing \(t\), including the movement of
+the price interval. The final assertion follows from the
+implicit function theorem again.
+\end{proof}
+
+A degenerate zero need not separate opposite signs. For multiple
+events or changing event sequences use Section~\ref{sec:general}.
+
+\section{Scope and further questions}
+Aggregate purchases give the GPC operator \eqref{eq:activeoperator}
+between switches. Opponent purchases give \eqref{eq:opponents}
+across switches. Integrating past a cap retains the slack lost
+in the observed fill. Fixing supply adds the rank-one correction
+in \eqref{eq:jac}. This explains why the five-buyer market in
+the introduction fails when a later capacity falls.
+
+With the first two and final limits slack,
+Theorems~\ref{thm:sign}--\ref{thm:allfibres} give the ordered
+boundary by price integration and orient its faces using backward
+weights under \eqref{eq:marginalbound}. For bounds from primitives
+alone see Theorems~\ref{thm:tail}, \ref{thm:direct} and \ref{thm:score}.
+For overlap, Theorem~\ref{thm:any} tests feasibility and
+Proposition~\ref{thm:over} describes regular local boundaries.
+Classifying singular boundaries and finding a finite test at
+singular terminal prices remain open.
+
+The sharp count \(N-3\) allows capacities to depend on supply
+and keeps buyer 1 unconstrained. The count with a cap on buyer 1
+is open. The quadrature in Section~\ref{sec:many} concerns the
+small-supply limit. Moving budgets can release earlier contacts.
+Expected-payoff criteria, free terminal prices and selection of
+the supply anchor require separate analysis.
 \bibliographystyle{plain}
-\bibliography{gpc-iii-refs-v05}
+\bibliography{gpc-iii-refs-v06}
 \end{document}
