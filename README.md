@@ -45,9 +45,9 @@ The AFS formulas identify the resources consumed by a sweep. Resilience governs 
 
 ## Manuscript and research program
 
-The [modular source](manuscript/main.tex) and the [single-file LaTeX source](review/Generalized_Price_Coordinates_figures_full.tex) compile to the same five-section paper. Papers II and III use this section numbering.
+The [modular source](manuscript/main.tex) and the [single-file LaTeX source](review/Generalized_Price_Coordinates_figures_full.tex) compile to the same five-section paper. Papers II–IV use this section numbering.
 
-The [four-step writing guide](review/GPC_WRITING.md) connects the three papers. Each argument starts with a difficulty in the original variables, derives the price coordinate, separates what can be integrated from what must still be checked and reconstructs the result in economic units.
+The [four-step writing guide](review/GPC_WRITING.md) connects the four papers. Each argument starts with a difficulty in the original variables, derives the price coordinate, separates what can be integrated from what must still be checked and reconstructs the result in economic units.
 
 1. **Framework and microstructural closure** derives the share and notional coordinates. Section 1.3 tests when the quote determines a sweep. Section 1.4 connects matching to AFS and examines resilience and two-sided books.
 2. **Classical benchmarks** revisit the results of Schneider–Lillo, Lorenz–Schied and Loeper.
@@ -63,7 +63,7 @@ Section 5 gives three tests for extending the method. Does the quote contain eno
 
 ## Repository
 
-- [GPC II and III](companions/README.md) contain the cross-impact and equilibrium papers, their PDFs and reproducible checks.
+- [GPC II–IV](companions/README.md) cover cross-impact, capacity-constrained equilibrium and [forced sales under continuous execution](companions/GPC-IV/GPC_IV_Forced_Sales.pdf). The companion guide links the papers, LaTeX sources and reproducible checks.
 - [ROADMAP.md](ROADMAP.md): research milestones and acceptance criteria.
 - [AGENTS.md](AGENTS.md): research and verification rules for collaborating agents.
 

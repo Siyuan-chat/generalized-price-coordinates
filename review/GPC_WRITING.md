@@ -38,7 +38,7 @@ End with a comparative static or a counterexample. Change one input, recompute a
 
 ## Applying the four steps
 
-The rows refer to the [foundational manuscript](Generalized_Price_Coordinates.pdf) and [Papers II and III](../companions/README.md). Symbols are local to each application.
+The rows refer to the [foundational manuscript](Generalized_Price_Coordinates.pdf) and [Papers II–IV](../companions/README.md). Symbols are local to each application.
 
 | Application | Primal obstruction | Price-coordinate pullback | Integrable part and remaining test | Reconstruction and boundary |
 | --- | --- | --- | --- | --- |
@@ -48,6 +48,8 @@ The rows refer to the [foundational manuscript](Generalized_Price_Coordinates.pd
 | II · Round trips | A closed price path may require further trading. | Subtract the initial quote times the share displacement. Use the relative cost form $\beta$. | Remove an exact differential. With a speed bound, optimize the leading remainder and compare it with recovery. | Close inventory with a circle. The two-asset critical infimum has coefficient $1/4$. Higher terms can decide equality. |
 | III · Ordered contacts | Fixed supply changes the opening after a capacity change. | Keep the opening block. Prescribe the first contact prices and integrate the opponent quantity equation past each cap. | Match supply and test the maximum signed slack at the next entries. Retain all tied buyers. | Invert the triangular derivative plus its rank-one correction. Cutting a later limit can move the market outside an earlier face. |
 | III · Overlapping entries | A missed contact need not violate equilibrium. | Follow active and frozen buyers over each price interval. | Test the whole interval. At regular profiles the least depth margin controls local feasibility. | Recheck the event sequence and the terminal match. A transverse isolated minimum gives a local normal. Singular events require separate analysis. |
+| IV · Margin compliance | Marking every share at the final bid can understate debt repayment. | Use $-\Psi$ for shares and $-\Phi$ for proceeds on the bid side. | Integrate binding inventories and test strict increase of outside volume $H=Q-R$. A temporary breach also depends on the endpoint and signed area of $H-h$. | On a linear book the two critical exposure ratios separate a vanishing sale, a positive limiting sale and failure to restore compliance. |
+| IV · Equilibrium bids | A forced sale on a fixed book can exceed the order that triggered it. | Recover $Q$ from posted bids and form the residuals $H_{-j}=H-x_j$. | Summing residual increments gives the gap to the amplification bound. | For buyers anticipating continuous enforcement, each additional outside share induces at most $N-1$ forced shares on the regular branch. Proposition 10 gives a sequence approaching that bound. |
 
 ## Final read
 

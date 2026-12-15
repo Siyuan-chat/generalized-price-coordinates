@@ -1,11 +1,12 @@
-# Generalized Price Coordinates II and III
+# Generalized Price Coordinates II–IV
 
-Private research drafts of 15 December 2026. Paper II is at version 0.6 and paper III is at version 0.8. Both use the notation and typesetting of the GPC review manuscript ([PDF](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/ae2ca83841885a0b96666aed699d6caf6115aa89/review/Generalized_Price_Coordinates.pdf) · [LaTeX](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/ae2ca83841885a0b96666aed699d6caf6115aa89/review/Generalized_Price_Coordinates_figures_full.tex)). The [series writing guide](../review/GPC_WRITING.md) follows each economic question through the change of coordinates and back. Theorem numbers are internal to each paper.
+Private research drafts of 15 December 2026. Papers II, III and IV are at versions 0.6, 0.8 and 0.1, respectively. All three use the notation and typesetting of the GPC review manuscript ([PDF](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/ae2ca83841885a0b96666aed699d6caf6115aa89/review/Generalized_Price_Coordinates.pdf) · [LaTeX](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/ae2ca83841885a0b96666aed699d6caf6115aa89/review/Generalized_Price_Coordinates_figures_full.tex)). The [series writing guide](../review/GPC_WRITING.md) follows each economic question through the change of coordinates and back. Theorem numbers are internal to each paper.
 
 | Paper | Files | Starting point |
 | --- | --- | --- |
 | II · Cross-Impact and the Cost of Round Trips | [PDF](GPC-II/GPC_II_Cross_Impact.pdf) · [LaTeX](GPC-II/GPC_II_Cross_Impact.tex) | Page 2 for the main results, Section 2 for the local threshold, Section 3 for the domain test and Sections 4–5 for hidden states and memory |
 | III · Equilibrium with Entry and Capacity Constraints | [PDF](GPC-III/GPC_III_Equilibrium.pdf) · [LaTeX](GPC-III/GPC_III_Equilibrium.tex) | Page 2 for the main contributions, page 6 for notation, Sections 8–9 for small supply and the sharp count, Table 3 for feasibility and Section 11 for the capacity boundary |
+| IV · Forced Sales under Continuous Execution | [PDF](GPC-IV/GPC_IV_Forced_Sales.pdf) · [LaTeX](GPC-IV/GPC_IV_Forced_Sales.tex) | Page 2 for the main results and resource coordinates, Section 3 for recovery, Section 4 for the division of proceeds and Section 5 for equilibrium bids |
 
 ## Results and assumptions
 
@@ -107,9 +108,31 @@ If $\partial_x A_i\le L$ for buyers 1 and 2 through $q$, Theorem 37 proves that 
 
 **Overlapping entries.** A missed contact may be feasible when the order is optional. Proposition 38 gives a different local test using the minimum depth margin along a regular sequence of events. Theorems 33 and 34 remain the general feasibility tests. A global description of singular boundary points under overlap is open.
 
+### IV · Forced sales under continuous execution
+
+A seller who fills two shares along a linearly declining bid from ten to eight receives eighteen. Marking both at the last bid would credit sixteen. For a price loss $y$ from the initial bid $p$, the book absorbs $Q(y)=-\Psi(p-y)$ shares and pays $-\Phi(p-y)$ in total. Theorem 1 integrates the compulsory sales $R$ and reduces regular continuous execution to strict increase of $H=Q-R$.
+
+When a lender allows a temporary breach, the outside quantity $h$ can depart from $H$. For one account initially at its limit, Lemma 3 gives the margin balance
+
+$$
+ M(y)=(p-y)[H(y)-h(y)]+L\int_0^y [H(v)-h(v)]\,dv.
+$$
+
+On a linear book $\pi(q)=p-\gamma q$ with leverage limit $L>2$, let $\rho=\gamma\Theta/p$ for initial inventory $\Theta$. A small outside order executes first, followed by liquidation until the first return to compliance. As the outside order vanishes, the required sale tends to zero for $\rho\le 1/(L-1)$, with square-root scaling at equality. It has a positive limit for $1/(L-1)<\rho<2/L$. At and above $2/L$ even full liquidation fails to restore compliance after a positive pulse. Corollary 5 assumes that the book remains positive throughout the experiment.
+
+For several accounts with prescribed sales, Theorem 7 tests the division of proceeds by ordering positive sales according to required receipts per share and checking cumulative deficits. Accounts selling zero shares contribute their positive deficits separately.
+
+In Section 5, buyers post bids before the outside order is known. On the regular equilibrium branch with anticipated continuous enforcement, Corollary 9 bounds total volume by $N$ times the outside increment. Remark 2 gives the corresponding bound on compulsory sales,
+
+$$
+ \Delta R=(N-1)\Delta H-\sum_{j=1}^N\Delta H_{-j}\le (N-1)\Delta H.
+$$
+
+Proposition 10 shows sharpness. In the stress test of Section 5.4 a newly constrained seller arrives after buyers commit their bids. The four-share limiting sale there occurs under a different timing and enforcement rule.
+
 ## Reproduce the checks
 
-From the repository root, use Python 3.12 with the [recorded dependencies](verification/requirements.txt). The reference run used Python 3.12.16. Run with assertions enabled. No external data are needed.
+From the repository root, use Python 3.12 with the [recorded dependencies](verification/requirements.txt). The reference run used Python 3.12.16. Run with assertions enabled. The check for IV also runs with the Python 3.10 standard library or later. No external data are needed.
 
 ```sh
 python3 -m venv .venv-gpc
@@ -122,11 +145,12 @@ python3 companions/verification/check_capacity.py > /tmp/gpc-iii-capacity.json
 python3 companions/verification/check_boundary.py > /tmp/gpc-iii-boundary.json
 python3 companions/verification/check_many_buyers.py --figure > /tmp/gpc-iii-figure1.txt
 python3 companions/verification/check_many_buyers.py --region > /tmp/gpc-iii-figure2.txt
+python3 companions/verification/gpc_execution_checks.py --ledger /tmp/gpc-iv-fills.csv
 ```
 
-Each script checks its own tolerances and prints JSON by default. The two optional flags recreate the data tables embedded in the LaTeX source. The committed outputs below are reference runs. Last digits and counts at floating-point boundaries may depend on the platform.
+The scripts for II and III print JSON by default. The two optional flags for III recreate data tables embedded in the LaTeX source. The script for IV prints a summary and writes the requested ledger as CSV. The committed outputs below are reference runs. Last digits and counts at floating-point boundaries may depend on the platform.
 
-| Check | How to interpret the result |
+| Check | Interpretation |
 | --- | --- |
 | [II · code](verification/check_cross_impact.py) · [reference output](verification/cross_impact.json) | SymPy checks the radial and optimized cubic decompositions and both endpoint integrals. Direct integration of prices and cash at two step sizes checks the signs for four scales. At the critical rate with unit speed and unit intensity, the scaled costs at the smallest scale are 290.22984 and −86.76520 for perturbations 0 and 5. |
 | II · memory | Two noncommuting matrices drive the mode response. Direct quote integration at two quadrature orders tests 8, 32 and 128 revolutions. The code also checks terminal inventory. The three scaled costs at 128 revolutions are −0.64633, 0.00194 and 0.65021. |
@@ -136,8 +160,9 @@ Each script checks its own tolerances and prints JSON by default. The two option
 | III · capacity shares | At fixed supply the checks invert contact paths for the four-buyer endpoint and the two boundaries in Figure 2. Additional runs locate capacity hits in nonlinear markets with 4, 5, 8, 16 and 32 buyers. The last run has 29 contacts. |
 | [III · capacity tests](verification/check_capacity.py) · [reference output](verification/capacity.json) | The script compares sorted sums with all subsets in 140 rational cases, checks both analytical bounds, and evaluates the four sections of Figure 3. Eight auxiliary paths at two step limits are compared with the original allocation equations at the recovered openings and contacts. Other checks exercise a plateau and a binding denominator floor. |
 | [III · capacity boundary](verification/check_boundary.py) · [reference output](verification/boundary.json) | SymPy checks the backward weights and the ratio equation. Eight markets with 4, 5, 6 and 8 buyers test 70 principal minors, a triple tie and both sides of one face. The largest column error relative to the column maximum was below $10^{-8}$ against finite differences from the original allocation solver. Two cases use $Y/\delta=1$ and $4.5$. |
+| [IV · code](verification/gpc_execution_checks.py) · [reference ledger](verification/fills.csv) | The script compares the prefix test to exhaustive enumeration in 240 cases and tests the bidding equations at 200 points on each of two branches. The ledger records continuous sales, an eight-interval approximation and recovery after a breach. |
 
-For the direct bounds, `region(d, Y, q, loss=L)` returns Theorem 27's coefficients multiplying remaining supply. For the two-sided comparison, `score(d, Y, q, k, loss=L)` takes the full list of shares `k = K/q` with the first two above one. Check the supply and forced-contact flags before interpreting the returned thresholds. The numerical path examples use linear losses and isolated terminal crossings. They do not implement a finite decision procedure for Theorem 34.
+For the direct bounds in III, `region(d, Y, q, loss=L)` returns Theorem 27's coefficients multiplying remaining supply. For the two-sided comparison, `score(d, Y, q, k, loss=L)` takes the full list of shares `k = K/q` with the first two above one. Check the supply and forced-contact flags before interpreting the returned thresholds. The numerical path examples use linear losses and isolated terminal crossings. They do not implement a finite decision procedure for Theorem 34.
 
 The boundary examples use $A_i=x$ and $P=10$. The reported capacities are shares of $q$ and contact coordinates are fractions of the respective entry intervals. The signed residuals are computed from cap events separately from the prescribed contact paths.
 
@@ -150,7 +175,7 @@ Each source contains its bibliography and any figure code. Use a clean build dir
 ```sh
 set -eu
 out=$(mktemp -d)
-for src in companions/GPC-II/*.tex companions/GPC-III/*.tex
+for src in companions/GPC-II/*.tex companions/GPC-III/*.tex companions/GPC-IV/*.tex
 do
     stem=$(basename "$src" .tex)
     cp "$src" "$out/"
@@ -162,20 +187,20 @@ do
         pdflatex -halt-on-error "$stem.tex"
     )
 done
-printf 'Built both PDFs in %s\n' "$out"
+printf 'Built all three PDFs in %s\n' "$out"
 ```
 
-## Editorial checks for II v0.6 and III v0.8
+## Editorial checks for II v0.6, III v0.8 and IV v0.1
 
-The two PDFs have 14 and 46 pages. The revision preserves the numbering and mathematical content of all 50 theorems, lemmas, propositions and corollaries. In II, $u_{\max}$ denotes the fastest feasible price speed and $m_1$ denotes the first moment of the decay measure. In III, Section 10.9 displays the identity $\operatorname{arsinh}(2)=\operatorname{artanh}(2/\sqrt{5})$ beside the series for $v$. Rational bounds using the first 90 terms and the positive tail give $0.32280670<v<0.32280671$.
+The PDFs have 14, 46 and 16 pages, respectively. The revisions preserve the numbering and mathematical content of the 50 formal results in II and III and the 13 in IV. In II, $u_{\max}$ denotes the fastest feasible price speed and $m_1$ denotes the first moment of the decay measure. In III, Section 10.9 displays the identity $\operatorname{arsinh}(2)=\operatorname{artanh}(2/\sqrt{5})$ beside the series for $v$. Rational bounds using the first 90 terms and the positive tail give $0.32280670<v<0.32280671$.
 
-The TeX sources and rendered pages have been checked for question headings, unresolved references and missing glyphs. All five verification scripts reproduced the reference JSON files byte for byte. Both PDFs have embedded fonts. The page checks include $G_\eta$ in Proposition 4 of II (p. 6) and $\det J$ in equation (49) of III (p. 41).
+The TeX sources and rendered pages have been checked for question headings, unresolved references and missing glyphs. The five verification scripts for II and III reproduced the reference JSON files byte for byte. For IV, all 50 rows of the ledger passed the share, cash, equity and margin checks. All three PDFs have embedded fonts. The page checks include $G_\eta$ in Proposition 4 of II (p. 6) and $\det J$ in equation (49) of III (p. 41).
 
-Both bibliographies cite GPC I as [7] at revision `ae2ca83`. The citations in II refer to Sections 1 and 5. Those in III refer to Sections 1 and 4 and Appendix A.
+All three bibliographies cite GPC I as [7] at revision `ae2ca83`. The citations in II refer to Sections 1 and 5. Those in III refer to Sections 1 and 4 and Appendix A. IV uses Sections 1 and 3.1 for the price coordinates and trading-flow invariants.
 
 ## Review before a joint release
 
 1. **Cross-impact.** Compare the fixed cap and compensation arguments with [Lee, Theorems 8.1–8.2 and Remark 8.3](https://arxiv.org/abs/2609.02447) and the trade-space criterion of [Bilarev, Theorem 5.1.4](https://doi.org/10.18452/19592). Reconcile the nonlinear state and admissible strategies with the full revised text of [Hey, Mastromatteo and Muhle-Karbe](https://doi.org/10.2139/ssrn.5046242). The comparison to that revision remains incomplete.
 2. **Equilibrium.** Match the boundary and deviation rules against [Anderson and Hu, Lemma 3, Theorem 7 and p. 21 of the working paper](https://www.ceem.unsw.edu.au/sites/default/files/migration_files/ceem/publication-documents/asymmetric_sfe31.pdf) and [Ruddell, Philpott and Downward, Theorem 4](https://www.epoc.org.nz/papers/RuddellPhilpottDownwardOR.pdf). Compare the interior obstruction with [Baldick and Hogan, Sections 6.3–6.5](https://www.pserc.cornell.edu/empire/pwp089.pdf). The buyer-to-seller transformation alone cannot identify the two auctions. Expected-payoff equilibrium, variable terminal prices and moving budget limits require separate analysis.
-3. **Proof review.** Seek independent scrutiny of the fifth-order expansion and the fixed-horizon memory limit in II, and of singular entry, graph completion, the capacity bounds, the auxiliary comparison, the limiting inversion, the backward weights at coincident events and the local overlap argument in III. Resolve priority before describing the results as new.
-4. **Reference [7].** When GPC I receives a public identifier, replace the working-paper entries in both sources with the verified preprint number or DOI. Check Sections 1, 4 and 5 and Appendix A against that edition and rebuild both PDFs.
+3. **Proof review.** Seek independent scrutiny of the fifth-order expansion and the fixed-horizon memory limit in II, and of singular entry, graph completion, the capacity bounds, the auxiliary comparison, the limiting inversion, the backward weights at coincident events and the local overlap argument in III. For IV, review the first return after a breach and the admissible deviations under anticipated liquidation. Resolve priority before describing the results as new.
+4. **Reference [7].** When GPC I receives a public identifier, replace the working-paper entries in all three sources with the verified preprint number or DOI. Check Sections 1, 3.1, 4 and 5 and Appendix A against that edition and rebuild all three PDFs.
