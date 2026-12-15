@@ -1,5 +1,5 @@
 % Generalized Price Coordinates -- order matching, pricing and strategic clearing
-% Review base: ddcadadf7dcb1d43f3e57796d936fc815dd5c280
+% Review base: 995f6490301bd0f5fb650c22bda12de291959442
 % All main-manuscript TeX inputs, vector figures and cited BibTeX references embedded.
 % Build: pdflatex, bibtex, pdflatex, pdflatex (PGFPlots 1.18).
 \begin{filecontents*}{gpc-four-steps-references.bib}
@@ -424,7 +424,7 @@ Forcing relative to the exponent $N-1$ &
 Power laws, a critical logarithm and its intercept\\
 \bottomrule
 \end{tabularx}
-\caption{The four questions in a GPC reduction. The first three
+\caption{The four steps of a GPC reduction. The first three
 examples connect to established constructions and benchmarks.
 The final two concern exact pricing and endogenous response.}
 \label{tab:gpc-protocol}
@@ -485,7 +485,7 @@ Section~\ref{sec:conclusion} returns to the opening order books.
 
 Guided by the resistance heuristic \cite[Chapter X, pp.~120--121]{lefevre1923}
 and the use of generalized coordinates in mechanics \cite[Sec.~2]{tong2015},
-we model pure impact as an overdamped response to order flow
+we model pure impact as a rate-independent response to order flow
 and measure price moves in shares and cash. Let $I\subset(0,\infty)$
 be a nonempty open price interval, $S_*\in I$, and
 $g:I\to(0,\infty)$ continuous. In the reversible scalar
@@ -2431,7 +2431,7 @@ its first moment about the strike is
 In the Taylor expansion of $C_{\rm BS}(t,K;k)$ about $k=K$,
 the linear term therefore integrates to zero in \eqref{eq:lift-benchmark}.
 On $[Ke^{-c},Ke^c]$, $|k-K|=O(Kc)$ and $\partial_{kk}C_{\rm BS}=O_v(1/K)$,
-so the remainder is $O_v(Kc^2)$.
+so the quadratic remainder integrates to $O_v(Kc^2)$.
 
 Write $\varphi$ for the standard normal density. With
 $k=Ke^{cz}$, the mixing measure in \eqref{eq:lift-benchmark}
@@ -2742,10 +2742,11 @@ The identity $\sum_i D_{-i}=\sum_i\sum_{j\ne i}D_j=(N-1)\mathcal D$
 counts each buyer's depth once for every other buyer. Since
 \eqref{eq:eq-foc} gives $R_i=D_{-i}$, the same count supplies
 the factor $N-1$ in \eqref{eq:eq-impact} and in the log-quantity
-operator $\mathcal L_N$ in \eqref{eq:eq-normal}. The ratios
+operator derived in Section~\ref{subsec:eq-normal-form}. The ratios
 $R_i/\sum_j R_j$ determine how buyers divide the next unit.
 
 \subsection{Aggregate normal form of market equilibrium}
+\label{subsec:eq-normal-form}
 
 From here on $y=F-S$ denotes the price drop from the no-trade
 reference. In Section~\ref{sec:gpc-pricing} the same letter

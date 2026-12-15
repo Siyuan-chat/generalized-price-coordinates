@@ -4,13 +4,13 @@ A mathematical-finance research project on impact-adapted price coordinates, the
 
 [Single-file TeX](review/Generalized_Price_Coordinates_figures_full.tex) · [Compiled paper](review/Generalized_Price_Coordinates.pdf) · [Review notes](review/REVIEW_GUIDE.md) · [Reproduction instructions](reproduce/README.md)
 
-When do two order books with the same quote give the same fill? The 39-page GPC I manuscript starts there, then asks how hedging changes a price and how competing buyers determine depth. For equal impact contributions at the strike and fixed positive time to maturity, (63) separates the at-the-money premium into first-order hedging feedback and a second-order terminal adjustment. [Theorem 23](manuscript/sections/05-nonlinear-equilibrium.tex#L436) identifies when subtracting the two-buyer logarithm leaves a finite intercept. Figure 3 illustrates the result on the same page.
+When do two order books with the same quote give the same fill? The 39-page GPC I manuscript starts there, then asks how hedging changes a price and how competing buyers determine depth. For equal impact contributions at the strike and fixed positive time to maturity, (63) separates the at-the-money premium into first-order hedging feedback and a second-order terminal adjustment. [Theorem 23](manuscript/sections/05-nonlinear-equilibrium.tex#L437) identifies when subtracting the two-buyer logarithm leaves a finite intercept. Figure 3 illustrates the result on the same page.
 
 ## Motivation
 
 Edwin Lefèvre’s *Reminiscences of a Stock Operator* (1923), a literary account modeled on Jesse Livermore, describes prices moving along the line of least resistance. This intuition motivates a question about liquidity. How much order flow does a given price move require?
 
-Taking inspiration from generalized coordinates in Lagrangian mechanics, we consider a phenomenological, overdamped approximation to transaction-driven price movement. Instead of choosing nominal or log price a priori, we seek coordinates adapted to the mechanism generating price changes.
+Inspired by generalized coordinates in Lagrangian mechanics, we model pure impact as a rate-independent response to executed order flow. Matching and settlement determine how price changes translate into shares and cash.
 
 For a price S in a positive interval, a fixed reference S_* in that interval, signed traded shares Q, signed transaction notional X, and a positive continuous price response g(S), assume continuous finite-variation pure-impact dynamics
 
