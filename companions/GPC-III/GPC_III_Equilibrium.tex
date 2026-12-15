@@ -1,6 +1,6 @@
-% Private companion draft 0.4, 15 December 2026. GPC reference 1320696.
+% Private companion draft 0.5, 15 December 2026. GPC reference 1320696.
 % Build from a clean directory with pdflatex, bibtex, pdflatex, pdflatex.
-\begin{filecontents*}{gpc-iii-refs-v04.bib}
+\begin{filecontents*}{gpc-iii-refs-v05.bib}
 @unpublished{yeGPC,
  author={Ye, Siyuan}, title={Generalized Price Coordinates},
  note={Private working paper, revision 1320696}, year={2026}
@@ -82,7 +82,15 @@
 We study uniform-price clearing of price-inelastic supply among
 buyers with distinct reservation prices. A comparison on completed
 demand graphs gives uniqueness at a prescribed total quantity at
-the bottom of a fixed price band. With fixed positive capacities,
+the bottom of a fixed price band. For arbitrary distinct entry prices
+and fixed capacities, a maximum of affine functions recovers the
+aggregate from individual variables. A monotone terminal inversion
+and an integral test characterize feasibility. A limiting version
+allows zero terminal surplus. We also give explicit inequalities
+that guarantee or exclude equilibrium. When successive entries
+force earlier contacts, the two bounds on a weighted capacity
+maximum converge to the same threshold on a narrow band.
+With fixed positive capacities,
 the small-supply limit reduces to one scalar integral per interval.
 The highest-valued buyer has the smallest limiting slope. For
 four or more buyers the minimum relative slope from the fourth
@@ -93,8 +101,9 @@ small supply. Keeping the highest-valued buyer unconstrained,
 the sharp worst-case count for \(N\ge4\) is \(N-3\).
 We give a sufficient region for the capacities, a necessary count
 at each entry and a finite family attaining both bounds.
-For four buyers we obtain an exact capacity interval under an
-entry obstruction. Under successive entry restrictions we characterize
+Under ordered contacts the penultimate buyer's feasible capacities
+at fixed earlier limits form an interval when nonempty. Its
+lower endpoint can be positive. Under successive entry restrictions we characterize
 the entire capacity region for any finite \(N\). For \(N\ge5\),
 tightening just one cap can eliminate equilibrium. The results
 use optimality at every supply realization under a specified
@@ -130,9 +139,12 @@ equilibria. Their
 paper}
 gives active-set equations and a conditional ordering in Theorem~7,
 and discusses ordering and an opening restriction for inelastic
-demand on p.~21. Holmberg \cite{holmberg07,holmberg2009} treats unequal
-capacities with common constant marginal costs and numerical solution
-under asymmetry. Anderson \cite{anderson11} gives an existence
+demand on p.~21. Holmberg \cite{holmberg07} treats unequal capacities
+with common constant marginal costs. Holmberg \cite{holmberg2009}
+uses numerical integration and a search for a terminal condition
+under asymmetry. Here the total at the bottom of the band is
+prescribed. The auxiliary terminal map in Section~\ref{sec:general}
+is defined even when the proposed slopes violate monotonicity. Anderson \cite{anderson11} gives an existence
 construction for a duopoly with restrictions on demand curvature.
 The quadratic comparison here starts from \cite[Appendix~A, Theorem~24]{yeGPC}.
 We extend the comparison to differing switch locations and keep
@@ -155,7 +167,9 @@ continuation. Sections~\ref{sec:small}--\ref{sec:four} analyze the
 first four entries. Section~\ref{sec:auction} specifies the auction
 rule and Section~\ref{sec:finite} gives a finite four-buyer example.
 Section~\ref{sec:many} develops the scalar test and the valuation
-boundary. Section~\ref{sec:design} gives the general capacity results.
+boundary. Section~\ref{sec:design} gives the sharp count and the contact map.
+Section~\ref{sec:general} gives direct inequalities and an exact
+test that permits overlapping entries and a binding first capacity.
 This working paper is subject to independent proof and priority review.
 
 \section{A uniform-price auction on a completed graph}\label{sec:graph}
@@ -1975,23 +1989,1035 @@ of \eqref{eq:quad} with the full limiting vector system for
 \(N=3,4,6,10,19,32\) gave a largest absolute discrepancy below
 \(2\times10^{-12}\) over the tested quantities and slopes.
 
-\newpage
-\section{Scope and further questions}
-The supply anchor fixes a boundary condition. The comparison theorem
-does not select an anchor if the auction leaves it free. The scalar
-integral and the leading-gap order apply to the limiting equations.
-The positive-supply boundary in Corollary~\ref{thm:shift} is local.
-The complete capacity region in Theorem~\ref{thm:region} uses
-the successive entry restrictions. For arbitrary positive supply and capacities the exact
-test remains the continuation in Theorem~\ref{thm:B6}.
+\section{Capacity tests without entry spacing restrictions}\label{sec:general}
 
-The count \(N-3\) is sharp when buyer 1 remains unconstrained and
-capacity choices can depend on the target supply. It leaves open
-the minimum for an individual market and the effect of allowing
-the first buyer to saturate. Moving budget limits may release an
-earlier constraint. The finite contact argument does not cover those
-releases. Finally, expected-payoff optimality and a freely moving
-terminal price lead to different existence questions.
+Keep the fixed-cap primitives of Section~\ref{sec:fixed}, and write
+\(q=q_b\). The gaps can be arbitrarily close but must be distinct.
+We give tests using only the input parameters, followed by a
+necessary and sufficient test using a monotone scalar inversion.
+The latter allows several uncapped entrants to trade together and
+does not prescribe the order of cap contacts. In particular it tests
+capacities outside the region of Theorem~\ref{thm:region}.
+
+\subsection{An upper bound on what entrants can absorb}
+Throughout this section take a common \(L>0\) with
+\(A_i(y,x)\le Lx\) for \(0\le y\le Y\) and
+\(0\le x\le\min(K_i,q)\), and put \(e=Lq\).
+Such a bound exists by smoothness. If \(K_1>q\), buyer 1 stays interior.
+
+\begin{theorem}[Capacity and entry dates]\label{thm:tail}
+Suppose \(K_1>q\), \(e<\delta\). In every strong profile, for
+\(0\le a<b\le Y\),
+\begin{equation}
+ \boxed{\displaystyle
+ \sum_{\substack{i\ge2,\ d_i\ge a\\ x_i(b)=K_i}} K_i
+ \ \le\ \frac{b-a}{\delta+b-e}
+ \left(q-\sum_{\substack{i\ge2\\ x_i(a)=K_i}} K_i\right).}
+ \label{eq:tail}
+\end{equation}
+This test does not require the contact dates as inputs when combined
+with an upper bound on the number of survivors. For instance, suppose
+also \(K_2>q\), \(b=d_j\), \(j\ge4\), and
+Theorem~\ref{thm:count} bounds \(k\) by an integer \(k_*\).
+If \(k_*<2\), there is no strong profile. Otherwise,
+for each \(3\le l<j\), put \(h=(j-l-k_*+2)^+\). The sum of
+the \(h\) smallest capacities among \(K_l,\ldots,K_{j-1}\)
+must be at most \(q(b-d_l)/(\delta+b-e)\).
+\end{theorem}
+\begin{proof}
+For \(H=Q-x_1\), interior optimality gives
+\[
+ H'=\frac{x_1}{\delta+y-A_1(y,x_1)}
+       \le\frac{q-H}{\delta+y-e},
+ \qquad ((\delta+y-e)H)'\le q .
+\]
+Integration gives \(H(b)-H(a)\le(b-a)(q-H(a))/(\delta+b-e)\).
+Each buyer counted on the left of \eqref{eq:tail} starts at zero
+at or after \(a\), and all other increments are nonnegative.
+For the last claim at most \(k_*-2\) members of the indicated
+list can remain interior at \(b\). Discarding the nonnegative
+earlier contacts on the right gives the stated test.
+\end{proof}
+
+In particular let \(\Sigma_j=\sum_{i=3}^j K_i\), \(\Sigma_2=0\),
+\(a=d_j,\ b=d_{j+1}\), \(\Delta_j=b-a\). When each middle buyer
+must reach capacity by the next entry, \eqref{eq:tail} gives
+\begin{equation}
+ \frac{K_j}{q-\Sigma_{j-1}}\le\frac{\Delta_j}{\delta+d_{j+1}-e}
+       \qquad(3\le j<N).
+ \label{eq:outer}
+\end{equation}
+Here the denominator is positive in any feasible profile.
+This individual bound requires the indicated order. Without it,
+the sorted sums in Theorem~\ref{thm:tail} still apply.
+
+\subsection{A closed-form sufficient condition for any band}
+The following condition has no unknown contact prices or opening
+quantity. It accounts for capacities already used by earlier buyers.
+The supply restriction is explicit even when the band is long.
+
+\begin{theorem}[An explicit region for positive supply]\label{thm:direct}
+Let \(N\ge4\), \(\Sigma=\Sigma_{N-1}\), and suppose
+\begin{equation}
+ 2e<\delta,\qquad
+ \varepsilon=\frac{e}{\delta-2e}\le
+       \frac1{20}\left(\frac{d_3}{Y}\right)^{3/2},
+ \qquad C=1+\varepsilon .
+ \label{eq:directsmall}
+\end{equation}
+For each \(3\le j<N\) let \(b=d_{j+1}\) and define
+\[
+ B_j=\delta+(1+C)b+
+ (1+C^{-1})(\delta+b)
+ \left[\left(\frac{\delta+Y}{\delta+b}\right)^{C^2}-1\right].
+\]
+For the first two capacities assume
+\begin{equation}
+ K_1\ge (q-\Sigma)\frac{2(\delta+Y)}{2\delta+3Y},\qquad
+ K_2\ge (q-\Sigma)\frac{CY}{\delta+(1+C)Y}.
+ \label{eq:persistent}
+\end{equation}
+Any \(K_N>0\) is allowed. A unique strong profile exists if
+\begin{equation}
+ \boxed{\displaystyle
+ 0<K_j\le (q-\Sigma_{j-1})\frac{\Delta_j}{2B_j+\Delta_j}
+       \qquad (3\le j<N).}
+ \label{eq:direct}
+\end{equation}
+Buyers 1 and 2 stay below their limits. Every middle buyer reaches
+capacity strictly before the next entry. The condition permits arbitrary \(Y/\delta\) and arbitrary ratios
+between successive positive gaps.
+\end{theorem}
+
+\begin{proof}
+\emph{A provisional construction.}
+Start at \(u=x_1(0)\in(0,q)\). Temporarily keep buyers 1 and 2
+interior. Beyond either original limit extend the loss by
+\(A_i(y,\min(x,K_i))\). This preserves the loss bound and local
+Lipschitz continuity. The extension will not be used in the final
+profile. Let each middle buyer trade to its cap or the next entry,
+whichever comes first. In the latter case freeze the quantity
+there even if it is short of the proposed cap. Buyer \(N\)
+trades to \(Y\) or to its cap, then stays fixed. Stop if the total
+reaches \(q\). We first
+justify positive slopes and the post-contact inequalities for
+these provisional freezes. We then choose the opening and show
+that no shortfall occurs.
+
+\emph{Bounds up to the first possible failure.}
+In actual quantities put \(v_i=x_i/s_i\), \(V=v_1\),
+\(R_i=x_i/g_i\), using right limits at entries. While slopes are
+nonnegative, \(x_i'\le R_1\le q/(\delta-e)\) for every \(i\ne1\).
+Consequently \(v_i\le q/(\delta-e)\), including after freezing,
+and \(V\le q/\delta\). Thus
+\begin{equation}
+ v_i\le R_i\le C v_i\quad\text{for all entered buyers},\qquad
+ v_i\le C V\quad(i\ne1).
+ \label{eq:pair-control}
+\end{equation}
+For the second bound use \(x_i'\le R_1\le C V\).
+At or above \(v_i=CV\), \(R_i\ge R_1\), so \(x_i'\le x_1'\)
+for an interior buyer. If \(V'\ge0\), then \(v_i'\le0\).
+If \(V'<0\), then \(x_i'\le x_1'\) gives
+\[
+ s_i(v_i'-CV')\le x_1'-CV-C s_i V'
+   =(1-C)x_1'+C(s_1-s_i)V'\le0 .
+\]
+The initial ratio for buyer 2 is \(R_1(0)\). New entrants start
+below the bound by their entry equation, as verified below.
+After a freeze the same bound follows from nondecreasing \(x_1\)
+and \(s_i(c)/s_i(y)\le s_1(c)/s_1(y)\) for \(y\ge c\).
+These arguments apply on every regular piece by integration of
+the positive part of \(v_i-CV\).
+
+\emph{Keeping the two persistent buyers active.}
+Write \(m=v_2/V-1/2\). With two interior buyers,
+\(x_1'=R_2,\ x_2'=R_1\), so for \(m\ge0\),
+\[
+ y m'\ge 1-C^2(m+1/2).
+\]
+As \(C\le1.05\), this gives \(m(d_3)>0.4\) from
+\(m(0+)\ge1/2\) if the third entry is reached. We show that
+\(m>6\varepsilon\) from then until the construction stops.
+At entry of an additional buyer \(j\), its right slope \(z\)
+solves \(2z+z/(1-\alpha z)=R_1+R_2\) with
+\(\alpha=\partial_x A_j(d_j,0)\). It is bounded above by
+\((C+C^2)V/3<V\). At \(z=V/2\) the left side is at most
+\((1+C/2)V\), below the right side. Thus \(v_j>V/2\) initially.
+
+On this three-buyer piece \(x_1'\le(2C^2-1)V/2<V\), so \(V'<0\).
+At \(v_j=V/2\), the identity
+\(2s_j v_j'=R_1+R_2-R_j-2v_j\)
+gives a strictly positive derivative. Hence \(v_j>V/2\)
+throughout. In particular,
+\[
+ \mathcal D\ge(1+m/2)V>C^2V
+\]
+on a three-buyer piece. On a two-buyer piece
+\(\mathcal D\ge(1.5+m)V>C^2V\).
+This strictly dominates every interior and frozen ratio.
+To close the bound on \(m\), the three-buyer equations give
+\[
+ 2y m'\ge -3m-\varepsilon(m+1/2)\ge -3m-1.05\varepsilon .
+\]
+The two-buyer inequality implies the same last bound.
+Continuity at switches and integration with factor \(y^{3/2}\)
+give
+\[
+ m(y)>0.4(d_3/y)^{3/2}-0.35\varepsilon>6\varepsilon
+ \qquad(y\ge d_3).
+\]
+This rules out a first failure. The surplus denominators stay
+positive away from entry, and Lemma~\ref{thm:B5} applies at each
+entry. In particular the first entry satisfies
+\(\partial_x A_2(0,0)R_1(0)\le e/(\delta-e)<1\).
+
+\emph{Selecting the opening.}
+By \eqref{eq:pair-control},
+\[
+ \frac{V'}{V}\le\frac{C^2-1}{\delta+y},\qquad
+ V<\mathcal D\le R_1+R_2\le(C+C^2)V.
+\]
+The terminal total is therefore below \(q\) for sufficiently
+small \(u\). For \(u\) close to \(q\) the total reaches \(q\)
+before \(Y\), since \(\mathcal D\ge u/(\delta+Y)\).
+Both strict alternatives are open by continuous dependence.
+A cap hit is transverse, and at a tie with the next entry the
+two possible contact times converge to the same point. At a
+strictly early crossing one may extend the local equations a
+short distance using the given smooth primitives. Connectedness
+gives an opening with \(Q(Y)=q\).
+
+\emph{Excluding a shortfall.}
+Suppose buyer \(j\) is the first who has not reached the proposed
+cap strictly before \(b=d_{j+1}\). Then \(x_j(b)>\Delta_j V(b)/2\).
+For \(t\in[b,Y]\), the bound on \(V'/V\) gives
+\(V(t)\le V(b)((\delta+t)/(\delta+b))^{C^2-1}\).
+Using \(x_2(b)\le CbV(b)\) and integrating the upper bound on
+\(\mathcal D\) gives
+\[
+ q\le \Sigma_{j-1}+x_j(b)+B_j V(b)
+       <\Sigma_{j-1}+x_j(b)(1+2B_j/\Delta_j).
+\]
+This contradicts \(x_j(b)\le K_j\) and \eqref{eq:direct}.
+Thus every freeze is a genuine cap contact. Finally
+\(V(Y)/2<v_2(Y)\le CV(Y)\) and
+\(x_1(Y)+x_2(Y)=q-\Sigma-x_N(Y)<q-\Sigma\). Substitution gives strict
+slack for both buyers under \eqref{eq:persistent}. Their earlier
+quantities are smaller, so the extension was unnecessary.
+Theorems~\ref{thm:B6} and~\ref{thm:B2} finish the proof.
+\end{proof}
+
+\begin{corollary}[Independent capacity limits]\label{thm:simple}
+For \(N\ge4\), under \eqref{eq:directsmall} and \eqref{eq:persistent}, with
+arbitrary \(K_N>0\), a simpler sufficient condition is
+\begin{equation}
+ \boxed{\displaystyle
+ 0<\frac{K_j}{q}\le
+ \frac{2(d_{j+1}-d_j)}{4\delta+11Y}\qquad(3\le j<N).}
+ \label{eq:simple}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Put \(T=Y/d_3\ge1\) and \(z=(\delta+Y)/(\delta+b)\le T\).
+Since \(\max_{T\ge1}T^{-3/2}\log T=2/(3\exp(1))\),
+\[
+ (C^2-1)\log z\le\frac{41}{400}T^{-3/2}\log T<1/39 .
+\]
+Thus \(z^{C^2-1}\le39/38\). By convexity
+\(z^{C^2}-1\le C^2 z^{C^2-1}(z-1)\), whence
+\(B_j\le\delta+(1+C)b+(C+C^2)(39/38)(Y-b)
+\le\delta+9Y/4\).
+Write \(D=2\delta+11Y/2\). The preceding caps in
+\eqref{eq:simple} sum to at most \(q(d_j-d_3)/D\).
+Since \(2B_j+\Delta_j+d_j-d_3\le D\), the coupled
+condition \eqref{eq:direct} follows.
+\end{proof}
+
+At zero loss scale \(B_j\) tends to \(\delta+2Y\).
+When the individual necessary bound \eqref{eq:outer} applies,
+the two formulas give a direct comparison at fixed earlier capacities.
+Neither bound requires a numerical solution. A point between the
+bounds may need the following exact test.
+
+\subsection{A two-sided bound with the same capacity weights}
+We can narrow the gap between the two tests by accounting for
+the opponents of buyer 1. The resulting inequalities use the
+same linear combinations of the capacities on both sides.
+
+For \(j=3,\ldots,N-1\), write \(a=d_j,\ b=d_{j+1}\) and put
+\begin{equation}
+ \beta_j=\frac12\left(1-
+ \frac{a\,\operatorname{arsinh}\sqrt{(b-a)/a}}{\sqrt{b(b-a)}}\right),
+ \qquad \alpha_j=\frac{b-a+a\beta_j}{2}.
+ \label{eq:weights}
+\end{equation}
+Here \(0<\beta_j<1/2\) and \(\alpha_j\) has price units. Define
+the dimensionless maximum
+\begin{equation}
+ \boxed{\displaystyle
+ \mathcal M(K)=\max_{3\le j<N}
+ \frac{\delta(K_j+\beta_j\Sigma_{j-1})}{q\,\alpha_j}.}
+ \label{eq:score}
+\end{equation}
+For \(2e<\delta\), using \(\varepsilon,C\) from
+\eqref{eq:directsmall}, set
+\begin{align*}
+ r&=\frac{q(\delta+Y)}{(\delta-e)(\delta+2Y)},&
+ r_0&=\frac{[q-(1+C)rY]^+}{\delta},\\
+ c_-&=\frac{\delta}{q}(r_0-\varepsilon r/2),&
+ c_+&=\frac{\delta}{q}(r+\varepsilon r/2).
+\end{align*}
+
+\begin{theorem}[Two bounds on the same maximum]\label{thm:score}
+Let \(N\ge4,\ K_1,K_2>q,\ K_N>0\), and \(2e<\delta\).
+\begin{enumerate}
+\item Under \eqref{eq:directsmall}, \(\mathcal M(K)\le c_-\)
+guarantees a unique strong profile with each middle buyer
+at capacity strictly before the next entry.
+\item Any strong profile in which each middle buyer reaches
+capacity by the next entry satisfies \(\mathcal M(K)\le c_+\).
+Thus if Theorem~\ref{thm:count} forces these contacts,
+\(\mathcal M(K)>c_+\) excludes every opening.
+\end{enumerate}
+When both hypotheses apply, the two tests agree to leading order
+as \((Y+e)/\delta\to0\). Indeed \(c_-,c_+\to1\) and
+\(c_+-c_-=\delta(Cr-r_0)/q=O((Y+e)/\delta)\), independently of
+the number of buyers and of the ratios between their entry gaps.
+\end{theorem}
+
+\begin{proof}
+For sufficiency take the provisional path with \(Q(Y)=q\)
+constructed in Theorem~\ref{thm:direct} before the shortfall test.
+For necessity use the stipulated strong profile. On both paths
+\(H=Q-x_1\) satisfies \(H'=R_1\), \(H(0)=0\).
+For each \(y\), monotonicity of \(x_1\) gives
+\[
+ q\ge x_1(y)+\int_y^Y R_1(t)\,\dd t
+ \ge x_1(y)\left(1+\frac{Y-y}{\delta+Y}\right).
+\]
+Since \((\delta+y-e)(\delta+2Y-y)\) is increasing on
+\([0,Y]\), it follows that \(R_1\le r\).
+Every other buyer has \(0\le x_i'\le R_1\), so
+\(v_i=x_i/s_i\le r\) and \(v_i\le R_i\le C v_i\)
+by \(r\le q/(\delta-e)\). In particular \(x_1'\le R_2\le Cr\).
+As \(x_1(Y)\ge q-rY\), we have
+\[
+ x_1(y)\ge q-(1+C)rY+Cr y.
+\]
+Using \(Cr>r_0\) gives \(R_1>r_0\) for \(y>0\).
+
+Fix \(j\) for which all previous middle buyers have reached
+capacity by their respective deadlines. Until contact or \(b\)
+write \(x=x_j\), \(\Sigma_*=\Sigma_{j-1}\). The identity
+\(x_2=H-\Sigma_*-x\) and \(2x'=R_1+R_2-R_j\) give
+\[
+ 2x'+\left(\frac{1}{y}+\frac{1}{y-a}\right)x
+ =R_1+\frac{H}{y}-\frac{\Sigma_*}{y}+(R_2-v_2)-(R_j-v_j).
+\]
+Both \(R_1\) and \(H/y\) belong to \((r_0,r]\).
+Each of the last two differences lies in \([0,\varepsilon r]\).
+Consequently the right side lies strictly above
+\(2qc_-/\delta-\Sigma_*/y\) and at most \(2qc_+/\delta-\Sigma_*/y\).
+
+With \(p(y)=\sqrt{y(y-a)}\), the left side is
+\(2(px)'/p\). Direct integration gives
+\[
+ \frac{\int_a^b p(t)\,\dd t}{p(b)}=\alpha_j,\qquad
+ \frac{\int_a^b p(t)\,\dd t/t}{2p(b)}=\beta_j.
+\]
+If a first shortfall or first tie occurs at \(b\) on the provisional
+path, the lower comparison gives
+\(K_j\ge x(b)>q c_-\alpha_j/\delta-\Sigma_*\beta_j\),
+a contradiction. This proves the first assertion.
+
+For the upper comparison use the solution with right side
+\(f(y)=2qc_+/\delta-\Sigma_*/y\) and zero initial quantity at \(a\).
+Since \(\Sigma_*\le H(a)\le ra\), \(f\) is positive and nondecreasing.
+The comparison solution is increasing. Indeed its value at \(y\)
+is the average of \(f(t)/(1/t+1/(t-a))\) with weights
+\(p'(t)\,\dd t/p(y)\) on \((a,y)\). The averaged function is
+strictly increasing, so the differential equation gives a positive
+derivative. Thus a contact at or before \(b\) implies
+\(K_j\le q c_+\alpha_j/\delta-\Sigma_*\beta_j\).
+Taking the maximum proves the second assertion. The limits
+follow directly from the displayed expressions for \(r,r_0\).
+\end{proof}
+
+The term \(\beta_j\Sigma_{j-1}\) comes from purchases already
+made by other entrants. The estimate bounds the feasible region
+between two sets of linear inequalities under the stated contact
+hypotheses. It does not impose monotonicity on the exact region
+between these bounds.
+
+\subsection{The exact interval for the last middle buyer}
+Fix every capacity except \(K_m\), where \(m=N-1\). Call a
+profile \emph{ordered} if each buyer \(j=3,\ldots,m\) reaches
+capacity by \(d_{j+1}\). For this subsection assume that the
+loss of buyer \(m\) is specified through quantity \(q\), with
+the same regularity and bound. The other buyers retain their
+fixed limits. Put \(a=d_m,\ b=d_N\).
+
+For each \(c\in[a,b]\) use the provisional construction in
+Theorem~\ref{thm:direct} for buyers \(j<m\). In particular an
+earlier buyer still short at the next entry is frozen there.
+Let buyer \(m\) trade up to \(c\) and then freeze that quantity,
+omitting this buyer when \(c=a\). Buyer \(N\) trades up to its
+own limit or the end of the band. Choose the opening \(u(c)\)
+to obtain total \(q\). Write \(x_i(y;c)\) for this path and put
+\begin{equation}
+ k(c)=x_m(c;c),\qquad
+ J=\{c\in[a,b]:x_j(d_{j+1};c)=K_j\text{ for every }3\le j<m\}.
+ \label{eq:last-section}
+\end{equation}
+
+\begin{theorem}[An exact capacity interval at fixed earlier limits]\label{thm:slice}
+Let \(N\ge4,\ K_1,K_2>q,\ K_N>0\) and assume \eqref{eq:directsmall}.
+The functions \(u(c)\) and \(k(c)\) are well defined, continuous
+and strictly increasing, with \(k(a)=0\).
+If \(b\notin J\), no positive \(K_m\) admits an ordered profile.
+Otherwise \(J=[c_*,b]\) and the exact set of such capacities is
+\begin{equation}
+ \boxed{\quad [k(c_*),k(b)]\cap(0,\infty).\quad}
+ \label{eq:slice}
+\end{equation}
+The lower endpoint can equal the upper endpoint.
+If \(c_*>a\), at least one earlier buyer first reaches capacity
+exactly at the next entry on the path for \(c_*\).
+
+If \(K_j+\beta_j\Sigma_{j-1}\le q c_-\alpha_j/\delta\)
+for all \(3\le j<m\), then \(c_*=a\), and
+\begin{equation}
+ \frac{q c_-\alpha_m}{\delta}-\beta_m\Sigma_{m-1}
+ <k(b)\le
+ \frac{q c_+\alpha_m}{\delta}-\beta_m\Sigma_{m-1}.
+ \label{eq:slice-bounds}
+\end{equation}
+When the entry count forces the ordered contacts, these statements
+describe the entire section of the feasible set at the fixed
+earlier capacities.
+\end{theorem}
+\begin{proof}
+Prescribing \(c\) changes only the duration of a three-buyer
+piece. The slope bounds and opening construction of
+Theorem~\ref{thm:direct} apply without its capacity inequalities.
+They give existence for each \(c\), with positive slopes before
+every freeze.
+
+Compare paths \(A,B\) with \(u^A\ge u^B\) and \(c^A\le c^B\).
+As in Corollary~\ref{thm:tighten}, the persistent quantities
+and total depth on \(A\) remain weakly larger. To see why this
+applies even at a provisional freeze, consider an earlier buyer
+\(j\) with a common proposed \(K_j\). While active on both paths
+the three equations preserve the order, since their off-diagonal
+derivatives are nonnegative and the entry slope increases in
+the two incumbent ratios. Hence \(A\) reaches \(K_j\) no later
+if \(B\) reaches it. If \(B\) falls short, it stays active to
+the deadline. In either case \(A\) freezes first or at the same
+time. While only \(B\) still has that buyer active, the positive
+slope of the buyer is subtracted from both persistent derivatives
+and from the depth on \(B\). After both freezes the equations
+for buyers 1 and 2 ignore the frozen quantities. For buyer \(m\)
+the required order of freeze times is given. The final buyer
+uses a common cap and the same comparison.
+
+The terminal total on \(A\) is strictly larger if either starting
+inequality is strict. A larger opening already gives a strict
+total difference. At equal openings and different prescribed
+times the depths become strictly ordered between those times.
+This proves uniqueness at fixed \(c\) and strict increase of
+\(u(c)\) at fixed total. The strict early crossing and strict
+shortfall alternatives in the opening construction are open
+jointly in \(u,c\), including a piece of zero length. The small
+and large opening bounds there are uniform in \(c\). Compactness
+and uniqueness therefore give continuity of \(u(c)\) and of
+the resulting quantities.
+
+For \(c'>c\) compare the larger opening at \(c'\) to the smaller
+one at \(c\) only up to \(c\). All earlier deadlines and caps
+are common. The comparison just proved through these stages
+shows that each earlier cap reached on the smaller path is also
+reached on the larger path by its deadline. Buyer \(m\) has
+weakly more at \(c\) and trades strictly more up to \(c'\).
+Thus \(k\) is strictly increasing, and \(J\) is a closed upper
+interval if nonempty. When \(c_*>a\), strict early contact of
+all previous buyers would persist to its left, a contradiction.
+
+On \(J\) with \(c>a\) all freezes are genuine contacts for the
+choice \(K_m=k(c)\). Conversely an ordered profile prescribes
+exactly this construction at its last middle contact by
+Theorem~\ref{thm:B6}. This proves \eqref{eq:slice}.
+The first-shortfall comparison of Theorem~\ref{thm:score}
+applies to each earlier buyer independently of \(c\) under the
+stated lower inequalities. At \(c=b\), applying its two
+comparisons through \(b\) gives \eqref{eq:slice-bounds}.
+\end{proof}
+
+For four buyers there are no earlier tests in \(J\). For more
+buyers, a positive lower endpoint records the need for enough
+opening quantity to fill an earlier limit. In the markets of
+Corollary~\ref{thm:tighten} with all contacts at their deadlines,
+the last capacity cannot be cut. In the common range of hypotheses,
+\(c_*=b\) there, giving a singleton.
+
+\subsection{Recovering the aggregate from individual quantities}
+We now allow \emph{all} fixed positive capacities, including those
+of buyers 1 and 2. We construct an auxiliary path even for a market
+that fails the equilibrium test. The construction avoids a search
+over contact orders and over disconnected sets of admissible
+openings. Its central operation is algebraic.
+
+On a piece with entered list \(E=\{1,\ldots,n\}\), let
+\(H_i=\sum_{j\in E\setminus\{i\}}K_j\). Associate a variable
+\(\omega_i\) with each entered buyer. Before that buyer reaches capacity,
+\(\omega_i\) will equal the total purchased by its opponents on an
+equilibrium path. After contact it can be smaller. Define
+\begin{equation}
+ F_E(\omega)=
+ \max_{\substack{I\subseteq E\\ |I|\ge2}}
+ \frac{\displaystyle\sum_{i\in I}\omega_i-
+       \displaystyle\sum_{j\in E\setminus I}K_j}{|I|-1}.
+ \label{eq:maxF}
+\end{equation}
+With \(t_i=\omega_i+K_i\) sorted in decreasing order and
+\(K_E=\sum_{i\in E}K_i\), the maximum is simply
+\[
+ \max_{2\le l\le n}\frac{t_{(1)}+\cdots+t_{(l)}-K_E}{l-1}.
+\]
+Only the \(n-1\) prefix sums after the first are tested.
+
+\begin{lemma}[Aggregate identity]\label{thm:max}
+If \(0\le \omega_i\le H_i\) and \(Q=F_E(\omega)\), then
+\[
+ Q=\sum_{i\in E}\min(K_i,Q-\omega_i).
+\]
+Conversely the identity implies \(Q=F_E(\omega)\) if at least
+two indices satisfy \(Q-\omega_i\le K_i\).
+The map \(F_E\) is nondecreasing, is 2-Lipschitz in the
+supremum norm, and satisfies
+\begin{equation}
+ F_E(\omega+h\boldsymbol 1)\ge F_E(\omega)+h\quad(h\ge0).
+ \label{eq:shiftF}
+\end{equation}
+With the other variables fixed, \(F_E(\omega)-\omega_i\) is nonincreasing
+in \(\omega_i\).
+\end{lemma}
+\begin{proof}
+For a maximizing set \(I\), adding an outside index shows
+\(Q\ge t_j\) outside \(I\). Removing a member shows \(Q\le t_i\)
+inside \(I\) if \(|I|>2\). For \(I=\{i,j\}\) the latter follows
+from \(\omega_j\le H_j\) and \(\omega_i\le H_i\).
+Rearrangement gives the identity. Conversely any choice of
+\(I\) bounds the sum of minima above by
+\(\sum_{i\in I}(Q-\omega_i)+\sum_{j\notin I}K_j\). Choosing the
+indices with \(Q-\omega_i\le K_i\) gives equality.
+Each affine expression has individual coefficients in \([0,1]\)
+with sum \(|I|/(|I|-1)\in(1,2]\). This proves the remaining claims.
+\end{proof}
+
+\subsection{A candidate path for every opening}
+Choose \(0<\lambda\le1\). For \(s_i=y-d_i>0\) put
+\begin{equation}
+ Q=F_E(\omega),\qquad
+ x_i=\min\{K_i,(Q-\omega_i)^+\},\qquad
+ R_i^\lambda=\frac{x_i}{\max\{s_i-A_i(y,x_i),\lambda s_i\}} .
+ \label{eq:guardR}
+\end{equation}
+For \(u\in[0,\min(q,K_1)]\) start at \(y=0\) with
+\(\omega_1=0,\ \omega_2=u\). At each later entry keep all old values
+and set \(\omega_j(d_j)=Q(d_j-)\). On the piece starting at \(a\)
+use
+\begin{equation}
+ \omega_i(y)=\min\left\{H_i,\ \omega_i(a)+
+               \int_a^y R_i^\lambda(t)\,\dd t\right\}.
+ \label{eq:aux}
+\end{equation}
+The ceiling \(H_i\) is updated when the entered list expands.
+Both the ceiling and the denominator floor allow the equations to
+continue after the original slope conditions fail. Values of
+integrands at the entry points themselves are immaterial.
+
+\begin{lemma}[Existence, order and continuity of the candidate]\label{thm:aux}
+Equations \eqref{eq:maxF}--\eqref{eq:aux} determine a unique
+continuous path, Lipschitz on each piece. It has \(Q(0)=u\),
+\(Q\ge \omega_i\), \(Q=\sum x_i\), and \(Q,\omega_i\) nondecreasing in
+\(y\). Increasing \(u\) or decreasing \(\lambda\) weakly
+increases every \(\omega_i\) and \(Q\). For fixed \(\lambda>0\)
+the terminal value \(T_\lambda(u)=Q(Y)\) is continuous in \(u\).
+No monotonicity in price is assumed for the individual \(x_i\)
+on an untested candidate.
+\end{lemma}
+\begin{proof}
+At entry, adding the new index to an old maximizing set preserves
+the old value of \(Q\). Old sets without the entrant lose a
+positive term. A set containing the entrant and at least two old
+buyers gives a weighted average of the old expression and \(Q\).
+A pair containing the entrant gives at most \(Q\) because the
+old \(\omega_i\le H_i\) before entry. The new ceiling is respected
+since \(Q\le K_E\) for the old list by Lemma~\ref{thm:max}.
+This proves continuity across entries. At zero the two-buyer
+formula gives \(Q=u\).
+
+First add a positive number \(\nu\) to the denominator in
+\eqref{eq:guardR}. On each piece the resulting integral map
+is a contraction on sufficiently short time intervals. Taking
+a minimum is nonexpansive, and iteration of the short intervals
+gives a path on the piece. The \(\omega_i\) and hence \(Q\) are
+nondecreasing. If \(\omega_i\ge Q\), its derivative vanishes, so
+\(\omega_i\le Q\) is invariant. Lemma~\ref{thm:max} gives aggregation.
+At fixed \(\omega_i\) the rate is nondecreasing in every other
+coordinate. Thus ordered initial conditions and ordered
+denominator floors give ordered paths. More explicitly, for
+two paths in the proposed order, the derivative of a positive
+order violation in a component is bounded above by a Lipschitz
+constant times the sum of positive violations. The larger
+component stops at its ceiling before it could increase that
+violation. Gronwall's inequality proves comparison.
+
+On a piece starting with entrant \(j\) at \(a\), all old rates
+are bounded independently of \(\nu\) by separation from their own
+entries. If \(B\) bounds those rates, the last assertion of
+Lemma~\ref{thm:max} and its Lipschitz bound give
+\[
+ 0\le Q(y)-\omega_j(y)\le 2B(y-a).
+\]
+Indeed one may hold \(\omega_j\) at its starting value in this upper
+estimate. The new rate is consequently at most \(2B/\lambda\).
+This also applies to buyer 2 at zero. Compactness and dominated
+convergence now give a solution as \(\nu\downarrow0\).
+
+For uniqueness, compare two solutions with identical initial
+data on the piece, and write \(M(t)\) for their largest component
+difference in absolute value up to \(a+t\). The old differences
+are bounded by \(C_0 t M(t)\) by local Lipschitz continuity
+and the ceiling. For the entrant the rate as a function of
+its own \(\omega_j\) is nonincreasing. At fixed \(\omega_j\) its Lipschitz
+bound in the old data is \(C_1/t\) along the comparison.
+Indeed \(x_j=O(t)\), the denominator is at least \(\lambda t\),
+and \(A_{j,x}\) is bounded. In comparing rates one may use the
+larger of the two entrant coordinates for both paths, which only
+reduces the two quantities in this estimate.
+The derivative of the absolute entrant difference is therefore
+at most \(C_1 C_0 M(t)\) almost everywhere. The ceiling can only
+reduce a growing difference. Integration gives \(M(t)\le C_2tM(t)\)
+locally, proving equality near entry. Ordinary Lipschitz uniqueness
+continues it. The same compactness argument for varying openings,
+now with a unique limit, gives continuity. Comparison passes to
+the limit as well.
+\end{proof}
+
+\subsection{An exact integral condition}
+For a candidate and \(0<b\le Y\), define
+\begin{equation}
+ \mathcal E_{\lambda,b}(u)=
+ \int_0^b\left[
+  \sum_{i\in E}(R_i^\lambda-\omega_i')+
+  \left(\max_{i\in E}R_i^\lambda-Q'\right)^+
+ \right]\dd y .
+ \label{eq:defect}
+\end{equation}
+Both terms are nonnegative. The first detects a loss of required
+opponent growth at the auxiliary ceilings. The second detects a
+negative interior slope or a violated cap inequality. We say the
+test passes to \(b\) when
+\begin{equation}
+ \mathcal E_{\lambda,b}(u)=0,\qquad
+ g_i(y,x_i(y))\ge\lambda s_i(y)
+     \quad(i\in E,\ 0<y\le b,\ s_i(y)>0).
+ \label{eq:pass}
+\end{equation}
+The second requirement checks the denominator floor explicitly.
+
+\begin{theorem}[One inversion at positive supply]\label{thm:one}
+For arbitrary fixed positive caps let
+\[
+ \rho=\begin{cases}
+ \delta,& K_1\ge q,\\
+ \min\{\delta,d_3-d_2,\ldots,d_N-d_{N-1}\},& K_1<q ,
+ \end{cases}
+\]
+where an empty list of additional gaps is dropped.
+If \(2e<\rho\), take any \(0<\lambda\le(\rho-2e)/(\rho-e)\).
+Compute
+\begin{equation}
+ u_\lambda=\inf\{0\le u\le\min(q,K_1):T_\lambda(u)\ge q\}.
+ \label{eq:inverse}
+\end{equation}
+An empty set means failure. A unique strong profile exists
+\emph{if and only if}
+\begin{equation}
+ \boxed{\quad 0<u_\lambda<K_1,\qquad T_\lambda(u_\lambda)=q,
+ \qquad\eqref{eq:pass}\text{ holds to }Y
+                    \text{ at }u_\lambda .\quad}
+ \label{eq:one}
+\end{equation}
+In particular \(K_1\ge q\) and \(3Lq\le\delta\) allow
+\(\lambda=1/2\), regardless of the spacings of the later entries.
+\end{theorem}
+\begin{proof}
+\emph{Why the floor does not change an equilibrium.}
+If \(K_1\ge q\), buyer 1 stays interior since buyer 2 receives
+a positive quantity for \(y>0\). Then \(x_i'\le R_1\le
+q/(\delta-e)\) for all other buyers. Otherwise consider the
+interval just after an entry at \(a\). Every incumbent has
+\(s_i\ge\rho\) and \(R_i\le q/(\rho-e)\). The most recent
+entrant, while interior with \(n-1\) other interior buyers, has
+\[
+ x_j'=\frac{\sum_{i\in I\setminus\{j\}}R_i-(n-2)R_j}{n-1}
+       \le\frac{q}{\rho-e}.
+\]
+This holds between all contacts up to the next entry. After a
+contact its slope vanishes. Thus \(x_j/s_j\le q/(\rho-e)\)
+while it is the newest buyer. The same bound for older buyers
+follows from \(x_i\le q\), \(s_i\ge\rho\) in the second case.
+In the first case use the bound from buyer 1 and \(s_1\ge\delta\).
+It follows that \(g_i/s_i\ge1-e/(\rho-e)\) everywhere after
+entry, including the limit at \(Y\).
+
+\emph{Representing a strong profile.}
+Use \(\omega_1(0)=0\), \(\omega_i(d_i)=Q(d_i)\) for \(i\ge2\),
+and integrate \(\omega_i'=R_i\) from entry. Theorem~\ref{thm:B6}
+gives \(Q'=R_i+x_i'\) before contact and \(Q'\ge R_i\)
+after contact. Hence \(Q-\omega_i=x_i\) up to contact and
+\(Q-\omega_i\ge K_i\) afterwards. Thus \(\omega_i\le Q-x_i\le H_i\).
+At least two buyers are interior on every open piece.
+Lemma~\ref{thm:max} gives \eqref{eq:maxF} there and continuity
+gives it at the endpoints. The auxiliary path is therefore exact
+and passes the test.
+
+\emph{Selecting the first root.}
+Let a strong profile have opening \(u_*\). Compare its variables
+\(\omega^*,Q^*\) to the candidate at any \(u<u_*\).
+Initially \(\omega_2^*-\omega_2=u_*-u>0\) and the first difference has
+strictly positive right derivative, since \(R_1(0,x)\) increases
+strictly in \(x\) wherever its denominator is positive.
+Thus at a small positive price gap both differences exceed
+some \(h>0\). They can never lose their common positive lower
+bound. Indeed, while the minimum difference is \(m>0\),
+\eqref{eq:shiftF} gives \(Q^*-Q\ge m\).
+At each minimizing component this implies \(x_i^*\ge x_i\)
+and hence
+\[
+ (\omega_i^*)'=R_i(y,x_i^*)\ge R_i^\lambda(y,x_i)\ge \omega_i'.
+\]
+The minimum has nonnegative derivative almost everywhere while
+positive. A new coordinate starts with the aggregate difference.
+Thus \(T_\lambda(u)<q\) for every smaller opening. This argument
+does not assume that arbitrary candidate terminal totals are
+strictly increasing.
+
+\emph{Sufficiency.}
+If the test passes, \(\omega_i'=R_i\) and \(Q'\ge R_i\) almost
+everywhere. Each \(Q-\omega_i\) is nondecreasing after entry. The
+quantities in \eqref{eq:guardR} are consequently nondecreasing.
+Before contact, opponents grow at rate \(R_i\), and after contact
+their rate \(Q'\) is at least \(R_i\). Buyer 1 has positive
+quantity, so \(Q'\ge R_1>0\) away from the opening. A buyer
+cannot remain at zero on an interval after entry, since there
+\(\omega_i'=0\) and \(Q'>0\). At the initial block only buyer 1 buys.
+Lemma~\ref{thm:B1} gives strong optimality and
+Theorem~\ref{thm:B2} gives uniqueness.
+\end{proof}
+
+\paragraph{What the inversion removes.}
+Theorem~\ref{thm:B6} first discards unsuccessful openings and
+orders the successful ones. Equation~\eqref{eq:inverse} orders the
+terminal totals of \emph{all} auxiliary paths, including those
+that fail. This makes a monotone scalar inversion possible before
+testing feasibility. The condition is implicit in a system of
+integrals. The bounds \eqref{eq:tail}, \eqref{eq:direct}
+and \eqref{eq:simple} work directly with the input parameters.
+
+\subsection{Arbitrary supply and a possible singular terminal price}
+There is a limiting version when \(2e<\rho\) is unavailable.
+It preserves the permission in Theorem~\ref{thm:B6} for a zero
+terminal surplus. Set
+\[
+ T_*(u)=\sup_{m\ge1} T_{1/m}(u),\qquad
+ u_*=\inf\{0\le u\le\min(q,K_1):T_*(u)\ge q\}.
+\]
+Here \(m\) runs through the positive integers. The supremum is
+monotone in the cutoff index and bounded by \(\sum_i K_i\).
+
+\begin{theorem}[A test at arbitrary supply]\label{thm:any}
+With the fixed-cap hypotheses of Section~\ref{sec:fixed},
+a unique strong profile exists if and only if the defining set
+is nonempty, \(0<u_*<K_1\), \(T_*(u_*)=q\), and for each integer
+\(l\ge2\) there is an integer \(m\ge1\) such that
+\eqref{eq:pass} holds to \(b_l=Y(1-1/l)\) at \(u_*\) with
+\(\lambda=1/m\).
+\end{theorem}
+\begin{proof}
+Given an equilibrium, \(g_i/s_i\) is bounded below by a positive
+constant on each such prefix after entry, using the right limits
+in Lemma~\ref{thm:B5} and Proposition~\ref{thm:B4}.
+Its integrated \(\omega_i\) therefore coincide there with the candidate
+for every sufficiently small floor. The other candidates at the
+same opening lie below it by comparison. At any opening,
+monotonicity in price and continuity of each candidate give
+\begin{equation}
+ T_*(u)=\sup_m\sup_l Q_{1/m}(b_l;u)
+       =\sup_l\sup_m Q_{1/m}(b_l;u).
+ \label{eq:sups}
+\end{equation}
+This recovers the equilibrium total at its opening. For a smaller
+opening the strict difference argument of Theorem~\ref{thm:one}
+is uniform in \(m\). The zero opening gives the identically zero path. For a positive
+smaller opening choose a floor on a short initial interval
+small enough for both local branches, which exist by
+Lemma~\ref{thm:B5} since the smaller opening satisfies the strict
+initial bound as well. All smaller floors reproduce these branches
+there. Larger floors can only decrease the smaller candidate.
+The resulting common positive difference persists to every \(b_l\)
+by the minimum argument, using the true larger profile in that
+comparison. Equation~\eqref{eq:sups} gives a strictly smaller
+terminal supremum.
+
+Conversely, a passing prefix is unchanged at every smaller
+floor by uniqueness of the auxiliary path. Thus the passing paths
+agree on overlaps, and their common total at each \(b_l\) is the
+inner supremum in \eqref{eq:sups}. The quantities are nondecreasing
+on the union by the sufficiency argument of Theorem~\ref{thm:one}.
+Take their left limits at \(Y\). Their sum is \(q\) by
+\eqref{eq:sups}, so there is no added terminal jump. The graph
+conditions hold on each prefix and hence almost everywhere on the
+completed graph. This proves the claim.
+\end{proof}
+
+Theorem~\ref{thm:any} is a countable analytical criterion. It does
+not supply a finite stopping rule at an equality or at a singular
+endpoint. Table~\ref{tab:tests} separates the roles of the tests.
+
+\begin{table}[htbp]
+\centering
+\caption{Choosing a capacity test for fixed quantity limits.}
+\label{tab:tests}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.22\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Test & Conditions & Conclusion\\
+\midrule
+\eqref{eq:tail} and \eqref{eq:count} & Buyer 1 slack, stated loss bounds &
+Violation excludes every opening.\\
+\eqref{eq:direct} or \eqref{eq:simple} & \eqref{eq:directsmall} and \eqref{eq:persistent}, any \(K_N>0\) &
+The displayed capacities guarantee a unique profile.\\
+\eqref{eq:score} & Buyer 1 and buyer 2 slack, hypotheses of Theorem~\ref{thm:score} &
+The same weighted maximum gives an inner and an outer bound.\\
+\eqref{eq:slice} & Ordered contacts and \eqref{eq:directsmall}, first two caps above \(q\) &
+An exact interval or an empty set for \(K_{N-1}\).\\
+\eqref{eq:one} & \(2Lq<\rho\), all fixed caps allowed &
+One monotone inversion and a full-interval test are necessary and sufficient.\\
+Theorem~\ref{thm:any} & Arbitrary positive supply and fixed caps &
+A limiting inversion and compatible prefix tests are necessary and sufficient.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Examples and numerical checks}
+Use \(P=10\), \(A_i(y,x)=x\), and \(K_i=2q\) unless otherwise
+specified. All decimals defining the markets are exact.
+
+\paragraph{A long band with five buyers.}
+Take \(d=(-0.2,0,1,1.05,1.10)\), \(Y=1.12\), \(q=0.0002\).
+Here \(Y/\delta=5.6\). Set
+\[
+ (K_1,\ldots,K_5)/q=(0.70,0.46,0.0100,0.0099,0.003).
+\]
+Both initial limits exceed the bounds in \eqref{eq:persistent}.
+The middle buyers' fractions of \emph{remaining} supply are
+each \(0.01\). The coefficients in \eqref{eq:direct} are
+approximately \(0.01013676\) and \(0.01013721\). To verify
+the strict inequalities without rounding, for
+\(z=(\delta+Y)/(\delta+b)\) use
+\[
+ z^{C^2}\le\frac{z}{1-(C^2-1)(z-1)}
+\]
+when the denominator is positive, by \(\log z\le z-1\)
+and \(\exp(t)\le1/(1-t)\) for \(0\le t<1\).
+The two resulting rational lower bounds on the coefficients
+are both greater than \(0.01\). Theorem~\ref{thm:direct}
+therefore certifies a unique profile. The simpler
+\eqref{eq:simple} allows only \(0.05/6.56\) per buyer.
+
+Keeping the same gaps, supply and band, set \(K_3/q=0.019\)
+and all other capacities to \(2q\).
+The computed third contact is now at \(y\simeq1.07870\),
+after the fourth entry at \(1.05\). Four buyers are interior
+on the intervening interval. This illustrates what the general
+test examines outside the sufficient region. The positive sampled
+margin in this second market is numerical evidence only.
+
+\paragraph{A direct exclusion.}
+Take \(d=(-1,0,0.002,0.010,0.050)\), \(Y=0.051\),
+\(q=0.00005\), \(K_3/q=0.001\), \(K_4/q=0.04\).
+Theorem~\ref{thm:count} forces the fourth contact by the fifth
+entry. Already the weaker bound dropping earlier contacts in
+\eqref{eq:tail} requires \(K_4/q\le800/20999<0.04\).
+No choice of the opening can support these capacities.
+
+\paragraph{A narrower interval at the same supply.}
+Keep the last market but vary \(K_4\). At both the fourth and
+fifth entries, \eqref{eq:last} forces the preceding middle buyer
+to reach capacity. The restriction \eqref{eq:directsmall} also
+holds. Theorem~\ref{thm:score} gives the following rounded
+bounds at \(K_3/q=0.001\).
+\begin{equation}
+ \begin{aligned}
+ 0<K_4/q\le0.0192434 &\quad\Longrightarrow\quad
+                \text{a unique strong profile},\\
+ K_4/q\ge0.0203520 &\quad\Longrightarrow\quad
+                \text{no strong profile}.
+ \end{aligned}
+ \label{eq:pair-example}
+\end{equation}
+To verify both implications using rational bounds, observe that
+\(b=5a\) in each comparison. Write
+\[
+ v=\frac{\operatorname{arsinh}2}{\sqrt{20}}
+   =\frac15\sum_{h=0}^\infty \frac{(4/5)^h}{2h+1},\qquad
+ \alpha_j=\frac{a(9-v)}4,\qquad \beta_j=\frac{1-v}2 .
+\]
+The series is the expansion of
+\(\operatorname{artanh}(2/\sqrt5)/\sqrt{20}\).
+After \(m\) terms the remainder is bounded by
+\((4/5)^m/(2m+1)\). Taking \(m=90\) gives
+\(0.32280670<v<0.32280671\).
+Substitution gives \(c_-\alpha_3/\delta>0.00391\) and
+\[
+ 0.0192434<
+ c_-\alpha_4/\delta-0.001\beta_4
+ < c_+\alpha_4/\delta-0.001\beta_4
+ <0.0203520.
+\]
+Thus \eqref{eq:pair-example} follows without solving for an opening.
+The inner and outer examples in Table~\ref{tab:aux} use \(K_4/q=0.01924\)
+and \(0.02036\), respectively.
+
+\paragraph{The fourth capacity as the third varies.}
+Theorem~\ref{thm:slice} sharpens \eqref{eq:pair-example}. Since
+\(K_3/q=0.001<c_-\alpha_3/\delta\), the exact condition is
+\(0<K_4/q\le k(d_5)/q\). The endpoint lies strictly between
+the displayed bounds. To evaluate it, set \(c_4=d_5\) and
+invert the third share in the contact map of Figure~\ref{fig:region}.
+The changes in \(P\) and the slack capacities leave these
+quantity equations unchanged. The numerical endpoint is
+\(0.01974524\).
+
+At \(K_3/q=0.00405\), the two faces \(c_3=d_4\) and
+\(c_4=d_5\) give a numerical interval of approximately
+\([0.00813530,0.01874784]\) for \(K_4/q\).
+The positive lower endpoint illustrates the earlier contact
+constraint. These decimals are numerical estimates from two
+step limits. At \(K_3/q=0.0042\) emptiness follows analytically,
+since \(c_+\alpha_3/\delta<0.00414\) by the same rational bounds.
+Figure~\ref{fig:interval} also shows the singleton at the
+largest feasible third share.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+ width=0.96\linewidth,height=5.85cm,
+ xmin=-0.6,xmax=21.2,ymin=0.53,ymax=4.48,
+ xlabel={Fourth capacity share \(10^3 K_4/q\)},
+ ylabel={Fixed \(10^3 K_3/q\)},
+ xtick={0,4,8,12,16,20},ytick={1,2,3,4},
+ yticklabels={\(4.200\),\(\kappa_3^*\),\(4.050\),\(1.000\)},
+ tick label style={font=\small},label style={font=\small},
+ axis lines=left,axis line style={black!65},
+ xmajorgrids=true,grid style={black!10},tick align=outside]
+\path[fill=black!15] (axis cs:0,3.82) rectangle (axis cs:20.35199816,4.18);
+\path[fill=black!15] (axis cs:0,2.82) rectangle (axis cs:19.31927838,3.18);
+\path[fill=black!15] (axis cs:0,1.82) rectangle (axis cs:19.30054174,2.18);
+\addplot[black,line width=1pt,no marks] coordinates {(0,4) (19.74524066,4)};
+\addplot[black,line width=1pt,no marks] coordinates {(8.13530057,3) (18.74783800,3)};
+\addplot[black,dashed,thick,no marks] coordinates {(0,3.70) (19.24342862,3.70)};
+\addplot[only marks,mark=*,mark options={fill=white},mark size=2pt,black]
+ coordinates {(0,4)};
+\addplot[only marks,mark=*,mark size=2pt,black]
+ coordinates {(19.74524066,4) (8.13530057,3) (18.74783800,3) (18.72974216,2)};
+\node[anchor=west,font=\small] at (axis cs:0,1) {No feasible capacity};
+\end{axis}
+\end{tikzpicture}
+\caption{Sections of the five-buyer region. Gray bands show the
+necessary bound of Theorem~\ref{thm:score}. The dashed line marks
+its sufficient bound in the first row. Black segments and the
+single dot show feasible capacities, with endpoints evaluated
+numerically. Zero is excluded. The label \(\kappa_3^*\simeq4.10534\)
+denotes the exact scaled third share at the simultaneous contacts
+in Figure~\ref{fig:region}.}
+\label{fig:interval}
+\end{figure}
+
+\paragraph{Implementation.}
+Table~\ref{tab:aux} also includes a first-buyer contact with
+\(d=(-0.5,0,1)\), \(Y=1.2\), \(q=0.0002\), \(K_1/q=0.545\).
+The two four-buyer tests use the gaps and bands of
+Sections~\ref{sec:finite} and~\ref{sec:many}, respectively,
+with \(q=0.0005\) and \(q=0.0001\) and all caps slack.
+The reference program uses \(\lambda=1/2\), two step limits,
+and the change \(y=a+(b-a)t^2\) on each entry interval.
+It locates a crossing of the auxiliary terminal total in these
+examples. At a plateau the leftmost inverse in \eqref{eq:inverse}
+is essential. The sampled minimum tests the second term of
+\eqref{eq:defect}. Neither the ceiling nor the floor binds at
+the sampled prices of these eight candidates.
+
+\begin{table}[htbp]
+\centering
+\caption{Numerical diagnostics for the auxiliary paths.
+The margin is \((Q'-\max_i R_i)/q\). Contacts are listed by
+buyer and price gap. Negative rows are formal continuations.}
+\label{tab:aux}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Market & \(u/q\) & Sampled minimum & Contacts \((i,y)\)\\
+\midrule
+Long band, direct bound & 0.084054 & 0.132222 & \((3,1.03615),(4,1.08656)\)\\
+ & & & \((5,1.11121)\)\\
+Overlapping entries & 0.085454 & 0.009558 & \((3,1.07870)\)\\
+First buyer capped & 0.178278 & 0.112702 & \((1,1.08732)\)\\
+Fourth entry & 0.958442 & $-0.113226$ & None\\
+Interior failure & 0.206575 & $-0.004414$ & None\\
+Narrow band, inner & 0.941356 & 0.044719 & \((3,0.00377),(4,0.04893)\)\\
+Narrow band, outer & 0.942004 & $-0.145400$ & \((3,0.00377)\)\\
+Direct exclusion & 0.942004 & $-0.145400$ & \((3,0.00377)\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Restarting the allocation equations \eqref{eq:B.5} at the
+recovered openings and contact times gave a maximum absolute
+discrepancy below \(5\times10^{-10}\) in contact and terminal
+quantities divided by \(q\). The script checks the prefix maximum
+against full subset enumeration in 140 rational cases. Separate
+tests exercise a flat terminal map and a binding denominator floor.
+These checks compare implementations. The claims about all prices
+and all openings rely on the proofs.
+
+\section{Scope and further questions}
+For fixed capacities the results distinguish the choice of a
+target quantity from the choice of a profile that clears it.
+Theorem~\ref{thm:any} covers arbitrary distinct reservation gaps
+and positive supplies in the specified auction. It leaves open a
+finite decision procedure at singular terminal prices.
+Theorems~\ref{thm:tail}, \ref{thm:direct} and~\ref{thm:score} give direct inequalities
+on the primitives. They do not give a closed formula for the entire
+feasible set. The contact map of Theorem~\ref{thm:region} describes
+its boundary when successive entries force the preceding contacts.
+Theorem~\ref{thm:slice} gives an interval in the last middle capacity
+under ordered contacts. A description of all coordinate sections
+with overlapping entries remains open.
+
+The sharp count \(N-3\) keeps buyer 1 unconstrained and allows
+capacity choices to depend on the target supply. The general test
+admits a cap on buyer 1, but the sharp count with this freedom
+remains open. The scalar quadrature and leading-gap order in
+Section~\ref{sec:many} concern the small-supply limit.
+Moving budget limits can release earlier contacts. Expected-payoff
+optimality, free terminal prices and selection of the supply anchor
+require separate results.
 \bibliographystyle{plain}
-\bibliography{gpc-iii-refs-v04}
+\bibliography{gpc-iii-refs-v05}
 \end{document}
