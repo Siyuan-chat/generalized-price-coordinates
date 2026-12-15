@@ -1,6 +1,6 @@
-% Private companion draft 0.3, 15 December 2026. GPC reference 1320696.
+% Private companion draft 0.4, 15 December 2026. GPC reference 1320696.
 % Build from a clean directory with pdflatex, bibtex, pdflatex, pdflatex.
-\begin{filecontents*}{gpc-iii-refs.bib}
+\begin{filecontents*}{gpc-iii-refs-v04.bib}
 @unpublished{yeGPC,
  author={Ye, Siyuan}, title={Generalized Price Coordinates},
  note={Private working paper, revision 1320696}, year={2026}
@@ -45,6 +45,13 @@
  author={Anderson, Edward J.},title={Supply Function Equilibria Always Exist},
  institution={University of Sydney},type={OME Working Paper},number={04/2011},year={2011}
 }
+@techreport{baldickhogan,
+  author={Baldick, Ross and Hogan, William},
+  title={Capacity constrained supply function equilibrium models of electricity markets: Stability, non-decreasing constraints, and function space iterations},
+  institution={University of California Energy Institute},
+  number={PWP-089},year={2002},note={Revised August 2002},
+  url={https://www.pserc.cornell.edu/empire/pwp089.pdf}
+}
 \end{filecontents*}
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
@@ -72,20 +79,26 @@
 \maketitle
 
 \begin{abstract}
-We study uniform-price clearing of price-inelastic supply by buyers
-with distinct reservation prices and increasing demand as the price
-falls. A comparison on completed demand graphs gives uniqueness and
-stability conditional on the total quantity at the bottom of a fixed
-price band. With fixed quantity limits we reduce continuation through
-entry and saturation to one opening quantity. At small supply the
-first-order feasibility test depends only on reservation gaps.
-Two or three eligible buyers admit a unique strong profile at every
-sufficiently small positive anchor. With four buyers, an explicit open
-set of gaps forces a negative demand slope at entry. Tightening a
-single capacity can restore existence over an interval of anchors.
-Widely spaced entries allow arbitrarily many buyers. We specify an
-auction rule under which the strong residual test is equivalent to
-ex post optimality and give a finite example with explicit bounds.
+We study uniform-price clearing of price-inelastic supply among
+buyers with distinct reservation prices. A comparison on completed
+demand graphs gives uniqueness at a prescribed total quantity at
+the bottom of a fixed price band. With fixed positive capacities,
+the small-supply limit reduces to one scalar integral per interval.
+The highest-valued buyer has the smallest limiting slope. For
+four or more buyers the minimum relative slope from the fourth
+entry onward decreases strictly with the leading valuation gap.
+An example with positive endpoint slopes fails in the interior.
+We then ask how many capacities must bind to support a prescribed
+small supply. Keeping the highest-valued buyer unconstrained,
+the sharp worst-case count for \(N\ge4\) is \(N-3\).
+We give a sufficient region for the capacities, a necessary count
+at each entry and a finite family attaining both bounds.
+For four buyers we obtain an exact capacity interval under an
+entry obstruction. Under successive entry restrictions we characterize
+the entire capacity region for any finite \(N\). For \(N\ge5\),
+tightening just one cap can eliminate equilibrium. The results
+use optimality at every supply realization under a specified
+rationing and deviation rule.
 \end{abstract}
 
 \section*{Introduction}
@@ -107,6 +120,10 @@ The payoff increment is \(px-C_i(x)\). A common shift of \(p\) and
 marginal costs leaves it unchanged. The boundary, rationing rule
 and permissible deviations must also be matched.
 
+Baldick and Hogan \cite[Sections~6.3--6.5]{baldickhogan} show how
+solutions of the supply equations can lose monotonicity. Our interior
+example holds the auction boundary fixed and bounds a negative
+slope between two positive endpoint slopes by rational intervals.
 Anderson and Hu \cite{andersonhu2008} analyze asymmetric strong
 equilibria. Their
 \href{https://www.ceem.unsw.edu.au/sites/default/files/migration_files/ceem/publication-documents/asymmetric_sfe31.pdf}{working
@@ -121,13 +138,25 @@ The quadratic comparison here starts from \cite[Appendix~A, Theorem~24]{yeGPC}.
 We extend the comparison to differing switch locations and keep
 the lower-price quantity as an explicit anchor.
 
-Sections~\ref{sec:graph}--\ref{sec:entry} develop the graph test and
-continuation rule. Section~\ref{sec:small} gives the small-supply
-test. Section~\ref{sec:four} shows how a fourth entry can prevent an
-equilibrium and how an earlier contact with a cap can restore it.
-The results concern optimality at every supply realization. They do
-not decide existence under expected-payoff optimality alone. This
-working paper is subject to independent proof and priority review.
+We consider two comparisons. One can keep capacities fixed and
+study small trades. One can also choose capacities to support a
+specified aggregate quantity. In the first comparison, increasing the
+gap between the two highest valuations lowers the first buyer's slope
+relative to its valuation ratio after the third entry. In the second, a buyer who reaches capacity
+leaves the marginal competition at the next entry. This distinction
+leads to a sharp worst-case count for any finite number of buyers.
+When each entry forces the preceding buyer to reach capacity, the
+contact prices parametrize the entire feasible region. Reducing a later
+capacity can prevent an earlier buyer from reaching its own cap by
+the next entry.
+
+Sections~\ref{sec:graph}--\ref{sec:entry} develop comparison and
+continuation. Sections~\ref{sec:small}--\ref{sec:four} analyze the
+first four entries. Section~\ref{sec:auction} specifies the auction
+rule and Section~\ref{sec:finite} gives a finite four-buyer example.
+Section~\ref{sec:many} develops the scalar test and the valuation
+boundary. Section~\ref{sec:design} gives the general capacity results.
+This working paper is subject to independent proof and priority review.
 
 \section{A uniform-price auction on a completed graph}\label{sec:graph}
 \subsection{Clearing and feasible deviations}
@@ -614,58 +643,59 @@ The condition is sufficient for failure. Its complement is not an
 existence criterion. With slack capacity, a flat schedule chosen to
 avoid the forced negative slope would violate interior optimality.
 
-\subsection{Restoring existence by tightening a cap}
-\begin{theorem}[A local comparison of two markets]\label{thm:B10}
-One can choose four quasilinear valuations as in Theorem~\ref{thm:B9}, a fixed
-price band, and two cap vectors differing only in buyer 3's cap. The tighter
-market admits a unique strong profile for every anchor in an open interval on
-which the looser market admits none. The tighter market itself still admits no
-sufficiently small positive anchor.
+\subsection{The full range of the third capacity}
+For four buyers let \(h=d_3\), \(b=d_4\). Fix \(K_1,K_2,K_4\)
+strictly positive. Vary \(K_3>0\) holding the valuations and the
+anchor fixed. For \(h<c\le b\) follow the three-buyer branch to
+\(c\), freeze buyer 3 there, and use buyers 1 and 2 until entry
+of buyer 4. If \(c=b\), process the contact first. Let
+\(T(r,c)=\sum X_i(Y;r,c)\) and extend to \(c=h\) by omitting
+buyer 3.
 
-\end{theorem}
-\begin{proof} Fix any gaps satisfying \eqref{eq:B.8}, for instance \(m=3\)
-and \(h/\delta=1/100\). At zero scale, consider the left limits of
-the first three ratios at \(mh\). Without earlier saturation Theorem~\ref{thm:B9}
-forces a negative first slope after the next entry. Instead freeze
-buyer 3 just before buyer 4 enters. As the two events approach
-one another the limiting depth after entry is
+\begin{theorem}[The exact capacity interval]\label{thm:B10}
+Suppose the uncapped limiting first slope immediately after the
+fourth entry is strictly negative, as in Theorem~\ref{thm:B9}.
+For each sufficiently small fixed \(q=q_b>0\) there is a unique
+strong profile exactly for
 \begin{equation}
-       D_{\rm cap}^+=\tfrac23(p_1+p_2)>p_1 . \label{eq:B.9}
+ 0<K_3\le K_{\max}(q)=r_b X_3(b;r_b,b),\qquad
+ r_b T(r_b,b)=q . \label{eq:B.9}
 \end{equation}
-Indeed \eqref{eq:B.7} implies \(2p_2\ge p_2+p_3>p_1\).
-Both incumbents then have positive slopes, the entrant's slope is
-\((p_1+p_2)/3>0\), and the strict inequality \(D_{\rm cap}^+>p_3\)
-holds at the cap. Just before the entrant arrives the two-interior
-depth tends to \(p_1+p_2>p_3\).
-
-\par\smallskip\noindent\emph{Fix prices first.}\enspace Choose \(h<y_c<mh\) close
-to \(mh\). Freeze
-buyer 3 at its normalized quantity there and continue the remaining
-two until the fourth entry. This regular continuation converges to
-the preceding comparison as \(y_c\uparrow mh\). Now fix \(Y\in(mh,P)\)
-close enough to \(mh\) that the strict slopes and the cap inequality
-persist to the bottom of the band.
-
-\par\smallskip\noindent\emph{Fix the capacity next.}\enspace In the market with
-the original loose positive caps, Theorem~\ref{thm:B9} gives an excluded interval
-\((0,\epsilon)\). For the planned capped branch, first prescribe the freeze at
-\(y_c\), independent of \(r\). The normalized entry and continuation argument in
-Proposition~\ref{thm:B7} applies on each piece, including the regular frozen
-stretch. The capped ratio uses the frozen \(X_3(y_c)\) and stays continuous there.
-Choose \(r_0>0\) small enough that all the strict inequalities persist, the other
-caps are slack, and \(0<Q_b<\epsilon\). Set
+Here \(r_b\) is the small root. At the upper endpoint, contact
+and entry coincide. Inside the interval buyer 3 first reaches the
+cap strictly before buyer 4 enters. Moreover
 \[
-             K_3^{\rm tight}=r_0 X_3(y_c;r_0)< K_3^{\rm loose}.
+ K_{\max}(q)=q\,\frac{X_3(b;0,b)}{T(0,b)}+O(q^2).
 \]
-Incoming slope at \(y_c\) is strictly positive by Theorem~\ref{thm:B8} and
-continuity, so this is the first contact. With this cap now fixed, vary \(r\)
-around \(r_0\). The hitting price varies continuously by strict transverse
-crossing. The event order and inequalities persist, and the terminal quantity is
-continuous and strictly increasing by Theorem~\ref{thm:B6}. Shrinking the
-neighborhood gives the desired interval inside \((0,\epsilon)\). Finally the new
-cap is positive and fixed, so Theorem~\ref{thm:B9} still excludes sufficiently
-small anchors in that market.
+No restriction on the remaining length \(Y-b\) is needed.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{thm:chain} below proves strict feasibility uniformly
+over \(c\) for the prescribed contacts. It uses only
+Lemma~\ref{thm:B5} and the three-buyer triangle argument.
+The map \(r\mapsto rT(r,c)\) has derivative at least \(\delta\)
+at zero, uniformly in \(c\). Thus for small \(q\) there is a
+unique small inverse \(r(q,c)\) continuous in \(c\).
+At fixed \(q\), the required cap
+\(K(c)=r(q,c)X_3(c;r(q,c),c)\) varies continuously from zero.
+It is positive for \(c>h\), and it is injective. Indeed equal
+positive caps at different contact prices would give two profiles
+at the same anchor in the same market, contrary to
+Theorem~\ref{thm:B2} and strict incoming slopes.
+It is therefore strictly increasing, with range
+\([0,K_{\max}(q)]\) including the auxiliary zero endpoint.
+
+Conversely a feasible profile has \(r\le q/\delta\). With no
+contact by \(b\), the strictly negative required slope persists
+by Proposition~\ref{thm:B7}. Hence any feasible profile must be
+one of the constructed paths. The expansion follows from bounded
+first derivatives in \(r\) and \(T(0,b)>0\).
 \end{proof}
+
+For a fixed small positive cap, this result permits a range of
+anchors bounded away from zero. As \(q\) decreases to zero the
+same cap eventually becomes slack, restoring nonexistence. This
+order of quantifiers matters for the comparison of markets.
 
 \subsection{Widely spaced entries}
 \begin{theorem}[No upper bound on the number of entrants]\label{thm:B11}
@@ -791,18 +821,17 @@ The \(U_i\) at entry mean right limits. Here \(D_r\) and all slopes
 are normalized by \(r\). Every decimal constant in the proof denotes
 an exact rational number.
 
-\begin{proposition}[An explicit interval and a change of capacity]\label{thm:B13}
-No anchor \(0<q_b\le0.001\) is feasible with the original caps.
-Set \(r_0=0.0005\), \(y_c=0.0299\), and let \(K_3^*\) be the
-quantity of buyer 3 on the uncapped three-buyer branch with opening
-\(r_0\) at \(y_c\). Changing only \(K_3\) to \(K_3^*\) yields a unique
-strong profile for every anchor in a nonempty open subinterval of
-\((0,0.001)\).
-
+\begin{proposition}[A finite capacity boundary]\label{thm:B13}
+For every \(0<q_b\le0.001\) the exact feasible set is
+\(0<K_3\le K_{\max}(q_b)\) in \eqref{eq:B.9}. In particular there
+is no strong profile at the original caps. At \(r_0=0.0005\)
+choose \(K_3^*\) as buyer 3's quantity on the uncapped branch at
+\(y_c=0.0299\). This same cap supports a unique profile on an
+open interval of anchors inside \((0,0.001)\).
 \end{proposition}
-\begin{proof} \par\smallskip\noindent\emph{Common bounds.}\enspace An anchor at
-most \(0.001\) in the loose
-market implies \(0<r\le0.001\) and slack caps. Before the third entry,
+\begin{proof} \par\smallskip\noindent\emph{Common bounds.}\enspace Every candidate in the range has
+\(0<r\le0.001\). We work on the branch with no capacity
+contact up to the proposed freeze. Before the third entry,
 \(X_1'=p_2\), \(X_2'=p_1\). Up to a first contact \(p_1=1.01\)
 we have \(U_2\le1.01\), hence \(p_2\le1.01/(1-0.00101)<B\).
 Therefore
@@ -839,18 +868,18 @@ the first slope after entry satisfies
        D_r-p_1\le
        \frac{2P_*+Z_* /(1-0.001 Z_*)-2/(1+3h)}{3}<-0.03 .
 \]
-This excludes every opening compatible with the loose anchor range.
+This excludes every opening without a contact by \(3h\).
 
-\par\smallskip\noindent\emph{Reaching the tighter cap.}\enspace Fix \(r=r_0\). We
-verify strict slopes
-before the prescribed freeze. Until a first failure,
+\par\smallskip\noindent\emph{Strict slopes until contact.}\enspace Fix any
+\(0<r\le0.001\). We verify strict slopes on the uncapped
+branch through \(3h\), before buyer 4 enters. Until a first failure,
 \(p_1\ge1/(1+y)>0.97\), and \(0\le p_i-U_i\le0.0011\)
 by the common bounds. With \(t=(y-h)/h\), the inequalities
 \begin{align*}
     2(1+t)\dot U_2&\ge0.97+U_3-3U_2-0.0011,\\
     2t\dot U_3&\ge0.97+U_2-3U_3-0.0011
 \end{align*}
-hold until \(y_c\). At entry \(U_2\ge1/(1+h)>0.99\)
+hold until \(3h\). At entry \(U_2\ge1/(1+h)>0.99\)
 and the equation for the new slope gives \(U_3>0.48\).
 The square \(U_2,U_3\ge0.48\) is invariant by an inward derivative
 at each lower face. Integrating the first inequality gives
@@ -859,42 +888,72 @@ at each lower face. Integrating the first inequality gives
 \]
 Consequently \(p_2+p_3>1.056>B\), and the other two pair sums
 exceed \(B\) as well. All three slopes stay strictly positive up to
-\(y_c\). This defines a positive first contact \(K_3^*\).
+\(3h\) on the three-buyer branch.
 
-\par\smallskip\noindent\emph{After contact.}\enspace Freeze \(X_3\). For \(y_c\le y\le Y\)
-the following bounds hold, with the last one imposed only after entry,
+\par\smallskip\noindent\emph{All contacts from \(h\) to \(3h\).}\enspace
+Choose any \(c\in(h,3h]\). Freeze \(X_3\) at \(c\). On the
+two-interior segment through \(3h\) we have \(X_1'=p_2,\ X_2'=p_1\),
+and
 \[
-  0.97<p_1<1.02,\qquad 0.56<p_2<0.70,\qquad
-  p_3<0.70,\qquad 0.50<U_4<0.60 .
+ 0.97<p_1<1.01,\qquad 0.576<U_2\le B,\qquad p_2<1.04 .
 \]
-To see this, at \(y_c\) use \(m_*\le B(1+h/y_c)/2<0.681\)
-and the preceding lower bounds. On the two-interior stretch both
-slopes are positive and at most \(B\). At fourth entry the root
-\(2z+z/(1-rz)=p_1+p_2\) lies strictly between \(0.50\) and \(0.60\).
-These faces point inward since
-\(2s_4 U_4'=p_1+p_2-p_4-2U_4\).
-Inside these bounds \(p_4\in(0.50,0.602)\), and each of
-\(p_1,p_2,p_4\) is smaller than the sum of the other two.
-The slopes are again positive and at most \(B\).
-To close the first-exit argument note that \(X_1\in[1,1+By]\)
-throughout and
+In fact the bounds hold at contact by the preceding estimates
+and \(X_1(c)\le1+Bc\). As long as \(p_1<1.01\), integration keeps
+\(U_2\) between \(0.576\) and \(B\) and \(p_2\le B/(1-0.001B)<1.04\).
+Then \(X_1\le1+1.04 y\) gives \(p_1<1.01\), closing the argument.
+The frozen ratio is at most \(B\), strictly below the depth.
+At \(3h\), the bound on \(m_*(c)\) improves this to
 \[
-      0.576 y_c<X_2\le0.681 y_c+B(Y-y_c).
+ U_3(3h)\le \frac{B(1+h/c)(c-h)}{4h}\le2B/3,\qquad p_3(3h)<0.70 .
 \]
-Dividing by \(s_1,s_2\) and applying \(U\mapsto U/(1-rU)\)
-keeps the first two ratios strictly within their bounds. The frozen
-ratio decreases. The cap inequality holds strictly because
-\(D_r>p_1>p_3\). The total at \(Y\) is below
-\(r_0(1+4BY)<0.001\). The transverse contact and strict continuation
-as in Theorem~\ref{thm:B10} give an open interval of anchors with this same fixed cap.
+
+On the final segment claim
+\[
+ 0.97<p_1<1.01,\qquad 0.56<p_2<1.04,\qquad
+ 0.50<U_4<0.70.
+\]
+The entry equation \(2z+z/(1-rz)=p_1+p_2\) starts \(U_4\) inside
+these bounds. The two faces point inward since
+\(2s_4 U_4'=p_1+p_2-p_4-2U_4\). Here \(0.50<p_4<0.702\).
+All three triangle inequalities are strict, and each slope
+is positive and at most \(1.04\). Thus \(X_1\in[1,1+1.04 y]\)
+and
+\[
+ 0.576(3h)<X_2\le B(3h)+1.04(Y-3h).
+\]
+Division by \(s_1,s_2\) and the formula for \(p_i\) close the
+first-exit argument. The cap test follows from \(D_r>p_1>p_3\).
+The same estimates hold at \(c=h\) with buyer 3 omitted.
+
+\par\smallskip\noindent\emph{Inversion on the finite interval.}\enspace
+For fixed \(c\), the actual total is strictly increasing in
+\(r\in(0,0.001]\). To verify this when the implied cap varies,
+compare two openings in actual quantities. Between events each
+interior equation \eqref{eq:B.5} is increasing in every other
+interior quantity. Strictly ordered initial data remain strictly
+ordered by the scalar integrating factor for each difference on
+closed regular pieces. At an entry the entrant's initial slope
+strictly increases with the sum of the old ratios by
+Lemma~\ref{thm:B5}. The incumbent quantities are already strictly
+ordered, so the order restarts to the right. This includes buyer 2
+at zero. A frozen quantity retains its order and does not enter
+the continuing equations. Thus the total increases strictly.
+It extends continuously from zero to a value greater than \(0.001\)
+at \(r=0.001\). Joint continuity and strict monotonicity give a
+continuous inverse for each anchor throughout the contact interval.
+The injectivity and necessity argument of Theorem~\ref{thm:B10}
+now applies on the stated finite range. At \(r_0\) the total lies
+below \(r_0(1+4.16Y)<0.001\), and \(y_c<3h\) places \(K_3^*\)
+strictly inside the feasible interval. Continuity of \(K_{\max}\)
+gives the final assertion.
 \end{proof}
 
 \subsection{Numerical comparison}
 Table~\ref{tab:anchors} uses a single cap \(K_3^*\simeq
 5.6060264\,10^{-6}\) and varies only the opening. The loose slope is
 the required right derivative of the formal continuation. In that
-column the continuation violates monotonicity. The exclusion for
-every opening in the stated range is established in Proposition~\ref{thm:B13}.
+column the continuation violates monotonicity. Proposition~\ref{thm:B13} excludes the loose market throughout
+the stated anchor range.
 \begin{table}[htbp]
 \centering
 \caption{Fourth entry with fixed valuation gaps. The last two
@@ -918,16 +977,1021 @@ cap slack and the ordering of allocations. It uses a second integration
 resolution and rational arithmetic for the exclusion bound. Finite
 sampling cannot establish optimality against a continuum of deviations.
 
+
+At the central anchor \(q_b\simeq0.000521717008\), inversion at
+\(c=0.03\) gives \(K_{\max}\simeq5.6323401\times10^{-6}\).
+The cap in Table~\ref{tab:anchors} is about \(0.47\%\) below that
+boundary. At \(q_b=0.001\) the endpoint is approximately
+\(1.0800849\times10^{-5}\). These are numerical evaluations of
+\eqref{eq:B.9}. The limiting ratio \(K_{\max}(q_b)/q_b\) is
+approximately \(0.01079025\).
+
+\section{A scalar test for any number of buyers}\label{sec:many}
+There are two distinct questions when the number of buyers is arbitrary.
+The first fixes the capacities and sends the terminal quantity to zero.
+Every positive cap is then slack. The second fixes a target quantity and
+asks which capacities support it. We address the first question here and
+the second in Section~\ref{sec:design}.
+
+\subsection{Integrating the aggregate equation}
+Work in the limiting system \eqref{eq:B.6}. Consider an interval
+\([a,b]\) with \(n\ge2\) interior buyers \(I\) and no further event
+in its interior. Take right limits at \(a\) and left limits at \(b\).
+Set \(s_i(y)=y-d_i\), \(v_i=X_i(a)\), and
+\[
+ L(y)=\frac1{n-1}\sum_{i\in I}\frac1{s_i(y)},\quad
+ B(y)=\frac{y-a}{n-1}\sum_{i\in I}\frac{v_i}{s_i(y)},\quad
+ W(y)=\int_a^y (y-t)D_0(t)\,\dd t .
+\]
+At a new entry \(d_e=a\) use \(v_e=0\). The coordinate \(W'\) measures
+incremental aggregate quantity. Prices enter the calculation through
+the distances \(s_i\).
+
+\begin{theorem}[One quadrature on each interval]\label{thm:quad}
+Let \(P_I(y)=(\prod_{i\in I}s_i(y))^{1/(n-1)}\). The formal branch with
+finite initial slopes is given for \(a<y\le b\) by
+\begin{align}
+ W'&=LW+B,\qquad W(y)=P_I(y)\int_a^y\frac{B(t)}{P_I(t)}\,\dd t ,
+                    \label{eq:quad}\\
+ X_i(y)&=\frac{s_i(a)v_i-W(y)}{s_i(y)}+W'(y),\qquad
+ D_0=(L'+L^2)W+LB+B'.\label{eq:back}
+\end{align}
+Each slope sign on the entire interval is determined by finitely many
+point and one-sided limit comparisons, using rational functions and
+\eqref{eq:quad}.
+\end{theorem}
+\begin{proof}
+The interior equation implies \((s_iX_i)'=s_iD_0\). Integration by
+parts gives \eqref{eq:back} for \(X_i\). Sum over \(I\) and use
+\(\sum_{i\in I}(X_i-v_i)=W'\) to get the scalar equation.
+At an entry \(B=O(y-a)\) and \(P_I\) has order \((y-a)^{1/(n-1)}\).
+Bounded depth implies \(W=O((y-a)^2)\), so \(W/P_I\) starts at zero,
+even when \(n=2\). Integration gives \eqref{eq:quad}. Differentiation
+recovers the equations and the bounded entry branch of
+Lemma~\ref{thm:B5}.
+
+For any interior buyer the slope \(D_0-X_i/s_i\) has the form
+\(A W+C\) with rational functions \(A,C\) of \(y\). The same holds
+for \(D_0-X_j(a)/s_j\) for a frozen buyer. If \(A\equiv0\), use
+the rational sign directly. Otherwise split at the zeros of \(A\)
+and set \(H=C/A\) on each remaining interval. Then
+\[
+ \left(\frac{W+H}{P_I}\right)'=\frac{B+H'-LH}{P_I}.
+\]
+The numerator is rational. Split at its zeros unless it vanishes
+identically, in which case the quotient is constant. On each
+piece the quotient is monotone. Check its endpoint limits with
+the sign of \(A\), and use the original slope at split points and
+one-sided event prices. These comparisons suffice, including when
+a rational coefficient vanishes at an endpoint.
+\end{proof}
+
+The reduction counts exact comparisons. A numerical enclosure that
+straddles zero need not decide one of them. At a zero of the limiting
+slope the positive-supply problem still requires a separate test.
+
+\subsection{Which buyer constrains the market?}
+For the rest of this section there are no contacts. At an entry we
+retain both one-sided copies of the price. In the next theorem vary
+only \(\delta=F_1-P>0\), holding \(0=d_2<d_3<\cdots<d_N<Y\) fixed.
+
+\begin{theorem}[Order and the leading valuation gap]\label{thm:gap}
+On the formal branch, including any portion that violates monotonicity,
+\begin{equation}
+ p_1\ge p_2\ge\cdots\ge p_n\ge D_0/2>0 .
+ \label{eq:order}
+\end{equation}
+Depth is nonincreasing, with a downward jump at each entry after
+the first two. Thus all slope constraints reduce to \(D_0-p_1\ge0\).
+
+For \(N\ge4\), put \(d_{N+1}=Y\) and define
+\begin{equation}
+ \mu(\delta)=\min_{4\le n\le N}\ \min_{d_n\le y\le d_{n+1}}
+          \left(\frac{D_0(y)}{p_1(y)}-1\right) .
+ \label{eq:mu}
+\end{equation}
+The minimum is continuous and strictly decreasing in \(\delta\).
+A positive value gives a unique strong profile at every sufficiently
+small positive anchor, and a negative value excludes all such anchors.
+There is at most one finite positive transition. The statement allows a constant strict sign on the positive axis.
+\end{theorem}
+\begin{proof}
+The first two ratios equal one. At entry after \(k\ge2\) incumbents,
+\(D_0^+=2(k-1)D_0^-/(2k-1)\), and \(p_e=D_0^+/2\) is smaller than
+every old ratio. Positivity follows from the cooperative linear
+equations for \(p_i\) away from entry. For \(b_i=2p_i-D_0\),
+\[
+ b_i'=-2b_i/s_i+\frac1{n-1}\sum_j b_j/s_j,\qquad
+ D_0'=-\frac1{n-1}\sum_j b_j/s_j .
+\]
+The old \(b_i\) start strictly positive. For the new buyer, multiply
+its equation by \(s_e^{\,2-1/(n-1)}\) after moving its own term in the
+sum to the left. The integral of the remaining positive forcing is
+strictly positive just after entry. The cooperative system keeps
+all \(b_i>0\) on the open piece. At equality of any ordered pair
+\(i<j\), the derivative of \(p_i-p_j\) is
+\(b_i(1/s_j-1/s_i)>0\). This also separates the initial tie of
+buyers 1 and 2 just after the third entry. Induction proves
+\eqref{eq:order}.
+
+For the comparison in \(\delta\), set \(z_i=p_i/p_1\) for \(i>1\)
+and \(H=D_0/p_1=(1+\sum_{i>1}z_i)/(n-1)\). On pieces with \(n\ge3\),
+\begin{equation}
+ z_i'=\frac{H-2z_i}{s_i}+\frac{z_i(2-H)}{y+\delta}.
+ \label{eq:relative}
+\end{equation}
+Here \(0<z_i\le1\) and \(H\le n/(n-1)<2\). Off-diagonal derivatives
+are \((1/s_i-z_i/(y+\delta))/(n-1)>0\), while the direct derivative
+in \(\delta\) is \(-z_i(2-H)/(y+\delta)^2<0\).
+At entry the new ratio is
+\((1+\sum_{\rm old,\ i>1} z_i)/(2k-1)\).
+
+For clarity, differentiate along the bounded entry branch. Parameter
+derivatives exist by the integral construction in Lemma~\ref{thm:B5}.
+One may keep the contraction exponent fixed at its base value on
+a neighborhood. The derivative in the unknown has norm less than
+one, so the differentiated fixed point is obtained by a convergent
+Neumann series. Write \(w_i=-\partial_\delta z_i\). At third entry
+both initial values are zero. The old component has strictly positive
+right derivative by \eqref{eq:relative}. For the new component the
+diagonal coefficient is
+\(-(2-1/(n-1))/s_e+O(1)\). Multiplication by the corresponding
+positive integrating factor, vanishing at entry, gives \(w_e>0\)
+as soon as the old components are nonnegative. Thereafter positive
+forcing and nonnegative off-diagonal coefficients give strict
+positivity. At subsequent entries the new \(w_e\) is the sum of
+the old components divided by \(2k-1\). Hence \(\partial_\delta H<0\)
+on every closed piece in \eqref{eq:mu}. Compactness, Theorem~\ref{thm:B8}
+and Proposition~\ref{thm:B7} give the result.
+\end{proof}
+
+\paragraph{A transition at positive supply.}
+The sign of \(\mu\) concerns the limit. The following result keeps the
+anchor fixed when comparing two nearby valuation gaps. Assume the
+loss functions \(A_i\) are independent of \(\delta\), or jointly \(C^2\)
+in their arguments and \(\delta\), with the stated utility assumptions
+throughout the comparison.
+
+\begin{corollary}[Local boundary including equality]\label{thm:shift}
+Suppose \(\mu(\delta_*)=0\) with \(0<\delta_*<\infty\). For \(\delta\)
+in a neighborhood of \(\delta_*\) and every sufficiently small
+\(q_b>0\), a unique strong profile exists exactly when
+\(\delta\le\delta_*(q_b)\), where \(\delta_*(0)=\delta_*\).
+Let \(T=\sum_i X_i(Y;\delta_*,0)>0\), write \(H_r=D_r/p_1\)
+on the normalized formal branch, and let \(Z\) be the minimizing
+set in \eqref{eq:mu} at the transition, with the piece index retained.
+Then
+\[
+ \delta_*(q_b)=\delta_*+
+ q_b\min_{z\in Z}\left.
+ \frac{-\partial_r H_r(z)}{T\,\partial_\delta H_0(z)}
+ \right|_{(\delta_*,0)}+o(q_b).
+\]
+\end{corollary}
+\begin{proof}
+The contraction argument just used and the normalized extension in
+Proposition~\ref{thm:B7} give joint \(C^1\) dependence in the uniform
+norm on each closed piece. The formal terminal map
+\(r\mapsto r\sum X_i(Y;\delta,r)\) has derivative \(T>0\) at the
+base point. Its inverse has \(\partial_{q_b}r=1/T\) there.
+Any feasible path has \(r\le q_b/\delta\), hence must coincide with
+this inversion. All capacities are slack. Positivity of the ratios
+and separation of \(p_1\) from the other ratios on the pieces
+\(n\ge4\) persist by compactness. The earlier pieces have strictly
+positive slopes. Thus even at equality it suffices to check
+\(H_r-1\ge0\) on the indicated pieces by Theorem~\ref{thm:B6}.
+
+At fixed \(q_b\), the derivative in \(\delta\) of each tested value
+remains uniformly negative near the transition since
+\(\partial_\delta r=0\) at zero supply. The minimum therefore has
+exactly one nearby zero and this zero moves by \(O(q_b)\). For a
+displacement \(q_b t\), the uniform first-order expansion on \(Z\)
+has coefficient \(t\partial_\delta H_0+\partial_r H_r|_{r=0}/T\).
+The first-order coefficient for the minimum is the least of these
+values. A minimizing sequence has a subsequential limit in \(Z\), and evaluation on \(Z\)
+gives the reverse inequality. Each affine coefficient decreases in
+\(t\), so the first zero is the smallest of their roots.
+\end{proof}
+
+\subsection{A restriction on clustered entries}
+\begin{corollary}[Three successive entries]\label{thm:cluster}
+Suppose \(k\ge2\) incumbents are joined by three successive buyers,
+\(k+3\le N\). Put \(a=d_{k+1}\), \(b=d_{k+3}\). If
+\[
+ \frac{\delta+b}{\delta+a}\,
+ \frac{k}{k-1}\prod_{j=k}^{k+2}\frac{2(j-1)}{2j-1}<1,
+\]
+all sufficiently small positive anchors fail with fixed positive caps.
+In particular \(d_5/d_3<35/32\) suffices for every \(\delta>0\)
+when \(N\ge5\).
+\end{corollary}
+\begin{proof}
+Unless a negative slope occurred earlier, \(X_1(b)\ge X_1(a)\).
+Thus \(p_1(b)\ge p_1(a)(\delta+a)/(\delta+b)\).
+Depth before the first entry is at most \(k p_1(a)/(k-1)\);
+between entries it can only fall. Multiply the three jump factors
+in Theorem~\ref{thm:gap}. The resulting depth is below \(p_1(b)\).
+For \(k=2\) the constant factor is \(32/35\).
+\end{proof}
+
+\subsection{Positive slopes at the endpoints can miss failure}
+Take \(P=10\), \(d=(-1,0,1,21/20)\), \(Y=4\). On the final piece
+the following are outward enclosures of the limiting first slope.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+\(y\)&\(21/20+\)&\(5/3\)&\(4\)\\
+\midrule
+Lower bound&0.090803&$-0.009110$&0.017004\\
+Upper bound&0.090815&$-0.008921$&0.017381\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus every entered slope is positive on both sides of every entry
+and at the final price, yet a negative interior slope excludes all
+sufficiently small positive anchors. The example also has a finite
+transition in \(\delta\). At the continuous limit \(\delta=0\) the
+two leading ratios coincide after \(d_3\). On the fourth piece
+\(p_3>p_4\ge D_0/2\), so \(3D_0=2p_1+p_3+p_4>2p_1+D_0\).
+The minimum is positive there. The negative enclosure at \(\delta=1\)
+and Theorem~\ref{thm:gap} put the unique transition in \((0,1)\).
+The comparison at zero uses only the limiting ratios starting at
+\(d_3\), without postulating a unique highest valuation there.
+
+\begin{figure}[htbp]
+\centering
+\pgfplotstableread{
+gap small critical large
+1.05000 0.0670916 0.0638512 0.0609567
+1.06500 0.0467677 0.0422193 0.0381489
+1.08000 0.0359129 0.0301013 0.0248909
+1.09500 0.0294858 0.0224497 0.0161304
+1.11000 0.0254442 0.0172203 0.0098212
+1.12500 0.0228193 0.0134428 0.0049923
+1.14000 0.0210977 0.0106031 0.0011285
+1.15500 0.0199844 0.0084049 -0.0020670
+1.17000 0.0192988 0.0066666 -0.0047766
+1.18500 0.0189245 0.0052708 -0.0071186
+1.20000 0.0187833 0.0041382 -0.0091729
+1.21500 0.0188210 0.0032137 -0.0109956
+1.23000 0.0189988 0.0024574 -0.0126273
+1.24500 0.0192881 0.0018398 -0.0140982
+1.26000 0.0196676 0.0013386 -0.0154313
+1.27500 0.0201209 0.0009365 -0.0166446
+1.29000 0.0206353 0.0006199 -0.0177525
+1.30500 0.0212007 0.0003779 -0.0187664
+1.32000 0.0218090 0.0002017 -0.0196959
+1.33500 0.0224538 0.0000839 -0.0205488
+1.35000 0.0231296 0.0000185 -0.0213319
+1.36500 0.0238320 0.0000002 -0.0220509
+1.38000 0.0245574 0.0000246 -0.0227107
+1.39500 0.0253024 0.0000880 -0.0233156
+1.41000 0.0260646 0.0001871 -0.0238695
+1.42500 0.0268415 0.0003189 -0.0243757
+1.44000 0.0276313 0.0004809 -0.0248372
+1.45500 0.0284322 0.0006708 -0.0252567
+1.47000 0.0292427 0.0008867 -0.0256367
+1.48500 0.0300614 0.0011266 -0.0259794
+1.50000 0.0308874 0.0013889 -0.0262868
+1.51500 0.0317194 0.0016722 -0.0265609
+1.53000 0.0325567 0.0019750 -0.0268032
+1.54500 0.0333983 0.0022962 -0.0270155
+1.56000 0.0342436 0.0026345 -0.0271991
+1.57500 0.0350920 0.0029889 -0.0273555
+1.59000 0.0359427 0.0033584 -0.0274860
+1.60500 0.0367954 0.0037422 -0.0275917
+1.62000 0.0376495 0.0041393 -0.0276738
+1.63500 0.0385046 0.0045491 -0.0277334
+1.65000 0.0393602 0.0049707 -0.0277713
+1.66500 0.0402161 0.0054035 -0.0277886
+1.68000 0.0410719 0.0058468 -0.0277862
+1.69500 0.0419273 0.0063001 -0.0277649
+1.71000 0.0427819 0.0067628 -0.0277254
+1.72500 0.0436357 0.0072343 -0.0276686
+1.74000 0.0444883 0.0077142 -0.0275951
+1.75500 0.0453395 0.0082019 -0.0275056
+1.77000 0.0461891 0.0086971 -0.0274008
+1.78500 0.0470370 0.0091993 -0.0272813
+1.80000 0.0478830 0.0097081 -0.0271476
+1.85500 0.0509661 0.0116242 -0.0265453
+1.91000 0.0540153 0.0136079 -0.0257848
+1.96500 0.0570261 0.0156453 -0.0248874
+2.02000 0.0599950 0.0177250 -0.0238709
+2.07500 0.0629196 0.0198371 -0.0227510
+2.13000 0.0657982 0.0219737 -0.0215412
+2.18500 0.0686298 0.0241276 -0.0202532
+2.24000 0.0714136 0.0262929 -0.0188973
+2.29500 0.0741493 0.0284646 -0.0174825
+2.35000 0.0768369 0.0306383 -0.0160167
+2.40500 0.0794765 0.0328103 -0.0145069
+2.46000 0.0820684 0.0349775 -0.0129593
+2.51500 0.0846132 0.0371370 -0.0113794
+2.57000 0.0871114 0.0392865 -0.0097720
+2.62500 0.0895637 0.0414240 -0.0081414
+2.68000 0.0919708 0.0435479 -0.0064916
+2.73500 0.0943336 0.0456566 -0.0048260
+2.79000 0.0966529 0.0477489 -0.0031476
+2.84500 0.0989294 0.0498237 -0.0014592
+2.90000 0.1011642 0.0518803 0.0002368
+2.95500 0.1033580 0.0539178 0.0019381
+3.01000 0.1055117 0.0559356 0.0036428
+3.06500 0.1076263 0.0579333 0.0053491
+3.12000 0.1097026 0.0599104 0.0070554
+3.17500 0.1117414 0.0618667 0.0087603
+3.23000 0.1137437 0.0638019 0.0104625
+3.28500 0.1157103 0.0657158 0.0121609
+3.34000 0.1176420 0.0676083 0.0138545
+3.39500 0.1195396 0.0694795 0.0155423
+3.45000 0.1214040 0.0713292 0.0172235
+3.50500 0.1232360 0.0731575 0.0188973
+3.56000 0.1250362 0.0749644 0.0205632
+3.61500 0.1268055 0.0767501 0.0222206
+3.67000 0.1285445 0.0785146 0.0238688
+3.72500 0.1302541 0.0802582 0.0255076
+3.78000 0.1319349 0.0819809 0.0271363
+3.83500 0.1335876 0.0836829 0.0287548
+3.89000 0.1352128 0.0853644 0.0303627
+3.94500 0.1368112 0.0870257 0.0319597
+4.00000 0.1383835 0.0886669 0.0335455
+}\gpcgapdata
+\begin{tikzpicture}
+\begin{axis}[
+  width=.93\linewidth,height=6.4cm,xmin=1.05,xmax=4,
+  ymin=-.045,ymax=.155,xlabel={Price gap \(y\)},
+  ylabel={\(D_0/p_1-1\)},tick label style={font=\small},
+  ytick={-.025,0,.05,.10,.15},xtick={1.05,1.5,2,2.5,3,3.5,4},
+  scaled ticks=false, yticklabel style={/pgf/number format/fixed,
+  /pgf/number format/precision=3},ymajorgrids,grid style={black!10},
+  legend style={at={(0.03,0.97)},anchor=north west,font=\small,
+  draw=none,fill=none},legend cell align=left]
+\addplot[thin,black!65,forget plot] coordinates {(1.05,0) (4,0)};
+\addplot[thick,black] table[x=gap,y=small] {\gpcgapdata};
+\addlegendentry{\(\delta=0.2\)}
+\addplot[thick,densely dashed,black] table[x=gap,y=critical] {\gpcgapdata};
+\addlegendentry{\(\delta\simeq0.52327\)}
+\addplot[very thick,black!70,dashdotted] table[x=gap,y=large] {\gpcgapdata};
+\addlegendentry{\(\delta=1\)}
+\end{axis}
+\end{tikzpicture}
+\caption{Limiting margin on the four-buyer interval. The dashed
+curve uses the numerical estimate of the critical gap. At \(\delta=1\)
+the margin changes sign twice. The enclosures use the unscaled
+slope \(D_0-p_1\), which has the same sign.}
+\label{fig:dip}
+\end{figure}
+
+\paragraph{Reproducing the enclosures.}
+Here \(m=n-1\), \(l=b-a\), and \(v_i\) denote the \(m\) incumbent
+quantities at an entry. With \(t=a+l u^m\), \eqref{eq:quad} gives
+\[
+ W(b)=l^2\int_0^1 u^{2m-1}
+  \left(\prod_{i=1}^m\frac{s_i(b)}{s_i(t)}\right)^{1/m}
+     \sum_{i=1}^m\frac{v_i}{s_i(t)}\,\dd u .
+\]
+The factor after the power of \(u\) is positive and decreasing.
+Use 1,024 equal cells, bound that factor by its endpoint values
+and integrate the power exactly. At each endpoint bound the full
+factor by multiples of \(10^{-10}\) using the integer \(m\)-th
+root of its scaled rational \(m\)-th power rounded down, increasing
+the upper integer by one. Start with \((2,1)\) at \(a=1\).
+Propagate interval endpoints through \eqref{eq:back} to \(21/20\),
+then use that same enclosure as initial data for the two final
+evaluations. The script uses rational arithmetic through the final
+outward rounding. Figure~\ref{fig:dip} uses ordinary quadrature.
+
+\section{How many capacities are needed?}\label{sec:design}
+Fix \(N\ge4\), distinct entry prices and the band of
+Section~\ref{sec:fixed}. Write \(q=q_b\) in this section. Capacities
+are fixed quantities within each auction. We can choose them for a
+given \(q\). The valuations are held fixed as the caps vary and are
+defined on a common neighborhood of zero. A cap counts as binding
+once the buyer has reached it. Keep buyer 1 unconstrained over the
+supply range by taking \(K_1>q\).
+
+\subsection{A sufficient region for any fixed band}
+\begin{lemma}[Successive contacts]\label{thm:chain}
+Choose independently \(c_j\in[d_j,d_{j+1}]\) for \(3\le j<N\).
+Keep buyers 1 and 2 interior. Let each \(j\) enter at \(d_j\) and
+freeze its allocation at \(c_j\). Buyer \(N\) stays interior after
+entry. A contact at the next entry is processed first. The convention
+\(c_j=d_j\) omits that buyer and is used only to close the parameter
+box. In the limiting equations every interior slope and every
+post-contact cap margin is strictly positive, uniformly on this box.
+With \(T=\sum_i X_i(Y)\),
+\begin{equation}
+ T\le\delta+2Y,\qquad
+ X_j(c_j)>\frac{\delta(c_j-d_j)}{2(\delta+Y)}\quad(c_j>d_j).
+ \label{eq:chainbounds}
+\end{equation}
+For all sufficiently small positive \(r\) the same strict sign tests
+hold uniformly. The normalized terminal and contact quantities are
+continuous in the contact parameters and continuously differentiable
+in \(r\), with uniformly bounded derivatives near zero.
+\end{lemma}
+\begin{proof}
+We track the two persistent buyers. Just before each entry we claim
+\(p_2\le p_1<2p_2\). Initially both equal one. Entry of \(j\)
+gives \(p_j=(p_1+p_2)/3<p_2\) and \(p_1<p_2+p_j\).
+The ordered triangle argument in Theorem~\ref{thm:B8} only uses
+ordered price distances and these starting inequalities. It therefore
+applies until \(c_j\), giving positive slopes and \(p_1<2p_2\)
+at contact. On the ensuing two-buyer interval
+\[
+ (p_1-p_2)'=-(1/s_1+1/s_2)(p_1-p_2).
+\]
+Here \(p_1\) decreases weakly and \(p_2\) increases weakly, which
+proves the claim by induction even when an interval has zero length.
+The last entrant uses the same three-buyer argument through \(Y\).
+
+In either regime \(D_0>p_1\), \(p_1\le1\) and
+\(p_1\ge\delta/(\delta+Y)\). After a freeze the ratio of the capped
+quantity to its price distance never exceeds \(p_1\). Indeed it
+starts below \(p_1(c_j)\), \(X_1\) increases, and
+\(s_j(c_j)/s_j(y)\le s_1(c_j)/s_1(y)\) for \(y\ge c_j\).
+This proves the cap test after any number of later entries.
+Furthermore \(D_0\le2\) and
+\(X_j'=(p_1+p_2-p_j)/2>p_1/2\), proving \eqref{eq:chainbounds}.
+
+For uniformity, parametrize each two- or three-buyer interval by
+its fraction of length and include the endpoint values of the
+corresponding branch even on a collapsed interval. The old buyers'
+denominators are separated from zero for \(y\ge d_3\).
+Lemma~\ref{thm:B5} in normalized variables regularizes each new
+entry, including the initial two-buyer piece. Its contraction and
+ordinary continuation give continuous dependence on the preceding
+endpoint and on the evaluation time, with a continuous \(r\)-derivative
+as in Corollary~\ref{thm:shift}. There are only finitely many pieces.
+Compactness gives uniform strict margins for all interior slopes.
+
+For a frozen ratio, put \(U_i=X_i/s_i\). The incoming \(U_j(c_j)\)
+is bounded strictly below \(U_1(c_j)\) by a uniform gap at zero
+scale, using its right limit at a collapsed entry. The inequality
+persists for small \(r\). From then on the same distance comparison
+gives \(U_j(y)\le U_1(y)\). All these ratios are bounded and
+\(p_i=U_i+O(r)\) uniformly, since \(A_i(y,rX_i)=O(rX_i)\).
+The uniform positive first slope thus guarantees \(D_r>p_j\)
+after every contact, including contacts arbitrarily close to entry.
+\end{proof}
+
+\begin{theorem}[A capacity region for \(N\) buyers]\label{thm:box}
+For every fixed market as above, take \(q>0\) sufficiently small,
+keep \(K_1,K_2,K_N>q\), and choose any positive capacities satisfying
+\begin{equation}
+ \boxed{\displaystyle
+  \frac{K_j}{q}\le
+  \frac{\delta(d_{j+1}-d_j)}
+       {2(\delta+Y)(\delta+2Y)}\qquad(3\le j<N).}
+ \label{eq:box}
+\end{equation}
+A unique strong profile exists. Each middle buyer first reaches
+capacity strictly between its own entry and the next. All \(N\)
+buyers receive positive allocations at the terminal price.
+\end{theorem}
+\begin{proof}
+For a prescribed contact vector \(c\), write \(T(r,c)=\sum X_i(Y;r,c)\).
+At zero scale \(T(0,c)\ge\delta\). Lemma~\ref{thm:chain} implies
+that \(rT(r,c)=q\) has a unique small root \(r(q,c)\), continuous
+on the box, since its \(r\)-derivative is uniformly positive there.
+Consider
+\[
+ f_j(c)=\frac{X_j(c_j;r(q,c),c)}{T(r(q,c),c)}-\frac{K_j}{q}.
+\]
+On the lower face \(c_j=d_j\) this is negative. On the upper face
+\(c_j=d_{j+1}\), \eqref{eq:chainbounds} gives a strict positive
+margin at \(r=0\) even at the largest permitted cap share.
+Compactness preserves that margin uniformly for small \(q\).
+A common zero follows by applying Brouwer's fixed point theorem to
+the coordinatewise projection of \(c-Yf(c)\) onto the box. No fixed
+point can lie on any face, so no projection is active there.
+Positive incoming slopes make every prescribed contact a first
+contact. Theorems~\ref{thm:B6} and~\ref{thm:B2} give feasibility and
+uniqueness.
+\end{proof}
+
+The right side of \eqref{eq:box} is a sufficient bound for each
+middle buyer. The proof does not require solving a separate inverse
+problem for each cap. Fixing a positive cap once and then sending
+\(q\) to zero eventually makes that cap slack. This explains why
+Theorem~\ref{thm:box} coexists with the small-supply exclusions.
+
+\subsection{A necessary count at a given entry}
+Let \(b=d_j\), \(a=d_{j-1}\), \(j\ge4\). Write \(k\) for the
+number of old buyers still interior just after processing all contacts
+at \(b\). Buyer 1 is among them. Suppose \(A_i(y,x)\le Lx\) for
+feasible \(0\le x\le q\), with \(L>0\), and put \(e=Lq\).
+
+\begin{theorem}[An upper bound on the number still interior]\label{thm:count}
+Let \(e<\delta\) and put \(\gamma=e/(\delta+b-e)\).
+If \(a/b+\gamma<1\), any strong profile satisfies
+\begin{equation}
+ k-2+\frac{2}{2+\gamma+\sqrt{4+\gamma^2}}
+ \ \le\
+ \frac{\delta+b}{(\delta-e)(1-a/b-\gamma)} .
+ \label{eq:count}
+\end{equation}
+In particular, if
+\begin{equation}
+ b\le\delta/20,\qquad a\le b/5,\qquad e\le\delta/100 ,
+ \label{eq:last}
+\end{equation}
+at least \(j-3\) of the old buyers must have reached capacity by
+that entry, including simultaneous contacts.
+\end{theorem}
+\begin{proof}
+Use actual quantities and \(R_i=x_i/g_i\). Because buyer 1 stays
+interior, the total of all other buyers at \(b\) satisfies
+\[
+ H:=\sum_{i\ne1}x_i(b)=\int_0^b R_1(y)\,\dd y
+ \le\frac{b\,x_1(b)}{\delta-e}.
+\]
+There is no purchase by an opponent in the opening block.
+Since \(x_1(b)\le q-H\), this bounds \(H\) by \(bq/(\delta+b-e)\).
+In particular every other buyer has \(A_i(b,x_i(b))\le LH\le b\gamma\).
+Let \(I\) be the \(k\) surviving incumbents. Each \(i\in I\setminus
+\{1\}\) has \(g_i(b,x_i)\ge b-a-b\gamma\), and \(g_1\le\delta+b\).
+Using the first bound on \(H/x_1(b)\), the right side of
+\eqref{eq:count} bounds
+\(\sum_{i\in I\setminus\{1\}}R_i(b)/R_1(b)\) from above.
+
+Let \(D\) be the actual post-entry depth and \(z\) the entrant slope.
+With \(\alpha=\partial_x A_j(b,0)\), Lemma~\ref{thm:B5} gives
+\[
+ D=z+\frac{z}{1-\alpha z},\qquad
+ \sum_{i\in I}R_i=(k-1)D+z,\qquad D\ge R_1 .
+\]
+The first expression increases in \(z\). Inverting at \(R_1\)
+gives \(z/R_1\ge2/(2+\alpha R_1+\sqrt{4+\alpha^2 R_1^2})\).
+Use \(\alpha R_1\le\gamma\) and subtract the leading ratio.
+This proves \eqref{eq:count}. Under \eqref{eq:last},
+\(\gamma\le1/99\), so the right side is at most
+\(1.05/[0.99(0.8-1/99)]=525/391<1.35\). For \(k\ge3\) the
+left side exceeds \(1.49\). At most two of the \(j-1\) old
+buyers can therefore remain interior.
+\end{proof}
+
+\begin{corollary}[Sharp worst-case count]\label{thm:sharp}
+Keep buyer 1 slack. For every finite \(N\ge4\), the worst-case
+minimum number of other buyers that must bind to support a sufficiently
+small prescribed anchor is exactly \(N-3\). The smallness range may
+depend on the market. Equivalently, every fixed set of valuations and
+gaps admits a construction with at most \(N-3\) contacts for all
+sufficiently small \(q\), and some fixed sets require that many for
+every sufficiently small \(q\).
+\end{corollary}
+\begin{proof}
+The upper bound is Theorem~\ref{thm:box}. Choose a final entry with
+\(d_N\le\delta/20\) and all earlier positive gaps below \(d_N/5\).
+A common \(L\) exists near zero. For \(Lq\le\delta/100\),
+Theorem~\ref{thm:count} forces at least \(N-3\) contacts whatever
+the other caps are. These choices are possible for every finite \(N\).
+\end{proof}
+
+This counts binding buyers. A prescribed count by itself does not
+guarantee equilibrium. The identity and timing of the contacts enter
+the upper-bound construction. The count need not be minimal for a
+given market, as shown by Theorem~\ref{thm:B11}.
+
+\subsection{The entire capacity region under successive entry restrictions}
+Keep \(K_1,K_2,K_N>q\). For \(3\le j<N\) let \(c_j\) be the
+price gap where buyer \(j\) reaches capacity. Define
+\[
+ \mathcal C=\prod_{j=3}^{N-1}[d_j,d_{j+1}],\qquad
+ \mathcal C_+=\prod_{j=3}^{N-1}(d_j,d_{j+1}].
+\]
+For \(c\in\mathcal C\) use the path of Lemma~\ref{thm:chain}
+and the opening \(r=r(q,c)\) that gives total \(q\).
+Its vector of capacity shares is
+\begin{equation}
+ \mathcal K_q(c)_j=\frac{r X_j(c_j;r,c)}q,\qquad 3\le j<N .
+ \label{eq:capmap}
+\end{equation}
+A coordinate on its lower face corresponds to an omitted buyer.
+All positive caps are fixed throughout the auction.
+
+\begin{theorem}[Exact capacity region]\label{thm:region}
+For every fixed band and all sufficiently small \(q>0\),
+\(\mathcal K_q\) is a homeomorphism of \(\mathcal C\) onto its image.
+The image of \(\mathcal C_+\) consists exactly of the capacity shares
+supporting a strong profile in which every middle buyer reaches
+capacity by the next entry.
+
+If
+\begin{equation}
+ 2d_j/\delta+3d_{j-1}/d_j<1\qquad(4\le j\le N),
+ \label{eq:separated}
+\end{equation}
+this image is the \emph{entire} feasible region of positive middle
+capacity shares. Its boundary in the positive orthant is precisely
+the image of the faces \(c_i=d_{i+1}\) with \(c\in\mathcal C_+\).
+Every such boundary point is feasible.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{thm:chain} and the inversion in Theorem~\ref{thm:box}
+give the continuous map, including all faces. A coordinate is
+zero exactly when the corresponding buyer is omitted. Equal images
+therefore specify the same reduced market. In that market
+Theorem~\ref{thm:B2} identifies the two profiles, and strict
+incoming slopes identify their first contacts. This gives injectivity.
+Compactness gives continuity of the inverse.
+Conversely any profile with these contacts has \(r\le q/\delta\),
+so Theorem~\ref{thm:B6} and the uniform inversion recover it.
+
+At each entry \(b=d_j\) put \(a=d_{j-1}\). In \eqref{eq:count}
+the left side for \(k=3\) tends to \(3/2\), while the right
+side tends to \((1+b/\delta)/(1-a/b)\). Condition
+\eqref{eq:separated} puts the second value strictly below the
+first. There are finitely many entries, so for small \(q\)
+only buyers 1 and 2 can remain interior among the incumbents at
+every such entry. This forces all the stated contacts.
+
+By Brouwer's invariance of domain the image of the open box is
+open. No boundary point of the box can map into the interior of
+the image, since applying the same theorem to the inverse on a
+small open ball there would give an open neighborhood in the box.
+The compact image is the closure of the positive image. Removing
+its zero coordinates leaves exactly the claimed boundary.
+\end{proof}
+
+\begin{corollary}[Capacity comparisons at fixed supply]\label{thm:tighten}
+At sufficiently small fixed \(q>0\), delaying any one contact in
+\(\mathcal C_+\) with the others
+fixed strictly increases both the required opening and the third
+capacity share. Thus buyer 3's largest feasible share in this
+region occurs only when every middle buyer reaches capacity at
+the next entry.
+
+Suppose \eqref{eq:separated} holds and \(N\ge5\). Start at any
+feasible point with \(c_3=d_4\). Keep \(K_3\) fixed. Any weak
+reduction of \(K_4,\ldots,K_{N-1}\) with at least one strict reduction
+and all capacities still positive eliminates every strong profile
+at the same \(q\). For each fixed proportional cut to one such cap
+the conclusion also holds for a relatively open set of feasible
+points with all contacts strictly before the next entry.
+\end{corollary}
+\begin{proof}
+Compare two paths \(A,B\) with positive contacts by the next
+entry. Suppose \(r^A\ge r^B\) and either
+\[
+ \text{(i) }\ c^A_j\le c^B_j\ \text{for every }j,
+ \qquad\text{or}\qquad
+ \text{(ii) }\ K^A_j\le K^B_j\ \text{for every middle }j .
+\]
+We show that the persistent quantities \(x_1,x_2\) and the total
+are weakly larger on path \(A\), using actual quantities throughout.
+
+Until the third entry this is the opening comparison of
+Proposition~\ref{thm:B13}. At each subsequent entry the incumbent
+pair is either identical or strictly ordered. The new slope
+increases strictly with the sum of the two incumbent ratios by
+Lemma~\ref{thm:B5}. While the entrant is interior on both paths, the three
+quantities stay ordered by the cooperative equations
+\eqref{eq:B.5}, and so do the depths since each \(R_i\) increases
+in its own quantity. In case (ii) the entrant on \(A\) must
+therefore reach its cap no later than on \(B\). This order of
+contacts is given in case (i).
+
+While only path \(B\) still has the additional buyer \(j\) interior,
+\[
+ (x_1^B)'=R_2^B-(x_j^B)',\qquad
+ (x_2^B)'=R_1^B-(x_j^B)',\qquad
+ \mathcal D^B=R_1^B+R_2^B-(x_j^B)' .
+\]
+On \(A\) the subtracted terms vanish. Strict positivity of
+\((x_j^B)'\) makes both persistent quantities strictly larger
+on \(A\) by a first-contact comparison, and its depth is strictly
+larger as well. After both contacts the two-buyer equations
+preserve the order. This proves the induction, including a contact
+at the next entry. Buyer \(N\) uses the same comparison without a
+later contact.
+
+If the openings differ, the initial total differs strictly.
+Otherwise a strict inequality in either (i) or (ii) gives an
+interval of strictly ordered depths at the first difference.
+Thus the terminal totals cannot agree in either case with a
+strict inequality. At equal supply, earlier contacts require a
+strictly smaller opening. The third quantity at contact then
+decreases strictly by the comparison up to the earlier third
+contact. This proves the first assertion.
+
+In case (ii) any strict cut also requires a strictly smaller
+opening if both profiles exist. With \(K_3\) unchanged the third
+buyer then needs a strictly later contact. If \(c_3=d_4\)
+this contradicts Theorem~\ref{thm:region}. Finally the reduced
+positive vector lies outside the compact image of \(\mathcal C\).
+By continuity the same cut still fails nearby. Images of open-box
+points approach the original point and are interior, proving the
+last assertion.
+\end{proof}
+
+The effect comes from holding total supply fixed. Earlier saturation
+raises the depth faced by the persistent buyers on the interval
+where just one profile has reached capacity. The adjustment in the
+opening quantity can prevent an earlier buyer from filling its
+own cap by the required entry.
+
+\subsection{A finite range for the full contact map}
+\begin{proposition}[An explicit supply range]\label{thm:finiteMap}
+Keep \(K_1,K_2,K_N>q\). Suppose the valuation assumptions hold
+through \(2q\), with \(A_i(y,x)\le Lx\) there, and
+\begin{equation}
+ Y\le\delta/10,\qquad
+ \eta=Lq/\delta\le 0.01(d_3/Y)^{3/2}.
+ \label{eq:smalle}
+\end{equation}
+At this \(q\) the first paragraph of Theorem~\ref{thm:region} holds.
+The positive region contains the box
+\begin{equation}
+ 0<K_j/q\le\frac{0.45(d_{j+1}-d_j)}{\delta+2.1Y}
+ \qquad(3\le j<N).
+ \label{eq:inner}
+\end{equation}
+If at every entry \(j\ge4\) the hypotheses of
+Theorem~\ref{thm:count} hold and \eqref{eq:count} fails for \(k=3\),
+the image is the entire
+feasible region and Corollary~\ref{thm:tighten} holds for \(N\ge5\)
+at this same \(q\).
+\end{proposition}
+\begin{proof}
+For each \(c\) vary \(0<r\le q/\delta\) before imposing the
+terminal total. Keep buyers 1, 2 and \(N\) free in this construction.
+Put \(U_i=X_i/s_i\) and \(p_i=X_i/g_i\), using right limits at entry.
+As long as \(0\le U_i\le1.04\) and \(rX_i\le2q\),
+\[
+ 0\le p_i-U_i\le\frac{\eta U_i^2}{1-\eta U_i}<1.1\eta .
+\]
+We show
+\[
+ 0.9<U_1<1.02,\qquad 0<U_2<1.04,\qquad
+ U_1/2<U_j<0.75
+\]
+for any additional interior buyer \(j\). After \(d_3\) also put
+\(m=U_2-U_1/2\) and require \(m>2\eta\).
+The first two \(U_i\) start at \(1,p_1(0)\).
+While slopes are positive,
+\(X_1'\le p_2<1.052\) and \(X_2'\le p_1<1.032\) by the two
+persistent optimality equations. Integrating gives the asserted
+upper bounds as well as \(U_1\ge\delta/(\delta+y)>0.9\).
+All individual quantities stay below \(2q\).
+Up to \(d_3\), \(X_2'=p_1>0.9\), hence \(m(d_3)>0.39\).
+
+On a three-buyer piece the stated bounds imply all three strict
+triangle inequalities. In particular \(p_2+p_j-p_1>m-1.1\eta\).
+Also \(X_1'\le(1.052+0.762-0.9)/2<0.9\), so \(U_1'<0\).
+At the new entry the root satisfies
+\(2U_j+p_j=p_1+p_2\). It lies strictly between the proposed
+faces since at \(U_j=U_1/2\) the right side exceeds the left
+by at least \(m-1.1\eta\), while at \(0.75\) the reverse holds.
+On the piece,
+\[
+ 2s_j U_j'=p_1+p_2-p_j-2U_j .
+\]
+The upper face points down and the lower face points up while
+\(U_1/2\) decreases. Every frozen \(U_j\) subsequently decreases,
+so its \(p_j<0.762\) stays below \(D_r>p_1>0.9\).
+
+It remains to control \(m\) across all contacts. With three buyers,
+\[
+ 2y m'=p_1+p_j-p_2-2U_2-yU_1'\ge -3m-1.1\eta .
+\]
+With two buyers \(2y m'=2p_1-2U_2-yU_1'\ge
+0.9-2m-1.052Y/\delta\), which implies the same inequality.
+The function \(m\) is continuous at the switches. Multiplying
+by the integrating factor \(y^{3/2}\) gives
+\[
+ m(y)>0.39(d_3/y)^{3/2}-(1.1/3)\eta>38\eta .
+\]
+This prevents a first failure of any bound, including at simultaneous
+contact and entry.
+
+At prescribed contacts the comparison in Proposition~\ref{thm:B13}
+gives a strictly increasing terminal total in \(r\).
+It extends continuously from zero and exceeds \(q\) at \(r=q/\delta\).
+The entry construction gives continuity also when a piece collapses.
+This proves the inversion used in Theorem~\ref{thm:region}.
+At an upper face \(X_j(c_j)>0.45(d_{j+1}-d_j)\), while
+\(T\le\delta+2.1Y\) since \(D_r\le p_1+p_2<2.1\).
+The same projection argument as in Theorem~\ref{thm:box}
+gives \eqref{eq:inner}. The last hypothesis forces the prescribed
+order by Theorem~\ref{thm:count}. The preceding proofs now apply
+without a limiting argument.
+\end{proof}
+
+\paragraph{Five buyers at fixed supply.}
+Take \(P=2\), \(d=(-1,0,0.002,0.010,0.050)\), \(Y=0.051\),
+\(q=0.00005\), \(A_i=x\) and \(K_1=K_2=K_5=1\).
+With \(L=1\), \eqref{eq:smalle} and both instances of
+\eqref{eq:last} hold. Hence Figure~\ref{fig:region} represents
+a region characterized at positive supply. Its boundary is evaluated
+numerically. When buyer 4 is omitted the largest third share is
+attained at \(c_3=d_4\), by the one-contact injectivity argument
+of Theorem~\ref{thm:B10}. Allowing buyer 4 to trade up to
+\(d_5\) raises the third share at the same \(c_3\) from about
+\(0.003982\) to \(0.004105\). At the solid dot the fourth share
+is about \(0.018730\). Hold the third share at its exact value
+from \eqref{eq:capmap} and reduce the fourth by one percent.
+Corollary~\ref{thm:tighten} excludes equilibrium at that same
+supply. For comparison, inverting the reduced fourth share on
+\(c_3=d_4\) requires a third share of \(0.004104568\), down from
+\(0.004105336\). The exclusion uses the exact contact pair.
+Rounding the third share can move the point off the boundary.
+
+\begin{figure}[htbp]
+\centering
+\pgfplotstableread{
+fraction x3 y3 x4 y4
+0.0000000 3.98153975 0.00000000 0.00000000 20.07225885
+0.0416667 3.98993838 0.79366095 0.20265407 20.00598725
+0.0833333 3.99780180 1.58302552 0.39603464 19.94274827
+0.1250000 4.00521233 2.36961155 0.58289146 19.88164269
+0.1666667 4.01222958 3.15433282 0.76496873 19.82210012
+0.2083333 4.01889877 3.93776077 0.94343113 19.76373970
+0.2500000 4.02525540 4.72026138 1.11908850 19.70629659
+0.2916667 4.03132814 5.50207174 1.29252286 19.64958045
+0.3333333 4.03714064 6.28334515 1.46416403 19.59345074
+0.3750000 4.04271276 7.06417888 1.63433678 19.53780123
+0.4166667 4.04806144 7.84463190 1.80329138 19.48255009
+0.4583333 4.05320133 8.62473648 1.97122394 19.42763320
+0.5000000 4.05814520 9.40450607 2.13829042 19.37299954
+0.5416667 4.06290430 10.18394069 2.30461642 19.31860804
+0.5833333 4.06748866 10.96303072 2.47030432 19.26442522
+0.6250000 4.07190722 11.74175963 2.63543834 19.21042355
+0.6666667 4.07616806 12.52010591 2.80008845 19.15658013
+0.7083333 4.08027849 13.29804454 2.96431323 19.10287582
+0.7500000 4.08424517 14.07554800 3.12816209 19.04929446
+0.7916667 4.08807418 14.85258711 3.29167699 18.99582231
+0.8333333 4.09177114 15.62913161 3.45489377 18.94244767
+0.8750000 4.09534120 16.40515058 3.61784320 18.88916047
+0.9166667 4.09878916 17.18061280 3.78055188 18.83595201
+0.9583333 4.10211944 17.95548703 3.94304285 18.78281476
+1.0000000 4.10533618 18.72974216 4.10533618 18.72974216
+}\gpcregiondata
+\begin{tikzpicture}
+\begin{axis}[
+ width=0.91\linewidth,height=7.25cm,
+ xmin=0,xmax=4.55,ymin=0,ymax=22.5,
+ xlabel={Third capacity share \(10^3 K_3/q\)},
+ ylabel={Fourth capacity share \(10^3 K_4/q\)},
+ xtick={0,1,2,3,4},ytick={0,5,10,15,20},
+ tick label style={font=\small},label style={font=\small},
+ axis lines=left,axis line style={black!65},
+ legend style={at={(0.07,0.13)},anchor=south west,
+ font=\small,draw=none,fill=none,cells={anchor=west}}]
+\path[fill=black!7] (axis cs:0,0) rectangle (axis cs:3.25173878,16.25869388);
+\addplot[thick,black,no marks] table[x=x3,y=y3] {\gpcregiondata};
+\addlegendentry{\(c_3=d_4\)}
+\addplot[thick,black,dashed,no marks] table[x=x4,y=y4] {\gpcregiondata};
+\addlegendentry{\(c_4=d_5\)}
+\addplot[black!65,densely dotted,thick,no marks] coordinates
+ {(0,16.25869388) (3.25173878,16.25869388) (3.25173878,0)};
+\addlegendentry{Sufficient box}
+\addplot[only marks,mark=*,mark size=1.8pt,black,forget plot]
+ coordinates {(4.10533618,18.72974216)};
+\addplot[only marks,mark=*,mark options={fill=white},mark size=2pt,
+ black,forget plot] coordinates {(3.98153975,0) (0,20.07225885)};
+\end{axis}
+\end{tikzpicture}
+\caption{Five buyers. The two outer curves and the axes enclose the
+feasible region. Both curves are included at positive shares.
+Open circles are limits with one buyer omitted. The solid dot has
+both contacts at the next entry. The shaded box follows directly
+from \eqref{eq:inner}. Each outer curve uses 25 contact prices
+with a separate inversion of terminal supply at each point.}
+\label{fig:region}
+\end{figure}
+
+\subsection{A larger supply range for small middle capacities}
+Here is a finite version for a short band. It supplies examples
+in which both sides of the count apply at a stated \(q\).
+All decimals in the estimates below are exact.
+
+\begin{proposition}[A finite sufficient condition]\label{thm:finiteN}
+Keep \(K_1,K_2,K_N>q\) and suppose
+\[
+  Y\le\delta/2,\qquad Y-d_N\le0.02d_N,\qquad Lq\le0.01\delta .
+\]
+Set \(R=q/(\delta+2.3Y)\). A unique strong profile exists if
+the positive middle capacities satisfy, for every \(3\le j<N\),
+\begin{equation}
+ \sum_{i=3}^j K_i\le 0.02R\,d_j,\qquad
+ K_j\le 0.5R(d_{j+1}-d_j).
+ \label{eq:finiteN}
+\end{equation}
+Each of these buyers reaches capacity before the next entry.
+\end{proposition}
+\begin{proof}
+Vary \(r\) from \(R\) to \(q/(\delta+1.15Y)\) at the given caps.
+Use normalized quantities \(X_i=x_i/r\), \(U_i=X_i/s_i\) and
+\(p_i=X_i/g_i\), taking right limits at entries. For \(x_i\le q\),
+\[
+ U_i\le p_i\le U_i/(1-0.01U_i)
+\]
+whenever the latter denominator is positive. We establish the bounds
+\[
+ 0.9<U_1<1.10,\qquad 0.9<U_2<1.12,\qquad
+ 0.5<U_j<1
+\]
+for the sole additional interior buyer \(j\), if present.
+Initially \(U_1=1\) and \(U_2(0+)=p_1(0)\). The bounds imply
+\(p_1<1.12\), \(p_2<1.14\) and \(p_j<1.02\).
+A new entrant has \(2z+z/(1-r\alpha z)=p_1+p_2\), where
+\(r\alpha\le0.01\), hence \(0.5<z<1\). For that buyer
+\[
+ 2s_j U_j'=p_1+p_2-p_j-2U_j .
+\]
+The lower face points up and the upper face down. All triangle
+inequalities are strict. Also \(1.15<D_r<2.3\) in both regimes
+and every frozen ratio is below \(1.02\), since its \(U_i\) decreases.
+The lower face \(U_j>0.5\) forces contact before the next entry
+by \eqref{eq:finiteN}. These arguments apply up to a first possible
+failure and then restart at each successive event.
+
+To close the bounds for the persistent buyers, let
+\(J=\sum_{i\ge3} X_i\). Before the last entry the prefix constraint
+gives \(J\le0.02 y\). Afterwards the new term is at most
+\(y-d_N\le0.02d_N\), so \(J\le0.04y\) throughout.
+The two interior equalities give
+\[
+ X_1=\delta+\int_0^y p_2\,\dd t-J,\qquad
+ X_2=\int_0^y p_1\,\dd t-J .
+\]
+Thus \(U_2<1.12\) and \(U_1\le(\delta+1.14y)/(\delta+y)<1.10\).
+If \(m\) is the minimum of \(U_1\) so far, \(U_2\ge m-0.04\).
+At a point attaining \(m\) this gives
+\(m\ge1-0.08Y/\delta\ge0.96\), and hence \(U_2\ge0.92\).
+No face is reached. Also \(X_i\le\delta+1.14Y\), so no individual
+quantity leaves the range \(x_i\le q\) used in the argument.
+
+All contacts are transverse and internal. Consequently the terminal
+quantity varies continuously in \(r\). Integrating the strict depth
+bounds brackets \(q\) at the two endpoint openings. The intermediate
+value theorem and Theorems~\ref{thm:B6} and~\ref{thm:B2} finish the proof.
+\end{proof}
+
+\paragraph{Numerical checks.}
+Take \(P=2,\delta=1,d_N=0.05,Y=0.051,q=0.006\).
+Space \(d_3,\ldots,d_{N-1}\) evenly from 0.003 to 0.009,
+using 0.003 for one point. For \(l=i-1\) use
+\[
+ A_i=a_i x+b_i x^2,\quad
+ a_i=0.45+0.035((7l+3)\bmod 11),\quad
+ b_i=0.1+0.025((5l+2)\bmod 13).
+\]
+These are quasilinear marginal losses with \(L=1\) on \([0,q]\).
+Set the three unrestricted caps to one and
+\(K_j=0.0085 R\min(d_j,d_{j+1}-d_j)\) otherwise.
+The sum of these minima through \(j\) is at most \(2d_j\) by
+telescoping through \(j-1\). Thus \eqref{eq:finiteN} applies.
+At the last entry \(a\le0.009\), \(b=0.05\), \(e=0.006\), so
+\eqref{eq:last} holds. The right side of \eqref{eq:count} is at
+most \(163125/125741<1.30\).
+Table~\ref{tab:many} uses two integration
+resolutions, locates each contact and solves for the opening at the
+common anchor.
+
+\begin{table}[htbp]
+\centering
+\caption{Finite markets at the sharp count. The minimum is sampled
+over interior normalized slopes. The last column removes only the
+cap of buyer \(N-1\) at the same opening and reports the required
+first slope at the final entry. That column is a formal continuation.}
+\label{tab:many}
+\begin{tabular}{rrrrr}
+\toprule
+\(N\)&Contacts&\(10^3r\)&Minimum&One cap removed\\
+\midrule
+4 & 1 & 5.44577 & 0.32969 & $-0.17004$\\
+5 & 2 & 5.44684 & 0.32888 & $-0.14625$\\
+8 & 5 & 5.44721 & 0.32851 & $-0.14648$\\
+16 & 13 & 5.44719 & 0.32854 & $-0.14646$\\
+32 & 29 & 5.44718 & 0.32828 & $-0.14647$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The omitted-cap market is excluded at the original anchor for
+\emph{every} opening by Theorem~\ref{thm:count}. The computation
+illustrates the slope failure on one path. A separate comparison
+of \eqref{eq:quad} with the full limiting vector system for
+\(N=3,4,6,10,19,32\) gave a largest absolute discrepancy below
+\(2\times10^{-12}\) over the tested quantities and slopes.
+
+\newpage
 \section{Scope and further questions}
-The sharp change at four buyers concerns a fixed band, a prescribed
-upper price equal to the second valuation, an anchored quantity at
-the bottom, and optimality at every supply. It neither requires all
-four-buyer markets to fail nor excludes expected-payoff equilibria.
-Allowing the terminal price to change can remove a marginal entrant.
-A moving budget limit can release a previously constrained buyer, so
-the finite event argument does not settle global continuation under
-general budgets. Degenerate slopes in the limiting test also require
-higher-order analysis.
+The supply anchor fixes a boundary condition. The comparison theorem
+does not select an anchor if the auction leaves it free. The scalar
+integral and the leading-gap order apply to the limiting equations.
+The positive-supply boundary in Corollary~\ref{thm:shift} is local.
+The complete capacity region in Theorem~\ref{thm:region} uses
+the successive entry restrictions. For arbitrary positive supply and capacities the exact
+test remains the continuation in Theorem~\ref{thm:B6}.
+
+The count \(N-3\) is sharp when buyer 1 remains unconstrained and
+capacity choices can depend on the target supply. It leaves open
+the minimum for an individual market and the effect of allowing
+the first buyer to saturate. Moving budget limits may release an
+earlier constraint. The finite contact argument does not cover those
+releases. Finally, expected-payoff optimality and a freely moving
+terminal price lead to different existence questions.
 \bibliographystyle{plain}
-\bibliography{gpc-iii-refs}
+\bibliography{gpc-iii-refs-v04}
 \end{document}

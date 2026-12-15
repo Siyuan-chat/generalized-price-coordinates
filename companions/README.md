@@ -1,11 +1,11 @@
 # Generalized Price Coordinates II and III
 
-Private research drafts, version 0.3, 15 December 2026. Both papers use the typesetting and notation of the [GPC review manuscript](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/1320696208c9982c335462433e671ca75468dbf7/review/Generalized_Price_Coordinates_figures_full.tex). Their theorem numbers are internal to each paper. The main manuscript is unchanged.
+Private research drafts of 15 December 2026. Paper II is at version 0.3 and paper III is at version 0.4. Both papers use the typesetting and notation of the [GPC review manuscript](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/1320696208c9982c335462433e671ca75468dbf7/review/Generalized_Price_Coordinates_figures_full.tex). Their theorem numbers are internal to each paper. The main manuscript is unchanged.
 
 | Paper | Files | Starting point |
 | --- | --- | --- |
 | II · Cross-Impact and the Cost of Round Trips | [PDF](GPC-II/GPC_II_Cross_Impact.pdf) · [LaTeX](GPC-II/GPC_II_Cross_Impact.tex) | Theorem 1 for the cost form, Theorem 3 and Proposition 4 for the local threshold |
-| III · Equilibrium with Entry and Capacity Constraints | [PDF](GPC-III/GPC_III_Equilibrium.pdf) · [LaTeX](GPC-III/GPC_III_Equilibrium.tex) | Theorems 2 and 6 for comparison and continuation, Theorems 8–10 and Proposition 13 for entry and capacity |
+| III · Equilibrium with Entry and Capacity Constraints | [PDF](GPC-III/GPC_III_Equilibrium.pdf) · [LaTeX](GPC-III/GPC_III_Equilibrium.tex) | Theorems 2 and 6 for arbitrary fixed caps, Sections 8–9 for the scalar test, the sharp count and the capacity region |
 
 ## What the two papers establish under their assumptions
 
@@ -21,17 +21,33 @@ $$
 
 This inequality is sufficient for that particular path. It leaves the intermediate values of the perturbation open. Sections 3–5 distinguish a fixed price domain, a latent state and a specified class of nonlinear readouts of memory mixtures. Their horizons and hypotheses differ.
 
-### III · Entry and capacity
+### III · Equilibrium with any finite number of buyers
 
-A strong profile must be optimal at every realized supply on the completed demand graph. The price band and the total quantity at the bottom are fixed. Theorem 2 gives uniqueness conditional on feasibility. Theorem 12 states the clearing, rationing and deviation rules needed for the ex post interpretation.
+A strong profile must be optimal at every realized supply on the completed demand graph. The price band and the total quantity $q_b$ at the bottom are fixed. Theorem 2 gives uniqueness conditional on feasibility. Theorem 6 gives a continuation test at fixed capacities. Theorem 12 specifies the clearing, rationing and unilateral deviations for the ex post interpretation.
 
-For fixed positive capacities and sufficiently small supply, two or three eligible buyers admit a unique profile under the stated regularity conditions. Four valuation gaps $(-\delta,0,h,mh)$ with $mh<Y<P$ rule out a strong profile at all sufficiently small positive anchors whenever
+Use the price gap $y=P-S$ in $[0,Y]$ and distinct reservation gaps $d_i=P-F_i$ with $d_1=-\delta<0=d_2<d_3<\dots<d_N<Y<P$. Sections 8 and 9 distinguish two questions.
+
+#### With fixed positive caps, what happens at small supply?
+
+Theorems 14 and 15 give one scalar integral per interval in the small-supply limit. Buyer 1 has the smallest limiting slope. From the fourth entry on, the minimum of the relative slope $D_0/p_1-1$ decreases strictly as the leading valuation gap $\delta$ widens. Strict signs decide feasibility at sufficiently small positive supply. Corollary 16 treats the local boundary at a finite transition. Figure 1 gives an example where the limiting slope is positive at every entry and at the terminal price but negative inside the final interval.
+
+Two and three buyers always admit a unique strong profile for sufficiently small positive supply under the hypotheses of Theorem 8. Theorems 9 and 11 give a four-buyer obstruction and feasible markets with arbitrarily many buyers. Under an immediate fourth-entry obstruction, Theorem 10 gives the full range $0<K_3\le K_{\max}(q_b)$ when the other caps are slack. Proposition 13 verifies a specific market for every $0<q_b\le0.001$. At the middle anchor in Table 1 the earlier cap is about 0.47% below the upper endpoint.
+
+#### Which capacities support a prescribed supply?
+
+Keep buyer 1 unconstrained and let the caps be chosen for the target $q=q_b$. They remain fixed in the auction. For every finite $N\ge4$ the worst-case minimum number of binding buyers is **$N-3$** at sufficiently small supply. The smallness range may depend on the market. Theorem 19 constructs a solution with buyers 1, 2 and $N$ unconstrained and
 
 $$
-m>2,\qquad 0<\frac{h}{\delta}<\frac{m-2}{m(2m-1)}.
+ 0<\frac{K_j}{q}\le
+ \frac{\delta(d_{j+1}-d_j)}{2(\delta+Y)(\delta+2Y)}
+ \qquad (3\le j<N).
 $$
 
-This is a sufficient obstruction. Theorem 11 also constructs markets with arbitrarily many buyers that admit a strong profile. Proposition 13 specifies a finite example with no feasible loose-cap anchor in $(0,0.001]$. Changing only buyer 3's capacity restores a unique profile on an open subinterval. The definition of the tighter cap uses the uncapped third allocation at a prescribed opening and price. The rounded decimal in Table 1 is for display.
+Theorem 20 bounds the number of surviving interior buyers at an entry. Corollary 21 combines the bounds. Some markets need no contacts. A count alone cannot guarantee feasibility.
+
+When $2d_j/\delta+3d_{j-1}/d_j<1$ for all $j=4,\ldots,N$, keep $K_1,K_2,K_N>q$. Theorem 22 describes the entire feasible region of middle capacity shares at sufficiently small supply. Its coordinates are the first contact prices, including contact exactly at the next entry. Corollary 23 shows why reducing a later capacity can destroy equilibrium at the same supply. Proposition 24 gives a finite range for the contact map and additional entry conditions for completeness. In Figure 2, the two simultaneous contacts determine an exact point. Holding its third capacity fixed, even a 1% cut in the fourth makes the five-buyer profile infeasible at every opening. The displayed decimals are rounded.
+
+Proposition 25 gives a separate finite sufficient condition. Table 2 uses heterogeneous nonlinear marginal losses, a common supply of 0.006 and up to 32 buyers. The column with one cap removed keeps the opening fixed. Theorem 20 excludes that market at the original supply for **all** openings.
 
 ## Reproduce the checks
 
@@ -43,9 +59,12 @@ python3 -m venv .venv-gpc
 python3 -m pip install -r companions/verification/requirements.txt
 python3 companions/verification/check_cross_impact.py > /tmp/gpc-ii.json
 python3 companions/verification/check_equilibrium.py > /tmp/gpc-iii.json
+python3 companions/verification/check_many_buyers.py > /tmp/gpc-iii-many.json
+python3 companions/verification/check_many_buyers.py --figure > /tmp/gpc-iii-figure1.txt
+python3 companions/verification/check_many_buyers.py --region > /tmp/gpc-iii-figure2.txt
 ```
 
-Each script checks its own tolerances and prints JSON. The committed outputs below are reference runs. Last digits and counts at floating-point boundaries may depend on the platform.
+Each script checks its own tolerances and prints JSON by default. The two optional flags recreate the data tables embedded in the LaTeX source. The committed outputs below are reference runs. Last digits and counts at floating-point boundaries may depend on the platform.
 
 | Check | How to interpret the result |
 | --- | --- |
@@ -53,6 +72,8 @@ Each script checks its own tolerances and prints JSON. The committed outputs bel
 | II · memory | Two noncommuting matrices drive the mode response. Direct quote integration at two quadrature orders tests 8, 32 and 128 revolutions. The code also checks terminal inventory. The three scaled costs at 128 revolutions are −0.64633, 0.00194 and 0.65021. |
 | [III · code](verification/check_equilibrium.py) · [reference output](verification/equilibrium.json) | Exact fractions check the exclusion bound and the scalar barriers after tightening. A numerical sweep tests 44 three-buyer parameter choices. Two integration resolutions check the cap contact and entry slopes in one tighter market at three openings. |
 | III · deviations | The comparison uses the same opening in both markets. The loose column describes an inadmissible formal continuation. At the center opening the first normalized slope changes from −0.117249 to +0.086421. The feasible residual grid contains 2,544,838 tests across the three tighter profiles. The largest sampled payoff gain is below the tolerance of 1e−14. |
+| [III · N buyers](verification/check_many_buyers.py) · [reference output](verification/many_buyers.json) | Scalar quadrature and the limiting allocation equations agree within $2\times10^{-12}$ on the tested points for 3, 4, 6, 10, 19 and 32 buyers. Rational intervals certify the interior failure in Section 8.4. The estimated critical gap uses ordinary numerical minimization. |
+| III · capacity shares | At fixed supply the checks invert contact paths for the four-buyer endpoint and the two boundaries in Figure 2. Additional runs locate capacity hits in nonlinear markets with 4, 5, 8, 16 and 32 buyers. The last run has 29 contacts. |
 
 The checks support specific calculations. Finite grids cannot certify a continuum of deviations, and direct integration does not establish a universal threshold.
 
@@ -81,5 +102,5 @@ printf 'Built both PDFs in %s\n' "$out"
 ## Review before a joint release
 
 1. **Cross-impact.** Compare the fixed cap and compensation arguments with [Lee, Theorems 8.1–8.2 and Remark 8.3](https://arxiv.org/abs/2609.02447) and the trade-space criterion of [Bilarev, Theorem 5.1.4](https://doi.org/10.18452/19592). Reconcile the nonlinear state and admissible strategies with the full revised text of [Hey, Mastromatteo and Muhle-Karbe](https://doi.org/10.2139/ssrn.5046242). The comparison to that revision remains incomplete.
-2. **Equilibrium.** Match the boundary and deviation rules against [Anderson and Hu, Lemma 3, Theorem 7 and p. 21 of the working paper](https://www.ceem.unsw.edu.au/sites/default/files/migration_files/ceem/publication-documents/asymmetric_sfe31.pdf) and [Ruddell, Philpott and Downward, Theorem 4](https://www.epoc.org.nz/papers/RuddellPhilpottDownwardOR.pdf). The buyer-to-seller transformation alone cannot identify the two auctions. Expected-payoff equilibrium, variable terminal prices and moving budget limits require separate analysis.
-3. **Proof review.** Seek independent scrutiny of the fifth-order expansion and the fixed-horizon memory limit in II, and of singular entry, graph completion and unilateral implementation in III. Resolve priority and update the GPC cross-references against the release manuscript before describing the results as new.
+2. **Equilibrium.** Match the boundary and deviation rules against [Anderson and Hu, Lemma 3, Theorem 7 and p. 21 of the working paper](https://www.ceem.unsw.edu.au/sites/default/files/migration_files/ceem/publication-documents/asymmetric_sfe31.pdf) and [Ruddell, Philpott and Downward, Theorem 4](https://www.epoc.org.nz/papers/RuddellPhilpottDownwardOR.pdf). Compare the interior obstruction with [Baldick and Hogan, Sections 6.3–6.5](https://www.pserc.cornell.edu/empire/pwp089.pdf). The buyer-to-seller transformation alone cannot identify the two auctions. Expected-payoff equilibrium, variable terminal prices and moving budget limits require separate analysis.
+3. **Proof review.** Seek independent scrutiny of the fifth-order expansion and the fixed-horizon memory limit in II, and of singular entry, graph completion, the capacity map and the comparison at fixed supply in III. Resolve priority and update the GPC cross-references against the release manuscript before describing the results as new.
