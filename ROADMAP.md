@@ -112,3 +112,20 @@ The initial [review guide](review/REVIEW_GUIDE.md) and [computational companion]
 Section 4.5 adds the covered value and delta when the spot equals the strike and both contributions to impact are equal there. It derives the first-order correction with an explicit remainder bound. The comparison first prices the lifted payoff under frictionless dynamics and then integrates the feedback term under an auxiliary lognormal diffusion. At fixed positive maturity the first step contributes only at second order as both coefficients shrink together.
 
 The new table uses the same one-share convention as the original illustration. It reports a sensitivity exercise. A cash-only opening trade, empirical calibration and priority of the mixed formula remain outside the result. The extended suite produced 587 records and seven CSV tables. All original checks and the six earlier tables were unchanged in a same-environment comparison.
+
+
+### Methodology revision (15 December 2026)
+
+The preceding status entries describe the mathematical baseline 012dc47 and its original six-section numbering. The methodology revision merges the former Sections 1–2, retains all three benchmarks, and organizes the remaining results as forward pricing (new Section 3) and inverse equilibrium (new Section 4), followed by scope and obstructions (new Section 5). Full build, independent mathematical audit and priority assessment remain release gates. See review/METHODOLOGY_REVISION.md.
+
+### Precision revision (15 December 2026)
+
+The constitutive foundations are condensed, trading-flow invariants and noise compatibility named, scaling resonance emphasized, and the ATM feedback/lift orders displayed. The C2 terminal regularity extension has an explicit Gaussian smoothing proof requiring independent review. The latest title covers market impact, pricing and strategic clearing. See review/PRECISION_REVISION.md.
+
+### Editorial close and mathematical audit baseline (15 December 2026)
+
+The title is fixed as Generalized Price Coordinates. Heading levels, call-comparison table, byline and date are normalized. Recent-preprint metadata was checked against available arXiv and SSRN records. The next phase is mathematical review; see review/MATHEMATICAL_AUDIT_BASELINE.md. No publication or submission is authorized by these editorial changes.
+
+### Section 1 audit and integration (15 December 2026)
+
+The author accepted the initial audit of Propositions 1–6 and requested integration after the AFS correspondence check. The revised full manuscript applies these conclusions and retains all later mathematical statements and proofs. Subsequent mathematical auditing starts with the classical benchmarks. The full build and priority assessment remain separate release gates. See review/SECTION_1_AUDIT.md.

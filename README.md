@@ -1,10 +1,10 @@
 # Generalized Price Coordinates (GPC)
 
-**Working subtitle:** From the Line of Least Resistance to Derivative Pricing
-
 A mathematical-finance research project on impact-adapted price coordinates, their microstructural foundations, and their applications to optimal execution, derivative pricing, and endogenous strategic market equilibrium.
 
-The private English working draft compiles in full, including the equilibrium proofs in Appendix A. Independent proof review and priority assessment remain pending.
+[Single-file TeX](review/Generalized_Price_Coordinates_figures_full.tex) · [Compiled paper](review/Generalized_Price_Coordinates.pdf) · [Review notes](review/REVIEW_GUIDE.md) · [Reproduction instructions](reproduce/README.md)
+
+The private GPC I review draft has five sections and Appendix A. It gives the classical uniqueness arguments in Theorems 11 and 13, the fixed-maturity ATM lift coefficient in (63), and the two-buyer intercept and counterexample in Appendix A.5. The 43-page build preserves results 1–26 and adds Theorem 27. Independent proof and priority review remains open.
 
 ## Motivation
 
@@ -45,18 +45,17 @@ This correspondence must be made precise before extending it to both sides of th
 
 ## Manuscript and research program
 
-The illustrated author-review version is available as a [PDF](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/9f854ba16caf23038906d9832c19b5545244a603/review/Generalized_Price_Coordinates.pdf) and [self-contained LaTeX source](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/9f854ba16caf23038906d9832c19b5545244a603/review/Generalized_Price_Coordinates_figures_full.tex). Its section numbering is used in Papers II and III. The [modular working draft](manuscript/main.tex) follows the six-section layout below.
+The [modular source](manuscript/main.tex) and the [single-file LaTeX source](review/Generalized_Price_Coordinates_figures_full.tex) compile to the same five-section paper. Papers II and III use this section numbering.
 
 The [four-step writing guide](review/GPC_WRITING.md) connects the three papers. Each argument starts with a difficulty in the original variables, derives the price coordinate, separates what can be integrated from what must still be checked and reconstructs the result in economic units.
 
-1. **Foundation:** independent derivation of the two coordinates from the least-resistance motivation and exact pure-impact law.
-2. **Microstructure:** finite-order matching, scalar closure, and the exact AFS correspondence.
-3. **Classical benchmarks:** Schneider–Lillo, Lorenz–Schied, and Loeper; specified comparisons rather than claims of full replacement of every original theorem.
-4. **Pricing** covers exact linearization in a specified class, global reconstruction and the covered call. [Section 4.5](manuscript/sections/04b-call-and-verification.tex#L349) derives the symmetric at-the-money value, its Black–Scholes limit and the contribution of hedging feedback.
-5. **Nonlinear market equilibrium:** endogenous reciprocal-depth coordinates, an aggregate normal form, exact integral response, comparison bounds and critical exponents for heterogeneous one-sided strategic clearing.
-6. **Discussion and conclusion:** levels of structure, suitability criteria, potential applications, and limitations.
+1. **Framework and microstructural closure** derives the share and notional coordinates, finite-order matching and the correspondence with AFS.
+2. **Classical benchmarks** revisit the results of Schneider–Lillo, Lorenz–Schied and Loeper.
+3. **Pricing** covers exact linearization, global reconstruction and the covered call. [Section 3.5](manuscript/sections/04b-call-and-verification.tex#L375) gives the symmetric at-the-money value, its Black–Scholes limit and the leading coefficients of feedback and the terminal lift.
+4. **Strategic clearing** derives the aggregate equation, comparison bounds and critical exponents for heterogeneous buyers.
+5. **Scope and open problems** identify the conditions for closure, integrability and economic reconstruction.
 
-Appendix A verifies global-in-band optimality and proves boundary uniqueness and local existence under stated hypotheses. Section 5 does not establish unrestricted heterogeneous global equilibrium or information revelation.
+Appendix A verifies global-in-band optimality, proves boundary uniqueness and local existence, and gives a sufficient condition for a finite two-buyer intercept. Section 4 does not establish unrestricted heterogeneous global equilibrium or information revelation.
 
 Earlier sharp-friction research is preserved in [05-sharp-thresholds.tex](manuscript/sections/05-sharp-thresholds.tex) and associated repository files, but it is no longer part of the main manuscript. Its transient square-root sharp threshold remains open.
 
@@ -83,10 +82,10 @@ Intended eventual GitHub release and preprint. Publication timing and licensing 
 
 ## Author-review and computational companion (2026-12-15)
 
-See the [review guide](review/REVIEW_GUIDE.md) for the contribution matrix, literature comparisons and proof checklist. The [reproduction suite](reproduce/README.md) covers Sections 1–5 and Appendix A. Its call comparison uses synthetic parameters and starts with the prescribed hedge at the impacted quote.
+See the [review guide](review/REVIEW_GUIDE.md) for the contribution matrix, literature comparisons and proof checklist. The [reproduction suite](reproduce/README.md) covers the mathematical content of Sections 1–4 and Appendix A. Its call comparison uses synthetic parameters and starts with the prescribed hedge at the impacted quote.
 
 From the repository root, build the manuscript with pdfLaTeX and BibTeX
-(including Latin Modern and microtype) and reproduce the calculations with Python.
+(including Latin Modern, microtype, tabularx, booktabs and TikZ) and reproduce the calculations with Python.
 
     cd manuscript
     pdflatex -halt-on-error main.tex
@@ -96,6 +95,28 @@ From the repository root, build the manuscript with pdfLaTeX and BibTeX
     cd ..
     python -m pip install -r reproduce/requirements.txt
     python reproduce/run.py --output results
+    python reproduce/figure_data.py --output results/figure_data.json
+    python reproduce/check_refinements.py --output results/refinements.json
 
-The modular build writes `manuscript/main.pdf`. Table 1 uses the one-year
+The modular build writes `manuscript/main.pdf`. Table 2 uses the one-year
 rows of `results/call_gap.csv` with `alpha >= 0.001`.
+
+## Methodology revision history
+
+The organizing protocol is rectification, potentialization/duality, and normal-form separation, with closure, integrability and admissibility diagnostics. The new section numbering is: 1 framework and microstructural closure (formerly 1–2); 2 classical benchmarks (formerly 3); 3 exact pricing (formerly 4); 4 endogenous response (formerly 5); 5 scope and obstructions (formerly 6). All classical derivations, the ATM call corollary and Appendix A are retained. The manuscript schematic is editable monochrome TikZ; no raster assets are required. See [methodology revision notes](review/METHODOLOGY_REVISION.md).
+
+## Precision revision
+
+The refined manuscript names trading-flow invariants, relative-noise compatibility and scaling resonance. It shortens the constitutive foundations and highlights the distinct ATM premium orders. The covered replication statement now uses C2 terminal regularity with a Gaussian smoothing estimate for maturity integrability. See [precision revision notes](review/PRECISION_REVISION.md). The strengthened proof and revised full build require independent checking.
+
+## Mathematical audit baseline
+
+The manuscript title is **Generalized Price Coordinates**, without a subtitle. The final editorial pass standardizes heading levels and booktabs styling, sets the author byline, and updates recent preprint metadata. Mathematical statements, proofs and numerical values are unchanged by that pass. See [audit baseline notes](review/MATHEMATICAL_AUDIT_BASELINE.md). The manuscript remains private pending independent mathematical and originality review.
+
+## Section 1 mathematical and economic audit
+
+Propositions 1–6 and the AFS identification have received the first mathematical/financial audit. The revised foundations make the execution-price, signed settlement, dual potential, gross resource metrics, response/input-set closure and AFS domain distinctions explicit. See the current review guide for the subsequent changes to pricing and strategic clearing. See [Section 1 audit record](review/SECTION_1_AUDIT.md).
+
+## Analytical illustrations and editorial revision
+
+The manuscript now contains three vector figures: the original proof-route comparison, the terminal face-lift and ATM order separation, and the collective scaling diagram with heterogeneous finite-cutoff numerical branches. Run `python reproduce/figure_data.py --output results/figure_data.json` to reproduce the numerical coordinates. See [figure and editorial review](review/FIGURES_AND_STYLE.md). The LaTeX preamble now requires PGFPlots 1.18. The figures are included in both builds.

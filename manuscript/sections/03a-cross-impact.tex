@@ -17,7 +17,11 @@ signed share rate. The expected impact cost in their model is
 Assume $G_{ij}$ is right continuous at zero with $G_{ij}(0)=1$,
 each $f_{ij}$ is finite valued, and $f_{ij}(0)=0$.
 The latter condition means that an inactive channel generates
-no impact. There is no spread or additional execution fee.
+no impact. Positive nonunit values $G_{ij}(0)=c_{ij}$ can be
+absorbed by replacing $G_{ij}$ by $G_{ij}/c_{ij}$ and
+$f_{ij}$ by $c_{ij}f_{ij}$; the symmetry conclusion then applies
+to the normalized effective coefficients. There is no spread
+or additional execution fee.
 Suppose $J_T(v)\geq0$ for every such round trip
 $\int_0^T v(t)\,dt=0$ and arbitrarily short horizons.
 

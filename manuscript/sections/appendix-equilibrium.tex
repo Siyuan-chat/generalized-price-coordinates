@@ -2,9 +2,10 @@
 \label{app:equilibrium}
 
 We give the proofs supporting Section~\ref{sec:nonlinear-equilibrium}.
-Prices, utility domains and feasible residual deviations are as
-specified there. A result about this band alone does not rule out
-a profitable deviation to a price outside it.
+Verification and existence are stated for the interior monotone
+branch on $[F-Y,F]$, with the specified utility domains,
+anchor conditions and feasible residual-price deviations within
+that band.
 
 \subsection{Verification of pointwise optimality}
 
@@ -284,6 +285,107 @@ with $r=1$, so Theorems~\ref{thm:eq-primitive}
 and~\ref{thm:eq-scaling} give \eqref{eq:eq-duopoly}.
 \end{proof}
 
+\subsection{The intercept of inverse depth for two buyers}
+\label{subsec:eq-intercept}
+
+\begin{theorem}[Finite intercept for two buyers]
+\label{thm:eq-intercept}
+Consider an interior monotone branch as in
+Theorem~\ref{thm:eq-primitive} with $N=2$ and $r=1$.
+Suppose that, for all sufficiently small $y,x\ge0$,
+\begin{equation}
+ |A_i(y,x)-a_i x|\le K_{i,1}xy+K_{i,2}x^2,\qquad i=1,2,
+ \label{eq:eq-loss-remainder}
+\end{equation}
+for finite nonnegative constants $K_{i,1},K_{i,2}$ and
+$a_i>0$. Put $L=\log(q_b/q)$ and $b=(a_1+a_2)/4$.
+There is a finite constant $C_*$ such that, as $q\downarrow0$,
+\begin{equation}
+ \frac{y(q)}q=bL+C_*+b+O(L^{-1}),\qquad
+ g(q)=bL+C_*+O(L^{-1}).
+ \label{eq:eq-intercept}
+\end{equation}
+In particular, \eqref{eq:eq-loss-remainder} holds for $C^2$
+losses near the origin with $A_i(y,0)=0$ and
+$\partial_x A_i(0,0)=a_i$.
+\end{theorem}
+
+\begin{proof}
+For $C^2$ losses, integrate
+$\partial_x A_i(y,s)-\partial_x A_i(0,0)$ from $s=0$ to $x$.
+Bounds on the two second derivatives of $A_i$ involving $x$
+give \eqref{eq:eq-loss-remainder}.
+
+Write $h=y/q$, abbreviate $A_i=A_i(y,qu_i)$ along the branch,
+and let a dot denote $d/dL$. Since $L=-\xi$ and $m=1$,
+\eqref{eq:eq-normal} gives $\dot h=h-g=\mathcal A/q$.
+The individual equations imply
+$(1-\omega_i)(y-A_i)=qg u_i$. Summing over the two buyers
+therefore gives
+\[
+ \dot h=\sum_{i=1}^2 (1-\omega_i)\frac{A_i}{q},
+ \qquad 1-\omega_i=1-u_i+\dot u_i .
+\]
+By \eqref{eq:eq-duopoly}, $h\sim bL$. Both $A_i$ and
+$\mathcal A$ are $O(q)$, so \eqref{eq:eq-allocations} becomes
+\[
+ \dot u_i=2u_i-1+\rho_i(L),\qquad
+ \rho_i(L)=\frac{u_i(A_i-\mathcal A)}{y-A_i}=O(L^{-1}).
+\]
+Boundedness of $u_i$ gives
+$u_i-1/2=-\int_L^\infty e^{-2(s-L)}\rho_i(s)\,ds=O(L^{-1})$,
+and hence $\dot u_i=O(L^{-1})$.
+
+The allocation derivatives contribute an exact derivative
+to leading order. Indeed,
+$A_i/q=a_i u_i+O(Le^{-L})$ by \eqref{eq:eq-loss-remainder}
+and $q=q_b e^{-L}$. Since $u_1+u_2=1$,
+\begin{align*}
+ \frac{d}{dL}\left(h-\frac12\sum_i a_i u_i^2\right)
+ &= (a_1+a_2)u_1u_2+O(Le^{-L})\\
+ &= b-(a_1+a_2)(u_1-1/2)^2+O(Le^{-L}).
+\end{align*}
+The error relative to $b$ has tail integral $O(L^{-1})$.
+Also $\tfrac12\sum_i a_i u_i^2=b/2+O(L^{-1})$.
+Integration gives $h=bL+C+O(L^{-1})$ for a finite $C$.
+Returning to the exact formula for $\dot h$ gives
+$\dot h=b+O(L^{-1})$. Thus $g=h-\dot h$ has the stated
+expansion with $C_*=C-b$.
+\end{proof}
+
+\paragraph{A continuously differentiable counterexample.}
+Fix $a,\kappa,x_*>0$ and take identical losses independent of
+$y$. For $0<|x|<x_*e^{-2}$ set
+\[
+ A(x)=ax+\frac{\kappa x}{\log(x_*/|x|)},\qquad A(0)=0 .
+\]
+Writing $\ell=\log(x_*/|x|)$ gives
+$A'(x)=a+\kappa(\ell^{-1}+\ell^{-2})$ for $x\ne0$.
+Thus $A$ is $C^1$ with $A'(0)=a$ and
+$a\le A'\le a+\kappa$. The quasi-linear utilities
+\[
+ U_i(z,c)=c+F(z-e_i)-\int_0^{z-e_i}A(s)\,ds
+\]
+realize $M_i(S,x)=F-A(x)$. Choose slack constraints and a
+sufficiently small feasible band with
+$0<q_b/Y<1/[2(a+\kappa)]$ and $q_b<x_*e^{-2}$.
+Theorem~\ref{thm:eq-two-exist} gives a unique branch.
+Symmetry forces $x_1=x_2=q/2$. With
+$\ell_b=\log(2x_*/q_b)$, the aggregate equation yields
+\[
+ \dot h=\frac{A(q/2)}q=\frac a2+\frac{\kappa}{2(L+\ell_b)},
+ \qquad
+ h=\frac{Y}{q_b}+\frac a2 L+
+     \frac{\kappa}{2}\log\left(1+\frac L{\ell_b}\right).
+\]
+Consequently $g=h-\dot h$ satisfies
+\[
+ g(q)-\frac a2 L=\frac{\kappa}{2}\log L+O(1).
+\]
+The leading law \eqref{eq:eq-duopoly} holds, but the residual
+diverges. Continuous differentiability alone permits this
+additional log--log term.
+
 \paragraph{Scope.}
 The common no-trade reference, fixed active set, one-sided
 trade, interiority and anchor ranges are substantive
@@ -292,5 +394,4 @@ interval, the vector field \eqref{eq:eq-price-ode} must
 remain regular and the solution must remain feasible
 and monotone. Constraints, changes in participation,
 signed allocations or endogenous belief states require
-additional analysis. These proofs establish no general
-global existence theorem for those cases.
+additional analysis.

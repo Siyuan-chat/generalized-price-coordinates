@@ -1,198 +1,106 @@
-\section{Discussion and conclusion}
+\section{Scope, obstructions and open problems}
 \label{sec:conclusion}
 
-\subsection{What is revealed by a generalized price coordinate?}
+The opening order-book question has a conditional answer. If
+the accessible residual depths agree, the same order gives
+the same endpoint under the specified matching rule. Marginal
+settlement then recovers the notional from a potential difference.
+With a hidden book state the same quote can lead to
+different fills. The pricing and clearing problems illustrate
+the next distinction. A closed coordinate may leave a
+price-dependent diffusion coefficient or an allocation-dependent
+forcing. Only after testing those terms can the inverse map
+give a hedge or a liquidity law.
 
-The construction begins with a question about the mechanism
-of price motion, not with a preference for a particular price
-scale. When pure transaction response is $dS=g(S)dQ$ and
-$dX=S\,dQ$, the unique normalized share and notional
-coordinates make the corresponding transaction flows additive.
-Their meaning is operational: a displacement in $\Psi$ or
-$\Phi$ measures signed shares or notional under the stated
-pure-impact mechanism. It does not measure elapsed time,
-information, or investor utility. The convex composite
-potential $C=\Phi\circ\Psi^{-1}$ has the inverse price
-as its gradient and marginal impact as its curvature.
-This separates the numerical movement of a quoted price
-from the liquidity-dependent resources associated with it.
+\subsection{Diagnostic criteria and obstructions}
 
-The results identify four levels of structure.
+\paragraph{I. State closure.}
+Proposition~\ref{prop:micro-closure} characterizes scalar
+quantity-normalized closure of a one-sided sweep by equality
+of the residual density with the derivative of a common
+coordinate on the accessible interval. This establishes
+response closure on common admissible inputs; a complete
+price-only state must also determine the admissible input
+set. Two books sharing a quote or even its initial depth can
+have different finite-order responses. A two-sided book, a moving reference price or
+resilience may require additional state. Even when a
+one-sided map closes, direction-dependent coefficients
+cannot be rectified by one common unit-response coordinate
+unless they agree where both directions are admissible.
+A price transformation cannot recover microscopic
+information lost in the projection.
 
-\paragraph{Constitutive and microstructural structure.}
-In the price variable the input and response coefficient
-are multiplied. Rectifying the input separates them:
-transaction motion becomes additive and state dependence
-is retained in the inverse map and the other dynamics.
-Finite-order price-priority matching gives the same
-coordinates in a fixed-shape book. The scalar closure
-criterion and two-sided counterexample in
-Section~\ref{sec:microstructure} are equally important.
-They distinguish a regime in which price is a sufficient
-state for the specified response from one in which
-other book variables must be retained. A coordinate
-cannot make a projection of a higher-dimensional state
-sufficient when it is not.
+\paragraph{II. Integrability and potentials.}
+For a smooth nonsingular multivariate pure-flow response
+$d\boldsymbol S=G(\boldsymbol S)d\boldsymbol Q$, an exact
+local coordinate satisfying $d\boldsymbol\Psi=d\boldsymbol Q$
+exists if and only if each row one-form of
+$G^{-1}d\boldsymbol S$ is closed in a neighborhood.
+Necessity follows from the coordinate differentials;
+sufficiency follows from the Poincar\'e lemma on a local
+ball and the inverse function theorem. A global coordinate
+also requires exactness and injectivity on the domain.
+This is an integrability criterion, not an arbitrage
+criterion: the existence of a cost potential, execution
+settlement, temporal response and admissible round trips
+impose their own conditions. The reciprocity benchmark
+illustrates the restriction in a frozen, linear response
+regime.
 
-\paragraph{Integrability, cost and admissibility.}
-Once transaction response is expressed in its natural
-units, path dependence and state dependence can be
-distinguished. The benchmarks in Section~\ref{sec:benchmarks}
-illustrate reciprocity of cross-impact, the role of a
-convex potential in execution costs, and the transformation
-of a nonlinear pricing equation. These are structural
-statements rather than implications of a specific
-statistical law of returns. Additive motion alone
-does not establish an arbitrage restriction or a
-self-financing replication argument: settlement,
-resilience, admissible inventories and stochastic
-conventions must still be specified.
+\paragraph{III. Economic closure and reconstruction.}
+In the dynamic pure-impact setting the signed execution
+amount is a notional integral, with the convex potential
+measuring benchmark-relative impact through its Bregman
+divergence. Coordinate boundaries and resource distances
+measure gross transaction resources, distinct from funding
+requirements and economic loss. In the static
+strategic game the quantity coordinate is the realized
+clearing supply; uniform-price settlement $qS(q)$ differs
+from the integral of the marginal price. The aggregate
+operator separates the preference forcing but does not
+close the individual equilibrium equations. In stochastic
+pricing a coordinate linearization must be accompanied by
+the inverse map, the Gamma restriction, the continuous
+trading convention and covered settlement. The mathematical
+reduction preserves a specified problem only when these
+economic and analytic requirements are retained.
 
-\paragraph{Analytic solvability.}
-The two-coordinate transformation in
-Section~\ref{sec:gpc-pricing} identifies exactly the
-positive impact laws on the stated domain that are
-linearizable within the specified transformation class
-at constant relative volatility. The mixed
-linear--quadratic case admits a global reconstruction
-in the strict-gap class and an explicit face-lifted
-call construction. When $\alpha=\beta K$, the strike
-maps to the kink of the transformed terminal data at
-every time before expiry. The exact at-the-money value
-then yields the Black--Scholes limit and its first
-correction. At fixed positive maturity, hedging feedback
-accounts for the entire first-order term in the comparison
-of Section~\ref{subsec:atm-limit}. The covered replication
-verification has its own stochastic and admissibility
-hypotheses. It is neither an exhaustive classification
-of all possible pricing transformations nor a universal
-superhedging result.
+\subsection{Open mathematical problems}
 
-\paragraph{Collective structure of strategic price formation.}
-Section~\ref{sec:nonlinear-equilibrium} reverses the
-constitutive reasoning. The inverse depth, and hence
-the coordinate, is determined by demand schedules.
-Market clearing becomes an additive quantity constraint,
-and normalization separates collective price movement
-from internal allocation. In logarithmic quantity,
-the scalar operator $d/d\xi-(N-1)$ exposes a contribution
-determined by market structure and an endogenous forcing
-carrying heterogeneous preferences. The integral
-representation and critical scaling follow without
-knowing all the individual allocations. The method can
-therefore reveal aspects of price formation even when
-complete equilibrium solvability is unavailable.
+\paragraph{Nonintegrable multi-asset response.}
+When the row forms of $G^{-1}d\boldsymbol S$ are not closed,
+the integral of these forms can be nonzero around a loop
+in price space. A natural problem is to characterize the
+resulting local path dependence and its relation, under
+explicit execution and resilience assumptions, to cost
+potentials and admissible round-trip costs. Nonintegrability
+alone does not establish price manipulation or arbitrage.
 
-This last use concerns strategic clearing and endogenous
-liquidity, not statistical revelation of private information.
-A marginal price of a book sweep, the uniform clearing
-price of a schedule game, and the underlying price in
-a stochastic replication model are different economic
-objects. Their common mathematical feature is a
-response-adapted coordinate; economic identification
-requires independent assumptions. The static quantity
-coordinate in Section~\ref{sec:nonlinear-equilibrium}
-is not a dynamic cumulative execution path, and its
-uniform-price payment is not the marginal-execution
-cost potential.
+\paragraph{Rectification in augmented stochastic states.}
+If response depends on inventory, queue state, time or
+memory, a natural coordinate may live in an enlarged
+state space. A moving coordinate has additional
+time or state differential terms, and a stochastic change
+of variables must use the appropriate It\^o or
+Stratonovich calculus. Identifying the state and the
+compatibility conditions that separate own-order motion
+from the remaining dynamics is an open extension of the
+scalar closure and exact-flow constructions.
 
-\subsection{Where the method may be useful}
+\paragraph{Beyond the specified pricing transformation.}
+The mixed linear--quadratic classification fixes a
+particular mixing of the adjusted coordinate pair and
+a scalar dependent-variable transformation, under
+constant relative volatility. Determining the larger
+class of impact and volatility laws admitting useful
+contact transformations, together with global inverse
+and admissibility conditions, is a distinct problem.
+Likewise, the aggregate equilibrium reduction invites
+extensions to changing active sets and signed allocations;
+the present results characterize the stated one-sided
+interior branch.
 
-The results suggest criteria for problems amenable to
-generalized price coordinates.
-
-First, the problem should contain a nontrivial relation
-between a transaction input and a price response. In
-the scalar case a continuous strictly positive state
-response can be rectified on its price interval, with
-the image interval recording the corresponding resource
-boundaries. The coordinate is especially informative
-when response varies materially with state, so equal
-nominal or logarithmic price changes need not require
-equal transaction displacements.
-
-Second, the problem should contain a constraint or cost
-expressible naturally in adapted coordinates: inventory
-and notional accounting, endpoint closure, market
-clearing, reciprocal cross-impact, or Gamma-constrained
-hedging. The benefit is strongest when a constraint
-becomes linear, a cost becomes a potential, or the
-governing equation acquires a simpler operator.
-Merely writing an inverse integral does not help if
-the economic admissibility conditions become harder.
-
-Third, the reduction must retain the state information
-needed for the question. In a multivariate extension
-$d\boldsymbol S=G(\boldsymbol S)d\boldsymbol Q$ with
-smooth nonsingular response, an exact local flow
-coordinate exists if and only if the rows of
-$G^{-1}d\boldsymbol S$ are closed one-forms in a
-neighborhood. Necessity follows from their being
-coordinate differentials, and sufficiency from the
-Poincar\'e lemma on a local ball and the inverse
-function theorem. Global coordinates additionally
-require exactness and injectivity on the domain.
-Separate conditions are needed for a cost potential.
-This is a test of the possibility of rectification,
-not a general equilibrium or arbitrage theorem for
-multivariate markets.
-
-These criteria point to several research areas.
-
-\begin{itemize}
- \item \textit{Market microstructure and liquidity measurement.}
- Derive response maps from order matching and test which
- state variables are necessary for closure; distinguish
- displacement of marginal execution prices from changes
- in bid--ask quotes or midpoints.
- \item \textit{Optimal execution and no-arbitrage restrictions.}
- Use quantity and notional coordinates, convex potentials
- and integrability tests to study path costs, resource
- constraints, round trips and admissibility. Rate-dependent
- or transient impact generally requires additional states
- and may not be rectifiable by price alone.
- \item \textit{Derivative pricing and hedging in illiquid markets.}
- Seek changes of variables that separate own-order
- response from other dynamics, identify exactly solvable
- nonlinear pricing classes, and track boundaries imposed
- by inventory, Gamma and settlement.
- \item \textit{Strategic clearing and market design.}
- Separate total supply absorption from its allocation
- across heterogeneous participants. Study how preferences,
- active participation, and capacity or funding constraints
- determine inverse depth and aggregate comparative
- statics. Extension to signed trades, changing active sets
- and general multi-asset equilibria remains open here.
- \item \textit{Market stability and liquidity stress.}
- Express resource-constrained price movements, possible
- stability boundaries, and interactions between impact
- and recovery in suitable state coordinates. Reachability,
- stability and the probability of reaching a state are
- distinct questions; none follows from rectification alone.
- \item \textit{Empirical price dynamics.}
- Estimate conditional response and depth, examine whether
- a state-only transform is adequate, and test whether
- adapted coordinates improve stability or transferability
- of a model across liquidity regimes. The estimates need
- transaction data, an identified response convention
- and out-of-sample tests. No statistical stationarity,
- predictive advantage or trading profitability follows
- from the mathematical transform itself.
-\end{itemize}
-
-When response depends on time, inventory, book imbalance,
-trading rate or history as well as price, the appropriate
-question is whether an augmented state admits a useful
-transaction-adapted representation. A moving coordinate
-has additional time or state differential terms; in
-a stochastic model a nonlinear change must include the
-appropriate It\^o or Stratonovich calculus. The coordinate
-cannot be presumed to remove these dynamics. Nor is
-the construction a substitute for an information model
-when information is precisely the unobserved state
-that prevents closure.
-
-\subsection{Concluding perspective}
+\subsection{Conclusion}
 
 The primitive variable determines what has to be reconstructed.
 For a finite sweep it is a payment. For a derivative it is an
@@ -202,5 +110,3 @@ when the price-coordinate calculation exposes a test that is
 harder to isolate in those original variables. A sharp result
 requires both directions, including an attainable boundary case
 or a proof of failure when the test is violated.
-
-Independent proof review and priority assessment remain open.

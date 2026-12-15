@@ -3,46 +3,51 @@
 \usepackage{lmodern,microtype}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=28mm]{geometry}
+\usepackage{array,tabularx,booktabs,graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\title{Generalized Price Coordinates\\
-\large From the Line of Least Resistance to Derivative Pricing}
-\author{}
-\date{Working draft --- 15 December 2026}
+\title{Generalized Price Coordinates}
+\author{Siyuan Ye\thanks{Independent Researcher.}}
+\date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-We construct share- and notional-adapted price coordinates by
-rectifying state-dependent transaction response. Their composition
-defines a convex cost potential, and finite-order matching in a
-fixed-shape limit order book identifies them with cumulative depth
-and integrated transaction notional. We use reciprocity, potential
-identities and paired coordinate transformations to revisit
-established cross-impact, execution and nonlinear option-pricing
-results. For constant relative volatility, we characterize the
-impact laws admitting exact linearization within a specified
-two-coordinate transformation class: mixed linear--quadratic
-responses. The strictly mixed case admits global strict-Gamma-gap
-solutions and a face-lifted European call construction. At the
-money, equal linear and quadratic contributions to marginal impact
-give a closed formula and an explicit first-order correction to
-Black--Scholes. We then
-reverse the constitutive reasoning in a one-sided strategic
-market with heterogeneous utilities. The endogenous quantity
-coordinate separates aggregate price response from individual
-allocation and exposes a constant-coefficient aggregate operator.
-Its integral representation yields comparison bounds and a
-critical scaling law with a logarithmic correction, including
-an endogenous zero-depth singularity for two buyers with
-positive local utility curvature. Equilibrium verification and
-local existence are established under explicit boundary and
-monotonicity assumptions. These results delineate how
-transaction-adapted coordinates can expose microstructural
-closure, integrability, exact solvability and collective
-structure in price formation without assuming a universal
-law of market dynamics.
+State-dependent liquidity separates price displacement from
+transaction displacement. We develop generalized price coordinates
+(GPC) by identifying the impediment in the economic variables,
+measuring price changes in the units of the underlying transaction,
+separating the integrable part from the remaining constraint,
+and reconstructing the financial outcome. Exact quantity-normalized closure
+identifies when a one-sided sweep admits a common price coordinate,
+and three classical benchmarks expose reciprocity, variational
+structure and PDE linearization. In the forward problem, the
+share and cash balances define trading-flow invariants.
+Compatibility with constant relative volatility selects
+$g(S)=\alpha S+\beta S^2$ within a specified transformation class,
+giving global strict-Gamma-gap reconstruction and explicit covered
+call pricing. At the money, for $\alpha=\beta K=c$ and fixed
+positive maturity, the leading Black--Scholes premium
+$Kp(1-p)c$, with $p=\mathcal N(\nu\sqrt{T-t}/2)$ and
+$\mathcal N$ the standard normal distribution function, comes
+entirely from dynamic hedging feedback. We derive the
+quadratic coefficient of the terminal face-lift premium.
+In the inverse problem, strategic clearing endogenizes liquidity.
+An aggregate constant-coefficient operator separates market
+structure from heterogeneous preference forcing. Scaling resonance
+between its characteristic exponent $N-1$ and the primitive
+valuation-loss exponent produces logarithmic corrections, including
+vanishing depth for two active buyers with positive effective
+curvature. For twice continuously differentiable valuation
+losses, inverse depth has a finite intercept after subtraction
+of its leading logarithm. We establish equilibrium verification,
+anchored uniqueness and local existence under stated hypotheses.
+Closure, integrability and economic reconstruction delimit the
+framework.
 \end{abstract}
 \input{sections/00-introduction}
 \input{sections/01-foundations}

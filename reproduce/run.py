@@ -1,4 +1,4 @@
-"""GPC manuscript computational companion (Sections 1–5, Appendix A).
+"""GPC manuscript computational companion (Sections 1–4 (formerly 1–5), Appendix A).
 Synthetic, deterministic tests only; numerical checks do not prove theorems.
 Run: python reproduce/run.py --output results
 """
@@ -79,7 +79,7 @@ def foundations():
         error=abs(disc-cost);assert error<=q*tick+1e-9
         rows.append({'tick':tick,'notional':disc,'error':error,'bound':q*tick})
     ROWS['tick_sweep']=rows
-    # Two equal midpoints, different upward response (Section 2).
+    # Two equal midpoints, different upward response (microstructural closure, Section 1).
     inc=lambda D:h*np.log1p(q/(c*h)*np.exp(-D/h))/2
     assert inc(0)>inc(1)>0
     RESULTS['S2_midpoint_counterexample']={'midpoint_move_0':inc(0),'midpoint_move_1':inc(1)}
@@ -237,7 +237,7 @@ def atm_feedback(c, K, total, n, cutoff=18.):
 
 
 def call_gap():
-    """Section 4.5. Values are for an endowed initial hedge at an impacted quote."""
+    """Section 3.5 (formerly 4.5). Values are for an endowed initial hedge at an impacted quote."""
     c, p = sp.symbols('c p', positive=True)
     f = sp.log(1+p*(sp.exp(c)-1))
     symbolic('S4_ATM_BS_limit', 2*sp.diff(f,c).subs(c,0)-1-(2*p-1))

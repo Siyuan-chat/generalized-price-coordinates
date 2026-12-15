@@ -28,7 +28,7 @@ theorems. The checks do not establish the general classification necessity,
 stochastic no-arbitrage or replication admissibility, general global
 equilibrium, empirical validity or priority. See manuscript proofs.
 
-## Reproducing Section 4.5
+## Reproducing Section 3.5 (formerly 4.5)
 
 The added table uses the one-year rows of `call_gap.csv` with `alpha >= 0.001`.
 The full grid covers three maturities and four positive values of
@@ -73,7 +73,7 @@ $|h|\le 18w/(w+v+c)$. A second run uses 40 by 120 nodes and a cutoff
 factor of 16. The cutoff is a numerical approximation. Both the grid
 comparison and the value-difference check use absolute tolerance 2e-10.
 Blank ATM fields denote off-strike rows. The comparison assumes an endowed
-initial hedge under the execution convention of Section 4.4.
+initial hedge under the execution convention of Section 3.4 (formerly 4.4).
 
 ## Recorded results
 
@@ -99,3 +99,19 @@ SymPy 1.14.0. A second run passed with Python 3.13.5, NumPy 2.2.4, SciPy
 Software versions are pinned to the executed environment. On a different
 platform small floating-point discrepancies are expected. Use the tolerances
 in checks.json, not bitwise equality of floating-point CSVs.
+
+## Figures 2 and 3
+
+Run `python reproduce/figure_data.py --output results/figure_data.json` from the repository root. The TeX figures use these sampled coordinates rounded to eight significant digits. They are monochrome vector plots (PGFPlots 1.18), embedded in the merged manuscript. Figure 2 uses K=S*=100, nu=0.2, tau=1, the symmetric ATM exact value and independent lifted-payoff quadrature, with strike mass and mean checks. The terminal kink inset uses the exact normalized terminal function after affine subtraction. On the first decade of c, terminal-lift and feedback slopes are 1.999999 and 0.999469.
+
+Figure 3 uses normalized units, F=1, and quasi-linear utilities with valuation loss A_i(y,x)=a_i*x+b_i*x^2. These are synthetic branches, not empirical calibration. For N=2, a=(0.8,1.4), b=(0.3,0.1), Y=0.05, q_b/Y=0.15. The reverse-coordinate BVP uses cutoffs 180 and 240 and imposes z_1=z_2 at the finite terminal cutoff. For N=3, a=(0.7,1.1,1.8), b=(0.2,0.4,0.1); for N=4, a=(0.7,1.1,1.4,1.8), b=(0.2,0.4,0.25,0.1). Both use Y=0.02, q_b/Y=1.015*Z*, and approximate the unstable manifold by its linear stable-mode boundary conditions at cutoffs 165 and 190. The script checks positive allocations, denominators, derivatives, monotonic quantities, ODE and first-order residuals, boundary residuals, and cutoff sensitivity on the plotted grids. The N=2 final secant slope is about 0.55000057 versus the predicted coefficient 0.55. The regular limits are 0.76752877 and 0.44256611. Numerical BVPs illustrate the asymptotics; they do not substitute for the infinite-endpoint existence proofs.
+
+## Classical uniqueness, the ATM lift and the two-buyer intercept
+
+Run `python reproduce/check_refinements.py --output results/refinements.json`
+after installing the pinned requirements. These checks are separate from the
+587 records in `checks.json`.
+
+- For Theorems 11 and 13, SymPy checks the derivative of each objective in the price variable, its value at the minimizing price, and the partial time derivative. The proofs justify passage to the time derivative of the minimum.
+- For (63), the script integrates directly over strikes at unit spot and strike using 55 decimal digits. It compares the lift premium divided by $c^2$ with $\varphi(v/2)/(6v)$ for $v\in\{0.08,0.2,0.5\}$ and $c\in\{10^{-3},10^{-4},10^{-5}\}$. Reducing $c$ tenfold reduces the relative error by a factor of about 100. A separate payoff integral checks the expiry formula.
+- For Theorem 27, symbolic checks cover the weighted allocation identity, the exact intercept for identical quadratic losses, and the divergent residual for the $C^1$ example. The Figure 3 calculation gives $g-0.55L=6.11776272$ at $L=100$ and $6.11779106$ at $L=150$. Both values refer to finite $L$. The proof gives the limit under (81).

@@ -1,5 +1,23 @@
 # Author review guide — 2026-12-15
 
+## Current GPC I review draft
+
+[Single-file TeX](Generalized_Price_Coordinates_figures_full.tex) · [43-page PDF](Generalized_Price_Coordinates.pdf) · [Checks](../reproduce/README.md)
+
+This revision follows the four-step manuscript in `9f854ba` and synchronizes its exposition with the modular sources. Results 1–26 and their labels are preserved. Theorem 27 follows the local existence result for two buyers. Theorem 24 retains its original statement and proof.
+
+| Location | What to verify |
+|---|---|
+| Theorem 11, pp. 16–17, and Theorem 13, pp. 20–21 | Strict coordinate monotonicity identifies the unique minimizer. Bounds at the two minimizing prices give the time derivative under $C^{1,2}$ regularity. Local terminal convergence and uniform exponential bounds support comparison on expanding strips. |
+| Section 3.5, pp. 27–28 | For fixed $v=\nu\sqrt{T-t}>0$, the symmetric strike mixture gives $K\varphi(v/2)c^2/(6v)+O_v(Kc^4)$ above Black–Scholes. The adjustment at expiry starts at $Kc/4$. |
+| Section 4.5, p. 34, and Appendix A.5, pp. 40–41 | Under (81), subtracting the allocation derivative leaves an integrable error relative to $b$. Equation (82) gives the branch-dependent intercept. The $C^1$ loss example preserves the leading logarithm and has an unbounded residual. |
+
+The single-file and modular builds agree page by page in extracted text. Both contain three figures, two tables and 29 references. The five original suites produced 587 records. The separate refinement checks cover the envelope algebra, nine high-precision strike integrals, symmetric branches and the two numerical cutoffs in Figure 3. Independent review of the proofs and priority remains open.
+
+## Historical review record
+
+**Numbering note:** The checks below use the original six-section numbering of the mathematical baseline `012dc47`. In the methodology revision, old Sections 1–2 become new Section 1, and old Sections 3–6 become new Sections 2–5. The theorem counter sequence and labels are retained; the first two theorems are restyled as propositions. The call-comparison table is now Table 2. The recorded 41-page build refers to the baseline, not the revised manuscript. See `METHODOLOGY_REVISION.md` for the editorial changes and unresolved technical review.
+
 The six-section structure follows revision 578c2e5. Section 4.5 now adds
 the symmetric at-the-money corollary, the small-impact expansion and
 an integral decomposition of the difference from Black–Scholes.
@@ -82,3 +100,19 @@ results) and seven CSV tables. The full 41-page pdfLaTeX and BibTeX build
 includes the new corollary and Table 1 on pages 26–27. The numerical checks
 test the explicit formula, its inversion and the integrated feedback term.
 The independent proof and priority reviews remain open.
+
+## Additional precision-revision checks
+
+The revised manuscript adds the exact first-integral interpretation of the adjusted share and cash coordinates, the normalized noise-compatibility characterization within the specified class, and an explicit ATM feedback-order display. Verify the new C2 maturity argument: the exponential growth bounds on the transformed terminal second derivative, the local Gaussian-kernel third-derivative bound, local inverse reconstruction, and integrability through expiry. Pathwise square integrability is not a claim of global expectation-level L2. The statement/proof count remains 26/26; nine net labels were removed by eliminating or combining redundant foundational equations and adding the new identities. See PRECISION_REVISION.md. A new full build is pending.
+
+## Final editorial pass and reference metadata
+
+See MATHEMATICAL_AUDIT_BASELINE.md for the title-only version, bibliography checks, unchanged mathematical content and remaining release gates. The prior mathematical and originality checks are still required.
+
+## Section 1 integrated audit
+
+See SECTION_1_AUDIT.md for the author-confirmed review of Propositions 1–6 and the comparison against AFS arXiv:0708.1756v3, Sections 2–3 and Appendices A–B. Later proof environments and numerical results are retained; the face-lift introduction now references the foundation's convex conjugate. This pass does not certify the subsequent theorems or a new full build.
+
+## Figures and style pass
+
+See FIGURES_AND_STYLE.md for the new quantitative figures and the eight targeted wording changes. The numerical illustrations are not an independent verification of the remaining proof chain. The shared bibliography retains the historical Ritter entry because an excluded research section uses it; the standalone merged review export omits that unused entry.

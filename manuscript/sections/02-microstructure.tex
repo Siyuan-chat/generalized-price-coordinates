@@ -1,13 +1,13 @@
-\section{Microstructural foundations: from order matching to price coordinates}
+\subsection{Microstructural closure and fixed-shape matching}
 \label{sec:microstructure}
 
-\subsection{Price formation as a projection of the order book}
+\paragraph{Price formation as a projection of the order book}
 
-Section~\ref{sec:gpc} derived generalized price coordinates independently
-from a constitutive law for transaction-driven motion. We now reverse the
-direction of reasoning. Starting from the mechanics of a limit order book,
-we ask when matching orders generates that law and when the resulting
-coordinates describe an exact reduction of the microscopic state.
+The rectification above starts from a constitutive price law.
+We now derive that law from finite-order matching and ask when
+the projected transition retains enough state for exact
+quantity-normalized closure. Proposition~\ref{prop:micro-closure}
+will supply the diagnostic criterion.
 
 In a single electronic venue, represent the displayed resting buy and sell
 orders by positive quantity measures $\mu^b$ and $\mu^a$ on price levels.
@@ -27,11 +27,9 @@ and the arriving order, rather than by the midpoint alone.
 
 Limit orders, cancellations, and aggressive orders transform
 $\mathcal B$. The induced change of $\pi(\mathcal B)$ is the mechanical
-component of price formation. In this precise sense, the order book
-is a price-discovery mechanism: marketable orders interact with
-resting liquidity to generate execution prices, and book events change
-the quotes. This does not assert that the book independently determines
-fundamental value or incorporates information efficiently.
+component of execution-price and quote formation: marketable
+orders interact with resting liquidity to generate execution
+prices, while other book events can change the quotes.
 Endogenous quote dynamics in a queueing model are studied by
 \cite{contdelarrard2013}; the empirical relation between order-flow
 imbalance and market depth is documented by
@@ -50,9 +48,9 @@ For an exact micro-to-macro correspondence, a projection must do more
 than assign a price to each book: the projected transition must be
 determined by the projected state and the admissible input.
 We establish this property first for a fixed-shape, one-sided book.
-This is a mechanical reduction, not a statistical large-market limit.
+The reduction follows directly from the specified price-priority matching rule.
 
-\subsection{Finite orders and the generation of marginal prices}
+\paragraph{Finite orders and the generation of marginal prices}
 
 Let $I\subset(0,\infty)$ be an open price interval, $s\in I$ the
 current marginal ask, and $\ell:I\to(0,\infty)$ a continuous density
@@ -72,8 +70,9 @@ determined by
     q=\int_s^{s'}\ell(p)\,dp.
     \label{eq:micro-quantity}
 \end{equation}
-The remaining book is $\mu^a_{s'}$, so the family of truncated
-books is invariant under these buy orders. The matching rule, rather
+The remaining book is $\mu^a_{s'}$, so the one-parameter
+family $\mathcal M_\ell=\{\mu^a_s:s\in I\}$ is invariant
+under admissible buy sweeps. The matching rule, rather
 than an externally specified impact equation, determines $s'$.
 The exact executed notional is
 \begin{equation}
@@ -81,8 +80,15 @@ The exact executed notional is
     \label{eq:micro-notional}
 \end{equation}
 The marginal frontier $s'$ is the new best ask in this continuum
-model; it is generally different from the volume-weighted average
-execution price $x/q$.
+model. Writing $P_s(q)$ for this frontier as a function of
+order size, the execution amount satisfies
+\[
+ x'(q)=P_s(q),\qquad x''(q)=1/\ell(P_s(q)).
+\]
+The volume-weighted average $x(q)/q$ lies strictly
+between the initial and terminal frontiers for $q>0$. If
+the bid is unchanged, the midpoint increment is only half
+the ask increment.
 
 For a fixed $S_*\in I$, introduce the cumulative quantity and
 notional functions
@@ -95,7 +101,7 @@ They are signed relative to the chosen normalization. In particular,
 $L(s')-L(s)$ is precisely the liquidity removed from the swept
 price interval.
 
-\begin{theorem}[Exact micro-to-macro reduction for a fixed-shape book]
+\begin{proposition}[Exact micro-to-macro reduction for a fixed-shape book]
 \label{thm:micro-reduction}
 Under the preceding assumptions, $L$ and $K$ are strictly increasing
 $C^1$ diffeomorphisms onto their image intervals. For each admissible
@@ -115,12 +121,12 @@ the projected price satisfies
  dL(S)=dQ,\quad dK(S)=dX.
  \label{eq:micro-law}
 \end{equation}
-Thus the generalized coordinates of Theorem~\ref{thm:coordinates}
+Thus the generalized coordinates of Proposition~\ref{thm:coordinates}
 coincide with $L$ and $K$ for the response $g=1/\ell$.
 Conversely, every continuous positive response $g$ on $I$
 has this one-sided matching representation with $\ell=1/g$,
 unique among continuous densities with the same local impact law.
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
 Positivity and continuity imply $L'=\ell>0$ and $K'=s\ell>0$,
@@ -193,10 +199,10 @@ A strictly increasing continuum coordinate is thus recovered
 from finite tick execution in this construction. At a fixed
 tick size, a trade can consume volume without changing the
 best quote; its price alone cannot encode the remaining queue.
-This approximation is not a convergence theorem for an arbitrary
+The convergence statement concerns this construction rather than an arbitrary
 stochastic order book or a fixed integer lot size.
 
-\subsection{When does a scalar macrostate close?}
+\paragraph{Diagnostic I: exact scalar closure}
 
 A price projection need not preserve all the information relevant
 to future price discovery. Consider a family of possible
@@ -209,11 +215,13 @@ A closed projected update would have the form
  \pi(T_q(\mathcal B))=\overline T_q(\pi(\mathcal B)).
  \label{eq:macro-closure}
 \end{equation}
-For a class closed under the considered transitions, the
-following condition characterizes exact quantity-normalized
-coordinate closure.
+For a class closed under the considered transitions, we
+characterize the stronger representation in a common $C^1$
+coordinate with unit response to executed quantity. The
+criterion concerns this quantity-normalized closure, rather
+than an arbitrary projected transition map.
 
-\begin{proposition}[A criterion for exact scalar closure]
+\begin{proposition}[Exact quantity-normalized scalar closure]
 \label{prop:micro-closure}
 Let $\Psi:I\to\mathbb R$ be $C^1$ with $\Psi'>0$.
 Suppose each microstate has a continuous positive residual
@@ -252,22 +260,32 @@ price evolution. It also specifies an obstruction. Two books
 with the same initial ask but constant densities $c_1\ne c_2$
 have respective price increments $q/c_1$ and $q/c_2$ under
 the same admissible buy. No autonomous price-only response
-function describes both. More generally, equality of local
-depth only at the initial quote does not ensure equality of
-finite-order responses. A spread, queue volume, liquidity
-shape, or further state variables may be required for a closed
-model. The condition above concerns pure market orders; full
-closure additionally requires that all other relevant events
-project consistently.
+function describes both. Even equal initial depth is insufficient: on $p\ge s$,
+$\ell_1(p)=c$ and $\ell_2(p)=c(1+(p-s)/h)$ with $c,h>0$
+have the same depth at $s$ but require respective quantities
+$c\Delta S$ and $c(\Delta S+\Delta S^2/(2h))$ to reach
+$s+\Delta S$.
 
-\subsection{Exact correspondence with the AFS model}
+Response closure on common admissible inputs also differs from
+closure of the input set itself. If $\mathcal A(\mathcal B)$
+denotes the quantities for which a sweep ends at an interior
+frontier, complete price-only feasibility additionally requires
+$\mathcal A(\mathcal B)=\overline{\mathcal A}(\pi(\mathcal B))$.
+For instance, constant-density books ending at distinct upper
+bounds $b_1<b_2$ have identical responses on the common domain,
+but different upper quantity limits $c(b_i-s)$. Full state
+closure requires both input-set closure and consistent projection
+of the other relevant book events.
+
+\paragraph{Exact correspondence with the AFS model}
 
 We now specialize the microstructural construction to
-Alfonsi, Fruth and Schied (AFS) \cite[Secs.~2--3]{alfonsi2010}.
-Their fixed shape function $f$ is a density indexed by displacement
-from the unaffected quote, not from the current impacted frontier.
-To avoid conflict with our normalization, denote the AFS cumulative
-shape function by
+Alfonsi, Fruth and Schied (AFS)
+\cite[Secs.~2--3, Eqs.~(1)--(14)]{alfonsi2010}, using the
+equation numbering of arXiv:0708.1756v3. Their positive continuous
+shape $f$ is indexed by displacement from the unaffected quote,
+not from the impacted frontier. Write their cumulative shape
+function $F$ as $E$ in our notation, and set
 \[
  E(D)=\int_0^D f(z)\,dz,\qquad H(D)=\int_0^D zf(z)\,dz .
 \]
@@ -276,8 +294,13 @@ the large trader; $E$ is the signed depth depleted by that
 trader in the model's reference book, rather than cumulative
 executed volume over an interval with resilience.
 
-For either side, hold the unaffected quote $a$ fixed during
-an instantaneous trade and let $S=a+D>0$. Then
+For either side, hold its unaffected quote $a>0$ fixed during
+an instantaneous trade and restrict the execution to positive
+prices $S=a+D>0$. AFS impose unlimited depth,
+$E(+\infty)=+\infty$ and $E(-\infty)=-\infty$, in their
+subsequent optimization analysis (Eq.~(14)). Our identification
+holds on the admissible positive-price interval, whether the
+coordinate endpoints are finite or infinite. Then
 $\ell(p)=f(p-a)$. The AFS order-size identities (their Eqs.~(1)
 and (5) on the ask side, and Eq.~(9) on the bid side) imply
 \begin{equation}
@@ -289,7 +312,7 @@ Their signed execution costs (Eqs.~(11)--(12)) give
  x=aq+H(D^+)-H(D^-).
  \label{eq:afs-cost}
 \end{equation}
-By Theorem~\ref{thm:micro-reduction}, for the normalization
+By Proposition~\ref{thm:micro-reduction}, for the normalization
 $S_*=a$ the associated coordinates, on each accessible side,
 are exactly
 \begin{equation}
@@ -301,9 +324,11 @@ are exactly
  \end{aligned}}
  \label{eq:afs-correspondence}
 \end{equation}
-The integrals define a common extension on the positive-price
-interval of the shape function, while an actual ask trade
-uses the ask branch and an actual bid trade the bid branch.
+The integrals define a common extension for a given positive
+reference quote; actual ask and bid executions use their
+respective one-sided branches and reference quotes. The
+positive-price restriction is required by GPC, whereas AFS
+also allow reference processes that can become negative.
 Equations~\eqref{eq:afs-share}--\eqref{eq:afs-cost} then become
 the exact finite-order generalized-coordinate increments.
 This is an equality of matching maps and their costs, not
@@ -327,14 +352,15 @@ shape and the reference $a$. Direct differentiation gives
 On the domain where $a+E^{-1}(e)>0$, $C_a$ is increasing
 and strictly convex. The excess potential is strictly convex
 also on the full image of $E$ if the shape is defined there.
-These identities follow from the existing AFS depth and
-cost formulas; our contribution here is their interpretation
-as a price-generating coordinate system and the explicit
-scope of the corresponding reduction.
+The excess potential $G_f$ is also the function $G$ used
+in AFS Appendix B, Eqs.~(45)--(48), for their simplified
+execution problem. The GPC identification places this established
+cost potential within the response-adapted price representation.
 
-\subsection{Resilience, moving reference prices, and the two-sided book}
+\paragraph{Resilience, moving reference prices, and the two-sided book}
 
-AFS distinguish two recovery rules, given by their Eqs.~(6),
+AFS distinguish replenishment of depleted quantity (Model 1)
+from decay of quote displacement (Model 2), in their Eqs.~(6),
 (7) and (10). On either side, the impacted price can be written
 $S=a+D$, and $e=E(D)$. Between the large trader's orders,
 Model 1 gives $e(t+h)=e(t)\exp(-\rho h)$ and Model 2 gives
@@ -357,9 +383,9 @@ the chosen recovery rule. For the original discrete orders,
 use the exact jump $e^+=e^-+q$ at each trade and the AFS
 intertrade recovery maps instead; evaluating $dQ/f(D)$
 at a pretrade price is not an exact finite-order update.
-With constant $a$, these are two different closed dynamics
-in the share coordinate. They coincide for constant shape
-density, but need not coincide for a general shape.
+The two recovery laws coincide for constant shape density.
+For a general shape the quantity coordinate rectifies the
+same trading input but retains different restoration terms.
 
 For continuous finite-variation $a$ and $Q$, let $r(e)$ be
 $\rho e$ in Model 1 or $\rho E^{-1}(e)f(E^{-1}(e))$ in Model 2.
@@ -401,8 +427,10 @@ the change in $C_a(e^a)+C_b(e^b)$ when both reference quotes
 are fixed. Neither the sum nor the midpoint generally
 determines the individual quote states.
 
-For example, fix $a>b>0$ and let $f(z)=c\exp(z/h)$ with
-$c,h>0$ carrying appropriate units. Compare the state
+For example, fix $a>b>0$ and let
+$f(z)=c\exp(\max\{z,0\}/h)$ with $c,h>0$ carrying appropriate
+units. This continuous positive shape satisfies the unlimited
+depth condition on both displacement half-lines. Compare the state
 $(A,B)=(a,b)$ with $(A,B)=(a+\varepsilon,b-\varepsilon)$,
 where $0<\varepsilon<b$. Their midpoints agree. For a buy of
 $q>0$, the ask displacement increment at an initial
@@ -415,38 +443,22 @@ Since the bid is unchanged by the buy, the two midpoint
 increments differ as well. Thus a single scalar midpoint
 response cannot represent even this class of two-sided books.
 
-AFS also introduce a collapsed-spread auxiliary model for
-their optimization proof (Appendix A). This is a reduction
-of a particular execution optimization problem under its
-stated assumptions, not a statement that the actual
-two-sided midpoint follows a reversible scalar impact law.
-The distinction will be retained in the classical theorem
-benchmark.
+AFS Appendix A, Eqs.~(35)--(40), introduces a signed
+collapsed-spread auxiliary state. Its execution costs bound
+the original costs from below, with equality along their
+all-buy optimal strategy. The equivalence of the minimization
+problems uses this equality at the optimizer, rather than
+pathwise equality for arbitrary mixed-sign strategies.
+The reversible scalar model used here is an effective
+execution convention; a two-sided book retains both
+depletion states.
 
-\subsection{Microstructure as the generator of the price geometry}
-
-The two routes now meet. From the macroscopic route, the
-local resistance determines the normalized price coordinates.
-From the microscopic route, price-priority matching determines
-the marginal frontier and the quantity and notional swept
-out by its displacement. In the fixed-shape regime these
-constructions are identical:
-\[
-  \ell(S)=\zeta_Q(S),\qquad S\ell(S)=\zeta_X(S).
-\]
-The price path is a projected book transition and the
-generalized coordinates are its cumulative resource
-variables. The price map is recovered by inverting the
-quantity-depth function, while the notional potential
-generates marginal price and impact through its first and
-second derivatives.
-
-This establishes an exact coupling between a specified
-microstructural mechanism and a macroscopic price law,
-including finite-order execution costs. The bid--ask split,
-resilience and nonconstant reference show how the state
-must be enlarged or additional terms retained when the
-fixed scalar reduction fails. It provides a common
-mathematical foundation for the subsequent optimal-execution
-benchmark without identifying a general observed market
-price with an isolated execution frontier.
+\paragraph{Microstructural identification.}
+Within the fixed-shape regime, $\ell(S)=\zeta_Q(S)$ and
+$S\ell(S)=\zeta_X(S)$. The inverse cumulative depth gives the
+marginal price, while the notional potential gives the execution
+cost and impact curvature. Proposition~\ref{prop:micro-closure}
+and the two-sided example identify the obstruction to using this
+as a general price-only state model. The framework therefore
+begins with a testable matching representation, rather than
+an unrestricted choice of a price transform.

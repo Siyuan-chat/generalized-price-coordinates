@@ -60,7 +60,7 @@ volatility the compatibility condition selects
 $g(S)=\alpha S+\beta S^2$ within the specified class. Reconstructing
 the price and the hedge requires a positive Gamma gap and the
 stated cash convention. At the money, when $\alpha=\beta K=c$
-and maturity is fixed, hedging feedback gives the entire
+and time to maturity is fixed and positive, feedback gives the entire
 first-order premium over Black--Scholes. The terminal adjustment
 enters at second order. In strategic clearing the reconstructed
 inverse depth has a logarithmic singularity with two active
@@ -68,27 +68,92 @@ buyers and smooth positive effective curvature. The same
 coordinate argument therefore yields different financial tests
 depending on what is endogenous.
 
-\paragraph{From established examples to the two applications.}
-Section~\ref{sec:gpc} derives both coordinates independently
-of the order book. Section~\ref{sec:microstructure} identifies
-the closure conditions for their use in finite matching.
-Section~\ref{sec:benchmarks} tests the method on the short-time
-cross-impact restrictions of Schneider and Lillo
-\cite{schneiderlillo2019}, the transient execution problem of
-Lorenz and Schied \cite{lorenzschied2013} and the pricing
-equation of Loeper \cite{loeper2018}. The respective reductions
-use reciprocity, a convex cost potential and the pair of
-trade-invariant balances. The hypotheses and range of each
-comparison are stated separately.
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X
+ >{\raggedright\arraybackslash}X
+ >{\raggedright\arraybackslash}X
+ >{\raggedright\arraybackslash}X@{}}
+\toprule
+Original question & Price coordinate & What remains to test & Reconstructed result\\
+\midrule
+Which book fills a finite order? &
+Cumulative depth and notional &
+Common residual density and admissible sizes &
+Execution price and cost, or a failure of closure\\
+Can a rapid round trip profit from cross-impact? &
+Short-time response in each trading direction &
+Reciprocity after cancellation of self terms &
+Linearity and symmetry under the benchmark assumptions\\
+Which inventory path minimizes execution cost? &
+Transient impact state and its cost potential &
+Terminal constraint and variational condition &
+Optimal state and conditions for implementation\\
+Can a hedge absorb its own price feedback? &
+Delta-adjusted share and cash coordinates &
+Noise compatibility and invertibility &
+Mixed impact family, covered price and hedge\\
+How does equilibrium depth scale? &
+Log quantity and allocation shares &
+Forcing relative to the exponent $N-1$ &
+Power laws and a critical logarithm\\
+\bottomrule
+\end{tabularx}
+\caption{The four questions in a GPC reduction. The first three
+examples connect to established constructions and benchmarks.
+The final two concern exact pricing and endogenous response.}
+\label{tab:gpc-protocol}
+\end{table}
 
-Section~\ref{sec:gpc-pricing} uses that pair to classify
-linearizable responses. In the strictly mixed case a monotone
-inversion reconstructs the covered call. Section~\ref{sec:nonlinear-equilibrium}
-starts from the demand- and supply-function literature
-\cite{klemperermeyer1989,kyle1989,glebkin2023wealth}.
-Market clearing determines the quantity coordinate, and the
-logarithm of aggregate quantity isolates the operator
-$\mathcal L_N=\partial_\xi-(N-1)$. Appendix~\ref{app:equilibrium}
-supplies verification, anchored uniqueness and local existence
-under the stated assumptions. Section~\ref{sec:conclusion}
-returns to the limits of each reduction.
+\paragraph{Scope of the comparison.}
+Table~\ref{tab:gpc-protocol} lays out the route from the original
+question to a test in economic units. Rectification, construction
+of a potential and separation of a simpler operator are tools
+within that argument. Which of them applies depends on the model.
+Section~\ref{sec:gpc} derives the coordinates and establishes
+when a one-sided sweep admits scalar closure.
+Section~\ref{sec:benchmarks} revisits the cross-impact restrictions
+of Schneider and Lillo \cite{schneiderlillo2019}, the transient
+execution problem of Lorenz and Schied \cite{lorenzschied2013}
+and the pricing equation of Loeper \cite{loeper2018}.
+Each comparison identifies the original assumptions it uses.
+The last supplies the transformation for the first application.
+
+\paragraph{Reconstructing a hedge.}
+Section~\ref{sec:gpc-pricing} classifies compatible responses.
+For strictly mixed impact it constructs a global solution,
+recovers the price from a monotone scalar inversion and verifies
+a hedge under an explicit stochastic execution convention.
+At the symmetric strike and fixed $v=\nu\sqrt{T-t}>0$, feedback
+contributes $Kp(1-p)c+O_v(Kc^2)$ with $p=\mathcal N(v/2)$.
+The terminal lift contributes $K\varphi(v/2)c^2/(6v)+O_v(Kc^4)$,
+where $\mathcal N$ and $\varphi$ are the standard normal distribution
+function and density.
+
+\paragraph{Recovering depth from strategic demand.}
+Section~\ref{sec:nonlinear-equilibrium} reverses the direction
+of construction. Heterogeneous strategic demand determines
+inverse marginal depth rather than taking it as given. On a
+one-sided interior clearing branch, the quantity coordinate
+and normalized allocations separate the aggregate operator
+$\mathcal L_N=\partial_\xi-(N-1)$ from an endogenous preference
+forcing. The operator's integral representation yields comparison
+bounds and critical scaling. \emph{Scaling resonance} occurs
+when its homogeneous exponent $N-1$ coincides with the
+forcing exponent. Smooth positive primitive curvature makes
+two active buyers critical, producing a logarithmic divergence
+of inverse depth. We give a sufficient condition for a
+finite intercept and a continuously differentiable example
+with a further log--log term. Appendix~\ref{app:equilibrium}
+supplies equilibrium verification,
+anchored uniqueness and local existence under explicit
+monotonicity and boundary assumptions. Symmetric inverse-supply
+equations and boundary-selection methods provide the classical
+starting point \cite{klemperermeyer1989,philpotthoang2010,holmberg2009}.
+
+Section~\ref{sec:conclusion} returns to the initial question
+of state sufficiency and identifies which obstructions require
+additional state, further analysis or a different economic model.
