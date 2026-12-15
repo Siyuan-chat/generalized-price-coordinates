@@ -1,12 +1,13 @@
 \section{Three classical benchmarks for price coordinates}
 \label{sec:benchmarks}
 
-The three benchmarks in Figure~\ref{fig:benchmark-paths} ask
-what a trading rule must preserve. Reversing a short round trip
-isolates reciprocity. Liquidating a position imposes a linear
-constraint on the impact state. Rebalancing a hedge conserves
-two adjusted balances, which turn a nonlinear pricing equation
-into a heat equation.
+The three benchmarks in Figure~\ref{fig:benchmark-paths} illustrate
+how the trading rule constrains the response, the cost or the
+portfolio. Reversal of a short round trip isolates reciprocity,
+liquidation imposes a linear constraint on the impact state, and
+self-financing rebalancing preserves two balances that reduce
+the nonlinear partial differential equation (PDE) for the
+hedge value to a heat equation.
 
 \input{figures/benchmark-paths}
 
@@ -14,8 +15,7 @@ into a heat equation.
 \input{sections/03b-execution}
 \input{sections/03c-pricing}
 
-\paragraph{Which other impact laws admit this reduction?}
-In the pricing benchmark, pure trading cancels from both
-adjusted balances. The remaining question is whether the
-external price noise has a constant coefficient in the new
-coordinate. We now use that test to determine the impact law.
+In the last benchmark, the adjusted balances eliminate the
+effect of pure trading. The dependence of their diffusion
+coefficients on the external price innovation provides a
+criterion for extending this reduction to other impact laws.

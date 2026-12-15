@@ -1,18 +1,17 @@
-\subsection{How reciprocity forces linear cross-impact}
+\subsection{Cross-impact reciprocity and linearity}
 \label{sec:cross-impact-benchmark}
 
 Schneider and Lillo \cite{schneiderlillo2019}, Lemmas 3.2, 3.5
 and 3.9, derive oddness, linearity and symmetry restrictions in
 a multivariate transient-impact model with regular decay kernels.
-For transient impact, the restrictions on a round trip depend on
-how nonlinearity interacts with memory \cite{lee2026}. Models
-with concave impact illustrate this dependence
-\cite{hey2025,hey2026cross}. We isolate the instantaneous
-restriction by shrinking the trading horizon until only the
-initial kernel values enter the cost.
+Over a finite horizon, the interaction between nonlinearity
+and memory affects round-trip costs \cite{lee2026}, as models
+with concave impact illustrate \cite{hey2025,hey2026cross}.
+Shrinking the trading horizon isolates the instantaneous
+restriction by reducing the kernels to their initial values.
 
 Let $v:[0,T]\to\mathbb R^n$ be a deterministic piecewise constant
-signed share rate. The expected impact cost in their model is
+signed share rate. In the Schneider--Lillo model the expected impact cost is
 \begin{equation}
   J_T(v)=\sum_{i,j=1}^n\int_0^T v_i(t)
        \int_0^t G_{ij}(t-s)f_{ij}(v_j(s))\,ds\,dt.
@@ -20,13 +19,13 @@ signed share rate. The expected impact cost in their model is
 \end{equation}
 Assume $G_{ij}$ is right continuous at zero with $G_{ij}(0)=1$,
 each $f_{ij}$ is finite valued, and $f_{ij}(0)=0$.
-The latter condition means that an inactive channel generates
-no impact. Positive nonunit values $G_{ij}(0)=c_{ij}$ can be
-absorbed by replacing $G_{ij}$ by $G_{ij}/c_{ij}$ and
-$f_{ij}$ by $c_{ij}f_{ij}$. Symmetry then applies to these
-normalized coefficients. We set the spread and fees to zero.
-Suppose $J_T(v)\geq0$ for every such round trip
-$\int_0^T v(t)\,dt=0$ and arbitrarily short horizons.
+The last condition assigns zero impact to an inactive channel.
+For positive nonunit values $G_{ij}(0)=c_{ij}$, replacing
+$G_{ij}$ by $G_{ij}/c_{ij}$ and $f_{ij}$ by $c_{ij}f_{ij}$
+preserves the cost and places the symmetry restriction on
+the normalized coefficients. With zero spread and fees, suppose
+$J_T(v)\geq0$ for every such round trip $\int_0^T v(t)\,dt=0$
+and arbitrarily short horizons.
 
 \begin{theorem}[Short-time reciprocity]
 \label{thm:cross-reciprocity}
@@ -67,15 +66,17 @@ Finally $F(qb)_i=f_{ij}(q)$ for $b$ the $j$th standard basis
 vector by the channel normalization. This proves the claim.
 \end{proof}
 
-In the frozen limit the cumulative share vector $Q$ moves
-prices by $dS=H\,dQ$. Symmetry makes the cost form
-$Q^\top H\,dQ$ exact, with potential $Q^\top H Q/2$.
-For invertible $H$, $H^{-1}(S-S_0)$ recovers the shares.
+In the frozen limit, symmetry of the response $dS=H\,dQ$
+makes the cost form $Q^\top H\,dQ$ exact, with potential
+$Q^\top H Q/2$. When $H$ is invertible, the cumulative shares
+are recovered as $H^{-1}(S-S_0)$.
 
-\paragraph{What reversal identifies.}
-The test measures the antisymmetric part of the response.
-Every symmetric $H$ gives zero frozen cost on a round trip,
-even if $H$ has a negative eigenvalue. Costs over positive
-horizons also depend on the decay kernels. The normalization
-$f_{ij}(0)=0$ identifies the individual channels, since adding
-constants with zero row sums leaves the aggregate $F$ unchanged.
+\begin{remark}[Scope of the frozen-kernel test]
+Reversal detects the antisymmetric part of the response.
+Every symmetric $H$, including one with a negative eigenvalue,
+gives zero frozen cost on a round trip, whereas costs over
+positive horizons also depend on the decay kernels. The
+normalization $f_{ij}(0)=0$ identifies the individual channels
+because adding constants with zero row sums preserves the
+aggregate $F$.
+\end{remark}

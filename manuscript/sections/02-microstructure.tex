@@ -1,39 +1,33 @@
 \subsection{Order matching and scalar closure}
 \label{sec:microstructure}
 
-\paragraph{What a quote records.}
-A buyer can observe the best ask before choosing an order size.
-To predict the last price and total payment, what else must
-the buyer know?
-
-In a single electronic venue, represent the displayed resting buy and sell
-orders by positive quantity measures $\mu^b$ and $\mu^a$ on price levels.
-Assuming both sides are nonempty and their relevant support endpoints are
-finite, the best bid, best ask and midpoint are
+At a single electronic venue, positive quantity measures $\mu^b$
+and $\mu^a$ on price levels describe the displayed buy and sell
+orders. When both sides are nonempty and the relevant support
+endpoints are finite, the best bid, best ask and midpoint are
 \begin{equation}
  B=\sup\operatorname{supp}\mu^b,\qquad
  A=\inf\operatorname{supp}\mu^a,\qquad M=(A+B)/2.
  \label{eq:quote-projection}
 \end{equation}
-For a noncrossed book, $B\le A$. A discrete book has atomic
-measures, and the full state $\mathcal B$ can also record queue
-priority at each price. A quoted price $\pi(\mathcal B)$ retains
-only part of that state.
+For a noncrossed book, $B\le A$. In a discrete book the
+measures are atomic, and the full state $\mathcal B$ can
+also specify priority within each queue. The relevance of the information
+lost under projection to a quote $\pi(\mathcal B)$
+depends on the event to be modeled.
 
-Which part matters depends on the next event. Queue dynamics
-\cite{contdelarrard2013} and the empirical link between order-flow
-imbalance and depth \cite{contkukanovstoikov2014} show why
-submissions and cancellations matter for quotes. In market
-making, imbalance can itself respond to trading decisions
-\cite{pulido2026}, and the impact of a passive order can depend
-on its queue \cite{hafsi2026}. Across trades, persistence of
-order flow links impact to volatility in a stochastic scaling
-limit \cite{muhlekarbe2026flow}.
+Queue dynamics \cite{contdelarrard2013} and the empirical
+relation between order-flow imbalance and depth
+\cite{contkukanovstoikov2014} link quote changes to submissions
+and cancellations. Trading decisions can themselves affect
+imbalance \cite{pulido2026}, while the impact of a passive order
+can depend on its queue \cite{hafsi2026}. Across trades,
+persistence of order flow links impact to volatility in a
+stochastic scaling limit \cite{muhlekarbe2026flow}.
 
-To isolate the information required for a single sweep, hold
-the book fixed while the order executes. We first derive the
-fill from price priority, then ask which books give the same
-fill when the trader observes only the starting quote.
+For a single sweep in a fixed book, price priority determines
+the fill directly. Comparing this map across books with a
+common starting quote yields a criterion for scalar closure.
 
 \paragraph{Finite orders and marginal prices.}
 Let $I\subset(0,\infty)$ be an open price interval, $s\in I$ the
@@ -45,20 +39,18 @@ The accessible ask book has measure
 \[
     \mu^a_s(dp)=\mathbf 1_{\{p\ge s\}}\ell(p)\,dp,\qquad p\in I.
 \]
-This is a continuum approximation to price-priority matching.
-A market buy of $q>0$ shares consumes the cheapest resting shares
-first. Assume $q$ is strictly below the total available quantity to
-the upper endpoint of $I$. Its terminal marginal price $s'$ is
-determined by
+Under price priority a market buy of $q>0$ shares consumes
+the cheapest resting shares first. For $q$ strictly below the
+total quantity available up to the upper endpoint of $I$, the
+terminal marginal price $s'$ is determined by
 \begin{equation}
     q=\int_s^{s'}\ell(p)\,dp.
     \label{eq:micro-quantity}
 \end{equation}
-The remaining book is $\mu^a_{s'}$, so the one-parameter
-family $\mathcal M_\ell=\{\mu^a_s:s\in I\}$ is invariant
-under admissible buy sweeps. The matching rule, rather
-than an externally specified impact equation, determines $s'$.
-The exact executed notional is
+Since the remaining book is $\mu^a_{s'}$, the family
+$\mathcal M_\ell=\{\mu^a_s:s\in I\}$ is invariant under
+admissible buy sweeps. The same matching rule that determines
+$s'$ gives the executed notional
 \begin{equation}
     x=\int_s^{s'}p\ell(p)\,dp.
     \label{eq:micro-notional}
@@ -81,8 +73,8 @@ notional functions
  K(s)=\int_{S_*}^{s}p\ell(p)\,dp.
  \label{eq:micro-coordinates}
 \end{equation}
-They are signed relative to the chosen normalization. In particular,
-$L(s')-L(s)$ is precisely the liquidity removed from the swept
+Both functions are signed relative to $S_*$, and the increment
+$L(s')-L(s)$ measures the liquidity removed from the swept
 price interval.
 
 \begin{proposition}[Exact micro-to-macro reduction for a fixed-shape book]
@@ -146,26 +138,24 @@ density inducing the same local law must equal $1/g$, by
 differentiating the finite-order map at zero order size.
 \end{proof}
 
-A fixed-shape bid book has the analogous representation with
-resting density below the current best bid. For a signed sell
-quantity $q<0$, the new frontier $s'<s$ satisfies
+On a fixed-shape bid book, a signed sale $q<0$ consumes
+resting bids below the current best bid and leaves the ask
+book unchanged. The new frontier $s'<s$ satisfies
 $q=\int_s^{s'}\ell(p)\,dp$, with signed notional
-$x=\int_s^{s'}p\ell(p)\,dp<0$. All the identities apply with
-nonincreasing $Q$ and admissible lower endpoints.
-A sell consumes resting bids and leaves the ask book in place.
-A single reversible frontier as in Section~\ref{subsec:rectification} requires
-a common density and an update rule supporting both directions.
-Section~\ref{sec:afs} treats a book with distinct bid and ask states.
+$x=\int_s^{s'}p\ell(p)\,dp<0$, so the identities extend to
+nonincreasing $Q$ with admissible lower endpoints. A single
+reversible frontier as in Section~\ref{subsec:rectification}
+requires a common density and an update rule supporting both
+directions. Section~\ref{sec:afs} treats distinct bid and ask
+states.
 
 \paragraph{Connection to a discrete order book.}
-The continuum matching rule is also a limit of a specified
-tick-book construction. Fix a compact sweep interval $[s,b]\subset I$
-and divide it into consecutive cells of maximal width $\delta$.
-At the left endpoint $p_j$ of each cell put a queue of volume equal
-to the integral of $\ell$ over that cell (allowing fractional share
-units in this approximation). Let
-$P_s(v)=L^{-1}(L(s)+v)$ for
-$0\le v\le L(b)-L(s)$.
+A sequence of discrete books approximates the continuum
+matching rule on any compact sweep interval $[s,b]\subset I$.
+For a partition into cells of maximal width $\delta$, the
+queue at each left endpoint $p_j$ has volume equal to the
+integral of $\ell$ over that cell, allowing fractional shares.
+Write $P_s(v)=L^{-1}(L(s)+v)$ for $0\le v\le L(b)-L(s)$.
 The execution price for the $v$-th unit of a buy in the discrete
 book is the left endpoint of the cell containing $P_s(v)$,
 apart from immaterial boundary conventions. It differs from
@@ -183,20 +173,19 @@ error and the cost error per share. At a fixed tick, a partial
 fill can leave the quote unchanged while reducing the queue
 available to the next buyer.
 
-\paragraph{When the ask determines a sweep.}
-Consider a family of possible
-microstates with current ask $s$ and continuous positive residual
-densities $\ell_{\mathcal B}(p)$ above $s$. Define
-$T_q(\mathcal B)$ as the microscopic state after a pure market
-buy of size $q$, and write $\pi(\mathcal B)=s$.
-A closed projected update would have the form
+\paragraph{Exact scalar closure.}
+Consider microstates with a common ask $s$ and continuous
+positive residual densities $\ell_{\mathcal B}(p)$ above $s$.
+For a pure market buy of size $q$, let $T_q(\mathcal B)$
+denote the resulting state and write $\pi(\mathcal B)=s$.
+A closed projected update takes the form
 \begin{equation}
  \pi(T_q(\mathcal B))=\overline T_q(\pi(\mathcal B)).
  \label{eq:macro-closure}
 \end{equation}
-For a class closed under these transitions, we seek a common
-$C^1$ coordinate in which each executed share advances the
-state by one unit. This requirement gives an observable test.
+On a class closed under these transitions, the requirement
+that each executed share advance a common $C^1$ coordinate
+by one unit leads to the following test.
 
 \begin{proposition}[Exact quantity-normalized scalar closure]
 \label{prop:micro-closure}
@@ -230,30 +219,28 @@ admissible in the respective states. The sell case uses
 oriented integrals and the identical argument.
 \end{proof}
 
-The entire accessible density matters. Two books with a common
-ask and constant densities $c_1\ne c_2$ give increments $q/c_1$
-and $q/c_2$ for the same buy. Even if the depths agree at the
-ask, they can diverge along a finite sweep. On $p\ge s$,
-$\ell_1(p)=c$ and $\ell_2(p)=c(1+(p-s)/h)$ with $c,h>0$
-have the same depth at $s$ but require respective quantities
-$c\Delta S$ and $c(\Delta S+\Delta S^2/(2h))$ to reach
-$s+\Delta S$.
+\begin{remark}[Failure of scalar closure and domain compatibility]
+At a common ask, constant densities $c_1\ne c_2$ give increments
+$q/c_1$ and $q/c_2$ for the same buy. Even equal depths at the ask
+leave the cost of a finite sweep undetermined. On $p\ge s$,
+the densities $\ell_1(p)=c$ and $\ell_2(p)=c(1+(p-s)/h)$
+with $c,h>0$ coincide at $s$, yet reaching $s+\Delta S$ requires
+$c\Delta S$ and $c(\Delta S+\Delta S^2/(2h))$ shares, respectively.
 
-Response closure on common admissible inputs also differs from
-closure of the input set itself. If $\mathcal A(\mathcal B)$
+Feasibility imposes a separate condition. If $\mathcal A(\mathcal B)$
 denotes the quantities for which a sweep ends at an interior
-frontier, complete price-only feasibility additionally requires
+frontier, the quote determines that set precisely when
 $\mathcal A(\mathcal B)=\overline{\mathcal A}(\pi(\mathcal B))$.
-For instance, constant-density books ending at distinct upper
-bounds $b_1<b_2$ have identical responses on the common domain,
-but different upper quantity limits $c(b_i-s)$. Full state
-closure requires both input-set closure and consistent projection
-of the other relevant book events.
+Books of common density $c$ ending at $b_1<b_2$ give identical
+responses on their shared domain but have different upper
+quantity limits $c(b_i-s)$. Full state closure requires both
+a common input set at each quote and a consistent projection
+of all relevant book events.
+\end{remark}
 
-\subsection{The AFS book, resilience and two-sided trading}
+\subsection{The Alfonsi--Fruth--Schied order book}
 \label{sec:afs}
 
-\paragraph{Matching at a fixed reference quote.}
 Alfonsi, Fruth and Schied (AFS)
 \cite[Secs.~2--3, Eqs.~(1)--(14)]{alfonsi2010}
 measure displacement $D$ from the unaffected quote.
@@ -267,15 +254,14 @@ The signed depth $E(D)$ records the depletion still attributable
 to the large trader. Replenishment reduces this depletion between
 orders even when cumulative trading volume is unchanged.
 
-For either side, hold its unaffected quote $a>0$ fixed during
-an instantaneous trade and restrict the execution to positive
-prices $S=a+D>0$. AFS impose unlimited depth,
-$E(+\infty)=+\infty$ and $E(-\infty)=-\infty$, in their
-subsequent optimization analysis (Eq.~(14)). Our identification
-holds on the admissible positive-price interval, whether the
-coordinate endpoints are finite or infinite. Then
-$\ell(p)=f(p-a)$. The AFS order-size identities (their Eqs.~(1)
-and (5) on the ask side, and Eq.~(9) on the bid side) imply
+On either side of the book, an instantaneous trade at fixed
+unaffected quote $a>0$ encounters density $\ell(p)=f(p-a)$ on
+the admissible interval of prices $S=a+D>0$. AFS impose
+unlimited depth, $E(+\infty)=+\infty$ and $E(-\infty)=-\infty$,
+for their subsequent optimization analysis (Eq.~(14)).
+The following correspondence holds for finite or infinite
+coordinate endpoints. The AFS order-size identities (their
+Eqs.~(1) and (5) on the ask side and Eq.~(9) on the bid side) give
 \begin{equation}
  q=E(D^+)-E(D^-).
  \label{eq:afs-share}
@@ -297,13 +283,13 @@ are exactly
  \end{aligned}}
  \label{eq:afs-correspondence}
 \end{equation}
-For a given reference quote the integrals extend to both sides
-of $D=0$. Actual executions use the corresponding one-sided
-branch and its own reference quote. The positive-price portion
-of the AFS domain gives the GPC identification, even when the
-AFS reference process can take negative values.
-Equations~\eqref{eq:afs-share}--\eqref{eq:afs-cost} identify
-both the finite-order matching map and its cash cost exactly.
+Although the integrals extend to both sides of $D=0$ for
+a fixed reference quote, each execution uses the appropriate
+one-sided branch and its own reference quote.
+Equations~\eqref{eq:afs-share}--\eqref{eq:afs-cost} thus
+identify the matching map and cash cost on the positive-price
+part of the AFS domain, even for a reference process that
+can take negative values.
 
 Writing $e=E(D)$, $D=E^{-1}(e)$ on the image interval, define
 \begin{equation}
@@ -320,13 +306,11 @@ shape and the reference $a$. Direct differentiation gives
  C_a'(e)=a+E^{-1}(e).
  \label{eq:afs-curvature}
 \end{equation}
-On the domain where $a+E^{-1}(e)>0$, $C_a$ is increasing
-and strictly convex. The excess potential is strictly convex
-also on the full image of $E$ if the shape is defined there.
-The excess potential $G_f$ is also the function $G$ used
-in AFS Appendix B, Eqs.~(45)--(48), for their simplified
-execution problem. The GPC identification places this established
-cost potential within the response-adapted price representation.
+On the domain $a+E^{-1}(e)>0$, $C_a$ is increasing and
+strictly convex. The excess potential $G_f$, which coincides
+with the function $G$ in AFS Appendix B, Eqs.~(45)--(48),
+for their simplified execution problem, remains strictly
+convex on the full image of $E$ wherever the shape is defined.
 
 \paragraph{Resilience and moving reference prices.}
 
@@ -349,11 +333,11 @@ For Model 2 it is
  de=dQ-\rho D f(D)\,dt,\qquad S=a+D.
  \label{eq:afs-model2}
 \end{equation}
-For a discrete order of size $q$, update $e^+=e^-+q$ and
-invert $E$ to obtain the post-trade quote. This integrates
-the changing depth across the order. Between trades, constant
-density makes both recovery laws agree. With a general shape,
-the laws restore different amounts of depth over the same time.
+For a discrete order of size $q$, inverting $E$ after the
+update $e^+=e^-+q$ accounts for the changing depth across
+the entire order. Between trades the two recovery laws agree
+for constant density but can replenish different quantities
+for a general shape.
 
 For continuous finite-variation $a$ and $Q$, let $r(e)$ be
 $\rho e$ in Model 1 or $\rho E^{-1}(e)f(E^{-1}(e))$ in Model 2.
@@ -372,7 +356,7 @@ AFS also allow a stochastic unaffected quote. For their
 block orders the reference stays fixed at the specified
 execution quote during each sweep.
 
-\paragraph{Two sides at the same midpoint.}
+\paragraph{Two-sided books and midpoint insufficiency.}
 In the full AFS book there are separate unaffected quotes
 $a=A^0$ and $b=B^0$, with $b\le a$, and separate displacements
 $D^a\ge0$ and $D^b\le0$. The impacted best quotes and midpoint
@@ -383,41 +367,40 @@ are
  M=\tfrac12(A+B).
  \label{eq:afs-two-sided}
 \end{equation}
-A positive market order changes $e^a$ by its size, a negative
-market order changes $e^b$ by its signed size, and the other
-side is unchanged by that execution. The exact pure-trade
-coordinate is therefore the pair $(e^a,e^b)$. Its sum has
-increment $q$ for either side. The signed cost of a trade is
-the change in $C_a(e^a)+C_b(e^b)$ when both reference quotes
-are fixed. Compressing this pair to its sum or to the midpoint
-can lose the state of the side hit by the next order.
+A positive order increments $e^a$ by its size, while a negative
+order increments $e^b$ by its signed size. Since the opposite
+side remains unchanged, the pair $(e^a,e^b)$ records the exact
+trading state and its sum increases by the signed quantity $q$.
+At fixed reference quotes the signed cost is the change in
+$C_a(e^a)+C_b(e^b)$. Both the sum of the depletions and the
+midpoint can obscure the depth on the side of the next order.
 
 For example, fix $a>b>0$ and let
 $f(z)=c\exp(\max\{z,0\}/h)$ with $c,h>0$ carrying appropriate
 units. This continuous positive shape satisfies the unlimited
-depth condition on both displacement half-lines. Compare the state
-$(A,B)=(a,b)$ with $(A,B)=(a+\varepsilon,b-\varepsilon)$,
-where $0<\varepsilon<b$. Their midpoints agree. For a buy of
-$q>0$, the ask displacement increment at an initial
-$D\ge0$ is
+depth condition on both displacement half-lines. The states
+$(A,B)=(a,b)$ and $(A,B)=(a+\varepsilon,b-\varepsilon)$,
+where $0<\varepsilon<b$, have the same midpoint. For a buy of
+$q>0$ shares, the ask displacement increment from $D\ge0$ is
 \[
   h\log\left(1+\frac{q}{ch}\exp(-D/h)\right).
 \]
-The bid stays fixed, so the midpoint rises by half this amount.
-The rise is smaller at $D=\varepsilon$ than at $D=0$.
+Since the bid stays fixed, the midpoint rises by half this
+amount, with a smaller increase at $D=\varepsilon$ than at $D=0$.
 
 The auxiliary signed state with a collapsed spread in AFS
 Appendix A, Eqs.~(35)--(40), gives a lower cost bound attained
-by the optimal all-buy strategy. Mixed-sign trading still
+by the optimal all-buy strategy, while mixed-sign trading
 requires both depletion states.
 
-One side of the AFS book at a fixed reference quote is the
-microstructural prototype. Resting depth fixes $\zeta_Q=\ell$
-and $\zeta_X=S\ell$. Proposition~\ref{prop:micro-closure} tests
-when one quote suffices. In Section~\ref{sec:gpc-pricing} the
-share and cash increments yield the invariants in
-\eqref{eq:trading-flow-invariants}, and $\ell$ becomes the strike
-density in \eqref{eq:lift-benchmark}. When the external move
-precedes the order, the second-order terms of the sweep and
-payment give the drift corrections in
+A single side of the AFS book at a fixed reference quote
+provides a microstructural construction of the coordinates.
+Resting depth fixes $\zeta_Q=\ell$ and $\zeta_X=S\ell$, and
+Proposition~\ref{prop:micro-closure} identifies when the same
+coordinates apply across books. In Section~\ref{sec:gpc-pricing}
+the corresponding share and cash increments yield the invariants
+in \eqref{eq:trading-flow-invariants}, while $\ell$ becomes
+the strike density in \eqref{eq:lift-benchmark}. When the
+external price move precedes the trade, the second-order terms
+of the matching and payment maps give the drift corrections in
 \eqref{eq:exact-flow-sde}--\eqref{eq:covered-wealth}.

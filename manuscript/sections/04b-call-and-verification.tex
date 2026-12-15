@@ -2,16 +2,15 @@
 \label{subsec:mixed-call}
 
 For a European call on one share with strike $K>0$, the payoff
-$H(S)=(S-K)^+$ has distributional curvature $\delta_K$.
-This atom violates the terminal bound $H''\le 1/g$.
-The terminal adjustment spreads the unit mass across a price
-interval with density $1/g$ and mean $K$.
-Following the usual face-lift construction in Gamma-constrained
-pricing (see \cite{bouchardloeperzou2017}), use the dual cost
-potential $\mathcal L=C^*$ on positive prices from
-\eqref{eq:cost-potential-dual}. In particular
-$\mathcal L''=1/g$, $\mathcal L'=\Psi$ and
-$\Phi=S\Psi-\mathcal L$. Set
+$H(S)=(S-K)^+$ has distributional curvature $\delta_K$, which
+violates the terminal bound $H''\le 1/g$. The face-lift replaces
+this atom by a measure of unit mass and mean $K$ with density
+$1/g$ on a price interval. Following the convex construction
+for Gamma-constrained pricing \cite{bouchardloeperzou2017},
+we use the dual cost potential $\mathcal L=C^*$ from
+\eqref{eq:cost-potential-dual}. Since $\mathcal L''=1/g$,
+$\mathcal L'=\Psi$ and $\Phi=S\Psi-\mathcal L$, the adjusted
+payoff takes the form
 \[
  \widehat H=\mathcal L-(\mathcal L-H)^{**},
 \]
@@ -136,28 +135,28 @@ coordinates used in the face-lift. Reconstruction gives
 precisely $\widehat H$ on the entire domain.
 \end{proof}
 
-For a book of density $\ell=1/g$, the contact conditions select
-the unique sweep that buys one share at a volume-weighted average
-price of $K$. Its entire interval $[s_l,s_h]$ maps to the single
-kink $x_0$ in the dual coordinate.
+In a book of density $\ell=1/g$, the contact conditions
+select the unique interval $[s_l,s_h]$ over which a sweep
+acquires one share at a volume-weighted average price of $K$.
+The entire interval maps to the single kink $x_0$ in the
+dual coordinate.
 
 \subsection{Stochastic trading-flow invariants and covered replication}
 \label{subsec:mixed-verification}
 
-The way a hedge is financed and settled determines the terminal
-condition. Becherer and Bilarev \cite{bechererbilarev2024} account
-for initial and terminal liquidation under transient multiplicative
-impact. When trading changes the payoff itself, execution costs
-can lead to an implicit terminal condition \cite{itkin2026}.
-Here the trader starts with the covered position at the impacted
-quote and delivers the call physically. We verify that the
-permanent-impact dynamics carry that position to delivery.
+The terminal condition depends on how the trader finances
+and settles the hedge. Becherer and Bilarev \cite{bechererbilarev2024}
+incorporate initial and terminal liquidation under transient
+multiplicative impact, while execution costs can lead to an
+implicit terminal condition when trading affects the payoff
+itself \cite{itkin2026}. Here the trader starts with a covered
+position at the impacted quote and delivers the call physically.
 
-Let $W$ be
-a Brownian motion, the bank account have zero interest, and
-$\theta$ be a continuous It\^o share position with
-$d\theta=b_tdt+\eta_tdW_t$. Use a zero-drift external
-price innovation $\nu S\,dW$. Define the model by
+Let $W$ be a Brownian motion and $\theta$ a continuous It\^o
+share position with $d\theta=b_tdt+\eta_tdW_t$. With zero
+interest and a driftless external price innovation $\nu S\,dW$,
+the price and wealth satisfy the stochastic differential
+equations
 \begin{align}
  dS&=\nu S\,dW+g(S)d\theta+
           g'(S)(\nu S\eta+\tfrac12g(S)\eta^2)\,dt ,
@@ -165,46 +164,41 @@ price innovation $\nu S\,dW$. Define the model by
  dV&=\theta\,dS+\tfrac12g(S)\eta^2dt ,
  \label{eq:covered-wealth}
 \end{align}
-where $V=B+\theta S$ is marked wealth and $B$ cash.
-The state is required to remain finite with $S>0$,
-and the coefficients of each strategy are locally
-integrable as needed for these identities.
+where $V=B+\theta S$ is marked wealth and $B$ is cash.
+The state must remain finite with $S>0$, and each strategy
+must have locally integrable coefficients as required by
+these identities.
 
-The model uses the exact-flow convention.
-To see its origin, for an external move followed by a
-small own-order increment $q$ the deterministic matching
-map is $T_q(s)=\Psi^{-1}(\Psi(s)+q)$, with expansion
-$T_q(s)=s+g(s)q+g'(s)g(s)q^2/2+o(q^2)$.
-Expanding at the post-innovation price gives the
-$g'\nu S\eta$ and $g'g\eta^2/2$ drift terms.
-The exact execution cost is
-$\int_0^qT_v(s)dv=sq+g(s)q^2/2+o(q^2)$,
-while marking the newly bought shares at the final
-price contributes $qT_q(s)$. Their difference is
-$g(s)q^2/2+o(q^2)$, yielding \eqref{eq:covered-wealth}.
-Equations \eqref{eq:exact-flow-sde}--\eqref{eq:covered-wealth}
-define the continuous execution model. For discrete-to-continuous
-limits under other drift conventions see
-\cite{bouchardloeperzou2016,bouchardloeperzou2017}.
+Under the exact-flow convention, the external price innovation
+precedes the trader's order. The matching map for an order
+of size $q$ is $T_q(s)=\Psi^{-1}(\Psi(s)+q)$, with expansion
+$T_q(s)=s+g(s)q+g'(s)g(s)q^2/2+o(q^2)$. Evaluating the
+expansion at the post-innovation price yields the drift terms
+$g'\nu S\eta$ and $g'g\eta^2/2$. The execution cost is
+$\int_0^qT_v(s)dv=sq+g(s)q^2/2+o(q^2)$, while the new shares
+are marked at $qT_q(s)$. The excess of marked value over cost,
+$g(s)q^2/2+o(q^2)$, gives the correction in
+\eqref{eq:covered-wealth}. Equations
+\eqref{eq:exact-flow-sde}--\eqref{eq:covered-wealth} define the
+continuous execution model. Bouchard, Loeper and Zou
+\cite{bouchardloeperzou2016,bouchardloeperzou2017} analyze
+discrete-to-continuous limits under other drift conventions.
 
-For an arbitrary strategy, use the trading-flow invariants
-$z=\Psi(S)-\theta$ and $y=\Phi(S)+B$ from
-\eqref{eq:trading-flow-invariants}.
-It\^o's formula, including the own-trade quadratic
-variation and the cross variation with the price
-innovation, gives the exact identities
+For any strategy, applying It\^o's formula to the balances
+$z=\Psi(S)-\theta$ and $y=\Phi(S)+B$ in
+\eqref{eq:trading-flow-invariants}, including the quadratic
+variation of the trade and its cross variation with the
+external price innovation, gives
 \begin{align}
  dz&=\frac{\nu S}{g(S)}\,dW
        -\frac{g'(S)\nu^2 S^2}{2g(S)^2}\,dt,\\
  dy&=S\,dz+\frac{\nu^2 S^2}{2g(S)}\,dt.
  \label{eq:stochastic-adjusted-pair}
 \end{align}
-Indeed the $d\theta$ terms cancel in $dz$ and the
-remaining quadratic terms combine into the external
-variance. For $dy$ use
+In $dz$ the $d\theta$ terms cancel and the quadratic terms
+combine into the external variance. For $dy$, substituting
 $dB=-S\,d\theta-d[S,\theta]+g\eta^2dt/2$
-from \eqref{eq:covered-wealth}. The additional
-term is $(d[S]-2g\,d[S,\theta]+g^2d[\theta])/(2g)$.
+from \eqref{eq:covered-wealth} gives the additional term $(d[S]-2g\,d[S,\theta]+g^2d[\theta])/(2g)$.
 For $L(S)=\alpha+\beta S$, the diffusion coefficient of
 $x=\alpha z+\beta y$ is $\nu S L(S)/g(S)$, and its drift is
 \[
@@ -219,10 +213,10 @@ $g(S)=S L(S)$, reduces the dynamics to
  \boxed{dx=\nu\,dW-\tfrac12\nu^2dt.}
  \label{eq:unaffected-combined-coordinate}
 \end{equation}
-Once the starting portfolio fixes $x$, the external innovation
-alone determines its path. With $\nu=0$ both balances are
-constant. With relative noise their compatible combination
-follows a Brownian motion with drift.
+Once the initial portfolio fixes $x$, the external innovation
+alone determines its path. Both balances are constant when
+$\nu=0$, whereas under relative price noise their compatible
+combination follows a Brownian motion with drift.
 
 \begin{proposition}[Covered replication and absence of flat round-trip arbitrage]
 \label{prop:mixed-replication}
@@ -358,23 +352,25 @@ are equal, since both are true martingales with equal
 initial value. This contradiction proves the claim.
 \end{proof}
 
-\paragraph{Initial endowment and settlement.}
+\begin{remark}[Initial endowment and settlement conventions]
 The covered value assumes an endowed hedge at the impacted
-quote, whereas starting from zero shares at the unaffected
-quote requires an opening block trade whose cost and feasibility
-follow from \eqref{eq:finite-transition}. Cash settlement requires
-a liquidation rule, and an exogenous Gamma cap changes the set
-of admissible hedges. The round-trip comparison starts and ends
-with zero shares.
+quote. Starting from zero shares at the unaffected quote
+requires an opening block trade whose cost and feasibility
+follow from \eqref{eq:finite-transition}. Cash settlement
+requires a liquidation rule, and an exogenous Gamma cap changes
+the admissible hedges. The round-trip comparison concerns
+strategies with zero initial and terminal inventory.
+\end{remark}
 
 \subsection{Hedging feedback and the at-the-money premium}
 \label{subsec:atm-limit}
 
-At a strike where the two terms of $g$ contribute equally,
-the inversion in Theorem~\ref{thm:mixed-call} simplifies.
-The strike maps to the kink of the transformed terminal data
-for every $\tau>0$. This gives both an exact benchmark for the
-inversion and a way to measure the effect of hedging on value.
+When the two terms of $g$ contribute equally at the strike,
+the inversion in Theorem~\ref{thm:mixed-call} maps that strike
+to the kink of the transformed terminal data for every
+$\tau>0$. The resulting formula provides an exact benchmark
+for the inversion and separates the contributions of the
+terminal adjustment and dynamic hedging to the call value.
 
 \begin{corollary}[Symmetric at-the-money call]
 \label{cor:atm-call}
@@ -422,15 +418,16 @@ give \eqref{eq:atm-expansion}.
 \end{proof}
 
 Loeper \cite[Theorem~7.1, Eq.~(108)]{loeper2018} derives a
-small-impact expansion for $g(S)=\lambda S^2$.
-Here $c\downarrow0$ scales both terms of $g(S)=cS(1+S/K)$
-together. The expansion follows from the exact value along
-this particular family.
+small-impact expansion for $g(S)=\lambda S^2$. In the present
+family $g(S)=cS(1+S/K)$, the limit $c\downarrow0$ scales both
+terms simultaneously, and the expansion follows directly from
+the exact value.
 
 \paragraph{Separating the terminal adjustment from hedging feedback.}
-For strictly mixed impact, price $\widehat H$ under Black--Scholes
-dynamics at rate zero and volatility $\nu$. In terms of the
-call price $C_{\rm BS}(t,S;k)$ at strike $k$, this gives
+For strictly mixed impact, let $C_{\rm lift}$ be the value
+of $\widehat H$ under Black--Scholes dynamics at zero interest
+and volatility $\nu$. In terms of the call price
+$C_{\rm BS}(t,S;k)$ at strike $k$, this gives
 \begin{equation}
  C_{\rm lift}(t,S)=
  \int_{s_l}^{s_h} C_{\rm BS}(t,S;k)\,\frac{dk}{g(k)} .
@@ -465,9 +462,9 @@ Local uniform terminal convergence and the integrable running
 maximum of $\bar S$ give convergence of the terminal expectation.
 Monotone convergence applies to the nonnegative integral.
 
-The auxiliary diffusion prices the same lifted payoff under
-external volatility alone. Under the covered hedge the terminal
-price avoids $(s_l,s_h)$ almost surely.
+The auxiliary diffusion prices the lifted payoff under
+external volatility alone, whereas the terminal price
+generated by the covered hedge avoids $(s_l,s_h)$ almost surely.
 
 \paragraph{The leading cost of the terminal lift.}
 Set $\alpha=\beta K=c$ and fix $v=\nu\sqrt{\tau}>0$.
@@ -510,24 +507,23 @@ as $c\downarrow0$,
  \end{aligned}}
  \label{eq:atm-feedback-orders}
 \end{equation}
-The entire first-order premium comes from the accumulated
-Gamma-squared feedback in \eqref{eq:call-feedback}.
-The fixed positive maturity matters. At expiry the contact
-conditions, or the limit of \eqref{eq:atm-call}, give
-$\widehat H(K)=2K\log\cosh(c/2)/c=Kc/4+O(Kc^3)$.
-The terminal adjustment itself is then first order.
+At fixed positive time to maturity the entire first-order
+premium comes from the accumulated Gamma-squared feedback
+in \eqref{eq:call-feedback}. At expiry the contact conditions,
+or the limit of \eqref{eq:atm-call}, give
+$\widehat H(K)=2K\log\cosh(c/2)/c=Kc/4+O(Kc^3)$, so the
+terminal adjustment itself is then first order.
 
-\paragraph{Scale of the illustration.}
-Take $K=S_*=100$, $\nu=0.2$ and $\tau=1$ year.
-At $c=0.1$ the contact interval is $[90.4837,110.5171]$.
-To gauge the assumed impact, consider a separate one-share
-purchase from $K$ with no external price move. By
-\eqref{eq:mixed-psi-phi}, the final quote is
+\paragraph{Numerical illustration.}
+For $K=S_*=100$, $\nu=0.2$ and $\tau=1$ year, the choice
+$c=0.1$ yields the contact interval $[90.4837,110.5171]$.
+The magnitude of this impact can be measured by a separate
+one-share purchase from $K$ with the external price held fixed.
+By \eqref{eq:mixed-psi-phi}, the final quote is
 $T_1(K)=Ke^c/(2-e^c)\simeq123.5064$ (finite for $c<\log 2$).
-The input $\nu=20\%$ measures external volatility. At the money
-the Gamma gap is $D\simeq0.71682$, so hedging feedback amplifies
-the stock's initial instantaneous relative volatility to
-$\nu/D\simeq27.90\%$.
+At the money the Gamma gap $D\simeq0.71682$ amplifies the
+external volatility $\nu=20\%$ to an initial instantaneous
+relative volatility of $\nu/D\simeq27.90\%$ for the stock.
 
 \begin{table}[!ht]
 \centering
@@ -552,21 +548,20 @@ feedback. Excess is measured relative to Black--Scholes.}
 \label{tab:call-gap}
 \end{table}
 
-In Table~\ref{tab:call-gap}, $C_{\rm BS}=C_{\rm BS}(t,S;K)$ and excess means
-$100(u/C_{\rm BS}-1)$. At $S=100$ and $c=0.1$, feedback accounts
-for $86.82\%$ of the gap under this decomposition. Reducing both
-impact coefficients by a factor of $100$ reduces the relative
-gap to $0.31\%$. This synthetic sensitivity test compares the
-models at the same current quote, with an endowed hedge in the
-impact model. Figure~\ref{fig:atm-feedback-orders} shows how the
-contact interval maps to a single kink and how the two premiums
-separate as impact decreases.
+Table~\ref{tab:call-gap} compares the two models at the same
+current quote with an endowed hedge in the impact model.
+Here $C_{\rm BS}=C_{\rm BS}(t,S;K)$ and excess denotes
+$100(u/C_{\rm BS}-1)$. At $S=100$ and $c=0.1$, feedback
+accounts for $86.82\%$ of the gap. Reducing both impact
+coefficients by a factor of $100$ lowers the relative gap
+to $0.31\%$. Figure~\ref{fig:atm-feedback-orders} relates
+the single kink in the dual coordinate to the contact interval
+and shows how the two contributions scale with impact.
 
 \input{figures/atm-feedback}
 
 At $c=0.1$, pricing the lifted payoff at external volatility
-adds just $0.32653$ to the at-the-money value. The hedge
-generates the remaining $2.15001$ along its path through
-\eqref{eq:call-feedback}. The relative importance of this
-feedback grows as $c$ decreases, precisely because the two
-contributions enter at different orders.
+adds $0.32653$ to the at-the-money value, while hedging
+generates the remaining $2.15001$ through \eqref{eq:call-feedback}.
+The share attributable to feedback grows as $c$ decreases
+because the terminal adjustment is of higher order.

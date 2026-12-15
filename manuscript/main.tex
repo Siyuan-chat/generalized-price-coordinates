@@ -11,36 +11,45 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
 \title{Generalized Price Coordinates}
 \author{Siyuan Ye\thanks{Independent Researcher.}}
 \date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-How many shares does it take to move a quote, and what does
-the trade cost? Generalized price coordinates measure price
-changes in shares and cash. We characterize when one price
-coordinate records the quantity of every admissible one-sided
-order-book sweep. Three classical benchmarks reveal
-cross-impact reciprocity, a quadratic execution cost and a
-linear pricing equation.
-
-Under constant relative volatility, linear mixing of the trading-flow
-invariants followed by a scalar transformation linearizes the pricing
-equation precisely for linear--quadratic impact laws
-$g(S)=\alpha S+\beta S^2$ with $\alpha,\beta\ge0$ and
-$\alpha+\beta>0$. For strictly mixed impact we
-construct global solutions and price a covered call explicitly.
-At the money, with equal impact contributions at the strike and
-fixed positive time to maturity, hedging feedback accounts for
-the entire first-order premium over Black--Scholes. The terminal
-adjustment enters at second order.
-
-Strategic clearing with $N$ buyers yields an aggregate equation
-with characteristic exponent $N-1$. For two buyers this exponent
-resonates with locally linear valuation losses, making inverse
-depth diverge logarithmically. For $C^2$ losses with positive
-slopes, subtracting the leading logarithm leaves a finite intercept.
+For a continuous impact law $g(S)>0$, we define generalized price
+coordinates (GPC) by $\Psi'(S)=1/g(S)$ and $\Phi'(S)=S/g(S)$.
+These coordinates rectify pure trading flow by measuring price
+increments in executed shares and cash. The resulting convex
+cost potential has a conjugate of curvature $1/g$.
+Under price priority, one share coordinate describes one-sided
+sweeps precisely when each book has residual density
+$\ell=\Psi'$ throughout its accessible price interval. We revisit three
+classical benchmarks through cross-impact reciprocity,
+quadratic minimization under transient impact and
+linearization of permanent-impact pricing. For a covered delta hedge
+of value $u$, pure rebalancing preserves the pair
+$(\Psi-u_S,\Phi+u-Su_S)$. Under constant relative volatility,
+a fixed invertible linear transformation of this pair
+followed by a time-independent $C^2$ scalar diffeomorphism
+linearizes the pricing equation precisely for $g(S)=\alpha S+\beta S^2$,
+with $\alpha,\beta\ge0$ and $\alpha+\beta>0$. For strictly
+mixed impact we prove global existence and uniqueness for
+$C^2$ terminal data under uniform Gamma gap bounds and derive
+an explicit covered call formula.
+For an at-the-money call of strike $K$ with $\alpha=\beta K=c$
+and fixed positive time to maturity, hedging feedback accounts
+for the entire first-order premium over Black--Scholes as
+$c\downarrow0$, while the terminal face-lift contributes at
+order $c^2$. In uniform-price clearing with $N$ heterogeneous
+buyers, the aggregate equation in log quantity separates the
+characteristic exponent $N-1$ from valuation losses. For two buyers,
+resonance with locally linear losses of positive slope makes
+inverse depth diverge logarithmically. With $C^2$
+losses, subtracting the leading logarithm leaves a finite
+intercept.
 \end{abstract}
 \input{sections/00-introduction}
 \input{sections/01-foundations}
@@ -50,6 +59,7 @@ slopes, subtracting the leading logarithm leaves a finite intercept.
 \input{sections/04b-call-and-verification}
 \input{sections/05-nonlinear-equilibrium}
 \input{sections/06-conclusion}
+
 \appendix
 \input{sections/appendix-equilibrium}
 \bibliographystyle{plain}

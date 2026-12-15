@@ -1,11 +1,11 @@
-\subsection{Linearizing the pricing equation with two coordinates}
+\subsection{Two-coordinate linearization of permanent-impact pricing}
 \label{sec:pricing-benchmark}
 
-We start from Loeper's replication equation for permanent impact
-\cite{loeper2018}. The question is which combination of the hedge
-and the price removes its nonlinear feedback.
+For Loeper's permanent-impact replication problem
+\cite{loeper2018}, we identify the portfolio-adjusted
+coordinates that eliminate nonlinear Gamma feedback.
 With constant volatility $\sigma>0$, zero interest rate and
-impact parameter $\lambda>0$, it reads
+impact parameter $\lambda>0$, the pricing equation is
 \begin{equation}
  u_t+\frac{\sigma^2}{2}
       \frac{S^2u_{SS}}{1-\lambda S^2u_{SS}}=0,\qquad S>0 .
@@ -19,17 +19,16 @@ our share and notional coordinates are
  \Psi(S)=\lambda^{-1}(S_*^{-1}-S^{-1}),\qquad
  \Phi(S)=\lambda^{-1}\log(S/S_*).
 \]
-Subtracting the delta position $u_S$ from the share coordinate,
-and adding the cash component $u-Su_S$ to the notional coordinate,
-suggests the pair
+Subtracting the delta position $u_S$ from the share coordinate
+and adding the cash component $u-Su_S$ to the notional coordinate
+gives the pair
 \begin{equation}
  z=\lambda(\Psi-u_S)-S_*^{-1}=-S^{-1}-\lambda u_S,
  \qquad
  y=\lambda(\Phi+u-Su_S).
  \label{eq:loeper-coordinate-pair}
 \end{equation}
-The pair incorporates the stock and cash components of the
-delta hedge. The derivatives $z_S$ and $y_S$ contain the same
+Both spatial derivatives $z_S$ and $y_S$ contain the same
 Gamma gap, which cancels in their ratio.
 
 \begin{proposition}[Coordinate linearization]

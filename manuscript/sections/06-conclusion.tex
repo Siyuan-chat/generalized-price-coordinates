@@ -1,62 +1,65 @@
 \section{Scope, obstructions and open problems}
 \label{sec:conclusion}
 
-\subsection{Three tests for a price coordinate}
+\subsection{Three diagnostic criteria}
 
-\paragraph{I. Is the quote a sufficient state?}
-For a one-sided sweep, compare residual depth over the entire
-accessible interval and check which sizes can trade
-(Proposition~\ref{prop:micro-closure}). A common reversible
-coordinate also requires the two directions to agree where
-both are feasible.
+\paragraph{I. State sufficiency.}
+A common share coordinate requires a common residual density
+on accessible prices (Proposition~\ref{prop:micro-closure}).
+For full closure the quote must also determine the admissible
+order sizes. Reversibility requires consistent updates in both
+directions.
 
-\paragraph{II. Do the increments integrate?}
+\paragraph{II. Integrability and potentials.}
 For a smooth nonsingular response
 $d\boldsymbol S=G(\boldsymbol S)d\boldsymbol Q$, a share coordinate
 exists near $\boldsymbol S_0$ exactly when each row of
 $G^{-1}d\boldsymbol S$ is closed on a neighborhood of $\boldsymbol S_0$.
-Necessity follows by differentiation. On a small ball the Poincar\'e
-lemma and the inverse function theorem give sufficiency. Global
-inversion requires exactness and injectivity. A cost potential
-requires a further test on the settlement form.
+Differentiation gives necessity, while the Poincar\'e lemma on
+a small ball and the inverse function theorem give sufficiency.
+Global inversion requires exactness and injectivity, and a
+cost potential requires a separate test of the settlement form.
 
-\paragraph{III. Can the trader implement the result?}
-Reconstruct the trade under its payment rule. A sweep costs
-$\int S\,dQ$, whereas an auction settles at $qS(q)$. For a
-hedge, verify the Gamma gap, financing and delivery. For an
-auction, recover feasible allocations and test each buyer's
-residual optimum.
+\paragraph{III. Economic reconstruction.}
+A sweep costs $\int S\,dQ$, whereas an auction settles at
+$qS(q)$. A reconstructed hedge must satisfy the Gamma gap,
+financing and delivery conditions. Auction schedules must
+clear with feasible allocations and satisfy each buyer's
+residual optimality condition.
 
 \subsection{Open mathematical problems}
 
 \paragraph{Multi-asset response and recovery.}
-When the share forms fail to integrate, a price loop can leave
-an inventory to unwind. After accounting for the cost of that
-final trade, which recovery laws and trading-rate limits ensure
-nonnegative costs for every admissible round trip?
+When the share forms fail to integrate, a price loop can
+leave residual inventory. The problem is to determine which
+recovery laws and trading-rate bounds ensure nonnegative
+round-trip costs including liquidation.
 
 \paragraph{Additional state variables.}
-Which queue, inventory or memory variables must a trader retain
-to predict the next quote and payment? In a moving stochastic
-coordinate, which drift and quadratic-variation terms survive
-the cancellation of own-order motion?
+An open problem is to identify the queue, inventory or memory
+variables needed to predict the next quote and payment, together
+with the drift and quadratic-variation terms that survive
+cancellation of own-order motion in stochastic coordinates.
 
 \paragraph{Other pricing and clearing mechanisms.}
-Beyond the transformations in Theorem~\ref{thm:mixed-classification},
-which pricing equations admit a global inverse and an admissible
-hedge? In strategic clearing, how do the aggregate equations
-join when buyers enter, reach capacity or switch sides?
+Beyond Theorem~\ref{thm:mixed-classification}, one seeks
+pricing transformations admitting a global inverse and an
+admissible hedge. In auctions, the aggregate equations require
+matching conditions when buyers enter, reach capacity or
+switch sides.
 
 \subsection{Conclusion}
 
-Return to the two books at the same ask. They give the same
-final price for every buy both can fill precisely when their
-cumulative depths agree over the common range. Marginal
-settlement then fixes the payment.
+Two books at the same ask give the same final price for every
+buy order admissible in both precisely when their cumulative
+depths agree on the common range. Marginal settlement then
+fixes the payment.
 
-Livermore's intuition links resistance to order flow. The
-Lagrangian idea is to build the market's matching or clearing
-rule into the coordinates. This isolates the noise left after
-rebalancing and the valuation losses that govern auction depth.
-The final test is to recover the actual payment, a hedge that
-delivers or schedules that clear.
+Livermore's intuition links resistance to order flow. Following
+the Lagrangian approach to constrained systems, we let the
+market's matching or clearing rule determine the coordinates.
+Marginal settlement yields the balances that isolate external
+noise in a hedge, while uniform-price clearing separates the
+number of buyers from the effect of valuation losses. In the original
+variables we recover the payment, a replicating hedge or
+schedules that clear.

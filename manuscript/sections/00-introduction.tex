@@ -1,66 +1,62 @@
 \section*{Introduction}
 \addcontentsline{toc}{section}{Introduction}
-Two order books show the same quote. An investor submits the
-same order to each. When do both orders end at the same price?
-When do the starting and ending quotes determine the amount
-paid? These questions ask what information a price must carry
-before it can be used as a coordinate for trading.
+Two order books with the same best ask can assign different
+execution prices and payments to the same buy order. The best ask
+identifies the price of the first shares, whereas the depth
+available at successive prices determines the cost of filling
+the order. A fixed book shape specifies this depth
+\cite{alfonsi2010}. With changing queues, even books that agree
+on the volume at the best ask can yield different fills
+\cite{contdelarrard2013,contkukanovstoikov2014}. The central
+problem is to determine when a quote is a sufficient state for
+execution and how the resulting representation changes when a
+hedge moves the quote or buyers jointly determine market depth.
 
-\paragraph{The state problem.}
-The best ask tells a buyer where the first share trades.
-The depth available from that price onward determines where
-the last share trades. A fixed book shape supplies that information
-\cite{alfonsi2010}. With changing queues, even two books with
-the same best ask and the same volume at that price can give
-different fills \cite{contdelarrard2013,contkukanovstoikov2014}.
-The same question arises in other settings. A hedge changes
-the quote used to compute its delta. At an auction the buyers
-themselves determine the depth they face.
-
-\paragraph{Measuring price in transaction units.}
-How much order flow does a price move require? This question
-gives quantitative form to the line of least resistance
-associated with Jesse Livermore through Lef\`evre \cite{lefevre1923}.
-As in Lagrangian mechanics \cite{tong2015}, we choose
-coordinates that incorporate the constraints. In a sweep,
-price priority fixes the shares filled and marginal settlement
-fixes the payment. For continuous pure impact $dS=g(S)\,dQ$,
-recording shares $d\Psi=dQ$ and cash paid $d\Phi=S\,dQ=dX$
-uniquely determines the derivatives
+Livermore's line of least resistance, as described by
+Lef\`evre \cite{lefevre1923}, motivates measuring resistance
+by the order flow required for a given price change. Generalized
+coordinates in Lagrangian mechanics \cite{tong2015} suggest
+incorporating the constraints of the system into the variables
+themselves. In a market these constraints come from matching
+and settlement. During a sweep, price priority determines the
+shares executed at each level and marginal settlement fixes
+the corresponding payment. For continuous pure impact
+$dS=g(S)\,dQ$, the requirements $d\Psi=dQ$ and $d\Phi=S\,dQ=dX$
+therefore determine the generalized price coordinates (GPC)
+up to a choice of reference quote,
 \[
  \Psi'(S)=\frac1{g(S)},\qquad
  \Phi'(S)=\frac{S}{g(S)}.
 \]
-A reference quote fixes the additive constants. A common
-$\Psi$ works for one-sided sweeps precisely when each book
-has residual density $\Psi'$ over its accessible prices.
-For full closure the quote must also determine which order
-sizes can be filled without exhausting the book.
+A single $\Psi$ records all admissible one-sided sweeps precisely
+when each book has residual density $\Psi'$ throughout its
+accessible price interval. For the quote also to determine
+feasibility, books with the same quote must admit the same
+order sizes.
 
-\paragraph{What integrates and what remains.}
-The potential $C=\Phi\circ\Psi^{-1}$ has derivative
-$C'=\Psi^{-1}$, so its increments give the cash cost of
-marginal execution. A trader who finances a purchase from
-cash changes holdings by $d\theta=dQ$ and cash by $dB=-S\,dQ$.
-Pure rebalancing therefore preserves two balances,
+The cost potential $C=\Phi\circ\Psi^{-1}$ satisfies $C'=\Psi^{-1}$,
+so its increments give the cash payment for a sweep. For a trader
+financing purchases from cash, the changes in inventory $\theta$
+and cash $B$ satisfy $d\theta=dQ$ and $dB=-S\,dQ$. Pure
+rebalancing thus preserves two balances,
 \[
  d(\Psi-\theta)=0,\qquad d(\Phi+B)=0 .
 \]
-External price noise still moves these balances. If its
-diffusion coefficient is $a(S)$, the combination with weights
-$c_0,c_1$ has diffusion coefficient $a(S)(c_0+c_1S)/g(S)$.
-Whether this expression is constant determines which impact
-laws admit the pricing reduction below.
+For external price volatility $a(S)$ and constants $c_0,c_1$,
+the balance $c_0(\Psi-\theta)+c_1(\Phi+B)$ has diffusion
+coefficient $a(S)(c_0+c_1S)/g(S)$. Requiring this
+coefficient to be a nonzero constant selects the family
+$g(S)=\alpha S+\beta S^2$ under constant relative volatility
+$a(S)=\nu S$. Recovering the hedge then requires inversion of
+the coordinate and verification of the Gamma constraint.
 
-\paragraph{From coordinates to financial thresholds.}
-For $a(S)=\nu S$, the compatibility test selects
-$g(S)=\alpha S+\beta S^2$. Recovering the hedge requires
-inverting the new coordinate and checking the Gamma constraint.
-In a uniform-price auction, the clearing rule supplies the
-quantity coordinate $q(S)=\sum_i x_i(S)$ on a monotone branch.
-All $q$ shares settle at $S(q)$. In log quantity the price
-equation separates the exponent $N-1$ for $N$ buyers from
-the forcing due to their individual allocations.
+The pricing problem takes the impact law as given, whereas
+in a uniform-price auction the buyers' schedules determine
+depth through the clearing identity $q(S)=\sum_i x_i(S)$.
+On a monotone branch, $q$ indexes the common settlement price
+$S(q)$ and the allocation of the marginal unit. In log quantity
+the aggregate price equation separates the exponent $N-1$ for
+$N$ buyers from the effect of individual preferences.
 
 \begin{table}[!htbp]
 \centering
@@ -72,52 +68,55 @@ the forcing due to their individual allocations.
  >{\raggedright\arraybackslash}X
  >{\raggedright\arraybackslash}X@{}}
 \toprule
-Original question & Price coordinate & What remains to test & Reconstructed result\\
+Market setting & Adapted coordinate & Residual obstruction & Reconstructed outcome\\
 \midrule
-Which book fills a finite order? &
+Fixed-shape order-book sweep &
 Cumulative depth and notional &
 Common residual density and admissible sizes &
-Execution price and cost, or a failure of closure\\
-Can a rapid round trip profit from cross-impact? &
+Execution price and payment or failure of closure\\
+Multivariate cross-impact &
 Short-time response in each trading direction &
 Reciprocity after cancellation of self terms &
 Linearity and symmetry under the benchmark assumptions\\
-Which inventory path minimizes execution cost? &
-Transient impact state and its cost potential &
+Transient-impact execution &
+Impact state and cost potential &
 Terminal constraint and variational condition &
 Optimal state and conditions for implementation\\
-Can a hedge absorb its own price feedback? &
+Permanent-impact option pricing &
 Delta-adjusted share and cash coordinates &
 Noise compatibility and invertibility &
-Mixed impact family, covered price and hedge\\
-How does equilibrium depth scale? &
+Linearizable impact laws, covered price and hedge\\
+Uniform-price strategic clearing &
 Log quantity and allocation shares &
-Forcing relative to the exponent $N-1$ &
+Valuation losses relative to the exponent $N-1$ &
 Power laws, a critical logarithm and its intercept\\
 \bottomrule
 \end{tabularx}
-\caption{The four steps of a GPC reduction. The first three
-examples connect to established constructions and benchmarks.
-The final two concern exact pricing and endogenous response.}
+\caption{The four stages of a GPC reduction across five market settings.
+The first three rows connect to established constructions and
+benchmarks. The final two develop exact option pricing and
+endogenous strategic clearing.}
 \label{tab:gpc-protocol}
 \end{table}
 
-\paragraph{From order books to classical models.}
-Table~\ref{tab:gpc-protocol} follows each market question through
-the choice of coordinates to the test that determines the outcome.
-Section~\ref{sec:gpc} derives the coordinates and the closure test.
+\paragraph{Main results and organization.}
+Table~\ref{tab:gpc-protocol} relates each market setting to the
+choice of coordinate, the remaining analytical constraint and
+the outcome in the original variables. Section~\ref{sec:gpc}
+derives the coordinates and characterizes scalar closure.
 Section~\ref{sec:benchmarks} revisits the cross-impact restrictions
 of Schneider and Lillo \cite{schneiderlillo2019}, the transient
 execution problem of Lorenz and Schied \cite{lorenzschied2013}
-and the pricing equation of Loeper \cite{loeper2018}. The last
-calculation supplies the trading-flow invariants for the first
-application.
+and the pricing equation of Loeper \cite{loeper2018}. The
+respective reductions use reciprocity of the instantaneous
+response, convexity of the execution cost and conservation
+of the two portfolio balances.
 
-\paragraph{Reconstructing a hedge.}
-Section~\ref{sec:gpc-pricing} classifies compatible responses.
-For strictly mixed impact it constructs a global solution,
-recovers the price from a monotone scalar inversion and verifies
-a hedge under an explicit stochastic execution convention.
+Section~\ref{sec:gpc-pricing} uses these balances to classify
+the impact laws that admit linearization within the specified
+transformation class. For strictly mixed impact, a global
+solution yields the covered price by monotone scalar inversion
+and the execution rule permits verification of the hedge.
 For an at-the-money call with strike $K$, $\alpha=\beta K=c$
 and fixed $v=\nu\sqrt{T-t}>0$, hedging feedback
 contributes $Kp(1-p)c+O_v(Kc^2)$ with $p=\mathcal N(v/2)$.
@@ -125,14 +124,12 @@ The terminal lift contributes $K\varphi(v/2)c^2/(6v)+O_v(Kc^4)$,
 where $\mathcal N$ and $\varphi$ are the standard normal distribution
 function and density.
 
-\paragraph{Recovering depth from strategic demand.}
 Section~\ref{sec:nonlinear-equilibrium} derives inverse depth
-from the demand schedules. In log quantity $\xi$ the aggregate
-operator is $\mathcal L_N=\partial_\xi-(N-1)$.
-When the valuation-loss exponent matches $N-1$, integration
-produces a logarithm. For two buyers with marginal loss slopes
-$a_1,a_2>0$, Theorem~\ref{thm:eq-intercept} shows that
-$C^2$ losses yield
+from demand schedules. In log quantity $\xi$ the aggregate
+operator $\mathcal L_N=\partial_\xi-(N-1)$ produces a logarithmic
+term when the valuation-loss exponent equals $N-1$. For two
+buyers with marginal loss slopes $a_1,a_2>0$,
+Theorem~\ref{thm:eq-intercept} gives the expansion for $C^2$ losses
 \[
  g(q)=\frac{a_1+a_2}{4}\log(q_b/q)+C_*+
  O\bigl(1/\log(q_b/q)\bigr)
@@ -140,7 +137,9 @@ $C^2$ losses yield
 \]
 where $q_b$ fixes the aggregate boundary and $C_*$ depends on
 the branch. A $C^1$ example in Appendix~\ref{subsec:eq-intercept}
-has a further log--log term. Appendix~\ref{app:equilibrium}
-also proves optimality in the price band, uniqueness at a given
-anchor and local existence under the stated assumptions.
-Section~\ref{sec:conclusion} returns to the opening order books.
+exhibits a further log--log term. Appendix~\ref{app:equilibrium}
+establishes optimality in the price band, uniqueness at a given
+anchor and local existence under the stated hypotheses.
+Section~\ref{sec:conclusion} returns to the sufficiency of the
+quote, formulates three diagnostic criteria and identifies open
+problems in execution, pricing and clearing.

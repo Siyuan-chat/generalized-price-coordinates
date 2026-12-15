@@ -1,31 +1,29 @@
 \section{Exact solvability of permanent-impact pricing equations}
 \label{sec:gpc-pricing}
 
-\paragraph{A hedge that moves the quote.}
-In the original variables a trade changes the quote and hence
-the delta that motivated the trade. Eliminating the trade leaves
-the reciprocal Gamma gap in \eqref{eq:general-impact-pricing}.
-The pricing benchmark suggests tracking two balances conserved
-by pure rebalancing. In those variables the leading coefficient
-of \eqref{eq:mixed-normal-form} tests compatibility with external
-noise. The inverse map must still reconstruct a positive quote,
-a strictly positive Gamma gap and a self-financing hedge.
-
-Consider the covered, zero-interest permanent-impact replication
-equation
+Under permanent impact, rebalancing changes the quote at which
+the hedge ratio is evaluated. Eliminating the resulting trade
+from the covered replication problem at zero interest gives
+the reciprocal Gamma gap in the pricing equation
 \begin{equation}
  u_t+\frac{a(S)^2}{2}\frac{u_{SS}}{1-g(S)u_{SS}}=0,\qquad
  D:=1-g(S)u_{SS}>0,\quad S>0 .
  \label{eq:general-impact-pricing}
 \end{equation}
-Here $a(S)>0$ is the absolute volatility of the external price
-innovation, and $g>0$ is the time-independent marginal share impact.
-Bouchard, Loeper and Zou \cite[Eq.~(11)]{bouchardloeperzou2017}
-and Loeper \cite{loeper2018} derive permanent-impact pricing
-equations of this form. We first classify the impact laws
-for which a transformation linearizes the PDE. Section~\ref{subsec:mixed-verification}
-specifies the execution and delivery rules for the reconstructed
-hedge.
+In \eqref{eq:general-impact-pricing}, $a(S)>0$ is the absolute
+volatility of the external price innovation and $g>0$ is the
+time-independent marginal share impact. Bouchard, Loeper and
+Zou \cite[Eq.~(11)]{bouchardloeperzou2017} and Loeper
+\cite{loeper2018} derive permanent-impact pricing equations
+of this form.
+
+The two balances conserved under pure rebalancing isolate the
+effect of external noise in the leading coefficient of
+\eqref{eq:mixed-normal-form}. This coefficient determines which
+impact laws admit linearization. The inverse transformation
+then recovers a positive price and the Gamma gap, while
+Section~\ref{subsec:mixed-verification} verifies the hedge under
+the specified execution and delivery rules.
 
 \subsection{Trading-flow invariants and the two-coordinate normal form}
 
@@ -51,18 +49,18 @@ price domain and $\Delta:=qc-pd\ne0$, set
 \[
  x=cz+dy,\qquad r=pz+qy.
 \]
-Let $R(t,x)=r(t,S(t,x))$. All these formulae are local
-where $D>0$. In particular
+On a region where $D>0$, the map from $S$ to $x$ is locally
+invertible. The function $R(t,x)=r(t,S(t,x))$ satisfies
 \[
  x_S=\frac{LD}{g},\qquad
  R_x=\frac{p+qS}{L},\qquad
  R_{xx}=\frac{\Delta g}{L^3D},\qquad
  R_t=\frac{\Delta}{L}u_t.
 \]
-For smooth $u$, the $u_{St}$ terms cancel in the derivative
-at fixed $x$. The proof of Theorem~\ref{thm:mixed-global}
-below gives this derivative for the strictly mixed transform
-under $C^{1,2}$ regularity. Substitution into
+For smooth $u$ the terms involving $u_{St}$ cancel at fixed
+$x$, and the proof of Theorem~\ref{thm:mixed-global} establishes
+the derivative for the strictly mixed transformation under
+$C^{1,2}$ regularity. Substitution into
 \eqref{eq:general-impact-pricing} gives the exact normal form
 \begin{equation}
  R_t+\frac{a(S)^2L(S)^2}{2g(S)^2}R_{xx}
@@ -75,19 +73,17 @@ determines $S$ uniquely. The two local PDEs are therefore
 equivalent wherever the Gamma gap is positive.
 
 \paragraph{Noise compatibility.}
-The normal-form diffusion coefficient is
-$a(S)^2L(S)^2/(2g(S)^2)$. In the stochastic exact-flow convention
-developed below, the diffusion coefficient of the same invariant
-combination $x=cz+dy$ is $a(S)L(S)/g(S)$.
-At constant relative volatility $a(S)=\nu S$, a price-independent
-nonzero diffusion coefficient requires
-$g(S)=\kappa S(c+dS)$ with $\kappa>0$.
-Absorbing the scale into the mixing coefficients yields
+The leading coefficient $a(S)^2L(S)^2/(2g(S)^2)$ is half the
+square of the diffusion coefficient $a(S)L(S)/g(S)$ of
+$x=cz+dy$ under the stochastic execution rule developed below.
+At constant relative volatility $a(S)=\nu S$, this diffusion
+coefficient is a nonzero constant precisely when
+$g(S)=\kappa S(c+dS)$ for some $\kappa>0$.
+Absorbing the scale into the mixing coefficients gives
 $g(S)=\alpha S+\beta S^2$, where $\alpha$ has units of inverse
-shares and $\beta$ of inverse notional. The same compatibility
-test characterizes linearizability.
+shares and $\beta$ of inverse notional. The same condition
+characterizes linearizability within the following class.
 
-\begin{samepage}
 \begin{theorem}[Linearizability under constant relative volatility]
 \label{thm:mixed-classification}
 Suppose $a(S)=\nu S$ with $\nu>0$ constant, and $g$ is positive
@@ -105,7 +101,6 @@ operators up to a nonzero multiplier, if and only if
  \label{eq:mixed-impact-family}
 \end{equation}
 \end{theorem}
-\end{samepage}
 
 \begin{proof}
 The scalar change $U=F(R)$ preserves the ratio of the leading
@@ -292,8 +287,8 @@ comparison as in Theorem~\ref{thm:strict-gap-pricing} forces
 \eqref{eq:mixed-semigroup}, so reconstruction gives uniqueness.
 \end{proof}
 
-Theorem~\ref{thm:mixed-classification} also identifies a book
-shape. By Proposition~\ref{thm:micro-reduction}, its density is
-$\ell(S)=1/[S(\alpha+\beta S)]$. This same density determines
-the interval on which the Gamma constraint changes a call payoff.
-
+By Proposition~\ref{thm:micro-reduction}, the impact laws
+in Theorem~\ref{thm:mixed-classification} correspond to books
+with density $\ell(S)=1/[S(\alpha+\beta S)]$. This density
+also determines the interval over which the Gamma constraint
+modifies a call payoff.

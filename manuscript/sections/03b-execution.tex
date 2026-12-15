@@ -1,13 +1,15 @@
 \subsection{Optimal execution in the impact state}
 \label{sec:execution-benchmark}
 
-What does liquidation cost when impact decays during the trade?
-In multi-asset models the state may have to track stochastic
+When impact decays during liquidation, the cost of each trade
+depends on the impact remaining from earlier trades. In
+multi-asset models this dependence can involve stochastic
 matrices for both impact and resilience \cite{ackermann2026}.
 In the scalar exponential model of Lorenz and Schied
-\cite[Theorem~1]{lorenzschied2013}, one impact state makes
-both the liquidation constraint and the cost explicit. We use
-their unit-impact normalization and semimartingale convention.
+\cite[Theorem~1]{lorenzschied2013}, a single impact state
+determines the liquidation constraint and the quadratic part
+of the cost. We adopt their unit-impact normalization and
+semimartingale convention.
 
 Let $I$ denote bounded adapted c\`adl\`ag inventory, with
 $I_{0-}=x$ and $I_T=0$. The impact state satisfies
@@ -24,10 +26,10 @@ Including covariation, the execution cost is
  J(I)=\mathbb E\left[\int S^0_{-}\,dI+[S^0,I]_T+
               \int e_-\,dI+\tfrac12[I]_T\right].
 \]
-Integrals involving inventory include the initial and terminal trades.
-The price-impact potential is $e^2/2$. The semimartingale chain
-rule (including jumps), together with integration by parts for
-the unaffected price, gives
+The inventory integrals include both the initial and terminal
+trades. Applying the semimartingale chain rule with jumps to
+the impact potential $e^2/2$ and integrating by parts against
+the unaffected price yields
 \begin{equation}
  J(I)=-xS_0+\mathbb E\left[
  \tfrac12 e_T^2+\rho\int_0^T e_t^2\,dt
@@ -169,8 +171,8 @@ martingale of integrable variation starting at zero. It vanishes
 identically, contradicting the hypothesis.
 \end{proof}
 
-The boundary convention $A_T=A_{T-}$ places all drift exposure
-before liquidation. Under this convention a predictable $L^2$
-density characterizes a finite infimum. Attainment also requires
-the inventory reconstructed from \eqref{eq:execution-solution}
-to belong to the chosen trading class.
+Under the terminal convention $A_T=A_{T-}$, a predictable
+$L^2$ drift density characterizes finiteness of the infimum.
+Attainment in the chosen trading class additionally requires
+an admissible inventory reconstructed from
+\eqref{eq:execution-solution}.

@@ -1,37 +1,30 @@
 \section{Endogenous depth and critical scaling in strategic clearing}
 \label{sec:nonlinear-equilibrium}
 
-\paragraph{Who determines market depth?}
-In Section~\ref{sec:gpc-pricing} we took $g(S)$ as given and
-recovered a hedge. We now reverse the question. Given buyers'
-preferences and a clearing rule, what inverse depth $g$ do
-their equilibrium schedules generate?
+Section~\ref{sec:gpc-pricing} takes the impact law $g(S)$ as
+given and reconstructs a hedge. In a uniform-price auction,
+buyers' preferences and the clearing rule jointly determine
+inverse depth through equilibrium demand schedules. The
+settlement rule also changes. A sweep costs $\int S\,dQ$
+because each share trades at its marginal price, whereas
+a supply $q$ in the auction clears at a common price $S(q)$
+and costs $qS(q)$. Varying $q$ therefore compares possible
+auction outcomes. On a monotone branch this quantity indexes
+both prices and the division of the marginal unit among buyers.
 
-The settlement rule changes with the question. In a sweep,
-each share trades at its marginal price, so the cash paid
-is $\int S\,dQ$. In a uniform-price auction, a supply $q$
-clears at a single price $S(q)$ and costs $qS(q)$.
-Varying $q$ compares possible auctions. On a monotone branch
-we can use $q$ to index prices and measure every buyer's
-share of the same marginal unit. Summing the residual slopes
-then reveals an aggregate equation with an integrating factor
-that depends only on the number of buyers.
-
-\paragraph{Strategic schedules.}
-The schedule-competition literature
-\cite{klemperermeyer1989,kyle1989,rostekyoon2025}
-provides the setting for this calculation. Dynamic equilibrium
-models trace stochastic liquidity risk over time
-\cite{capponi2025liquidity}. Here we study how strategic demand
-determines depth in a single auction with complete information.
-The tools range from inverse demand equations for general
-preferences \cite{glebkin2023wealth} to numerical shooting
-with asymmetric capacity constraints \cite{holmberg2009}.
-In the symmetric linear-cost case an integrating factor is
-already explicit in \cite[Sec.~3.1]{philpotthoang2010}.
-For heterogeneous buyers we derive its aggregate counterpart
-and use it to bound price changes before solving for the
-individual schedules.
+The model belongs to the literature on competition in schedules
+\cite{klemperermeyer1989,kyle1989,rostekyoon2025}. Whereas dynamic
+equilibrium models trace stochastic liquidity risk over time
+\cite{capponi2025liquidity}, we study a single auction under
+complete information. Existing approaches include inverse
+demand equations for general preferences \cite{glebkin2023wealth}
+and numerical shooting with asymmetric capacity constraints
+\cite{holmberg2009}. An integrating factor appears explicitly
+in the symmetric linear-cost case \cite[Sec.~3.1]{philpotthoang2010}.
+For heterogeneous buyers, summing residual depths yields an
+aggregate equation whose integrating factor depends on the
+number of buyers alone. This representation bounds price
+changes before the individual schedules have been determined.
 
 \subsection{The nonlinear equilibrium problem}
 
@@ -80,33 +73,32 @@ Thus, at an interior pointwise optimum,
  D_{-i}(S)\bigl(M_i(S,x_i)-S\bigr)=x_i .
  \label{eq:eq-foc}
 \end{equation}
-A pointwise equilibrium is optimal for every supply in the
-specified support against the other schedules. It therefore
-also maximizes expected utility for any supply distribution on
-that support for which the expectation exists.
-Appendix~\ref{app:equilibrium} gives sufficient conditions
-under which the first-order equations verify such an equilibrium.
+Since a pointwise equilibrium is optimal against the other
+schedules for every supply in the specified support, it also
+maximizes expected utility for any distribution on that support
+for which the expectation exists. Appendix~\ref{app:equilibrium}
+gives sufficient conditions for the first-order equations to
+verify such an equilibrium.
 
 \subsection{Endogenous generalized price coordinates}
 
-Write $\mathcal D=\sum_i D_i>0$ for total market depth and
-$g=1/\mathcal D$ for inverse depth. We reserve $D$ in the
-pricing equations for the Gamma gap. With reference price $F$,
-the share coordinate of Section~\ref{sec:gpc} now gives
+Let $\mathcal D=\sum_i D_i>0$ denote total market depth and
+$g=1/\mathcal D$ inverse depth, reserving $D$ for the Gamma
+gap in the pricing equations. With reference price $F$, the
+share coordinate of Section~\ref{sec:gpc} gives
 \begin{equation}
  q(S)=\int_S^F\mathcal D(p)\,dp=\sum_i x_i(S),\qquad dS=-g\,dq .
  \label{eq:eq-q}
 \end{equation}
-Continuity at $F$ makes the possibly improper integral finite.
-Orienting the coordinate toward positive external sales gives
-$q=-\Psi(S)$ for $S_*=F$. At clearing, $q$ equals the realized
-supply $Q_{\rm ext}$. Write $q_b=q(F-Y)>0$ and let $S(q)$ be
-the inverse map. We use $x_i(q)$ for $x_i(S(q))$.
+Continuity at $F$ ensures that the possibly improper integral
+is finite. With $S_*=F$ the orientation toward positive external
+sales gives $q=-\Psi(S)$, which equals the realized supply
+$Q_{\rm ext}$ at clearing. We write $q_b=q(F-Y)>0$, denote the
+inverse map by $S(q)$ and abbreviate $x_i(S(q))$ as $x_i(q)$.
 
-The incremental allocation shares are
-$\omega_i=dx_i/dq=D_i/\mathcal D$. Market clearing implies
-$\sum_i\omega_i=1$. Each agent's inverse residual depth
-factors as
+By market clearing, the incremental allocation shares
+$\omega_i=dx_i/dq=D_i/\mathcal D$ satisfy $\sum_i\omega_i=1$.
+Each buyer's inverse residual depth therefore factors as
 \begin{equation}
  \lambda_i=\frac1{D_{-i}}=\frac{g}{1-\omega_i}.
  \label{eq:eq-residual}
@@ -145,32 +137,33 @@ The identity $\sum_i D_{-i}=\sum_i\sum_{j\ne i}D_j=(N-1)\mathcal D$
 counts each buyer's depth once for every other buyer. Since
 \eqref{eq:eq-foc} gives $R_i=D_{-i}$, the same count supplies
 the factor $N-1$ in \eqref{eq:eq-impact} and in the log-quantity
-operator derived in Section~\ref{subsec:eq-normal-form}. The ratios
+operator $\mathcal L_N$ introduced in Section~\ref{subsec:eq-normal}.
+The ratios
 $R_i/\sum_j R_j$ determine how buyers divide the next unit.
 
 \subsection{Aggregate normal form of market equilibrium}
 \label{subsec:eq-normal-form}
+\label{subsec:eq-normal}
 
-From here on $y=F-S$ denotes the price drop from the no-trade
-reference. In Section~\ref{sec:gpc-pricing} the same letter
-denoted an adjusted cash balance. Set $m=N-1$ and define
+Here $y=F-S$ denotes the price drop from the no-trade reference
+($y$ denoted an adjusted cash balance in Section~\ref{sec:gpc-pricing}).
+Set $m=N-1$ and define
 \[
  u_i=\frac{x_i}{q},\qquad A_i(y,x)=F-M_i(F-y,x).
 \]
-The shares $u_i>0$ divide the total quantity, whereas $\omega_i$
-divide its next increment. Both sets of shares sum to one.
-At zero purchase each buyer retains the initial endowment
-for every price, so $A_i(y,0)=0$. Define the effective loss
+The shares $u_i>0$ divide the total quantity and $\omega_i$ its
+next increment, with each set of shares summing to one. At zero
+purchase the initial endowment is unchanged at every price,
+so $A_i(y,0)=0$. Define the effective loss
 \begin{equation}
  \mathcal A(y,\boldsymbol u,q)
  =y-\left(\sum_{i=1}^N
  \frac{u_i}{y-A_i(y,qu_i)}\right)^{-1}.
  \label{eq:eq-effective}
 \end{equation}
-All denominators are positive by \eqref{eq:eq-foc}.
-Thus $y-\mathcal A$ is the weighted harmonic mean of
-the valuation surpluses $y-A_i$. The equilibrium shares
-determine the weights and hence the loss $\mathcal A$.
+Since \eqref{eq:eq-foc} makes the denominators positive,
+$y-\mathcal A$ is the harmonic mean of the valuation surpluses
+$y-A_i$, weighted by the equilibrium shares.
 
 \begin{theorem}[Aggregate normal form]
 \label{thm:eq-normal}
@@ -197,11 +190,11 @@ Summing the allocation equations is consistent with
 $\sum_i u_i=1$.
 \end{proof}
 
-Log quantity turns $q\,d/dq$ into $d/d\xi$. The aggregate
-operator $\mathcal L_N=d/d\xi-(N-1)$ thus depends on the number
-of buyers alone. Preferences enter through the nonlinear forcing
-$\mathcal A$, coupled to the shares by \eqref{eq:eq-allocations}.
-We can integrate the left side for every such forcing.
+In log quantity, $q\,d/dq$ becomes $d/d\xi$, so the aggregate
+operator $\mathcal L_N=d/d\xi-(N-1)$ depends on the number
+of buyers alone. Preferences enter through the forcing
+$\mathcal A$, which remains coupled to the allocation shares
+by \eqref{eq:eq-allocations}.
 
 \subsection{Exact integral representation and comparison}
 \label{subsec:eq-integral}
@@ -224,10 +217,11 @@ integrate $(q^{-m}y)'=-m q^{-m-1}\mathcal A$ from $q$
 to $q_b$.
 \end{proof}
 
-The boundary contributes a power $q^{N-1}$. Every subsequent
-valuation loss enters through a positive kernel. This sign
-lets us compare price responses using bounds on the losses,
-even when the shares remain unknown.
+For the aggregate equation in Section~\ref{subsec:eq-normal-form},
+the boundary contributes a power $q^{N-1}$ and the valuation
+losses enter through a positive kernel. Bounds on these losses
+therefore yield comparisons of price responses even when the
+allocation shares are unknown.
 
 \begin{corollary}[Comparison and allocation-independent bounds]
 \label{cor:eq-comparison}
@@ -252,13 +246,13 @@ of its positive arguments and is no larger than their
 weighted arithmetic mean, giving \eqref{eq:eq-harmonic-bounds}.
 \end{proof}
 
-The comparison holds at a common boundary. To apply it after
-a change in wealth or risk aversion, recompute the allocations
-and check that the anchor is preserved.
+After a change in wealth or risk aversion, the comparison
+applies to the recomputed allocations at a common boundary
+anchor.
 
-For a normalization check, let $A_i(y,x)=ax$ for all $i$,
-with $a>0$, and consider a symmetric allocation $x_i=q/N$.
-The aggregate loss is $aq/N$. For $N>2$ the solution family is
+For identical losses $A_i(y,x)=ax$ with $a>0$, the symmetric
+allocation $x_i=q/N$ gives aggregate loss $aq/N$. For $N>2$
+the solution family is
 \[
  y(q)=\frac{a(N-1)}{N(N-2)}q+Cq^{N-1};
 \]
@@ -266,19 +260,19 @@ for $N=2$ it is
 \[
  y(q)=q\left[\frac{y_b}{q_b}+\frac a2\log(q_b/q)\right].
 \]
-The anchor selects the integration constant, as in classical
-supply-function models \cite{klemperermeyer1989,holmberg2008}.
-Feasibility and monotonicity determine the admissible part of
-each solution. For two buyers the linear loss already generates
-a logarithm. The next result identifies when this occurs more
-generally.
+As in classical supply-function models
+\cite{klemperermeyer1989,holmberg2008}, the anchor selects
+the integration constant, while feasibility and monotonicity
+determine the admissible part of each solution. The logarithm
+for two buyers with linear losses is a special case of the
+scaling law below.
 
 \subsection{Collective scaling and resonance}
 
 Suppose $\mathcal A\geq0$ on the branch and, for some $b>0$,
 $\beta>0$, $\mathcal A(q)\sim bq^\beta$ as $q\downarrow0$.
-The coefficient $b$ carries the units required by the exponent.
-Logarithms below have dimensionless arguments.
+The units of $b$ depend on the exponent, and all logarithms
+below have dimensionless arguments.
 
 \begin{theorem}[Aggregate scaling classification]
 \label{thm:eq-scaling}
@@ -329,17 +323,20 @@ proportional to $\xi e^{m\xi}$.
 Returning to quantity gives the critical factor
 $q^m\log(q_b/q)$.
 
-We can detect resonance directly from the individual losses.
-Suppose they have a common leading order $r>0$ and positive
-coefficients $a_i$ satisfying
+The aggregate loss depends on the allocation shares, which are
+themselves part of the equilibrium. To identify the critical
+regime from preferences alone, one must therefore control the
+loss as the allocation varies. The harmonic-mean bounds allow
+this comparison when individual losses have a common leading
+order $r>0$ and positive coefficients $a_i$ satisfying
 \begin{equation}
  A_i(y,x)=a_i x^r(1+o(1))
  \quad\text{as }(y,x)\to(0,0),\quad x>0.
  \label{eq:eq-primitive}
 \end{equation}
-The asymptotic is uniform in the relevant feasible approach
-region, with $A_i(y,0)=0$. Assume nonnegative losses along
-the full branch. The allocation shares may vary with $q$.
+We assume uniformity over the relevant feasible approach
+region, $A_i(y,0)=0$ and nonnegative losses along the full
+branch, allowing the allocation shares to vary with $q$.
 
 \begin{theorem}[Primitive scaling and critical allocation]
 \label{thm:eq-primitive}
@@ -396,12 +393,13 @@ The critical case of Theorem~\ref{thm:eq-scaling}
 gives \eqref{eq:eq-critical}.
 \end{proof}
 
-In the subcritical case the theorem gives the order of price
-displacement. A coefficient requires more information about
-allocation. For positive finite curvature, Theorem~\ref{thm:eq-regular-exist}
-in Appendix~\ref{app:equilibrium} gives the limiting shares on a
-regular branch. When the primitive orders $r_i$ differ, the
-shares also determine which individual losses dominate.
+In the subcritical regime the primitive losses determine
+the order of displacement, but the leading coefficient
+also depends on the limiting allocation. For positive finite
+curvature, Theorem~\ref{thm:eq-regular-exist} in
+Appendix~\ref{app:equilibrium} supplies the limiting shares
+on a regular branch. If the primitive orders $r_i$ differ,
+the allocation also affects which individual losses dominate.
 
 \paragraph{Positive curvature and the two-buyer singularity.}
 For smooth utilities define
@@ -410,11 +408,12 @@ For smooth utilities define
  =-\frac{U_{i,zz}-2FU_{i,zc}+F^2U_{i,cc}}{U_{i,c}}>0,
 \]
 with derivatives evaluated at $(e_i,w_i)$.
-This formula follows from $U_{i,z}=FU_{i,c}$ there.
-Continuity of $\partial_x A_i$ and $A_i(y,0)=0$ give $r=1$.
-For $N\geq3$, price displacement is of linear order and
-inverse depth on the regular branch tends to a finite positive
-constant. For $N=2$, the exponents $r=m=1$ coincide.
+The identity $U_{i,z}=FU_{i,c}$ at the endowment gives this
+formula, and continuity of $\partial_x A_i$ together with
+$A_i(y,0)=0$ yields $r=1$. For $N\geq3$ the price displacement
+is of linear order, with inverse depth tending to a finite
+positive constant on the regular branch. For $N=2$ the
+exponents coincide at $r=m=1$, so
 Theorems~\ref{thm:eq-scaling} and~\ref{thm:eq-primitive} give
 \begin{equation}
  y(q)\sim\frac{a_1+a_2}{4}q\log(q_b/q),\qquad
@@ -428,11 +427,12 @@ gives the coefficient $a/2$. For heterogeneous losses the
 limiting shares $u_i\to1/2$ determine the coefficient in
 \eqref{eq:eq-duopoly}.
 
-\paragraph{What remains after subtracting the logarithm?}
-For identical linear losses, differentiating the symmetric
-solution in Section~\ref{subsec:eq-integral} gives
-$g(q)=(a/2)\log(q_b/q)+Y/q_b-a/2$. Does subtracting the
-leading term still leave a finite limit when buyers differ?
+\paragraph{Subleading asymptotics and the two-buyer intercept.}
+For identical linear losses, the symmetric solution in
+Section~\ref{subsec:eq-integral} yields
+$g(q)=(a/2)\log(q_b/q)+Y/q_b-a/2$. For heterogeneous buyers,
+a quadratic bound on the nonlinear part of each loss suffices
+for the intercept to exist even as the allocation shares vary.
 
 \begin{theorem}[Finite intercept for two buyers]
 \label{thm:eq-intercept}
@@ -456,38 +456,30 @@ losses near the origin with $A_i(y,0)=0$ and
 $\partial_x A_i(0,0)=a_i$.
 \end{theorem}
 
-The proof in Appendix~\ref{subsec:eq-intercept} removes an exact
-derivative involving the allocation shares. The remaining error
-is integrable. The same appendix gives a $C^1$ loss for which
-the residual grows like $\log L$ while the leading law
-\eqref{eq:eq-duopoly} still holds.
-
-The intercept $C_*$ depends on the branch. In
-Figure~\ref{fig:collective-scaling}(b) the distance from the
-dashed line $bL$ is about $6.12$ and changes by less than
-$3\times10^{-5}$ between $L=100$ and $L=150$.
+The proof in Appendix~\ref{subsec:eq-intercept} extracts the
+derivative of a weighted sum of squared shares, leaving an
+integrable remainder. The $C^1$ example there retains
+\eqref{eq:eq-duopoly} but has a residual of order $\log L$.
+In Figure~\ref{fig:collective-scaling}(b), the distance from
+$bL$ approaches $C_*$ and changes by less than $3\times10^{-5}$
+between $L=100$ and $L=150$, remaining close to $6.12$.
 
 \input{figures/collective-scaling}
 
 \subsection{Equilibrium validity and boundary selection}
 
-When do the first-order equations yield an equilibrium?
 In Appendix~\ref{app:equilibrium}, Proposition~\ref{prop:eq-optimal}
 verifies optimality on $[F-Y,F]$ if $\partial_x M_i\le0$ over
 feasible residual quantities and feasible price sets are intervals.
 Theorem~\ref{thm:eq-unique} gives at most one interior branch
-joining the no-trade point to the anchor $(Y,q_b)$.
+from the no-trade point to $(Y,q_b)$. For $N\ge3$ and $N=2$,
 Theorems~\ref{thm:eq-regular-exist} and~\ref{thm:eq-two-exist}
-give local existence near regular anchors for $N\ge3$ and
-over a range of small anchors for $N=2$.
+give local existence near regular anchors and over a range of
+small anchors, respectively.
 
-A market rule can supply the second anchor. For instance,
-suppose the lowest admissible price is $F-Y$ and buyers
-absorb the maximum supply $q_b$ at that price with individual
-constraints slack. These two numbers fix the aggregate
-boundary condition, an equilibrium selection mechanism
-familiar from supply-function competition
-\cite{andersonhu2008,holmberg2008}. On the resulting
-two-buyer branch, the marginal valuation losses determine the
-leading slope. The finite offset in \eqref{eq:eq-intercept}
-also reflects where that branch was anchored.
+A price floor $F-Y$ and maximum supply $q_b$ fix the second
+anchor when buyers absorb that supply at the floor with slack
+individual constraints \cite{andersonhu2008,holmberg2008}.
+For two buyers the marginal losses fix the logarithmic slope,
+while the intercept in \eqref{eq:eq-intercept} also depends
+on the anchor.
