@@ -302,20 +302,22 @@ primitive by convexity of \(U\). Apply \eqref{eq:A.1}.
 Conversely, suppose \(\dd\beta\) is nonzero on an oriented coordinate plane at
 some interior point. Take a square \(\Sigma\) there of side \(\epsilon\). Write
 \[
-       b=\int_\Sigma\dd\beta,\qquad m=\int_\Sigma\dd\omega.
+       \sigma=\int_\Sigma\dd\beta,\qquad m=\int_\Sigma\dd\omega.
 \]
 First set \(\rho=0\). Move along a straight access path from \(s_0\), traverse the
-boundary in the orientation giving relative cost \(-|b|\), then retrace the access
+boundary in the orientation giving relative cost \(-|\sigma|\), then retrace the access
 path in price space. Each leg is realized by \(v=A\dot S\). By Stokes' theorem,
 inventory is now \(\pm m\) and price is \(s_0\). Trade the opposite share vector
 along a straight line in inventory space. If \(\Nm{G}\le M\) near \(s_0\), the
 displacement after fraction \(u\) of this correction is at most \(Mu\Nm m\) for
 small \(m\). Hence
 \begin{equation}
-                C\le -|b|+\tfrac12 M\Nm m^2 . \label{eq:A.2}
+                C\le -|\sigma|+\tfrac12 M\Nm m^2 . \label{eq:A.2}
 \end{equation}
 The first term is negative of order \(\epsilon^2\), the second \(O(\epsilon^4)\).
-Fix a strict witness and parametrize it on the unit interval. For finite \(\rho\),
+For small \(\epsilon\) this gives a \emph{strict witness},
+an admissible share round trip with \(C<0\). Parametrize this
+trip on the unit interval. For finite \(\rho\),
 run its entire share schedule in time \(\eta\) with rates scaled by \(1/\eta\). In
 normalized time the drift is \(-\eta\rho x\). Continuous dependence on a compact
 neighborhood of the pure path gives uniform convergence of prices and convergence
@@ -444,7 +446,7 @@ every positive rate is locally safe by the estimate above. The
 infimum is zero and the quadratic residual selects no direction.
 Now let \(\lambda>0\). To incur the largest
 loss in the leading account, a nonzero inventory \(q\) must move
-with \(q'=-VR(q)/\Nm q^2\). Inversion gives
+with \(q'=-VR(q)/\Nm q^2\). Circle inversion \(q\mapsto q/\Nm q^2\) gives
 \[
  \frac{\dd}{\dd s}\frac{q}{\Nm q^2}=-\frac{V}{\Nm q^2}(0,1)^\mathsf{T}.
 \]
@@ -589,9 +591,10 @@ The preceding estimate settles \(\eta=0\). At equality write
    =\lambda V\big\{F_d(x)+\eta\Nm x^2R(x)^\mathsf{T}d\big\},
  \qquad F_d(x)=\Nm x^2+R(x)^\mathsf{T}d .
 \]
-The nonnegative quadratic \(F_d\) vanishes along the leading
-displacement of the circle. Its transverse error can mask the
-effect of \(\eta\). We therefore keep the speed at the cap
+The matrix of \(F_d\) has trace two and determinant
+\(1-\Nm d^2=0\). Thus \(F_d\) is positive semidefinite and
+vanishes on a line. The leading displacement of the circle lies
+on this line. A transverse error can mask the effect of \(\eta\). We therefore keep the speed at the cap
 and change how long the dealer trades in each direction. We
 choose these durations so that the second-order displacement
 stays on the same line. A single pass then leaves a small
@@ -631,10 +634,14 @@ the negative time reversal and \(w(2\pi)=0\). The expansions are
 uniform by substitution and the Lipschitz estimate for the integral
 equation on the two fixed angle intervals.
 
-Both \(q\) and \(w\) belong to the kernel of \(F_d\) on each leg.
-Thus \(F_d(x)=O_\eta(\epsilon^6)\), and the terminal account is
-\(O_\eta(\epsilon^6)\) as well. Using \(R(q)^\mathsf{T}d=-\Nm q^2\)
-and \(\int_0^{2\pi}\Nm q^4\,\dd\phi=12\pi\) gives
+On the first leg \(R(q)^\mathsf{T}d=-\Nm q^2\), so \(q\) and
+\(w=fq\) lie on the null line of \(F_d\). Reflection gives the
+same conclusion for \(q_2,w_2\) and \(F_{d_2}\). Only the
+\(O_\eta(\epsilon^3)\) remainder contributes to either quadratic
+form, giving \(O_\eta(\epsilon^6)\). Also
+\(q_2(2\pi)=w_2(2\pi)=0\), so the terminal account
+\(H=\Nm x^2/2\) is \(O_\eta(\epsilon^6)\) when trading ends. Each leg contributes the same quartic
+integral \(\int_0^{2\pi}\Nm q^4\,\dd\phi=12\pi\). Adding both gives
 \[
  C_\epsilon=-24\pi\lambda\eta\,\epsilon^5+O_\eta(\epsilon^6).
 \]
@@ -648,7 +655,8 @@ For equal angular durations (\(b=0\)), the same equation gives
 on the first leg. The reversed forcing still cancels the terminal
 second-order error. Now
 \(\int_0^{2\pi}F_d(w)\,\dd\phi=\lambda^2(20\pi+8\pi^3/3)\)
-by direct integration. Thus the equal-duration limit of
+on the first leg by direct integration. Time reversal gives the
+same integral on the second. Adding both legs, the limit of
 \(C_\epsilon/(\lambda\epsilon^5)\) is
 \(24\pi[\lambda^2(5/3+2\pi^2/9)-\eta]\).
 The earlier positive term measures a cost of this schedule.
@@ -1170,7 +1178,10 @@ directly for the single circle and the equal-duration pair.
 Both close inventory and keep the response positive definite.
 We use adaptive DOP853 in the angle variable, with relative and
 absolute tolerances \(2\times10^{-13}\) and \(2\times10^{-15}\).
-The two maximum steps are \(2\pi/96\) and \(2\pi/192\).
+Table~\ref{tab:cash} uses a maximum step of \(2\pi/192\).
+Doubling it to \(2\pi/96\) changed the scaled costs by less
+than \(2\times10^{-6}\). Only the last digit of the entry for
+\(\epsilon=0.00125,\ \eta=0\) in the reflected pair changed.
 
 \begin{table}[htbp]
 \centering
@@ -1196,10 +1207,12 @@ Limit & $-2.51327$ & 2.51327 & 291.03052 & $-85.96060$\\
 \end{table}
 
 For an additional comparison set \(\eta=1\), \(\rho=\lambda=V=1\).
-For the clock in Proposition~\ref{thm:A13} we integrate the two
-legs consecutively with the same relative tolerance, absolute
-tolerance \(10^{-18}\) and maximum angular steps \(0.05\) and \(0.025\).
-At \(\epsilon=0.00125\) direct integration gives
+We integrate both legs with and without the clock adjustment
+in Proposition~\ref{thm:A13}, keeping the relative tolerance
+and using absolute tolerance \(10^{-18}\). We report the run
+with maximum angular step \(0.025\). Doubling the step limit
+changed each of the four scaled costs below by less than
+\(2\times10^{-6}\). At \(\epsilon=0.00125\) we obtain
 \(C/\epsilon^5=214.83083\) for the equal-duration pair and
 \(-75.00456\) after the clock adjustment (limit \(-24\pi\)).
 For \(\eta=0.01\) the adjusted cost in the same units is
@@ -1218,10 +1231,11 @@ This \(N\) is \(C^{1,1}\) at zero. It is smooth off zero
 and positively homogeneous of degree two, hence \(DN(0)=0\)
 and the Hessian is bounded off zero. Integrating along a segment,
 splitting at zero if necessary, gives the Lipschitz bound on \(DN\).
-We use closed-form mode responses and compare 14- and 26-point
-Gauss--Legendre quadrature on each rotation and each straight leg.
-At 128 rotations, for \(\rho\) equal to \(0.8\), \(1\) and \(1.2\), respectively,
-we obtain the scaled costs \(-0.64633\), \(0.00194\) and \(0.65021\).
+We use closed-form mode responses and 26-point Gauss--Legendre
+quadrature on each rotation and each straight leg. At 128 rotations,
+the rates \(\rho=0.8,1,1.2\) give scaled costs \(-0.64633\), \(0.00194\)
+and \(0.65021\), respectively. Using 14 points changed each value
+by less than \(10^{-10}\).
 The limits for \(\nu^2C\) from \eqref{eq:A.9} are
 \(-0.64950\), zero and \(0.64950\).
 

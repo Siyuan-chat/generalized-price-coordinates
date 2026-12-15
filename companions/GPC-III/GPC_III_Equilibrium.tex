@@ -140,17 +140,18 @@ quantity at the price floor of a uniform-price auction. The key
 observation is that a buyer who seeks a lower price saves on every
 share retained but loses the shares bought by rivals. We use rivals'
 cumulative purchases as a generalized price coordinate, keeping
-partial fills at a common price. This comparison gives uniqueness
-whenever a strong equilibrium exists. For \(N\ge4\) buyers with
-distinct entry prices and smooth marginal losses, keep the top
-buyer unconstrained. At sufficiently small supply, \(N-3\) binding
-limits suffice, and some markets require all \(N-3\).
+partial fills at a common price. At a given terminal quantity
+there is at most one strong equilibrium. Suppose \(N\ge4\) buyers
+have distinct entry prices and smoothly declining marginal
+valuations. With the top buyer unconstrained and supply sufficiently
+small, \(N-3\) binding limits suffice, and some markets require
+all \(N-3\).
 With fixed limits, a buyer can sometimes add a block at a rival's
 entry price. Our inversion tests characterize equilibria with no
 such blocks after the opening.
 We also ask whether each middle buyer fills by the
 next entry. In this ordered region, with the first two and last
-limits slack and under bounds on supply and marginal losses, the
+limits slack and under bounds on supply and the decline in marginal valuations, the
 feasible values of any one middle limit form an interval if nonempty.
 The effect of a later limit on
 an earlier fill comes from the adjustment of the opening allocation
@@ -267,9 +268,9 @@ compare allocations at the same external supply.
 Each \(x_i(y)\) is nonnegative, nondecreasing and right-continuous, with \(x_i\le
 K_i\). Set \(x_i(0-)=0\) and exclude a jump at \(Y\). Complete jumps linearly at
 their common price. Supply inside a jump fills the same fraction of all increments
-at that price. Let \(Q=\sum_i x_i\) and prescribe \(Q(Y)=q_b>0\).
-This fixes the total issue to be absorbed at the price floor
-\(P-Y\). The schedules must also work for smaller supplies. We test every
+at that price. Let \(Q=\sum_i x_i\). We call the prescribed
+quantity \(Q(Y)=q_b>0\) the \emph{terminal anchor}. It fixes
+the total issue to be absorbed at the price floor \(P-Y\). The schedules must also work for smaller supplies. We test every
 point of the completed graph, including all prices on flat portions of \(Q\).
 
 For supply \(q\), a buyer can test a different point on the completed graph of
@@ -453,10 +454,12 @@ identity restricts the other slopes but leaves the depth jump
 undetermined.
 
 \paragraph{Why active quantity has to restart at a contact.}
-The opponent coordinate in \eqref{eq:opponents} survives a
-switch. The aggregate share coordinate of \cite[Section~4]{yeGPC}
-instead simplifies the calculation \emph{between} switches.
-To see both facts, take a smooth piece with fixed limits,
+The opponent coordinate in \eqref{eq:opponents} survives a switch.
+The proofs below use it directly in the price gap \(y\).
+For comparison with \cite[Section~4]{yeGPC}, we show here how
+aggregate active quantity simplifies the calculation between
+switches and why it must be reset at a cap.
+Take a smooth piece with fixed limits,
 interior set \(I\) of size \(n\ge2\), frozen amount \(K_C\),
 and depth \(\mathcal D=Q'>0\). The decreasing-price orientation
 gives \(\dd Q=-\mathcal D\,\dd S\). For positive active quantity
@@ -509,7 +512,11 @@ with fixed positive limits \(K_i\). Assume
         M_i(P-y,x)=F_i-A_i(y,x),\qquad A_i(y,0)=0,\qquad
         \partial_x A_i(y,x)>0 .
 \]
-Each \(A_i\) is \(C^2\) near the feasible rectangle. This permits price dependence
+We call \(A_i(y,x)\) the \emph{marginal valuation loss}, or
+\emph{marginal loss} for short. It measures how far buyer \(i\)'s
+marginal valuation has fallen from \(F_i\) after buying \(x\) shares
+at price \(P-y\). Each \(A_i\) is \(C^2\) near the feasible rectangle.
+This permits price dependence
 away from zero, including wealth effects through the budget in
 Section~\ref{sec:graph}. Write \(d_i=P-F_i\) and suppose
 \[
@@ -3102,7 +3109,7 @@ endpoint. Table~\ref{tab:tests} separates the roles of the tests.
 Test & Conditions & Conclusion\\
 \midrule
 \eqref{eq:tail} and \eqref{eq:count} & Buyer 1 slack, stated loss bounds &
-Violation excludes every opening.\\
+Violation excludes every strong profile.\\
 \eqref{eq:direct} or \eqref{eq:simple} & \eqref{eq:directsmall} and \eqref{eq:persistent}, any \(K_N>0\) &
 The displayed capacities guarantee a unique profile.\\
 \eqref{eq:score} & Buyer 1 and buyer 2 slack, hypotheses of Theorem~\ref{thm:score} &
@@ -3470,9 +3477,9 @@ of depth is nonnegative on each piece. In particular \(T_u\ge1\).
 At fixed opening a displacement \(\dd c_j\) adds
 \(a_j\dd c_j\) to the frozen allocation. In the two persistent
 quantities the changes at a common later price start at
-\(-a_j\dd c_j\) each. Indeed, by the opponent equations the
-two slopes after contact exceed the two incoming slopes by
-exactly \(a_j\). The total variation therefore starts at
+\(-a_j\dd c_j\) each. By the opponent equations, each persistent buyer's slope
+in the intermediate two-buyer flow exceeds its incoming slope
+by \(a_j\). The comparison holds even when that flow has zero length. The total variation therefore starts at
 \(-a_j\dd c_j\). All later active variations are negative for a
 positive delay, by the same linearized comparison and entry
 equation. The variation of depth is nonpositive from then on.
@@ -3532,10 +3539,10 @@ holding the other coordinates fixed.
 
 \begin{proof}
 \emph{Relative sensitivity of opponent demand.}
-Write \(a=\partial_x R_1,\ b=\partial_x R_2\) along the path.
+Write \(\alpha=\partial_x R_1,\ \beta=\partial_x R_2\) along the path.
 For \(y>0\) put \(t=\delta/y\) and \(E(y)=1+3t/4\). We first show
 \begin{equation}
-     \sqrt{b/a}\le E(y)<b/a .
+     \sqrt{\beta/\alpha}\le E(y)<\beta/\alpha .
      \label{eq:envelope}
 \end{equation}
 Indeed \(1/s_i\le\partial_xR_i=1/g_i+x_i A_{i,x}/g_i^2
@@ -3543,23 +3550,23 @@ Indeed \(1/s_i\le\partial_xR_i=1/g_i+x_i A_{i,x}/g_i^2
 \(e/(\delta-2e)\le (d_3/Y)^{3/2}/20<1/20\),
 so \(e=Lq\le\delta/22\). Hence
 \[
- \frac ba\ge\frac{(\delta+y-e)^2}{y(\delta+y)}
+ \frac{\beta}{\alpha}\ge\frac{(\delta+y-e)^2}{y(\delta+y)}
  \ge 1+(1-2e/\delta)t>E(y).
 \]
 Also \(w=Lx_2/y\le\min\{1/21,t/22\}\) by the slope bound
 \(x_2'\le q/(\delta-e)\) and \(x_2\le q\). Thus
 \(wE\le t/22+3t/84<t/4\). It follows that
 \(E(1-w)>1+t/2\ge\sqrt{1+t}\), and hence
-\(\sqrt{b/a}\le\sqrt{1+t}/(1-w)\le E\).
+\(\sqrt{\beta/\alpha}\le\sqrt{1+t}/(1-w)\le E\).
 
 \emph{Forward variations.}
 Vary \(K_h\) at unit rate, keeping the terminal supply fixed.
-Let \(P_i\) be the variation of \(x_i\) at a common price in
-each piece. On a three-buyer piece put \(z=P_j\) for the
+Write \(\eta_i=\partial x_i/\partial K_h\) for the resulting
+variation on each piece, evaluated at a fixed price. On a three-buyer piece put \(z=\eta_j\) for the
 entrant and \(f=\partial_xR_j\). By \eqref{eq:B.5},
 \begin{equation}
- (P_1-P_2)'=bP_2-aP_1,\qquad
- 2z'=aP_1+bP_2-fz .
+ (\eta_1-\eta_2)'=\beta\eta_2-\alpha\eta_1,\qquad
+ 2z'=\alpha\eta_1+\beta\eta_2-fz .
  \label{eq:vary}
 \end{equation}
 The first equation also holds on two-buyer pieces. At entry
@@ -3567,46 +3574,51 @@ The first equation also holds on two-buyer pieces. At entry
 \(x_j(c_j^-)=K_j\) with \(a_j=x_j'(c_j^-)>0\) gives
 \[
  a_j\,\frac{\partial c_j}{\partial K_h}
-    ={\bf1}_{\{j=h\}}-P_j^- .
+    ={\bf1}_{\{j=h\}}-\eta_j^- .
 \]
 In the intermediate two-buyer flow each persistent buyer's slope
 increases by \(a_j\)
 (Theorem~\ref{thm:jac}). At a common price the variation therefore
-jumps by \(-a_j\,\partial c_j/\partial K_h=P_j^- -{\bf1}_{\{j=h\}}\).
-Thus \(P_1-P_2\) is continuous. These rules also apply if the
+jumps by \(-a_j\,\partial c_j/\partial K_h=\eta_j^- -{\bf1}_{\{j=h\}}\).
+Thus \(\eta_1-\eta_2\) is continuous. These rules also apply if the
 two-buyer interval has zero length, by the extension in that theorem.
 
 \emph{A scalar constraint from fixed supply.}
-After contact \(h\) the frozen variations sum to one. We need a
-test that carries the offsetting change in active demand from the
-terminal price back to each entry. On a two-buyer piece put \(z=0\).
+After contact \(h\) the frozen variations sum to one. At \(Y\)
+the active variations must therefore sum to \(-1\). We will choose
+a weighted minimum \(m\) with \(m(Y)\le-1\) and prove that
+\(m'\ge k m\) between events, with no downward jumps. An integrating
+factor then carries the negative sign back to each entry. This
+will let us determine how each later buyer's demand responds.
+
+On a two-buyer piece put \(z=0\).
 On either type of piece set
 \[
- \Phi_1=P_1+z,\qquad \Phi_2=P_2+z .
+ \Phi_1=\eta_1+z,\qquad \Phi_2=\eta_2+z .
 \]
 These are the changes in the quantities facing buyers 2 and 1,
 respectively, apart from the fixed frozen contribution. At a later
 contact both persistent variations absorb \(z^-\), while \(z\)
 resets to zero. Thus \(\Phi_1,\Phi_2\) are continuous.
 
-Consider the least weighted change with buyer 1 given unit weight,
-buyer 2 given \(1\le R\le E\), and the entrant given a weight \(T\)
-satisfying the triangle bounds \(R-1\le T\le R+1\).
+Give buyer 1 unit weight, buyer 2 a weight \(1\le \rho\le E\)
+and the entrant a weight \(\tau\) satisfying the triangle bounds
+\(\rho-1\le \tau\le \rho+1\).
 The upper bound is the sum of the weights of the buyers who absorb
 the entrant's variation.\footnote{For the usual pairing of variations
 with adjoint weights see \cite[Sec.~2]{tran}. The transpose of the
-linear contact map sends \((1,R)\) to \((1,R,1+R)\), as in the jump
+linear contact map sends \((1,\rho)\) to \((1,\rho,1+\rho)\), as in the jump
 rule for sensitivities \cite[Eq.~(24a) and accompanying discussion]{corner}.
 At contact \(h\) the cap itself changes. The resulting unit contribution
 comes from supply accounting. We use the weights only to construct
 a scalar and verify its evolution directly.}
-Minimizing first over \(T\), then over \(R\), gives
+Minimizing first over \(\tau\), then over \(\rho\), gives
 \begin{equation}
- m=\min_{\substack{1\le R\le E\\R-1\le T\le R+1}}
-       (P_1+RP_2+Tz)=\Phi_1+\min\{\Phi_2,E\Phi_2\}-2z_+ .
+ m=\min_{\substack{1\le \rho\le E\\\rho-1\le \tau\le \rho+1}}
+       (\eta_1+\rho\eta_2+\tau z)=\Phi_1+\min\{\Phi_2,E\Phi_2\}-2z_+ .
  \label{eq:dual}
 \end{equation}
-Indeed \(1+R\) is selected for \(z<0\) and \(R-1\) for \(z>0\).
+Indeed \(1+\rho\) is selected for \(z<0\) and \(\rho-1\) for \(z>0\).
 The scalar is continuous at entry and jumps upward by
 \(2(z^-)_{+}\) or stays unchanged at a later contact. These facts
 also apply to a contact immediately followed by an entry.
@@ -3614,19 +3626,19 @@ also apply to a contact immediately followed by an entry.
 On a three-buyer piece the opponents of buyer 2 buy at rate
 \((x_1+x_j)'=R_2\), and those of buyer 1 at rate
 \((x_2+x_j)'=R_1\). Taking the variations gives
-\(\Phi_1'=bP_2=b(\Phi_2-z)\) and \(\Phi_2'=aP_1=a(\Phi_1-z)\).
+\(\Phi_1'=\beta\eta_2=\beta(\Phi_2-z)\) and \(\Phi_2'=\alpha\eta_1=\alpha(\Phi_1-z)\).
 On a two-buyer piece the same identities hold with \(z=0\).
-On each differentiability piece choose \(R=1\) if \(\Phi_2\ge0\) and
-\(R=E\) otherwise. Write \(R'\) for the derivative of the selected
+On each differentiability piece choose \(\rho=1\) if \(\Phi_2\ge0\) and
+\(\rho=E\) otherwise. Write \(\rho'\) for the derivative of the selected
 branch. Substituting \eqref{eq:vary} gives almost everywhere
 \begin{align*}
- z\le0:\quad m'-aRm
-   &=(b-aR^2+R')\Phi_2-(b+aR)z\ \ge0,\\
- z>0:\quad m'-a(R-1)m
-   &=[R'-aR(R-1)]\Phi_2+[a(R-1)+f]z\ \ge0 .
+ z\le0:\quad m'-\alpha\rho m
+   &=(\beta-\alpha\rho^2+\rho')\Phi_2-(\beta+\alpha\rho)z\ \ge0,\\
+ z>0:\quad m'-\alpha(\rho-1)m
+   &=[\rho'-\alpha\rho(\rho-1)]\Phi_2+[\alpha(\rho-1)+f]z\ \ge0 .
 \end{align*}
-For \(\Phi_2\ge0\) use \(b>a\). For \(\Phi_2<0\) use \(E'<0\) and
-\(b\le aE^2\) from \eqref{eq:envelope}. The same formulas hold
+For \(\Phi_2\ge0\) use \(\beta>\alpha\). For \(\Phi_2<0\) use \(E'<0\) and
+\(\beta\le \alpha E^2\) from \eqref{eq:envelope}. The same formulas hold
 almost everywhere on a tie set by absolute continuity. On the
 two-buyer pieces only the first line is needed.
 
@@ -3635,8 +3647,8 @@ The possibly singular \(f\) occurs only in a nonnegative term.
 Apply the integrating factor on compact interior subintervals and
 take one-sided limits at events, using the entry limits above.
 The resulting \(m\exp(-\int k)\) is nondecreasing, including its
-jumps. At \(Y\), \(R=T=1\) is admissible, so
-\(m(Y)\le P_1(Y)+P_2(Y)+P_N(Y)=-1\) by fixed supply.
+jumps. At \(Y\), \(\rho=\tau=1\) is admissible, so
+\(m(Y)\le \eta_1(Y)+\eta_2(Y)+\eta_N(Y)=-1\) by fixed supply.
 We conclude that \(m<0\) throughout the interval after contact \(h\).
 
 \emph{Monotonicity of subsequent contacts.}
@@ -3644,34 +3656,34 @@ The opening derivative is positive, since
 \(p^\mathsf T J^{-1}=p^\mathsf T L_c^{-1}/
 (1+p^\mathsf T L_c^{-1}v)\) is positive componentwise.
 Up to contact \(h\) the active variations are nonnegative by
-comparison at fixed earlier caps. Moreover \(P_1\ge P_2\)
+comparison at fixed earlier caps. Moreover \(\eta_1\ge \eta_2\)
 initially and up to that contact, since
-\((P_1-P_2)'=(b-a)P_2-a(P_1-P_2)\).
+\((\eta_1-\eta_2)'=(\beta-\alpha)\eta_2-\alpha(\eta_1-\eta_2)\).
 The contact itself preserves the difference.
 
 Thereafter, as long as each additional active variation \(z\)
 is nonpositive, either all active variations are nonpositive
-or \(P_1\ge P_2\). Indeed the nonpositive cone is preserved by
+or \(\eta_1\ge \eta_2\). Indeed the nonpositive cone is preserved by
 the cooperative linear equations, entry and the later contact
 rules. At a singular entry this follows also by differentiating
 the order-preserving entry flow. Outside this cone,
-\(P_1-P_2\le0\) would require \(P_2>0\), and hence a strictly
+\(\eta_1-\eta_2\le0\) would require \(\eta_2>0\), and hence a strictly
 positive derivative of the difference. It cannot cross downwards.
 
 At any subsequent entry, or at a first return to \(z=0\),
-we have \(P_1+\min(P_2,EP_2)<0\) by \eqref{eq:dual}.
-Hence \(aP_1+bP_2<0\) if both are nonpositive. Otherwise their
-ordering forces \(P_2<0\) and \(P_1<-EP_2\). The same strict sign
-follows from \(b>aE\) in \eqref{eq:envelope}. At entry the variation
+we have \(\eta_1+\min(\eta_2,E\eta_2)<0\) by \eqref{eq:dual}.
+Hence \(\alpha\eta_1+\beta\eta_2<0\) if both are nonpositive. Otherwise their
+ordering forces \(\eta_2<0\) and \(\eta_1<-E\eta_2\). The same strict sign
+follows from \(\beta>\alpha E\) in \eqref{eq:envelope}. At entry the variation
 of the incoming
 slope has precisely this sign, by differentiating
 \(2z_*+z_* /(1-\partial_x A_j(d_j,0)z_*)=R_1+R_2\)
 for the entry slope \(z_*\). Hence \(z\) starts negative.
 Equation \eqref{eq:vary} excludes a first return, including at
 the incoming end of the piece. Induction over entries gives
-\(P_j(c_j-)<0\) for every later middle buyer. Differentiating
+\(\eta_j(c_j-)<0\) for every later middle buyer. Differentiating
 \(x_j(c_j)=K_j\) gives
-\(\partial c_j/\partial K_h=-P_j(c_j-)/a_j>0\).
+\(\partial c_j/\partial K_h=-\eta_j(c_j-)/a_j>0\).
 Theorem~\ref{thm:jac} supplies the other signs.
 
 \emph{From local signs to an interval.}
@@ -3735,8 +3747,11 @@ Capacity varied & Decrease by \(0.1\%\) & Increase by \(0.1\%\)\\
 \end{tabular}
 \end{table}
 
-The computation in Table~\ref{tab:normal} locates contacts by
-events and integrates the opponent ratios. A separate calculation
+The two columns need not be mirror images. At a missed deadline,
+\(q h_j\) measures the unfilled quantity. For a buyer who fills
+early, \eqref{eq:slack} measures the accumulated slack from contact
+to the deadline. The computation in Table~\ref{tab:normal} locates
+contacts by events and integrates the opponent ratios. A separate calculation
 prescribes contact prices and propagates the variational equations.
 In eight tests with \(4,5,6,8\) buyers the largest column error
 against finite differences of the original allocation solver,
@@ -3859,8 +3874,9 @@ to move. The rank-one term in \eqref{eq:jac} measures that adjustment.
 An auction in which both the terminal price and the quantity respond
 to the cut would require a separate closing condition.
 
-With the first two and last capacities slack, the signed test
-characterizes the ordered region, and under \eqref{eq:marginalbound}
+Under the hypotheses of Theorem~\ref{thm:sign}, including the
+supply bound \eqref{eq:directsmall}, the signed test characterizes
+the ordered region. With the additional bound \eqref{eq:marginalbound},
 the forward inequality for \eqref{eq:dual} determines the orientation
 of its faces without solving an additional terminal-value system.
 For overlapping entries, Theorem~\ref{thm:any} tests feasibility

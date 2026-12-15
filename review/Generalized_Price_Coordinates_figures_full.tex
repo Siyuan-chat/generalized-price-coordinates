@@ -367,11 +367,12 @@ first-order contact linearization of the covered pricing equation
 must build its space and value variables from these balances and
 time. For positive impact $g$ and absolute volatility $a$, the
 classical diffusion classification gives the test $(g/a)''=0$
-and $a'''=0$. With constant relative volatility and strictly mixed
-impact we recover a physically settled call. At the money, with
-equal impact contributions at the strike and fixed positive time
-to expiry, hedging feedback enters one order before the terminal
-adjustment. In the auction, a price change revalues every unit.
+and $a'''=0$. For constant relative volatility and impact
+$g(S)=\alpha S+\beta S^2$ with $\alpha,\beta>0$, we price a
+physically settled call. The two terms contribute equally at
+the strike $K$ when $\alpha=\beta K=c$. At the money and for
+fixed positive time to expiry, hedging feedback is then first
+order in $c$ and the terminal adjustment is second order. In the auction, a price change revalues every unit.
 Summing rivals' demand slopes across $N$ buyers then gives a
 price-gap exponent $\min\{r,N-1\}$ on interior branches with
 marginal valuation losses of order $r$, with a logarithmic
@@ -1658,7 +1659,9 @@ local inverse selects the stationary value of
 \]
 On a local price interval where $x(t,\cdot)$ is strictly
 increasing, $s=S(t,x)$ is the unique maximizer for $\Delta>0$
-and the unique minimizer for $\Delta<0$. Its value is $R$.
+and the unique minimizer for $\Delta<0$. Its value is $R$ since
+$y_0=sz_0-\mathcal V$ gives
+$(p+qs)x(t,s)-\Delta\mathcal V(t,s)=L(s)r(t,s)$.
 Fix $x$ and use the same interval for nearby times. Bound the time difference of
 the extrema by the differences of $F$ at the old and new
 optimizers. Both quotients tend to $F_t(t,S;x)$ by continuity.
@@ -1947,7 +1950,9 @@ Absorb the time change into the target coefficients and write
 $U_t+A(t,X)U_{XX}+B_1(t,X)P+B_0(t,X)U+B_{-1}(t,X)=0$
 in original time, with $A\ne0$. Use $(z,y,S)$ as contact
 coordinates. Fix the first jet, vary $r=y_{zz}>0$, and put
-$D_0=\partial_z+S\partial_y$. Along the graph
+$D_0=\partial_z+S\partial_y$. Along the graph,
+$dy-S\,dz=y_t\,dt$ because $y_z=S$. Applying the contact
+identity at fixed $X$, then differentiating $P$ along the graph, we get
 \[
  U_t\big|_X=U_t^{\rm exp}-P X_t^{\rm exp}+\Lambda y_t,\qquad
  U_{XX}=\frac{D_0P+rP_S}{D_0X+rX_S},\qquad
@@ -2014,7 +2019,11 @@ $g(S)=a(S)=S^{3/2}$ on $S>0$, the diffusivity is constant, yet
 $a'''(S)=-3/(8S^{3/2})$ rules out linearization in this class.
 
 \paragraph{What differentiation loses.}
-For $d\ne0$ write $a/L=mS+n+r_0/L$. On smooth solutions,
+Suppose the linearization test in
+Theorem~\ref{thm:mixed-classification} holds. Then
+$L(S)=\ell_0(S)=g(S)/a(S)=c+dS$ and $a$ is at most quadratic.
+For $d\ne0$, polynomial division gives $a/L=mS+n+r_0/L$
+with constants $m,n,r_0$. On smooth solutions,
 differentiate the potential equation in $z$ and use the moving
 coordinate $\zeta=z-m\tau_0$. In these variables
 \[
@@ -3456,10 +3465,11 @@ $g-0.55L=6.11779$ at $L=150$. The inset uses $Y=0.02$ and
 $q_b/Y=1.015/g_0$. For $N=3$, $(a_i)=(0.7,1.1,1.8)$ and
 $(b_i)=(0.2,0.4,0.1)$. For $N=4$, $(a_i)=(0.7,1.1,1.4,1.8)$
 and $(b_i)=(0.2,0.4,0.25,0.1)$. Solving \eqref{eq:eq-regular-slopes}
-with $\sum_i\alpha_i=1$ gives $g_0\simeq0.767529$ and
-$0.442566$, respectively. The accompanying replication script
-\texttt{reproduce/figure\_data.py} compares each curve at two
-truncation cutoffs.}
+in Appendix~A.3 with $\sum_i\alpha_i=1$ gives $g_0\simeq0.767529$
+and $0.442566$, respectively. At the plotted points, increasing
+the truncation cutoff from 180 to 240 for $N=2$ and from 165 to
+190 for $N=3,4$ changed $g$ by less than $2\times10^{-11}$
+in each case (\texttt{reproduce/figure\_data.py}).}
 \label{fig:collective-scaling}
 \end{figure}
 
@@ -3546,7 +3556,8 @@ depths agree on the common range. Marginal settlement then
 fixes the payment.
 
 For a hedger, the same payments and quantities select the two
-balances that any contact linearization must respect. The
+balances that every local first-order contact linearization
+in the class of Theorem~\ref{thm:mixed-classification} must respect. The
 differentiated equation identifies the diffusivity and the derivative
 of the cash term $K_0$, leaving an additive constant in $K_0$
 undetermined. Two models with the same slope equation can therefore

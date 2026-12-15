@@ -135,7 +135,9 @@ Absorb the time change into the target coefficients and write
 $U_t+A(t,X)U_{XX}+B_1(t,X)P+B_0(t,X)U+B_{-1}(t,X)=0$
 in original time, with $A\ne0$. Use $(z,y,S)$ as contact
 coordinates. Fix the first jet, vary $r=y_{zz}>0$, and put
-$D_0=\partial_z+S\partial_y$. Along the graph
+$D_0=\partial_z+S\partial_y$. Along the graph,
+$dy-S\,dz=y_t\,dt$ because $y_z=S$. Applying the contact
+identity at fixed $X$, then differentiating $P$ along the graph, we get
 \[
  U_t\big|_X=U_t^{\rm exp}-P X_t^{\rm exp}+\Lambda y_t,\qquad
  U_{XX}=\frac{D_0P+rP_S}{D_0X+rX_S},\qquad
@@ -202,7 +204,11 @@ $g(S)=a(S)=S^{3/2}$ on $S>0$, the diffusivity is constant, yet
 $a'''(S)=-3/(8S^{3/2})$ rules out linearization in this class.
 
 \paragraph{What differentiation loses.}
-For $d\ne0$ write $a/L=mS+n+r_0/L$. On smooth solutions,
+Suppose the linearization test in
+Theorem~\ref{thm:mixed-classification} holds. Then
+$L(S)=\ell_0(S)=g(S)/a(S)=c+dS$ and $a$ is at most quadratic.
+For $d\ne0$, polynomial division gives $a/L=mS+n+r_0/L$
+with constants $m,n,r_0$. On smooth solutions,
 differentiate the potential equation in $z$ and use the moving
 coordinate $\zeta=z-m\tau_0$. In these variables
 \[

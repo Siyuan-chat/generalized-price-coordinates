@@ -36,11 +36,12 @@ first-order contact linearization of the covered pricing equation
 must build its space and value variables from these balances and
 time. For positive impact $g$ and absolute volatility $a$, the
 classical diffusion classification gives the test $(g/a)''=0$
-and $a'''=0$. With constant relative volatility and strictly mixed
-impact we recover a physically settled call. At the money, with
-equal impact contributions at the strike and fixed positive time
-to expiry, hedging feedback enters one order before the terminal
-adjustment. In the auction, a price change revalues every unit.
+and $a'''=0$. For constant relative volatility and impact
+$g(S)=\alpha S+\beta S^2$ with $\alpha,\beta>0$, we price a
+physically settled call. The two terms contribute equally at
+the strike $K$ when $\alpha=\beta K=c$. At the money and for
+fixed positive time to expiry, hedging feedback is then first
+order in $c$ and the terminal adjustment is second order. In the auction, a price change revalues every unit.
 Summing rivals' demand slopes across $N$ buyers then gives a
 price-gap exponent $\min\{r,N-1\}$ on interior branches with
 marginal valuation losses of order $r$, with a logarithmic
