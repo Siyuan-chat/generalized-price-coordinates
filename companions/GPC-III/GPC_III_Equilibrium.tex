@@ -1,9 +1,9 @@
-% Private companion draft 0.6, 15 December 2026. GPC reference 9f854ba.
+% Private companion draft 0.7, 15 December 2026. GPC reference ae2ca83.
 % Build from a clean directory with pdflatex, bibtex, pdflatex, pdflatex.
-\begin{filecontents*}{gpc-iii-refs-v06.bib}
+\begin{filecontents*}{gpc-iii-refs-v07.bib}
 @unpublished{yeGPC,
  author={Ye, Siyuan}, title={Generalized Price Coordinates},
- note={Private working paper, revision 9f854ba}, year={2026}
+ note={Private working paper, revision ae2ca83}, year={2026}
 }
 
 @article{klemperermeyer1989,
@@ -63,10 +63,47 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usepackage[hidelinks]{hyperref}
+% PDF text extraction for extensible delimiters and large operators.
+\ifdefined\pdfglyphtounicode
+  \pdfgentounicode=1
+  \pdfglyphtounicode{mapsto}{007C}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{radicalBig}{221A}
+  \pdfglyphtounicode{braceleftbigg}{007B}
+  \pdfglyphtounicode{bracerightbigg}{007D}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{bracketleftBigg}{005B}
+  \pdfglyphtounicode{bracketrightBigg}{005D}
+  \pdfglyphtounicode{vextendsingle}{007C}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{bracketleftbigg}{005B}
+  \pdfglyphtounicode{bracketrightbigg}{005D}
+  \pdfglyphtounicode{braceleftBigg}{007B}
+  \pdfglyphtounicode{parenlefttp}{239B}
+  \pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{parenleftbt}{239D}
+  \pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{parenleftex}{239C}
+  \pdfglyphtounicode{parenrightex}{239F}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{radicalbig}{221A}
+  \pdfglyphtounicode{bracehtipdownleft}{23DF}
+  \pdfglyphtounicode{bracehtipdownright}{0020}
+  \pdfglyphtounicode{bracehtipupleft}{0020}
+  \pdfglyphtounicode{bracehtipupright}{0020}
+\fi
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
 \newcommand{\dd}{\mathrm d}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Sym}{\operatorname{sym}}
@@ -79,134 +116,108 @@
 \maketitle
 
 \begin{abstract}
-Can a smaller capacity destroy equilibrium in a uniform-price
-auction? At fixed total supply it can. A buyer who fills earlier
-changes the opening allocation, and an earlier entrant may then
-miss a required contact. We use generalized price coordinates
-(GPC) to keep track of this adjustment. On the completed price
-graph, each interior buyer's opponents accumulate quantity at a
-known rate conditional on the allocation. Integrating that rate
-past a cap gives a signed test at the next entry. For ordered
-contacts at bounded supply one maximum distinguishes the interior, boundary and
-exterior of the full vector of middle capacities. The derivative
-from contact prices to capacities is triangular at a fixed opening.
-Fixing supply adds one rank-one term. Under a marginal loss bound
-every one-capacity section is an interval or empty, and we
-identify which faces can bound it from either side. If entry
-conditions force the contact order, these results describe all
-feasible middle capacities. For arbitrary distinct entry prices
-and fixed positive caps, a monotone inversion and an integral
-test allow overlapping entries. We also derive a scalar quadrature
-at small supply and the sharp worst-case count of binding buyers
-when the highest-valued buyer is unconstrained. All results
-concern a specified auction with a fixed lower-price quantity
-and optimality at every supply realization.
+We study ex post equilibrium in a uniform-price auction with
+aggregate purchases fixed at the lowest price. Generalized price
+coordinates yield a comparison theorem on the completed demand
+graph and one scalar quadrature per entry interval in the
+small-supply limit. For \(N\ge4\) buyers and sufficiently small
+supply, the sharp worst-case minimum number of binding capacities
+is \(N-3\) when the highest-valued buyer remains unconstrained.
+We then vary the middle capacities with the first two and last
+limits slack. For buyers who must fill by the next entry, the
+integral \(\omega_j\) of required opponent demand continues
+past the capacity limit. Under an explicit supply bound, its
+values at successive entries give a signed test \(\mathcal H(K)\)
+for the interior, boundary and exterior of the ordered region.
+Fixing supply adds a rank-one correction to the lower triangular
+Jacobian from contact prices to capacities. Under a marginal loss
+bound each one-capacity section is an interval or empty. The
+opening adjustment explains how a cut in a later capacity can
+eliminate equilibrium.
 \end{abstract}
 
 \section*{Introduction}
 \addcontentsline{toc}{section}{Introduction}
-Consider five buyers at a uniform price. Suppose the third buyer must
-finish buying by the time the fourth enters.
-The fourth faces the same restriction at the fifth entry.
-Suppose both fill exactly at their respective deadlines. Can
-the market still absorb the same supply after a one percent
-cut to the fourth capacity? In Figure~\ref{fig:region} the answer
-is no. The third capacity is unchanged. The adjustment to the
-opening quantity prevents that buyer from filling in time.
-This is a question about the boundary of a set of capacity
-vectors. It cannot be decided by adding up the capacities.
+Reducing one buyer's capacity can prevent another buyer from
+reaching an unchanged limit. In a five-buyer uniform-price
+auction, the third buyer fills exactly as the fourth enters,
+and the fourth fills exactly as the fifth enters. A one percent
+cut in the fourth buyer's capacity changes the opening allocation
+required to absorb the same total supply. The third buyer then
+falls short at the fourth entry, and no equilibrium supports
+that supply (see Section~\ref{sec:finite-map} and
+Figure~\ref{fig:region}). The example raises a general question
+about which vectors of individual capacities support a given
+quantity at a prescribed lower price.
 
-\paragraph{Primal obstruction.}
-In supply-function competition \cite{klemperermeyer1989}, a
-participant chooses an entire schedule. Optimality at one
-price depends on the slopes of the other schedules. In the
-quasilinear buyer model with marginal values \(F_i-A_i(x)\),
-set \(p=P-S\), \(C_i'(x)=P-F_i+A_i(x)\), \(C_i(0)=0\).
-The payoff increment is \(px-C_i(x)\). This gives the seller
-equations. The price boundary, rationing rule and deviation
-menu must also agree for the auctions to coincide.
-
-Holmberg \cite{holmberg07} treats unequal capacities at common
-constant marginal cost. In an asymmetric market Holmberg
-\cite{holmberg2009} combines integration of the schedule equations
-with a search for an end condition. Anderson and Hu
-\cite{andersonhu2008} derive active-set conditions. Their
+In supply-function competition \cite{klemperermeyer1989}, each
+participant chooses a schedule whose optimality depends on the
+slopes of competing schedules. Holmberg \cite{holmberg07}
+analyzes unequal capacities at a common constant marginal cost
+and, in an asymmetric market \cite{holmberg2009}, combines
+integration of the schedule equations with a search for an
+end condition. Anderson and Hu \cite{andersonhu2008} derive
+conditions on the set of active firms. Their
 \href{https://www.ceem.unsw.edu.au/sites/default/files/migration_files/ceem/publication-documents/asymmetric_sfe31.pdf}{working
-paper} gives a conditional ordering in Theorem~7, discusses
-inelastic demand on p.~21 and also discretizes demand shocks.
+paper} gives a conditional ordering in Theorem~7, treats
+inelastic demand on p.~21 and discretizes demand shocks.
 Anderson \cite{anderson11} constructs duopoly equilibria under
-restrictions on demand curvature. The monotonicity issue studied
-by Baldick and Hogan \cite[Sections~6.3--6.5]{baldickhogan}
-persists even with an exact terminal match. Figure~\ref{fig:dip}
-exhibits an interior violation despite positive endpoint slopes.
+restrictions on demand curvature. The monotonicity problem
+studied by Baldick and Hogan \cite[Sections~6.3--6.5]{baldickhogan}
+persists even when the terminal quantity matches exactly.
+A schedule can have positive slopes at both ends of an interval
+and a negative slope inside it.
 
-Here the lowest price and the quantity absorbed there are fixed.
-A capacity tells us how many shares a buyer may take. It does
-not say at which price that buyer ceases to influence the
-marginal equations. Comparing two proposed equilibria is harder
-still, because the prices of their entries, blocks and contacts
-need not line up on a common quantity axis.
+A capacity specifies how much a buyer can purchase. The price
+at which the buyer reaches that limit is endogenous. Changing
+one limit moves the opening allocation and can shift several
+subsequent contacts. Even two schedules on the same price band
+can have different blocks and different sets of active buyers
+at a given quantity. To compare them we complete the price graph
+by retaining every partial fill at a common quote.
 
-\paragraph{Price-coordinate pullback.}
-The supply equations already use price. The extra step in
-generalized price coordinates (GPC) is to measure a displacement
-in the quantity units of the mechanism that governs it
-\cite[Sections~1 and~4]{yeGPC}. Put \(y=P-S\), let \(x_i\)
-be purchases, \(Q=\sum_i x_i\) and \(g_i\) the buyer's marginal
-surplus. A buyer moving along its residual demand faces changes
-in \emph{opponent} quantity. At an interior optimum,
-\[
-      \dd(Q-x_i)=\frac{x_i}{g_i}\,\dd y .
-\]
-A common parametrization retains the opening block where \(y\)
-alone cannot distinguish different fills. On a smooth piece the
-logarithm of the active quantity recovers the aggregate GPC
-operator \(\mathcal L_n=\partial_\xi-(n-1)\).
-For the boundary problem we instead prescribe the price \(c_j\)
-at which buyer \(j\) fills. Requiring each middle buyer to fill
-by the next entry gives a product of price intervals. At a
-fixed opening the earlier coordinates are independent of later
-choices. This triangular dependence is lost if one starts with
-the final capacity vector and silently holds the opening fixed.
+Generalized price coordinates (GPC) measure a price change
+in the quantity units relevant to the underlying transaction
+\cite[Sections~1 and~4]{yeGPC}. For an individual buyer in a
+uniform-price auction the relevant quantity is the sum of
+\emph{opponents' purchases}. Along an interior schedule,
+equation~\eqref{eq:opponents} specifies how fast that sum
+must grow as the price falls. At a capacity limit the equality
+becomes an inequality. We continue to integrate the required
+rate past the limit. The resulting integral \(\omega_j\)
+distinguishes a buyer who filled early from one who filled
+exactly at the next entry, even though both report the same
+quantity there.
 
-\paragraph{Integrability and the remaining obstruction.}
-For an entrant at \(d_j=P-F_j\), integrate \(x_j/g_j\)
-from \(d_j\), starting at aggregate purchases \(Q(d_j)\).
-Call the result \(\omega_j\). Before contact it is exactly
-\(Q-x_j\). Continuing the integral afterwards keeps the slack
-in the optimality inequality that actual purchases discard.
-At the next entry \(b_j\), the signed difference
-\(K_j-Q(b_j)+\omega_j(b_j)\) is negative for an early fill,
-zero for an exact tie and positive for a missed fill on the
-provisional path of Section~\ref{sec:boundary}. Its maximum
-after normalization is a single test for the ordered region.
-When entries overlap, a missed fill can be harmless. The
-obstruction then lies in depth relative to required opponent
-growth over the entire price interval.
+Prescribing the contact prices puts each ordered contact in
+the interval between two successive entries. At a given opening,
+later contacts cannot affect earlier allocations. Matching the
+terminal supply introduces a single additional unknown, the
+opening quantity. Its adjustment transmits a later change in
+capacity back to earlier buyers.
 
-\paragraph{Pushforward and sharp thresholds.}
-At the prescribed supply the opening must adjust with all
-contact prices. Theorem~\ref{thm:jac} identifies its contribution
-to the derivative as a rank-one term. Inverting the derivative
-gives every face normal in capacity units. Under the marginal loss
-bound of Theorem~\ref{thm:allfibres}, raising an earlier limit
-and cutting a later one can both move the market out through
-the same face. The same proof identifies the possible endpoints
-when any one capacity varies. These statements concern the
-entire feasible region when the count of surviving buyers forces
-the order, and otherwise describe its ordered part.
+\paragraph{Main contributions.}
+Theorem~\ref{thm:B2} orders profiles on the completed graph
+and gives uniqueness and stability at a prescribed terminal
+quantity. Theorem~\ref{thm:B12} connects this comparison to
+ex post optimality under the stated clearing and rationing
+rules. At small supply, Theorem~\ref{thm:quad} reduces the
+limiting allocation equations to one quadrature per interval.
+When capacities can be chosen for the target supply and buyer~1
+remains unconstrained, Corollary~\ref{thm:sharp} gives the
+sharp worst-case count \(N-3\) for \(N\ge4\).
 
-Sections~\ref{sec:graph}--\ref{sec:entry} derive the graph
-equations, comparison and singular entry rule.
-Sections~\ref{sec:small}--\ref{sec:finite} treat the first entries,
-auction implementation and a finite example.
-Section~\ref{sec:many} gives a scalar quadrature at small supply.
-Sections~\ref{sec:design}--\ref{sec:general} give the sharp
-worst-case count \(N-3\) for \(N\ge4\) with buyer 1 unconstrained,
-direct capacity bounds and the general feasibility test.
-Section~\ref{sec:boundary} derives the boundary and also treats
-regular points outside the ordered case. Independent proof and
-priority review remain open.
+For fixed positive capacities, Theorems~\ref{thm:one}
+and~\ref{thm:any} give necessary and sufficient tests that allow
+overlapping entries. The first uses one monotone inversion
+under a supply bound. The second allows a singular terminal
+price through a limiting inversion. For ordered contacts,
+Theorems~\ref{thm:sign}--\ref{thm:allfibres} give the signed
+test \(\mathcal H(K)\), the boundary normals and the intervals obtained by varying
+one capacity. If the entry count forces the order, these results
+cover the entire region of middle capacities with the first two
+and last limits slack. Proposition~\ref{thm:over} gives a local
+boundary criterion at regular profiles with overlapping entries.
 
 \section{A uniform-price auction on a completed graph}\label{sec:graph}
 \subsection{Clearing and feasible deviations}
@@ -464,6 +475,29 @@ Section~\ref{sec:graph}. Write \(d_i=P-F_i\) and suppose
 For two buyers the list ends at \(d_2=0\). Buyers with \(d_i\ge Y\) must have zero
 demand throughout and may be dropped. The surplus is \(g_i=y-d_i-A_i(y,x_i)\).
 
+For quasilinear buyers with \(A_i(y,x)=A_i(x)\), set
+\(p=P-S\), \(C_i'(x)=P-F_i+A_i(x)\) and \(C_i(0)=0\).
+The payoff increment from buying \(x\) shares is \(px-C_i(x)\).
+This gives the seller's schedule equations in the transformed
+price \(p\). Equivalence of the auctions also requires matching
+price boundaries, rationing and admissible deviations.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\multicolumn{2}{@{}l}{\textbf{Notation summary for fixed capacities}}\\[2pt]
+\toprule
+\(y=P-S,\ d_i=P-F_i\) & Price gap and reservation gap. Buyer \(i\ge2\) enters at \(d_i\).\\
+\(s_i=y-d_i,\ g_i=s_i-A_i(y,x_i)\) & Distance from the reservation price and marginal surplus.\\
+\(R_i=x_i/g_i,\ \mathcal D=Q'(y)\) & Required rate of opponents' purchases for \(g_i>0\) and total depth on a smooth piece.\\
+\(\omega_i\) & Cumulative required purchases by opponents, continued past a cap as specified in Sections~\ref{sec:general} and~\ref{sec:boundary}.\\
+\(c_j,\ b_j=d_{j+1}\) & Price gap at first contact with \(K_j\) and gap at the next entry, for \(3\le j<N\).\\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+
 \begin{proposition}[No hidden switches after the opening]\label{thm:B4}
 Every positive strong profile has only the initial jump, of size
 \(u=x_1(0)\in(0,K_1)\). Quantities thereafter are absolutely continuous in \(y\).
@@ -612,10 +646,10 @@ subintervals. Lemma~\ref{thm:B1} gives strong optimality. Theorem~\ref{thm:B2}
 gives ordering and the bound by comparison of opening blocks.
 \end{proof}
 
-\paragraph{What this reduction decides.} There are at most \(N-1\) entries after
-the initial buyer and \(N\) first contacts. The reduction leaves a scalar
-feasibility problem with sign tests on intervals. It does not imply that its image
-fills all demand levels.
+There are at most \(N-1\) entries after the initial buyer and
+\(N\) first contacts. The remaining problem is to determine
+which openings pass the interval tests and which terminal
+quantities they attain.
 
 \section{Small external supply}\label{sec:small}
 \subsection{A linear test for feasibility}
@@ -673,8 +707,10 @@ q_b/\delta\) and slack caps, contradicting Lemma~\ref{thm:B5} and
 Theorem~\ref{thm:B6}.
 \end{proof}
 
-\paragraph{Scope.} A zero minimum slope without a strict violation can require
-higher-order analysis. The rule above decides the two strict cases.
+When the minimum limiting slope is zero, higher-order terms
+can decide feasibility. Corollary~\ref{thm:shift} gives the
+first-order displacement of a critical valuation gap at
+positive supply.
 
 \subsection{Two and three buyers}
 \begin{theorem}[Two or three eligible buyers]\label{thm:B8}
@@ -722,9 +758,9 @@ inequality for the three ratios. The strict derivative at the boundary is driven
 by the ordered price gaps. With a fourth entrant the binding inequality changes
 immediately, before any incumbent can change its allocation.
 
-\paragraph{Quantifiers.} The small-volume interval depends on the primitives and
-the band. This is a statement at fixed prices with a variable total at the bottom.
-It does not give a uniform interval as two reservation prices merge.
+The small-supply interval is determined for each fixed price
+band and set of valuation gaps. The estimates depend on the
+separation of the reservation prices.
 
 \section{The effect of a fourth entry}\label{sec:four}
 \subsection{A sufficient condition for nonexistence}
@@ -1098,12 +1134,12 @@ and contact location refer to the tighter market.}
 \end{tabular}
 \end{table}
 
-The companion program evaluates the quasilinear payoff on a grid of
-completed-graph deviations and checks the one-sided slopes at entry,
-cap slack and the ordering of allocations. It uses a second integration
-resolution and rational arithmetic for the exclusion bound. Finite
-sampling cannot establish optimality against a continuum of deviations.
-
+The companion program compares contact locations and entry
+slopes at two integration resolutions. It checks cap slack and
+the ordering of allocations and evaluates the exclusion bound
+in rational arithmetic. Across the three tighter profiles, the
+largest payoff gain in 2,544,838 feasible deviations sampled on
+the completed graph is below \(10^{-14}\).
 
 At the central anchor \(q_b\simeq0.000521717008\), inversion at
 \(c=0.03\) gives \(K_{\max}\simeq5.6323401\times10^{-6}\).
@@ -1473,24 +1509,21 @@ slope \(D_0-p_1\), which has the same sign.}
 \label{fig:dip}
 \end{figure}
 
-\paragraph{Reproducing the enclosures.}
-Here \(m=n-1\), \(l=b-a\), and \(v_i\) denote the \(m\) incumbent
-quantities at an entry. With \(t=a+l u^m\), \eqref{eq:quad} gives
+\begin{remark}[Rational enclosures]
+For \(m=n-1\) incumbents with initial quantities \(v_i\), set
+\(l=b-a\) and \(t=a+l u^m\) in \eqref{eq:quad}. Then
 \[
  W(b)=l^2\int_0^1 u^{2m-1}
   \left(\prod_{i=1}^m\frac{s_i(b)}{s_i(t)}\right)^{1/m}
      \sum_{i=1}^m\frac{v_i}{s_i(t)}\,\dd u .
 \]
-The factor after the power of \(u\) is positive and decreasing.
-Use 1,024 equal cells, bound that factor by its endpoint values
-and integrate the power exactly. At each endpoint bound the full
-factor by multiples of \(10^{-10}\) using the integer \(m\)-th
-root of its scaled rational \(m\)-th power rounded down, increasing
-the upper integer by one. Start with \((2,1)\) at \(a=1\).
-Propagate interval endpoints through \eqref{eq:back} to \(21/20\),
-then use that same enclosure as initial data for the two final
-evaluations. The script uses rational arithmetic through the final
-outward rounding. Figure~\ref{fig:dip} uses ordinary quadrature.
+On 1,024 equal cells, integrate \(u^{2m-1}\) exactly and bound the
+decreasing factor by its endpoint values. Integer \(m\)-th roots
+of the scaled rational powers enclose each value between successive
+multiples of \(10^{-10}\). From \((2,1)\) at \(a=1\), propagate the
+bounds by \eqref{eq:back} to \(21/20\) and then to both evaluation
+prices. Figure~\ref{fig:dip} uses ordinary quadrature.
+\end{remark}
 
 \section{How many capacities are needed?}\label{sec:design}
 Fix \(N\ge4\), distinct entry prices and the band of
@@ -1822,7 +1855,7 @@ where just one profile has reached capacity. The adjustment in the
 opening quantity can prevent an earlier buyer from filling its
 own cap by the required entry.
 
-\subsection{A finite range for the full contact map}
+\subsection{A finite range for the full contact map}\label{sec:finite-map}
 \begin{proposition}[An explicit supply range]\label{thm:finiteMap}
 Keep \(K_1,K_2,K_N>q\). Suppose the valuation assumptions hold
 through \(2q\), with \(A_i(y,x)\le Lx\) there, and
@@ -2108,15 +2141,22 @@ of \eqref{eq:quad} with the full limiting vector system for
 \(N=3,4,6,10,19,32\) gave a largest absolute discrepancy below
 \(2\times10^{-12}\) over the tested quantities and slopes.
 
+\clearpage
 \section{Capacity tests without entry spacing restrictions}\label{sec:general}
 
-Keep the fixed-cap primitives of Section~\ref{sec:fixed}, and write
-\(q=q_b\). The gaps can be arbitrarily close but must be distinct.
-We give tests using only the input parameters, followed by a
-necessary and sufficient test using a monotone scalar inversion.
-The latter allows several uncapped entrants to trade together and
-does not prescribe the order of cap contacts. In particular it tests
-capacities outside the region of Theorem~\ref{thm:region}.
+Section~\ref{sec:design} constructs capacities for a prescribed
+supply. We now take the entire capacity vector as given and ask
+whether it supports that supply. Table~\ref{tab:tests} summarizes
+the assumptions and conclusions of the tests below.
+
+Keep the fixed-cap primitives of Section~\ref{sec:fixed} and write
+\(q=q_b\). The entry prices may be arbitrarily close but must be
+distinct. We first derive bounds from the input parameters and an
+exact interval for the last middle capacity under ordered contacts.
+We then recover aggregate demand from opponents' purchases.
+This gives necessary and sufficient tests that allow several
+entrants to trade together, including cases outside the ordered
+region of Theorem~\ref{thm:region}.
 
 \subsection{An upper bound on what entrants can absorb}
 Throughout this section take a common \(L>0\) with
@@ -3133,8 +3173,6 @@ discrepancy below \(5\times10^{-10}\) in contact and terminal
 quantities divided by \(q\). The script checks the prefix maximum
 against full subset enumeration in 140 rational cases. Separate
 tests exercise a flat terminal map and a binding denominator floor.
-These checks compare implementations. The claims about all prices
-and all openings rely on the proofs.
 
 \section{The boundary in capacity space}\label{sec:boundary}
 
@@ -3558,8 +3596,6 @@ check all 70 nonempty principal minors across the eight matrices.
 Two further price bands in these tests have \(Y/\delta=1\)
 and \(4.5\), respectively. Only the first of these uses the
 sufficient condition \eqref{eq:last} to force the order.
-The numerical comparisons illustrate the local geometry.
-They do not certify the signs on a continuum.
 
 \subsection{Regular boundary points with overlapping entries}\label{loc:over}
 The signed quantity at \(b_j\) has a precise limitation. A buyer
@@ -3657,7 +3693,7 @@ implicit function theorem again.
 A degenerate zero need not separate opposite signs. For multiple
 events or changing event sequences use Section~\ref{sec:general}.
 
-\section{Scope and further questions}
+\section{Concluding remarks}
 Aggregate purchases give the GPC operator \eqref{eq:activeoperator}
 between switches. Opponent purchases give \eqref{eq:opponents}
 across switches. Integrating past a cap retains the slack lost
@@ -3665,22 +3701,18 @@ in the observed fill. Fixing supply adds the rank-one correction
 in \eqref{eq:jac}. This explains why the five-buyer market in
 the introduction fails when a later capacity falls.
 
-With the first two and final limits slack,
-Theorems~\ref{thm:sign}--\ref{thm:allfibres} give the ordered
-boundary by price integration and orient its faces using backward
-weights under \eqref{eq:marginalbound}. For bounds from primitives
-alone see Theorems~\ref{thm:tail}, \ref{thm:direct} and \ref{thm:score}.
-For overlap, Theorem~\ref{thm:any} tests feasibility and
-Proposition~\ref{thm:over} describes regular local boundaries.
-Classifying singular boundaries and finding a finite test at
-singular terminal prices remain open.
-
-The sharp count \(N-3\) allows capacities to depend on supply
-and keeps buyer 1 unconstrained. The count with a cap on buyer 1
-is open. The quadrature in Section~\ref{sec:many} concerns the
-small-supply limit. Moving budgets can release earlier contacts.
-Expected-payoff criteria, free terminal prices and selection of
-the supply anchor require separate analysis.
+With the first two and last capacities slack, the signed test
+characterizes the ordered region. Under \eqref{eq:marginalbound},
+backward weights determine the orientation of its faces.
+When entries overlap, Theorem~\ref{thm:any} tests feasibility
+and Proposition~\ref{thm:over} describes regular local boundaries.
+A global description of singular contacts and a finite test at
+singular terminal prices remain open. The sharp count \(N-3\)
+allows capacities to depend on the target supply and keeps buyer~1
+unconstrained. Allowing that buyer to bind, or allowing a moving
+budget to release a contact, changes the counting problem.
+Further questions concern expected-payoff criteria and the joint
+determination of terminal price and quantity.
 \bibliographystyle{plain}
-\bibliography{gpc-iii-refs-v06}
+\bibliography{gpc-iii-refs-v07}
 \end{document}

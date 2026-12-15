@@ -2,7 +2,7 @@
 
 Open with a decision that a trader, a hedger or an auction participant could face. State what the decision maker knows, what stays fixed and what would count as failure. Return to that decision in the last paragraph of the argument.
 
-Use the following four steps in the introduction and again within each major application. In the introduction, give the reader the decisive identity and the economic answer before the technical roadmap. In the proofs, carry the same objects through the change of variables, the test and the reconstruction. Rectification, construction of a potential and separation of an operator are mathematical tools used within these steps.
+Use the four steps to plan the introduction and each major application. Keep their names out of the manuscript headings. Let the economic question lead to the choice of coordinates in connected paragraphs. Give the reader the main result and, when it helps, one governing identity. Introduce technical changes of variables with the model. A neutral heading such as *Main results* or *Main contributions* can group the theorem references. In the proofs, carry the same objects through the change of variables, the test and the reconstruction. Rectification, construction of a potential and separation of an operator are mathematical tools used within these steps.
 
 ## 1. Primal Obstruction
 
@@ -34,7 +34,7 @@ End with a comparative static or a counterexample. Change one input, recompute a
 
 ## Applying the four steps
 
-The rows refer to the [foundational manuscript](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/9f854ba16caf23038906d9832c19b5545244a603/review/Generalized_Price_Coordinates.pdf) and [Papers II and III](../companions/README.md). Symbols are local to each application.
+The rows refer to the [foundational manuscript](Generalized_Price_Coordinates.pdf) and [Papers II and III](../companions/README.md). Symbols are local to each application.
 
 | Application | Primal obstruction | Price-coordinate pullback | Integrable part and remaining test | Reconstruction and boundary |
 | --- | --- | --- | --- | --- |

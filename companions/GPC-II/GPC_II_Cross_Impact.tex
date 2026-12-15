@@ -1,9 +1,9 @@
-% Private companion draft 0.4, 15 December 2026. GPC reference 9f854ba.
+% Private companion draft 0.5, 15 December 2026. GPC reference ae2ca83.
 % Build from a clean directory with pdflatex, bibtex, pdflatex, pdflatex.
-\begin{filecontents*}{gpc-ii-refs-v04.bib}
+\begin{filecontents*}{gpc-ii-refs-v05.bib}
 @unpublished{yeGPC,
  author={Ye, Siyuan}, title={Generalized Price Coordinates},
- note={Private working paper, revision 9f854ba}, year={2026}
+ note={Private working paper, revision ae2ca83}, year={2026}
 }
 
 @article{schneiderlillo2019,
@@ -62,10 +62,37 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usepackage[hidelinks]{hyperref}
+% PDF text extraction for extensible delimiters and large operators.
+\ifdefined\pdfglyphtounicode
+  \pdfgentounicode=1
+  \pdfglyphtounicode{mapsto}{007C}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{radicalBig}{221A}
+  \pdfglyphtounicode{braceleftbigg}{007B}
+  \pdfglyphtounicode{bracerightbigg}{007D}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{bracketleftBigg}{005B}
+  \pdfglyphtounicode{bracketrightBigg}{005D}
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{bracketleftBig}{005B}
+  \pdfglyphtounicode{bracketrightBig}{005D}
+  \pdfglyphtounicode{bracelefttp}{23A7}
+  \pdfglyphtounicode{braceleftbt}{23A9}
+  \pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{braceex}{23AA}
+  \pdfglyphtounicode{contintegraltext}{222E}
+  \pdfglyphtounicode{contintegraldisplay}{222E}
+\fi
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
 \newcommand{\dd}{\mathrm d}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Sym}{\operatorname{sym}}
@@ -81,10 +108,11 @@
 A price loop may leave a position to unwind. For state-dependent cross-impact,
 we identify the one-form governing execution cost after inventory is closed.
 Without a common trading-rate bound, its closedness characterizes the absence
-of manipulation at a fixed reference under linear recovery. With two assets,
-a rate limit \(V\) and identity response at the reference, write \(k\) for the
-density of its exterior derivative. On every prescribed positive horizon
-the infimum of locally safe recovery rates is \(V\|\nabla k(0)\|/4\).
+of manipulation at a fixed reference under linear recovery. In two dimensions
+we consider a rate limit \(V\) and identity response at the reference.
+Letting \(k\) denote the density of the exterior derivative of the cost form,
+we show that the infimum of locally safe recovery rates is
+\(V\|\nabla k(0)\|/4\) on every prescribed positive horizon.
 An inventory circle through the origin attains the leading bound. Analytic
 symmetric positive definite responses agreeing through second order can
 give different outcomes at equality. We distinguish local safety from a test
@@ -95,72 +123,83 @@ memory mixtures.
 
 \section*{Introduction}
 \addcontentsline{toc}{section}{Introduction}
-A trader buys and sells several assets and finishes with the
-original inventory. Must the trades have cost money? In a
-smooth state-dependent market the answer can depend on which
-differential form is integrated around a price loop. A loop
-that returns every quote to its starting point can leave the
-trader holding shares. Closing that position is part of the
-problem.
+Must every share round trip incur a nonnegative execution cost?
+For a trading rate \(v\) and a vector of quotes \(S\), a round trip
+requires \(\int_0^T v\,\dd t=0\), while its cost is
+\(\int_0^T S^\mathsf{T}v\,\dd t\). With state-dependent cross-impact,
+a trader can return every quote to its initial value and still hold
+a position. The cost of closing that position enters the test for
+price manipulation.
 
-\paragraph{Primal obstruction.}
-In inventory variables a round trip is the linear condition
-\(\int v\,\dd t=0\). Its cost \(\int S^\mathsf T v\,\dd t\)
-depends on a price response driven by the whole program.
 Schneider and Lillo \cite[Lemmas~3.5 and~3.9]{schneiderlillo2019}
-exploit short trades for rate laws and transient kernels.
-Hey, Mastromatteo and Muhle-Karbe \cite{hey2026cross} examine
-concave cross-impact. Bilarev \cite[Theorem~5.1.4]{bilarev}
-studies a potential in trade space for rapid round trips.
-Lee \cite[Theorems~8.1--8.2 and Remark~8.3]{lee2026} uses
-remote compensation for decaying memory and studies the role
-of reachable states. For a response field \(G(S)\), even a
-very fast price loop can accumulate a share displacement.
-An argument based on the flux of shares still has to determine
-the cash effect of closing them.
+use short trades to derive restrictions on rate laws and transient
+kernels. Hey, Mastromatteo and Muhle-Karbe \cite{hey2026cross}
+study concave cross-impact. Bilarev \cite[Theorem~5.1.4]{bilarev}
+uses a potential in trade space for rapid round trips.
+Lee \cite[Theorems~8.1--8.2 and Remark~8.3]{lee2026} studies
+compensation at distant times under decaying memory and the role
+of reachable states. A common rate limit restricts how quickly
+a trader can traverse a price loop. A prescribed horizon also
+limits the time available to unwind the remaining shares.
+Both restrictions affect the comparison between circulation
+and recovery.
 
-\paragraph{Price-coordinate pullback.}
-Start at the recovery center \(s_0\) and set \(x=S-s_0\).
-In generalized price coordinates (GPC) the inverse of the
-response converts pure quote increments back to shares
-\cite[Sections~1 and~5]{yeGPC}. For
-\(\dot S=G(S)v-\rho x\), put \(A=G^{-1}\).
-The inversion gives \(\dd Q=A\,\dd S+\rho Ax\,\dd t\).
-Before integrating, subtract the value of the final position
-at the initial quote. This selects one scalar form
-\(\beta=x^\mathsf T A\,\dd S\). Recovery contributes the
-separate nonnegative term \(\rho x^\mathsf T A x\,\dd t\)
-when the symmetric part of \(A\) is positive definite.
+Generalized price coordinates (GPC) express a quote increment
+in the shares required to produce it \cite[Sections~1 and~5]{yeGPC}.
+Let \(s_0\) be the initial quote and recovery center, set
+\(x=S-s_0\), and write \(A=G^{-1}\). For the response
+\(\dot S=G(S)v-\rho x\), the share increment is
+\(\dd Q=A\,\dd S+\rho Ax\,\dd t\). Valuing the net trade at
+\(s_0\) and subtracting that value from the execution cost gives
+\[
+  C-s_0^\mathsf{T}\Delta Q
+   =\int_S\beta+\rho\int_0^T x^\mathsf{T}A(S)x\,\dd t,
+   \qquad \beta=x^\mathsf{T}A(S)\,\dd S .
+\]
+The left side equals the cash cost on a share round trip.
+When the symmetric part of \(A\) is positive definite, recovery
+contributes a nonnegative amount. Radial integration splits
+\(\beta\) into the differential of a nonnegative potential and
+a remainder determined by \(\dd\beta\). This separates the
+cost that can circulate from the inventory that must be closed.
 
-\paragraph{Integrability and the remaining obstruction.}
-A radial integral gives a nonnegative potential. The remaining
-one-form is determined by \(\dd\beta\), as the decomposition
-in Section~\ref{sec:ref} shows. With no common rate limit,
-a small loop extracts its signed flux at second order. At the
-reference quote, correcting the shares costs only fourth order
-in the loop size. Under a speed limit the trader must spend
-time on the loop. In two dimensions a cubic potential removes
-as much of the leading cost field as possible. The residual
-has an exact norm that can be compared to recovery.
+\paragraph{Main results.}
+Where \(\dd\beta\ne0\), a small oriented price loop can generate
+a second-order gain while the inventory correction at the
+reference costs only fourth order in the loop size. With no
+common rate limit the trade can be compressed to any horizon.
+Theorem~\ref{thm:A1} therefore characterizes safety at a fixed
+center by \(\dd\beta=0\). Testing \(n+1\) affinely independent
+centers in \(n\) assets recovers a Hessian condition on \(A\)
+(Corollary~\ref{thm:A2}).
 
-\paragraph{Pushforward and sharp thresholds.}
-In the units \(G(s_0)=I\), let \(k\) be the density of
-\(\dd\beta\). A circle in inventory space realizes the adverse
-direction at the leading order and closes shares exactly.
-With a Euclidean speed limit \(V\) the infimum of locally
-safe recovery rates is \(V\|\nabla k(0)\|/4\) on every
-prescribed positive horizon. The same scalar leaves the
-endpoint undecided. Two symmetric responses agreeing through
-second order yield opposite outcomes there
+With a Euclidean rate limit \(V\), two assets and \(G(s_0)=I\),
+let \(k\) denote the density of \(\dd\beta\) in displacement
+coordinates. The local critical infimum on each positive horizon
+is \(V\|\nabla k(0)\|/4\) (Theorem~\ref{thm:A11}).
+Minimizing the leading residual over cubic potentials gives the
+factor \(1/4\). A circle in inventory space attains the bound.
+At equality a fifth-order cost expansion distinguishes two analytic
+symmetric responses that agree through second order
 (Proposition~\ref{thm:A13}).
 
-Section~\ref{sec:domain} gives a different test when the domain
-is fixed and the horizon can vary. Sections~\ref{sec:storage}
-and~\ref{sec:mix} retain hidden states when the quote cannot
-determine the response. The fixed-horizon memory bound there
-uses a separate state energy and an inventory construction.
-The final section checks the original cash flows numerically.
-Independent proof and priority review remain open.
+On a fixed price domain, at positive recovery and over all
+finite horizons, each admissible oriented price loop has a
+fastest feasible traversal. Theorem~\ref{thm:A3}
+compares its recovery cost with the signed circulation.
+Corollary~\ref{thm:A4} classifies the critical rate as zero,
+strictly positive and finite, or infinite. Every finite endpoint
+in this setting is safe.
+
+When different histories give the same quote, we retain the
+state that determines the response. Theorem~\ref{thm:A7}
+characterizes safety over all finite horizons by a storage
+inequality on this state. For matrix-valued mixtures of decay
+rates, Theorem~\ref{thm:A8} gives the sharp condition
+\(\rho\ge\kappa V\) on each prescribed horizon under a quadratic
+bound of size \(\kappa\) and a tangential leading term.
+Section~\ref{sec:checks} compares the asymptotic costs with
+direct integration of the original cash flows.
 
 \section{Share closure and relative execution cost}\label{sec:cost}
 \subsection{The fixed-reference criterion}\label{sec:ref}
@@ -283,17 +322,15 @@ symmetric part. Its cost form has nonzero exterior derivative at the center. Eve
 a common positive rate limit cannot suppress all sufficiently small, fast oriented
 loops in this example, as shown in Section~\ref{sec:domain}.
 
-\paragraph{Interpretation.} At one reference, the relevant flux is the scalar
-integral in \eqref{eq:A.2}. Testing across references recovers the individual
-share forms and reciprocity. A change of reference here changes the initial
-condition and recovery center while keeping the response field fixed in absolute
-price coordinates.
+At a single center the scalar flux in \eqref{eq:A.2} governs
+the cost test. Varying the initial quote and recovery center
+together, with \(G\) fixed in absolute price coordinates, recovers
+the individual share forms and reciprocity.
 
-\paragraph{Scope of the obstruction.}
-The compression argument requires the ability to execute the same share program
-arbitrarily quickly. A speed limit removes precisely this step. A calendar-time
-resilience threshold can then depend on the feasible speed and the subset of the
-state space that a trader can reach.
+The proof of Theorem~\ref{thm:A1} compresses a fixed share program
+into an arbitrarily short time interval. Under a trading-rate
+limit \(V\), the time required to traverse the loop determines how
+much recovery can offset its circulation.
 
 \section{Local safety under a trading-rate limit}\label{sec:local}
 \subsection{The critical infimum in two dimensions}
@@ -306,7 +343,9 @@ V\), assume \(G\) is \(C^2\) near \(s_0\) and \(G(s_0)=I\). Write
 Here \(k\) is the scalar density of the exterior derivative of the relative cost
 form. It vanishes at zero. For a given \(T>0\), call \(\rho\) locally safe if
 there is a ball about \(s_0\) in which every share round trip of duration \(T\)
-staying in that ball costs at least zero.
+staying in that ball costs at least zero. The factor \(1/4\) comes
+from minimizing the maximum residual on the unit circle after
+subtracting a cubic gradient from the quadratic cost field.
 
 \begin{theorem}[Local critical infimum]\label{thm:A11}
 For every \(T>0\),
@@ -382,12 +421,12 @@ on such curves. Homogeneity bounds each quotient by the displayed
 maximum for every \(P\). The choice \(P_3\) in the proof gives
 the upper bound \(\lambda=\|c\|/4\), and the offset circle
 attains it since \(R(q)^\mathsf T u=-V\|q\|^2\).
-By contrast the radial decomposition leaves the quadratic field
+The radial decomposition alone leaves the quadratic field
 \((c^\mathsf T x)(-x_2,x_1)^\mathsf T/3\), with unit-circle
 maximum \(\|c\|/3\). The additional cubic adjustment is needed
 for the sharp bound when \(c\ne0\). Reconstructing a share
 program and estimating its terminal quote in \eqref{eq:A.12}
-is what turns the polynomial identity into an execution result.
+establish the corresponding bound for execution costs.
 
 \paragraph{Units.} For a symmetric positive definite reference response \(G_0\),
 the transformation \(x=G_0^{-1/2}(S-s_0)\), \(u=G_0^{1/2}v\) preserves relative
@@ -528,10 +567,10 @@ Under \eqref{eq:etabound} fix \(\eta\) before shrinking the program
 inside the disk. Both halves close inventory exactly.
 \end{proof}
 
-\paragraph{Consequence.} The local infimum in \eqref{eq:A.11} need not be
-attained. For a fixed disk and horizon, strict negative cost persists over a
-neighborhood of the rate. This is compatible with the all-horizons endpoint result
-in Corollary~\ref{thm:A4}, where the state domain is fixed.
+The infimum in \eqref{eq:A.11} can therefore fail to be attained.
+Local safety allows the disk to shrink as the rate varies. On a
+fixed disk a strictly negative cost persists for nearby rates,
+which leads to the endpoint conclusion of Corollary~\ref{thm:A4}.
 
 \section{Global tests on a fixed price domain}\label{sec:domain}
 \subsection{An oriented-curve criterion}
@@ -649,9 +688,14 @@ and relative cost doubles.
 
 \paragraph{Smooth example.} Set \(a=d=1\), \(b=\lambda r^2/(\ell^2+r^2)\),
 \(0<\lambda<1,\ 0<\ell<R\). The Cartesian cross term is
-\(\lambda[x(Jx)^\mathsf{T}+(Jx)x^\mathsf{T}]/(\ell^2+r^2)\). Since \(m\ge1>|b|\),
-reachability does not bind in \eqref{eq:A.5}. The maximum of \(|b|/r\) occurs at
-\(\ell\), giving \(\boldsymbol{\rho_c=V\lambda/(2\ell)}\).
+\(\lambda[x(Jx)^\mathsf{T}+(Jx)x^\mathsf{T}]/(\ell^2+r^2)\). For every \(0<r<R\),
+\[
+  \inf_{0<s\le r}\frac{m(s)}s\ge \frac1r>\frac{|b(r)|}r .
+\]
+Thus the reachability constraint in Theorem~\ref{thm:A5} is slack
+at every radius. The minimum in \eqref{eq:A.5} reduces to
+\(|b(r)|/r=\lambda r/(\ell^2+r^2)\), whose maximum at \(r=\ell\)
+gives \(\rho_c=V\lambda/(2\ell)\).
 
 \section{A storage criterion for hidden states}\label{sec:storage}
 Two histories may give the same price and different future
@@ -859,10 +903,10 @@ Below the threshold a finite member has strictly negative cost. At or above it t
 energy bound applies to every admissible path.
 \end{proof}
 
-\paragraph{Structure.} No simultaneous diagonalization of the matrices is used. In
-general, a bound on \(N\) alone gives only the sufficient side. The tangential
-behavior in \eqref{eq:A.7} supplies a direction along which that bound can be
-approached.
+The energy estimate applies to noncommuting matrices. The bound
+on \(N\) gives sufficiency, while the tangential behavior in
+\eqref{eq:A.7} supplies a direction along which the bound is attained
+in the limit.
 
 \paragraph{When the leading term is less restrictive.}
 Keep the regularity of Theorem~\ref{thm:A8} and replace \eqref{eq:A.7} by
@@ -921,18 +965,18 @@ inventory, and strict witnesses persist under small parameter changes. The
 displayed bound need not be sharp.
 \end{itemize}
 
-\par\smallskip\noindent\emph{A control example.}\enspace With one mode of unit
-mass, replacing the cross term by \(\lambda\Nm z z\) gives the same magnitude.
-Here \(z=X_a\) and the quote displacement is the gradient of \(\Nm
-z^2/2+\lambda\Nm z^3/3\) in \(z\). The associated recovery term is nonnegative, so
-all rates are safe. Orientation matters even at the same order of growth.
+\begin{remark}[Direction of the nonlinear response]
+For a single mode of unit mass, the radial term \(\lambda\|z\|z\)
+has the same magnitude as \(\lambda\|z\|Jz\). With \(z=X_a\),
+the radial model has quote displacement
+\(\nabla(\|z\|^2/2+\lambda\|z\|^3/3)\). Its recovery contribution
+is nonnegative, so every rate is safe. Equation~\eqref{eq:A.10}
+uses the tangential direction, the specified normalization of
+\(z\) and a fixed \(\lambda\). The initial kernel slope alone
+cannot identify the nonlinear response.
+\end{remark}
 
-\paragraph{Limit of the inference.} Equation \eqref{eq:A.10} fixes the
-normalization of the recovery-weighted state and the coefficient \(\lambda\).
-Changing the spectrum changes this state. The formula does not identify a general
-nonlinear kernel from its initial slope.
-
-\section{Numerical checks and scope}
+\section{Numerical verification and concluding remarks}
 \label{sec:checks}
 The companion program checks the quadratic decomposition for a
 symbolic first derivative of \(G\) and integrates the two elementary
@@ -982,28 +1026,26 @@ We use closed-form mode responses with direct quadrature at
 we obtain the scaled costs \(-0.64633\), \(0.00194\) and \(0.65021\).
 The limits for \(\nu^2C\) from \eqref{eq:A.9} are
 \(-0.64950\), zero and \(0.64950\).
-These checks exercise finite examples. They cannot certify the full
-mixture class or the absence of other profitable strategies.
 
-\paragraph{What survives reconstruction.}
-For an invertible price response, GPC reduces the cash test to
-a primitive, a recovery integral and circulation. Share closure
-then determines which adverse curves can actually be used.
-At a fixed center the unrestricted-speed obstruction is
-\(\dd\beta\). Under the cap, the local coefficient is the least
-possible leading residual after subtracting a potential. With
-memory, state closure determines whether either calculation is
-available from quotes alone.
+For an invertible response, generalized price coordinates separate
+execution cost into a change in potential, a recovery integral
+and a circulation term. A profitable strategy must also close
+inventory. Without a common rate limit, the cost of the correction
+is of higher order than the adverse circulation. Under a rate
+limit, optimizing the potential and realizing the residual with
+a closed inventory path give the sharp local coefficient.
+On a prescribed domain the reachable loops determine the
+threshold, including its endpoint.
 
-\paragraph{Scope.}
-The local infimum uses a bound on trading speed, with no bound on
-how quickly the direction may change. The result does not assert
-safety outside a sufficiently small neighborhood. The storage
-criterion allows hidden states but uses arbitrarily long horizons.
-The fixed-horizon mixture theorem relies on the specific sector
-and directional assumptions of \eqref{eq:A.7}. Additional spread, latency,
-inventory constraints, stochastic drivers and other memory laws
-require their own tests.
+With memory, the relevant state depends on the information needed
+to determine future quotes. The storage criterion uses the time
+available over arbitrary finite horizons to remove terminal
+inventory. On a prescribed horizon the mode energies and the
+tangential condition \eqref{eq:A.7} give matching bounds by a
+different construction. The offset circles in Section~\ref{sec:local}
+and the repeated rotations in Section~\ref{sec:mix} both require
+arbitrarily rapid changes of direction. Bounding the speed of
+turning would constrain the attainable circulation in both models.
 \bibliographystyle{plain}
-\bibliography{gpc-ii-refs-v04}
+\bibliography{gpc-ii-refs-v05}
 \end{document}

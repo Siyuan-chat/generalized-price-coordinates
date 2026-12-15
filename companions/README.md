@@ -1,11 +1,11 @@
 # Generalized Price Coordinates II and III
 
-Private research drafts of 15 December 2026. Paper II is at version 0.4 and paper III is at version 0.6. Both use the notation and typesetting of the GPC review manuscript ([PDF](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/9f854ba16caf23038906d9832c19b5545244a603/review/Generalized_Price_Coordinates.pdf) · [LaTeX](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/9f854ba16caf23038906d9832c19b5545244a603/review/Generalized_Price_Coordinates_figures_full.tex)). The [series writing guide](../review/GPC_WRITING.md) follows each economic question through the change of coordinates and back. Theorem numbers are internal to each paper.
+Private research drafts of 15 December 2026. Paper II is at version 0.5 and paper III is at version 0.7. Both use the notation and typesetting of the GPC review manuscript ([PDF](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/ae2ca83841885a0b96666aed699d6caf6115aa89/review/Generalized_Price_Coordinates.pdf) · [LaTeX](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/ae2ca83841885a0b96666aed699d6caf6115aa89/review/Generalized_Price_Coordinates_figures_full.tex)). The [series writing guide](../review/GPC_WRITING.md) follows each economic question through the change of coordinates and back. Theorem numbers are internal to each paper.
 
 | Paper | Files | Starting point |
 | --- | --- | --- |
-| II · Cross-Impact and the Cost of Round Trips | [PDF](GPC-II/GPC_II_Cross_Impact.pdf) · [LaTeX](GPC-II/GPC_II_Cross_Impact.tex) | Theorem 1 for the cost form, Theorem 3 and Proposition 4 for the local threshold |
-| III · Equilibrium with Entry and Capacity Constraints | [PDF](GPC-III/GPC_III_Equilibrium.pdf) · [LaTeX](GPC-III/GPC_III_Equilibrium.tex) | Section 11 for the capacity boundary, equations (G1)–(G3) for the transformation, Table 3 for general feasibility and Sections 8–9 for small supply and the sharp count |
+| II · Cross-Impact and the Cost of Round Trips | [PDF](GPC-II/GPC_II_Cross_Impact.pdf) · [LaTeX](GPC-II/GPC_II_Cross_Impact.tex) | Page 2 for the main results, Section 2 for the local threshold, Section 3 for the domain test and Sections 4–5 for hidden states and memory |
+| III · Equilibrium with Entry and Capacity Constraints | [PDF](GPC-III/GPC_III_Equilibrium.pdf) · [LaTeX](GPC-III/GPC_III_Equilibrium.tex) | Page 2 for the main contributions, page 6 for notation, Sections 8–9 for small supply and the sharp count, Table 3 for feasibility and Section 11 for the capacity boundary |
 
 ## What the two papers establish under their assumptions
 
@@ -165,8 +165,15 @@ done
 printf 'Built both PDFs in %s\n' "$out"
 ```
 
+## Editorial checks for II v0.5 and III v0.7
+
+The two PDFs have 14 and 46 pages. The revision preserves the text and numbering of all 50 theorem, lemma, proposition and corollary statements and their proofs. All five verification scripts reproduced the reference JSON files byte for byte. Both PDFs have embedded fonts. The page checks include $G_\eta$ in Proposition 4 of II (p. 6) and $\det J$ in equation (49) of III (p. 41).
+
+Both bibliographies cite GPC I as [7] at revision `ae2ca83`. The citations in II refer to Sections 1 and 5. Those in III refer to Sections 1 and 4 and Appendix A.
+
 ## Review before a joint release
 
 1. **Cross-impact.** Compare the fixed cap and compensation arguments with [Lee, Theorems 8.1–8.2 and Remark 8.3](https://arxiv.org/abs/2609.02447) and the trade-space criterion of [Bilarev, Theorem 5.1.4](https://doi.org/10.18452/19592). Reconcile the nonlinear state and admissible strategies with the full revised text of [Hey, Mastromatteo and Muhle-Karbe](https://doi.org/10.2139/ssrn.5046242). The comparison to that revision remains incomplete.
 2. **Equilibrium.** Match the boundary and deviation rules against [Anderson and Hu, Lemma 3, Theorem 7 and p. 21 of the working paper](https://www.ceem.unsw.edu.au/sites/default/files/migration_files/ceem/publication-documents/asymmetric_sfe31.pdf) and [Ruddell, Philpott and Downward, Theorem 4](https://www.epoc.org.nz/papers/RuddellPhilpottDownwardOR.pdf). Compare the interior obstruction with [Baldick and Hogan, Sections 6.3–6.5](https://www.pserc.cornell.edu/empire/pwp089.pdf). The buyer-to-seller transformation alone cannot identify the two auctions. Expected-payoff equilibrium, variable terminal prices and moving budget limits require separate analysis.
-3. **Proof review.** Seek independent scrutiny of the fifth-order expansion and the fixed-horizon memory limit in II, and of singular entry, graph completion, the capacity bounds, the auxiliary comparison, the limiting inversion, the backward weights at coincident events and the local overlap argument in III. Resolve priority and update the GPC cross-references against the release manuscript before describing the results as new.
+3. **Proof review.** Seek independent scrutiny of the fifth-order expansion and the fixed-horizon memory limit in II, and of singular entry, graph completion, the capacity bounds, the auxiliary comparison, the limiting inversion, the backward weights at coincident events and the local overlap argument in III. Resolve priority before describing the results as new.
+4. **Reference [7].** When GPC I receives a public identifier, replace the working-paper entries in both sources with the verified preprint number or DOI. Check Sections 1, 4 and 5 and Appendix A against that edition and rebuild both PDFs.
