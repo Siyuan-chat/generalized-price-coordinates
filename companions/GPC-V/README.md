@@ -1,0 +1,57 @@
+# GPC5 · When Does Competitive Clearing Produce Square-Root Price Impact?
+
+**Internal research project · GPC V · 16 December 2026**
+
+[Read the 26-page synthesis](phase7/GPC_Synthesis.pdf) · [TeX](phase7/GPC_Synthesis.tex) · [Source bundle](phase7/GPC_Synthesis_source.zip) · [Reproduction](phase7/README.md) · [Series](../README.md)
+
+The starting experiment is a competitive re-clearing with a frozen inventory plan. How much can a buyer obtain for a given increase in the marginal price? The answer depends on how many accounts become sellers and how much each can deliver. The inverse of that quantity schedule gives price impact from the initial ask. The sell-side experiment starts from the initial bid.
+
+The archived synthesis writes the relative quantity schedule as Φ with a side and state subscript. In the notation of [GPC I](../../README.md) this is a normalized increment of the **share coordinate Ψ**. GPC I reserves Φ for notional. The auction payment and a sweep integral generally differ. Monetary prices in local examples may be shifted by a common positive constant.
+
+## Reading guide
+
+| Stage | Note | Role |
+| --- | --- | --- |
+| 01 | [Discrete behavior](phase1/GPC_Behavior_Phase_I.pdf) · [interactive HTML](phase1/GPC_Behavior_Phase_I.html) | Wealth, inventory and the unit of observation |
+| 02 | [Finite market](phase2/GPC_Finite_Market.pdf) | Two roles, clearing, allocation and settlement |
+| 03 | [Recovery](phase3/GPC_Recovery.pdf) | Ordinary flow and evolving inventory |
+| 04 | [Theorems I, II and IV](phase4/GPC_Theorems.pdf) | Account response, inversion, finite-size benchmark |
+| 05 | [Theorem III](phase5/GPC_Identification.pdf) | Partial identification, order data and auction evidence |
+| 06 | [Theorems V and VI](phase6/GPC_Alignment.pdf) | Competitive alignment and recovery |
+| 07 | [Synthesis and audit](phase7/GPC_Synthesis.pdf) | Common model, corrected interfaces, counterexamples and proposed paper structure |
+
+Start with 07, pp. 3–4, 8 and 19–21. Page 8 identifies a conditional equivalence. In the locally linear supply model the weighted activation law already selects the exponent. Pages 20–21 vary the inventory fraction and separate a statement for almost every fraction from the special case of one half. The frozen response, a trading trajectory and a distributional tail are separate objects.
+
+Pages 22–24 distinguish public experimental evidence from synthetic checks. The theory assumes price taking, fixed private exposures, and specified updating opportunities. The archive does not establish those hypotheses for actual metaorders. The early models below explore different markets. Their assumptions must be checked separately.
+
+## Earlier research notes
+
+| Question | Manuscript | Source and checks |
+| --- | --- | --- |
+| Entry in a static auction | [Buyer entry](history/GPC_Square_Root_Entry.pdf) | [TeX](history/GPC_Square_Root_Entry.tex) |
+| Inventory adjustment | [Inventory bands](history/GPC_Inventory_Bands.pdf) | [ZIP](history/GPC_Inventory_Bands_source.zip) |
+| Quote revisions | [Revision clocks](history/GPC_Revision_Clocks.pdf) | [ZIP](history/GPC_Revision_Clocks_source.zip) |
+| Strategic demand | [Impact extensions](history/GPC_Impact_Extensions.pdf) | [ZIP](history/GPC_Impact_Extensions_source.zip) |
+| Competitive selection | [Selection boundary](history/GPC_Selection_Boundary.pdf) | [ZIP](history/GPC_Selection_Boundary_source.zip) |
+| Robustness across models | [Universality](history/GPC_Universality.pdf) | [ZIP](history/GPC_Universality_source.zip) |
+| Liquidity near the boundary | [Boundary flow](history/GPC_Boundary_Flow.pdf) | [ZIP](history/GPC_Boundary_Flow_source.zip) |
+| Participation | [Dealer entry](history/GPC_Dealer_Entry.pdf) | [ZIP](history/GPC_Dealer_Entry_source.zip) |
+| Inventory technology | [Inventory choice](history/GPC_Inventory_Choice.pdf) | [ZIP](history/GPC_Inventory_Choice_source.zip) |
+| Ordinary trading | [Flow and crossover](history/GPC_Flow_and_Crossover.pdf) | [ZIP](history/GPC_Flow_and_Crossover_source.zip) |
+| Tokyo and US figures | [Digitized crossover evidence](history/GPC_Crossover_Test_ZH.pdf) | [ZIP](history/GPC_Crossover_Test_reproduction.zip) |
+| Scale bounds | [Finite band](history/GPC_Finite_Band.pdf) | [ZIP](history/GPC_Finite_Band_source.zip) |
+| Allocation within price | [Priority](history/GPC_Priority.pdf) | [ZIP](history/GPC_Priority_source.zip) |
+| Capital and participation | [Wealth](history/GPC_Wealth.pdf) | [ZIP](history/GPC_Wealth_source.zip) |
+| Independent observations | [Kinetic description](history/GPC_Kinetic.pdf) | [ZIP](history/GPC_Kinetic_source.zip) |
+
+## Reproduction and status
+
+From this directory run the commands below. Install the packages in [requirements.txt](phase7/requirements.txt) for numerical reproduction. The optional experiment can be repeated using a pinned external CSV as described in [07](phase7/README.md).
+
+~~~sh
+sha256sum -c archive.sha256
+sha256sum -c phase7/input_hashes.txt
+python3 -B phase7/reproduce.py
+~~~
+
+The [audit input](upload/GPC_Alignment.pdf) and the compiled copy under 06 have the same extracted text and different byte hashes. Both are retained for traceability. The archive manifest covers the original research files. The working notes are subject to independent review. The main manuscript and papers II–IV are unchanged.

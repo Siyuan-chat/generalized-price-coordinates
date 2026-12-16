@@ -8,6 +8,10 @@ Private research manuscripts. The three papers share the notation of [GPC I](../
 | III · Equilibrium with Entry and Capacity Constraints | [PDF](GPC-III/GPC_III_Equilibrium.pdf) · [LaTeX](GPC-III/GPC_III_Equilibrium.tex) | Introduction for the main contributions, Section 1 for notation, Sections 8–9 for small supply and the sharp count, Table 3 for feasibility, Section 11 for the capacity boundary and the appendix for a later block |
 | IV · Forced Sales under Continuous Execution | [PDF](GPC-IV/GPC_IV_Forced_Sales.pdf) · [LaTeX](GPC-IV/GPC_IV_Forced_Sales.tex) | Introduction for the main results and resource coordinates, Section 3 for recovery, Section 4 for the division of proceeds and Section 5 for equilibrium bids |
 
+## Research in progress
+
+[GPC5 · Square-root impact](GPC-V/README.md) is the internal fifth project. The [synthesis](GPC-V/phase7/GPC_Synthesis.pdf) consolidates the finite-market notes and audits the exponent assumptions. Its price experiment freezes inventory plans. The study is separate from the three working papers above.
+
 ## Results and assumptions
 
 ### II · Closing an inventory

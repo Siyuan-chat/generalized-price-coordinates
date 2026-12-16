@@ -1,0 +1,66 @@
+[ledger]
+pre-states / signs / quantities checked: 3250
+{'policy': 'local', 'states': 125, 'SCCs': 1, 'closed_size': 125, 'P_spread_le_one': 0.30967178457492633, 'mean_spread_lots': 2.1790447739557424, 'P_short': 0.27556060490402684, 'P_exhaust': 0.3820926796200476, 'mean_filled_lots': 3.8351816436045403, 'mean_I_full': 0.41326744636468593, 'max_stationary_residual': 3.7903707950093235e-15}
+{'policy': 'cash_local', 'states': 125, 'SCCs': 1, 'closed_size': 125, 'P_spread_le_one': 0.3508197244229591, 'mean_spread_lots': 2.0676185748467555, 'P_short': 0.2917493686236159, 'P_exhaust': 0.3913885426581539, 'mean_filled_lots': 3.7556518172759286, 'mean_I_full': 0.4044343434626054, 'max_stationary_residual': 5.065392549852277e-16}
+{'policy': 'global', 'states': 125, 'SCCs': 97, 'closed_size': 29, 'P_spread_le_one': 1.0, 'mean_spread_lots': 0.606851712575071, 'P_short': 0.352533167740884, 'P_exhaust': 0.42658483374537004, 'mean_filled_lots': 3.4230195096162275, 'mean_I_full': 0.24911188234449644, 'max_stationary_residual': 2.525757381022231e-15}
+
+[crossing]
+Crossed states: 96 out of 125 impact bounds: 750 max total profit: 5
+
+[distribution]
+Joint CDF brute-force checks: 234 max error 9.992007221626409e-16
+
+[finite]
+Folded kernel, independent matrix exponential, 600 sorted sweeps OK.
+N=128 tests=2974 short=0 used=2355 deciles 0.75000 0.91240 1.09449 within 0.80212
+N=512 tests=2996 short=0 used=2362 deciles 0.83954 0.95376 1.08835 within 0.94581
+N=2048 tests=3001 short=0 used=2357 deciles 0.89112 0.97690 1.07421 within 0.99448
+N=8192 tests=3060 short=0 used=2377 deciles 0.92631 0.98879 1.05711 within 0.99958
+
+[average]
+Max relative mean difference between quadratures: 2.557597245100851e-08
+   4 q=0.0183 mean=0.2073293 log*mean=0.82931708 fraction=19.903610
+   6 q=0.00248 mean=0.0841827 log*mean=0.50509618 fraction=12.122308
+   8 q=0.000335 mean=0.03637703 log*mean=0.29101626 fraction=6.984390
+  10 q=4.54e-05 mean=0.01742778 log*mean=0.17427783 fraction=4.182668
+  12 q=6.14e-06 mean=0.009617328 log*mean=0.11540794 fraction=2.769791
+  16 q=1.13e-07 mean=0.004516039 log*mean=0.07225662 fraction=1.734159
+  20 q=2.06e-09 mean=0.003038076 log*mean=0.06076152 fraction=1.458277
+  24 q=3.78e-11 mean=0.002353436 log*mean=0.05648247 fraction=1.355579
+  32 q=1.27e-14 mean=0.001642963 log*mean=0.05257483 fraction=1.261796
+  48 q=1.43e-21 mean=0.001022382 log*mean=0.04907433 fraction=1.177784
+  64 q=1.6e-28 mean=0.0007398939 log*mean=0.04735321 fraction=1.136477
+  96 q=2.03e-42 mean=0.00047515 log*mean=0.04561440 fraction=1.094746
+ 128 q=2.57e-56 mean=0.0003494057 log*mean=0.04472393 fraction=1.073374
+ 192 q=4.13e-84 mean=0.0002281485 log*mean=0.04380451 fraction=1.051308
+ 256 q=6.62e-112 mean=0.0001692454 log*mean=0.04332683 fraction=1.039844
+ 384 q=1.7e-167 mean=0.0001115352 log*mean=0.04282951 fraction=1.027908
+ 512 q=4.38e-223 mean=8.314411e-05 log*mean=0.04256978 fraction=1.021675
+
+[rank]
+All 2- and 3-level states, both books. Non-crossed cases: 263
+n=  8 center=     64 fill=0.9837918 I/(2sqrtq)=0.877013 I/q=4.813005 common/q=0.941176 E sqrt offset=1.392841 residual=4.2e-16
+n=  8 center=     32 fill=0.9837919 I/(2sqrtq)=0.421322 I/q=2.312195 common/q=0.941176 E sqrt offset=1.442584 residual=2.4e-16
+n= 32 center=   1024 fill=0.9988350 I/(2sqrtq)=0.902398 I/q=10.130633 common/q=0.984615 E sqrt offset=1.546370 residual=1e-16
+n= 32 center=    512 fill=0.9988350 I/(2sqrtq)=0.180425 I/q=2.025515 common/q=0.984615 E sqrt offset=1.615944 residual=2e-16
+n=128 center=  16384 fill=0.9999246 I/(2sqrtq)=0.980505 I/q=22.143092 common/q=0.996109 E sqrt offset=1.602928 residual=1.6e-16
+n=128 center=   8192 fill=0.9999246 I/(2sqrtq)=0.088967 I/q=2.009168 common/q=0.996109 E sqrt offset=1.679693 residual=2.1e-16
+n=512 center= 262144 fill=0.9999952 I/(2sqrtq)=0.978878 I/q=44.277325 common/q=0.999024 E sqrt offset=1.619218 residual=2.1e-16
+n=512 center= 131072 fill=0.9999952 I/(2sqrtq)=0.044274 I/q=2.002625 common/q=0.999024 E sqrt offset=1.697980 residual=2.1e-16
+
+[scale]
+a=0.00000000 max error 1.414214 ticks
+Q=256 I=0.0436128 prediction=0.0441942 slope=0.5135
+Q=2048 I=0.123602 prediction=0.125 slope=0.5102
+Q=32768 I=0.498235 prediction=0.5 slope=0.5017
+a=0.00390625 max error 0.418841 ticks
+Q=256 I=0.00779819 prediction=0.00758252 slope=0.9989
+Q=2048 I=0.0519937 prediction=0.0517767 slope=0.8737
+Q=32768 I=0.390241 prediction=0.390388 slope=0.6245
+a=0.06250000 max error 0.468842 ticks
+Q=256 I=0.00195304 prediction=0.00194933 slope=1.292
+Q=2048 I=0.0156235 prediction=0.0153882 slope=1
+Q=32768 I=0.207066 prediction=0.207107 slope=0.8447
+
+[plots]
+

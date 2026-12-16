@@ -1,0 +1,6 @@
+prefix,n,market_count,first_lt,first_eq,first_gt,median_first_gap,min_eq,median_min_gap,lowered
+all,9181,104,0,165,9016,22,481,14,5155
+BB,4556,43,0,79,4477,22.0,225,14.0,2535
+Full,3735,47,0,78,3657,27,210,16,2054
+Other,290,5,0,6,284,27.0,24,17.5,171
+Same,600,9,0,2,598,22.0,22,11.0,395

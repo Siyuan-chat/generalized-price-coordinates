@@ -1,0 +1,450 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=23mm,headheight=26pt,headsep=14pt,footskip=25pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,graphicx,xcolor,booktabs,fancyhdr,array}
+\setmainfont{Noto Sans CJK SC}[BoldFont=Noto Sans CJK SC Bold]
+\setmonofont{DejaVu Sans Mono}[Scale=.87]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{173349}\definecolor{sea}{HTML}{006F62}
+\definecolor{fog}{HTML}{E8F5F2}\definecolor{slate}{HTML}{415C6F}\definecolor{warm}{HTML}{9F491D}
+\definecolor{edge}{HTML}{B6D3D2}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={从个体最优化到冲击指数}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\bfseries\color{sea} GPC \quad / \quad 市场微观结构}
+\fancyhead[R]{\small\color{slate}个体行为与竞争均衡 \quad 研究札记 04}
+\fancyfoot[L]{\small\color{slate}2026.12.16 \quad / \quad 中间定理一、二、四}
+\fancyfoot[R]{\small\bfseries\color{sea}\thepage\quad / \quad\pageref*{end}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{edge}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.15}\raggedbottom
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#2}{p#1}{\small\bfseries\color{sea} #1 \quad / \quad MICROSTRUCTURE\par}{\fontsize{20}{25}\selectfont\bfseries #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\bfseries\large #1\par}\nobreak}
+\newcommand{\idea}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{fog}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\note}[1]{\par{\small\color{slate}#1\par}}
+\newcommand{\tagline}[1]{\textbf{\color{warm}#1}}
+\newcommand{\R}{\mathcal R}\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\E}{\mathbb E}\newcommand{\Prb}{\mathbb P}
+\renewcommand{\arraystretch}{1.26}
+\begin{document}
+\color{ink}
+
+\newcommand{\pp}{\mathrel{\mathop{\longrightarrow}\limits^{\Prb}}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\dmu}{\,\mathrm d}
+\newcommand{\fin}{\hfill$\square$}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\clip}[1]{\left[#1\right]_+}
+\head{01}{从个体最优化到冲击指数}
+{\large\color{slate}微观行为的局部表示、有效供给与竞争均衡的线性边界\par}
+
+一笔买单将成交价格向上推移时，卖方供给来自两个来源。第一部分来自原本就在卖、且仍能追加数量的账户。第二部分来自价格提高后才愿意卖出的账户。两者在目标订单量上各能交付多少，决定了逆供给曲线的局部形状。
+
+\idea{\textbf{核心结果}\quad 在统一局部近似有效、新增卖方尚未大量耗尽的区间内，参考价上方整段平方根缩放极限等价于两个条件。原有卖方在该区间能交付的总量相对于测试量趋于零，新增卖方按个体响应斜率加权后的累计量随价格距离线性增长。证明见第 7 页。}
+
+\sub{三个命题各自解决什么}
+\begin{center}\small
+\begin{tabular}{@{}p{.19\linewidth}p{.46\linewidth}p{.26\linewidth}@{}}
+\toprule
+原编号与页码&可证结论&限制\\\midrule
+一\quad 第 2–3 页&光滑非退化的供给选择在启动处可由门槛、斜率、容量表示，误差可统一聚合。&一般效用只给局部等价。\\[4pt]
+二\quad 第 4–8 页&有效供给的积分决定冲击。整段缩放极限可双向反演。&单点斜率无法确定整段曲线。\\[4pt]
+四\quad 第 9–12 页&固定竞争市场的一侧边际供给有有限正斜率时，足够小的净买量导致线性冲击。&市场变化时需要控制可交付余量。\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{统一计量}
+交易者分为本次给定需求的主动方与其余报价方。中介按价格顺序撮合，不持仓。报价账户为有限个，状态先冻结。总计量基数 $M>0$ 由交易前确定，例如全部报价账户的库存上限之和。$Q$ 为净买量，$q=Q/M$。价格用固定单位计量。卖单可交换方向处理。
+
+以 $p_*$ 为参考价。若价格上升 $x$ 后新增可成交量占比为 $D(x)$，定义
+\[
+ J(q)=\inf\{x\ge0:D(x)\ge q\},\qquad \inf\varnothing=+\infty .
+\]
+这是广义价格坐标的反演。$J$ 相对参考价，$I$ 相对初始最优卖价。两者的差在第 5、8、9 页处理。全篇研究末手边际价格，不涉及成交均价或跨时段母单收益。
+
+\note{本札记沿用研究计划中的编号。第 13 页为有限市场的复算。正文不需要外部数据。实证识别、策略性报单和动态均衡选择留作独立问题。}
+\newpage
+\head{02}{定理一　个体行为的局部等效表示}
+对每个账户固定现金、库存、信息和计划。$u$ 为本次新增卖量，$0\le u\le K_i$，$K_i>0$ 为当前可交付上限。用 $F_i(p,u)$ 表示在给定价格 $p$ 下的目标函数。假设它对 $u$ 连续可微、严格凹。记 $u_i(p)$ 为唯一最大点。设首次愿意卖出的门槛为 $A_i\ge p_*$，即
+\[
+ F_{iu}(p,0)\le0\quad(p_*\le p\le A_i),\qquad F_{iu}(A_i,0)=0.
+\]
+门槛在当前价以下的旧供给须以剩余量重新展开，见第 3 页。设在 $(A_i,0)$ 处
+\[
+ \eta_i=\partial_p F_{iu}>0,\qquad b_i=-F_{iuu}/\eta_i>0,\qquad w_i=1/b_i .
+\]
+假设下式在 $t,u\ge0$、$u\le K_i$、$t+b_i u\le r$ 时成立，$\omega$ 非减且 $\omega(s)\to0$ 当 $s\downarrow0$，
+\[
+ \left|\frac{F_{iu}(A_i+t,u)}{\eta_i}-(t-b_i u)\right|
+ \le (t+b_i u)\,\omega(t+b_i u). \tag{1}
+\]
+固定有限组二阶连续可微目标满足 (1)。因为对边际目标作一阶泰勒展开后，每户的余项都是 $o(t+u)$，且 $b_i,\eta_i$ 为正，取有限个余项模的最大值即可。对增长的市场族，$r>0$ 和 $\omega$ 须对所有相关户一致。
+
+\idea{\textbf{定理一}\quad 令 $\widetilde u_i(p)=\min\{K_i,w_i(p-A_i)_+\}$，其中 $y_+=\max(y,0)$。若 $3x\le r$ 且 $\epsilon(x)=3\omega(3x)<1$，则对 $p_*\le p\le p_*+x$，
+\[
+ |u_i(p)-\widetilde u_i(p)|\le\epsilon(x)\widetilde u_i(p).
+\]
+不要求 $K_i$ 有统一正下界。对任意非负账户权重，求和后保留同一相对误差界。}
+
+\sub{证明}
+对 $p\le A_i$，凹性给出两者均为零。对 $t=p-A_i>0$，令 $\epsilon=\epsilon(x)$，
+\[
+ u_-=\min\{K_i,(1-\epsilon)w_it\},\qquad
+ u_+=\min\{K_i,(1+\epsilon)w_it\}.
+\]
+在 $u_-$ 处有 $t-b_i u_-\ge\epsilon t$，而 (1) 的右侧至多 $3t\omega(3x)=\epsilon t$，故导数非负。若 $u_+<K_i$，同样有导数非正。若 $u_+=K_i$，约束本身给出上界。于是 $u_-\le u_i(p)\le u_+$。截断后仍有 $u_-\ge (1-\epsilon)\widetilde u_i$ 与 $u_+\le (1+\epsilon)\widetilde u_i$。最后用三角不等式求和。\fin
+
+\note{若 $\omega(s)=O(s^\gamma)$，相对误差为 $O(x^\gamma)$。这一点保证即使总新增深度仅为二阶小量，聚合误差也小于主项。}
+\newpage
+\head{03}{哪些偏好可以约化，哪些不能}
+\sub{从财富与持仓读取三个参数}
+设交易后价值为 $V(c+pu,h-u)-\psi(u)$，其中 $c,h$ 是现金与仓位，$V_c>0$。假设函数光滑且满足第 2 页的凹性与非退化条件。在 $(c,h)$ 与 $u=0$ 处求导，令 $d=(A,-1)^\top$，有
+\[
+ A=\frac{V_h+\psi'(0)}{V_c},\qquad
+ \eta=V_c,\qquad
+ b=\frac{\psi''(0)-d^\top\nabla^2V\,d}{V_c}.
+\]
+因为 $F_u=pV_c-V_h-\psi'$，且 $u=0$ 时状态不随 $p$ 变化，所以 $F_{up}=V_c$。二阶方向导数给出最后一式。容量 $K$ 由可卖库存与交易限制确定。财富可以同时影响三个参数，式中未用独立性。
+
+\sub{逐档保留价与统一给价的关系}
+令 $R(s,u)=V(c+s,h-u)-\psi(u)$，以 $R(C(u),u)=R(0,0)$ 定义卖出 $u$ 所需的最低累计现金补偿。因 $R_s>0$，局部存在唯一光滑的 $C$。隐式求导两次得
+\[
+ C'(0)=-R_u/R_s=A,\qquad
+ C''(0)=-\frac{R_{ss}A^2+2R_{su}A+R_{uu}}{R_s}=b .
+\]
+因此 $C'(u)=A+bu+o(u)$，并在起点附近递增。若按规定提交逐档保留价，按 $C'$ 反推的供给与统一给价下的最优量有相同的一阶响应。每手价格可取相邻累计补偿的差除以手长。若市场扩大，仍须对 $C^{\prime}$ 另证统一余项。该推导未建立策略性交易者如实报价的激励。
+
+\idea{\textbf{精确性的边界}\quad 对 $F(p,u)=pu-C(u)$，设 $C$ 可微严格凸，价格可遍历全部边际成本。全区间恰有 $u(p)=\min\{K,(p-A)_+/b\}$ 当且仅当 $C(u)=C(0)+Au+bu^2/2$。因为任一内点 $u$ 的支持价格为 $C'(u)$，故必有 $C'(u)=A+bu$。积分给必要性，直接最优化给充分性。}
+
+\sub{重设起点与反例}
+若要比较同一需求曲线在两个价格下的差，先取 $u_0=u(p_*)$。对原有内点户，以 $F(p,u_0+y)$ 在 $(p_*,0)$ 展开，重新计算并检查 $\eta>0$，取剩余容量 $K-u_0$。局部最优量不下降时才可如此处理。已经耗尽者在单调供给假设下剔除。
+
+若 $C(u)=Au+u^3/3$，则 $b=0$ 且未截断时 $u=\sqrt{p-A}$。若二次成本另收固定参与费 $f>0$，最大净收益在 $(p-A)^2/(2b)=f$ 处转正，容量足够时启动量从零跳至 $\sqrt{2f/b}$。两种情形均不满足定理一。
+\newpage
+\head{04}{定理二　有效供给是冲击曲线的充分信息}
+固定交易前状态。以后 $K_i$ 指尚可交付的数量，基数 $M$ 不因重新设定起点而改变。记
+\[
+ d_i=A_i-p_*\ge0,\qquad e_i=d_i+K_i/w_i,\qquad w_i=1/b_i.
+\]
+在截断线性近似中，价格提高 $d_i$ 后账户启动，至 $e_i$ 时供给耗尽。真实耗尽位置可以不同。以 $u_i$ 表示重设起点后的追加量，令 $D_N(x)=M^{-1}\sum_i u_i(p_*+x)$。定义
+\[
+ L_N(t)=\frac1M\sum_i w_i\ind_{\{d_i\le t<e_i\}},\quad
+ \widetilde D_N(x)=\frac1M\sum_i\min\{K_i,w_i(x-d_i)_+\}.
+\]
+这里的 $L_N$ 按单位价格能追加的数量加权。把报单笔数或人数当成权重，通常会改变结果。
+
+\idea{\textbf{定理二甲　精确积分与局部等价}\quad 对任意有限市场，
+\[
+ \widetilde D_N(x)=\int_0^x L_N(t)\dd t,\qquad
+ |D_N(x)-\widetilde D_N(x)|\le\epsilon(x)\widetilde D_N(x).
+\]
+第一式处处精确，第二式在定理一的窗口内成立。准线性二次成本时第二式误差为零。}
+
+\textbf{证明。}一户的供给为 $w_i[(x-d_i)_+-(x-e_i)_+]$。这等于其活动区间与 $[0,x]$ 交长乘 $w_i$。逐户求和得积分式，再用定理一。\fin
+
+\sub{为什么必须同时计算开始和退出}
+若原始精确线性阶梯从 $A_i^{\rm raw}$ 延伸到 $B_i^{\rm raw}=A_i^{\rm raw}+b_i K_i^{\rm raw}$，则 $B_i^{\rm raw}\le p_*$ 的户已耗尽。其余户取
+\[
+ d_i=(A_i^{\rm raw}-p_*)_+,\qquad e_i=B_i^{\rm raw}-p_*,\qquad
+ K_i=w_i(e_i-d_i).
+\]
+这恰好把两价格下的供给之差写成上式。只看初始门槛的分布会遗漏提前退出者。
+
+\sub{这里的充分性和必要性}
+对相同价格基准、相同数量归一的截断线性市场，$L_N$ 几乎处处相同，必有相同的完整逆曲线。反过来，若完整逆曲线相同，包括缺量记号，则
+\[
+ \widetilde D_N(x)=\sup(\{q>0:\widetilde J_N(q)\le x\}\cup\{0\})
+\]
+也相同。对两条分段线性曲线逐段求导，得到两个 $L_N$ 几乎处处相同。此处“充分”指给定状态的价格响应。它不涉及参数在统计样本中的可识别性。
+\newpage
+\head{05}{定理二乙　一般累积曲线的双向反演}
+允许出现整数手、跳价与空档。令 $D_N$ 非负、非减、右连续，$J_N$ 如第 1 页。尺度 $s_N>0$ 为价格单位，$r_N>0$ 为相对量单位。设 $F$ 在 $[0,\infty)$ 连续严格递增，$F(0)=0$ 且无上界。
+
+\idea{\textbf{定理二乙}\quad 以下两个命题等价。收敛在各自变量的任意紧区间上一致。
+\[
+ \frac{D_N(s_Nv)}{r_N}\to F(v)\quad(v\ge0)
+ \quad\Longleftrightarrow\quad
+ \frac{J_N(r_Nu)}{s_N}\to F^{-1}(u)\quad(u>0).
+\]
+特别地，取 $s_N\downarrow0$、$r_N=s_N^2$，对 $c>0$ 有
+\[
+ \frac{D_N(s_Nv)}{s_N^2}\to c v^2
+ \quad\Longleftrightarrow\quad
+ \frac{J_N(s_N^2u)}{s_N}\to\sqrt{u/c}. \tag{2}
+\]}
+
+\sub{证明}
+由右连续性，非空的上水平集包含其左端点。故对有限 $x\ge0$、$q>0$ 有
+\[
+ J_N(q)\le x\quad\Longleftrightarrow\quad D_N(x)\ge q . \tag{3}
+\]
+固定 $u>0$，取 $0<v_-<F^{-1}(u)<v_+$。若深度收敛，则最终 $D_N(s_Nv_-)<r_Nu<D_N(s_Nv_+)$，由 (3) 得 $v_-<J_N(r_Nu)/s_N\le v_+$。两侧向内趋近即可。
+
+反向固定 $v>0$，取 $0<u_-<F(v)<u_+$。由逆收敛有 $J_N(r_Nu_-)<s_Nv<J_N(r_Nu_+)$，由 (3) 得 $u_-\le D_N(s_Nv)/r_N<u_+$。令两端趋近 $F(v)$。在 $v=0$ 用任意正 $v$ 和非负性夹逼。
+
+最后在紧区间上选有限分点，使极限函数在每格内的振幅小于任意给定的 $\epsilon$。分点误差最终均小于 $\epsilon$，单调性将格内误差限制在 $2\epsilon$ 以内。\fin
+
+\sub{首价扣除与量词}
+令 $g_N=\inf\{x\ge0:D_N(x)>0\}$，则足额时 $I_N(q)=J_N(q)-g_N$。深度收敛推出 $g_N/s_N\to0$，因为每个 $v>0$ 都有 $F(v)>0$。若只给出 $I_N$ 的极限，反推相对 $p_*$ 的深度须另知 $g_N=o(s_N)$。将所有报价平移即可看出原因。
+
+\note{(2) 要求每个固定倍数 $u$ 上的收敛。只检验一条订单量序列不能逆向识别整个价格窗口。对一般光滑行为，下文假设真实累计供给在考察窗口内非减且右连续，窗口以外可作非减延拓。}
+\newpage
+\head{06}{两项展开给出的区间与误差}
+\sub{固定市场与变化市场}
+固定有限户、连续交易量时，$L_N$ 是有限阶梯。只要仍有可交付量，令 $g=\min_i d_i$。在 $g$ 右侧足够小的区间内，启动最早的各户都没有耗尽。因此二次成本下
+\[
+ D_N(g+x)=B_gx,\qquad B_g=M^{-1}\sum_{d_i=g}w_i>0 .
+\]
+故固定市场相对最佳卖价的足够小冲击为 $q/B_g$。定理一的光滑情形在 $g$ 处重新展开也给出同一首项。平方根定理 (2) 讨论的是一系列有限市场的可分辨区间。
+
+\sub{一个可以直接代入的误差界}
+设在 $[0,R]$ 内 $B\ge0,C>0$，$P(x)=Bx+Cx^2/2$，且
+\[
+ (1-\delta)P(x)\le D_N(x)\le(1+\delta)P(x),\qquad 0\le\delta<1.
+\]
+若下式上界不超过 $R$，则由 (3)
+\[
+ f\!\left(\frac q{1+\delta}\right)\le J_N(q)\le
+ f\!\left(\frac q{1-\delta}\right),\qquad
+ f(y)=\frac{2y}{B+\sqrt{B^2+2Cy}} .
+\]
+这是因为 $f=P^{-1}$，下界位置左边的任何价格都不能交足。又因 $f$ 凹、递增且 $f(0)=0$，两侧分别不小于 $f(q)/(1+\delta)$、不大于 $f(q)/(1-\delta)$。当 $B=0$ 且有限市场存在首档时，紧贴零点的相对误差界通常不成立，可改在严格包含两个界点的区间上使用 (3)，或直接使用第 5 页的尺度极限。
+
+\idea{\textbf{区间判据}\quad 当反演点可分辨、相对误差趋零且首价偏移可忽略时，
+\[
+ \frac{Cq}{B^2}\to0\ \Longrightarrow\ I_N(q)\sim q/B,\qquad
+ \frac{B^2}{Cq}\to0\ \Longrightarrow\ I_N(q)\sim\sqrt{2q/C}.
+\]
+这两式由 $f$ 的显式表达直接得到。$B^2/C$ 只给转换量级。若 $C\le0$ 或二阶展开先失效，就不能用它推断平方根区间。}
+
+\sub{为什么不用一点的导数决定指数}
+例如在零点右侧取 $L(t)=t(2+\sin(1/\sqrt t))$。其比值 $L(t)/t$ 没有极限，但积分为 $x^2+O(x^{5/2})$。确实，振荡项换元得 $2\int_{1/\sqrt x}^\infty y^{-5}\sin y\dd y$，分部积分即得所述界。第 5 页的累积判据允许这种情形。
+\newpage
+\head{07}{定理二丙　从账户行为识别平方根区间}
+令 $s=s_N\downarrow0$。把立即可以追加卖出的账户称为原有卖方，其他可在更高价格进入的账户称为新增卖方。沿用第 4 页记号，分别定义
+\[
+ \begin{aligned}
+ R_N(x)&=M^{-1}\sum_{d_i=0}w_i\min(x,e_i),\\
+ G_N(x)&=M^{-1}\sum_{0<d_i\le x}w_i,\qquad
+ E_N(x)=M^{-1}\sum_{d_i>0}w_i(x-e_i)_+ .
+ \end{aligned}
+\]
+$E_N$ 是把新增卖方按原斜率无限延长时多算的量。逐项展开恰得
+\[
+ \widetilde D_N(x)=R_N(x)+\int_0^xG_N(t)\dd t-E_N(x). \tag{4}
+\]
+假设真实深度非减且右连续，定理一的统一误差成立，且对每个固定 $T>0$ 有 $E_N(Ts)=o(s^2)$。后者只限制新增户，不限制原有户的剩余容量。
+\idea{\textbf{定理二丙}\quad 对 $c>0$，(2) 中的平方根极限等价于
+\[
+ \boxed{\quad R_N(s)=o(s^2),\qquad
+        G_N(sv)/s\to 2cv\quad\text{对每个 }v>0 .\quad} \tag{5}
+\]
+即使不作新增户退出假设，第一项仍然必要。由 $I_N$ 反推时另需 $g_N=o(s)$。}
+
+\textbf{必要性。}由定理一与 (2)，$\widetilde D_N(sv)/s^2\to cv^2$。$R_N$ 非负、非减、凹且从零起步。对 $0<\epsilon<1$，
+\[
+ 0\le R_N(s)\le R_N(\epsilon s)/\epsilon
+ \le \widetilde D_N(\epsilon s)/\epsilon .
+\]
+除以 $s^2$ 并取上极限得至多 $c\epsilon$。令 $\epsilon\downarrow0$ 得第一项。又 $R_N(sv)\le\max(1,v)R_N(s)$，由 (4) 得
+\[
+ F_N(v)=\int_0^v G_N(st)/s\dd t\longrightarrow cv^2 .
+\]
+因 $G_N$ 非减，对 $0<h<v$，有
+\[
+ \frac{F_N(v)-F_N(v-h)}h\le\frac{G_N(sv)}s
+ \le\frac{F_N(v+h)-F_N(v)}h .
+\]
+先取市场极限，再令 $h\downarrow0$，两侧均趋于 $2cv$。
+
+\textbf{充分性。}第二项由单调性在紧区间一致收敛，故积分趋于 $cv^2$。第一项与退出界令 (4) 的另两项除以 $s^2$ 后消失。定理一与 (2) 完成证明。\fin
+
+\note{若所有原有户的 $e_i\ge s$，则 $R_N(s)=sM^{-1}\sum_{d_i=0}w_i$，第一项简化为初始权重 $o(s)$。允许原有户在窗口内耗尽时，两者不再等价。}
+\newpage
+\head{08}{提前退出、整手限制与报价跳档}
+\sub{退出条件不能隐去}
+取精确截断线性供给，$n$ 个账户，$d_j=j/n$，$w_j=1$，$K_j=j/n$，$e_j=2j/n$，$M=\sum_j K_j=(n+1)/2$。对 $0\le t<1$，
+\[
+ L_n(t)=\frac{\lfloor nt\rfloor-\lfloor nt/2\rfloor}{M}
+      =t+O(1/n),\qquad G_n(t)=2t+O(1/n).
+\]
+因此 $D_n(x)=x^2/2+O(x/n)$。若 $s\downarrow0$ 且 $ns\to\infty$，(2) 中 $c=1/2$，但 $G_n(sv)/s\to2v$，与 $2cv=v$ 不同。从 (4) 直接得 $E_n(sv)/s^2\to v^2/2$。这个反例表明，报价区间很短时必须同时观察进入和退出。
+
+\sub{从可分数量到整手交易}
+给每户规定手长 $\Delta_i>0$。令 $u_i^\Delta(p)$ 为可行网格 $\{0,\Delta_i,\ldots,\lfloor K_i/\Delta_i\rfloor\Delta_i\}$ 上的最优选择，同值选较大者。严格凹性使目标在连续最大点左边递增、右边递减，故最优格点只可能是最大点两侧的邻点，误差至多一手。对 $d_i\ge x$，两种选择均为零。
+
+假定离散供给随价格不减且右连续，例如逐手边际成本递增时可取每手平均增量成本为报价。把报价相对 $p_*$ 向上取整至 $\tau$ 的倍数，记所得深度为 $D_N^{\rm lot}$。设
+\[
+ A_N(x)=M^{-1}\sum_{d_i<x}\Delta_i .
+\]
+在没有未扣除的同价余单时，取整等于在原离散曲线上读取 $\tau\lfloor x/\tau\rfloor$。故
+\[
+ D_N((x-\tau)_+)-A_N(x)\le D_N^{\rm lot}(x)
+                    \le D_N(x)+A_N(x).
+\]
+
+\idea{\textbf{离散化引理}\quad 若 $\tau=o(s_N)$ 且对每个 $T>0$ 有 $A_N(Ts_N)=o(r_N)$，则第 5 页的深度极限在两种计量下等价。若有额外首档余单，其归一量为 $o(r_N)$ 也不改变结论。}
+
+\textbf{证明。}正向用上式、极限连续性及局部一致收敛夹逼。反向将左边不等式中的 $x$ 改为 $x+\tau$ 得连续深度上界，右边不等式给下界。再用定理二乙。\fin
+
+\note{这是充分条件。整手条件失败时仍可对实际阶梯使用 (3)。固定最小手长及报价档宽的单个市场没有任意小的连续买量极限。}
+\newpage
+\head{09}{定理四的市场定义与均衡价格}
+检验买方从其余账户净吸收 $Q$ 单位证券时的价格。把该买方从其余 $N$ 个账户的需求中剔除。其余账户初始合计持仓 $S$，成交后变为 $S-Q$。买方得到同额证券，现金反向结算。用 $K_i$ 表示本节的总持仓上限，$M=\sum_i K_i$，$0<S<M$。
+
+\sub{可转移现金下的竞争配置}
+账户目标是现金加 $U_i(h)$，其中 $U_i\in C^1[0,K_i]$ 严格凹。各户接受价格，所考察的再配置中现金约束不额外生效。定义
+\[
+ h_i(p)=\arg\max_{0\le h\le K_i}\{U_i(h)-ph\},\qquad H(p)=\sum_i h_i(p).
+\]
+若 $p\le U_i'(K_i)$ 则 $h_i=K_i$，若 $p\ge U_i'(0)$ 则 $h_i=0$。其余情况 $h_i=(U_i')^{-1}(p)$。这来自严格递减的边际效用和端点最优性。故 $H$ 连续非增，取遍 $[0,M]$。
+
+取任一满足 $H(p)=S$ 的价格。各户最优不等式相加，对任何同样总量的配置消去共同支付项，可知此配置最大化 $\sum_i U_i(h_i)$。可行集紧且总效用严格凹，故配置 $h^*$ 存在且唯一。价格则可能有多个。
+
+\idea{\textbf{报价基准}\quad 支持同一配置的价格恰构成区间
+\[
+ [p_b,p_a]=
+ \left[\max_{h_i^*<K_i}U_i'(h_i^*),\
+             \min_{h_i^*>0}U_i'(h_i^*)\right].
+\]
+能买入的账户要求 $U_i'(h_i^*)\le p$，能卖出的账户要求 $U_i'(h_i^*)\ge p$。这些单侧条件也是充分的。只要存在一个内点户，区间就退化为一点。}
+
+\sub{重新出清与广义逆}
+买入使用 $p_*=p_a$，它是最低可卖边际价格。对 $x\ge0$，
+\[
+ D_+(x)=\frac{S-H(p_a+x)}{M},\qquad
+ I_+(q)=\inf\{x\ge0:D_+(x)\ge q\}.
+\]
+至少一户在 $p_a$ 处持有正量且边际相等，故任意 $x>0$ 都能释放一些库存。对 $0<Q<S$，连续性给 $H(p_a+I_+(q))=S-Q$。若新价格不唯一，广义逆选最小支持价。此处初始偏移为零。反向卖出使用 $D_-(x)=[H(p_b-x)-S]/M$。
+
+\note{条件于给定净吸收量的重新出清，是这一节的经济实验。它不自动给出战略性报单均衡、逐笔支付的激励或长期母单冲击。}
+\newpage
+\head{10}{定理四甲　固定市场为何出现线性}
+对两个方向定义可立即调整且处于边际的账户集合
+\[
+ \mathcal A_+=\{i:h_i^*>0,\ U_i'(h_i^*)=p_a\},\qquad
+ \mathcal A_-=\{i:h_i^*<K_i,\ U_i'(h_i^*)=p_b\}.
+\]
+假设对 $i\in\mathcal A_+$，当 $y\downarrow0$ 时有
+\[
+ U_i'(h_i^*-y)-p_a=\kappa_i^+y+o(y),\qquad 0<\kappa_i^+<\infty.
+\]
+对 $i\in\mathcal A_-$ 则要求 $p_b-U_i'(h_i^*+y)=\kappa_i^-y+o(y)$，且 $0<\kappa_i^-<\infty$。可以单独只假设需要检验的一侧。
+
+\idea{\textbf{定理四甲}\quad 在第 9 页的有限、持仓可分市场中，满足相应单侧条件即有
+\[
+ B_\pm=\frac1M\sum_{i\in\mathcal A_\pm}\frac1{\kappa_i^\pm},\qquad
+ D_\pm(x)=B_\pm x+o(x),\qquad I_\pm(q)=q/B_\pm+o(q).
+\]
+两侧系数都计入相应的临界边界户。内点逆曲率之和只在没有额外临界户时才等于完整系数。}
+
+\sub{证明}
+以买入为例。持仓为零者无法卖出。对持有正量而边际效用高于 $p_a$ 的户，只有在满仓边界才可能出现这个严格不等式。有限户中所有严格正的差有正最小值，若集合为空则略去。因此足够小的 $x$ 不会使这些账户行动。
+
+对 $i\in\mathcal A_+$，由需求的连续性和严格凹性，足够小的 $x>0$ 使 $y_i=h_i^*-h_i(p_a+x)>0$，新仓位为内点且 $y_i\to0$。一阶条件给出
+\[
+ x=U_i'(h_i^*-y_i)-p_a=\kappa_i^+y_i+o(y_i).
+\]
+所以 $y_i=x/\kappa_i^++o(x)$。有限求和得第一条展开。$\mathcal A_+$ 非空，故 $B_+>0$。以 $(B_+\pm\epsilon)x$ 夹住深度再反演，令 $\epsilon\downarrow0$ 得冲击展开。反向以 $h_i(p_b-x)-h_i^*$ 作同样推导。\fin
+
+\textbf{与定理一的对应。}对 $h_i^*>0$，新增卖量 $y$ 的目标为 $py+U_i(h_i^*-y)$。故门槛 $A_i=U_i'(h_i^*)$，当前交付上限为 $h_i^*$。在二阶可微非退化时，$\eta_i=1$，$b_i=-U_i''(h_i^*)$。所以定理四的立即响应者恰是第 7 页的 $d_i=0$ 户。
+
+\sub{反例　严格凹性本身不够}
+令所有 $K_i=1$，$S=N/2$，$U_i(h)=p_0h-\frac23|h-1/2|^{3/2}$。效用严格凹且一阶连续，唯一均衡为 $h_i^*=1/2$。但 $U_i'(1/2-y)-p_0=\sqrt y$，曲率无有限极限。于是 $D_+(x)=\min(x^2,1/2)$，$I_+(q)=\sqrt q$，其中 $0<q<1/2$。即使全员持仓都在内部，也须检查边际成本的非退化性。
+\newpage
+\head{11}{定理四乙　市场扩大的时候还需要什么}
+现在让 $N$ 变化，省略账户参数的市场下标。设每户 $U_i\in C^2[0,K_i]$ 且 $-U_i''>0$，每个有限市场按第 9 页出清。记
+\[
+ \lambda_N(t)=\frac1M\sum_{0<h_i(p_a+t)<K_i}
+                \frac1{-U_i''(h_i(p_a+t))}.
+\]
+在每个非端点价格，逐户求导给 $-h_i'(p)=1/[-U_i''(h_i(p))]$ 或零。每户只有两个截断点，故分段积分并利用连续性得
+\[
+ D_+(x)=\int_0^x\lambda_N(t)\dd t .
+\]
+\idea{\textbf{定理四乙}\quad 对 $q_N\downarrow0$ 和固定 $0<B<\infty$，有以下等价关系
+\[
+ \frac{I_+(q_N u)}{q_N}\to\frac uB\quad(\forall u>0)
+ \quad\Longleftrightarrow\quad
+ \frac1{q_N}\int_0^{vq_N}\lambda_N(t)\dd t\to Bv
+ \quad(\forall v>0).
+\]
+证明即定理二乙取 $s_N=r_N=q_N$ 和 $F(v)=Bv$。}
+
+\sub{直接从个体参数检验的一组充分条件}
+写 $w_i(t)=1/[-U_i''(h_i(p_a+t))]$，包括当前在边界的户。设第 10 页 $B_{+,N}\to B$，并对每个固定 $T>0$ 满足
+\[
+ \begin{aligned}
+ &M^{-1}\sum_i\sup_{0\le t\le Tq_N}|w_i(t)-w_i(0)|\to0,\\
+ &M^{-1}\sum_i w_i(0)\,
+ \ind_{\{\{U_i'(K_i),U_i'(0)\}\cap(p_a,p_a+Tq_N]\ne\varnothing\}}\to0.
+ \end{aligned}
+\]
+第一项控制每户在窗口内的曲率变化，第二项控制即将启动或耗尽的账户权重。除有限端点，$|\lambda_N(t)-B_{+,N}|$ 至多等于这两项之和，因为一户只有跨过端点才能改变其活动标记。积分即证。
+
+\sub{双向平方根的附加限制}
+假设内点户有 $K_i\ge k>0$，其整个可行持仓段上 $0<\underline b\le -U_i''\le\overline b$，并且内点户数除以 $M$ 的下极限为正。每个内点户至少一侧可调整 $k/2$。在该侧，价格移动 $x<\underline b k/2$ 时至少成交 $x/\overline b$，由边际效用差的积分可知。故对所有充分大的 $N$ 有 $D_+(x)+D_-(x)\ge c_0 x$，其中 $c_0>0$ 与市场规模无关。因此两个方向不可能在同一收缩尺度都满足 (2)。这对单侧不作同样断言。
+\newpage
+\head{12}{反例　内点比例恒为一半，冲击仍会转变}
+下面的市场是同一套竞争配置模型。所有账户的曲率相同，报价与初始持仓均由最优条件给出。令 $N=2n$，各户上限为 1，$M=2n$，取 $e=n^{-1/2}$，$n>1$。设
+\[
+ U_i(h)=v_i h-\tfrac12 h^2,\qquad
+ v_i=\begin{cases}
+   1+e,&i=1,\ldots,n,\\
+   2+j/n,&i=n+j,\quad 1\le j\le n .
+ \end{cases}
+\]
+取 $S=n(1+e)$。因为 $h_i(p)=\min\{1,(v_i-p)_+\}$，故 $p_*=1$ 时前半组持有 $e$，后半组满仓，恰好出清。内点户使价格唯一。每个市场都有 $B_{+,N}=1/2$。对 $0\le x\le1$，精确供给为
+\[
+ \boxed{D_+(x)=\tfrac12\min(x,e)+\frac1{2n}\sum_{j=1}^{n}(x-j/n)_+.} \tag{6}
+\]
+对固定 $n$，在 $0<q<1/(2n)$ 内精确有 $I_+(q)=2q$。第一项在价格上升 $e$ 后不再增长。第二项是递减函数 $t\mapsto(x-t)_+$ 在 $[0,1]$ 上的右端点积分和的一半。左右端点和之差为 $x/(2n)$，所以
+\[
+ 0\le \frac{x^2}4-\frac1{2n}\sum_{j=1}^n(x-j/n)_+\le \frac{x}{2n}. \tag{7}
+\]
+
+\idea{\textbf{同一系列市场的两种极限}\quad 取 $q_n\downarrow0$，
+\[
+ q_n/e\to0\quad\Longrightarrow\quad I_+(q_n)\sim 2q_n,
+ \qquad
+ e/q_n\to0\quad\Longrightarrow\quad I_+(q_n)\sim 2\sqrt{q_n}.
+\]}
+
+\textbf{证明。}在第一种情况下令 $x=q_nv$，其中 $v>0$ 固定。最终 $x<e$，第一项除以 $q_n$ 等于 $v/2$，第二项除以 $q_n$ 后至多为 $q_nv^2/4$。后一种情况下令 $x=\sqrt{q_n}v$，第一项除以 $q_n$ 至多为 $e/(2q_n)$，第二项除以 $q_n$ 由 (7) 趋于 $v^2/4$，因为 $n\sqrt{q_n}\to\infty$。分别用定理二乙即证。\fin
+
+\sub{这个反例排除了什么}
+可同时取 $q_{\rm L}=n^{-3/4}$ 与 $q_{\rm H}=n^{-1/4}$。两笔相对买量都趋于零，绝对买量却都趋于无穷。后者足以消耗前半组库存，原有卖方总供给上限为 $e/2=o(q_{\rm H})$。因此瞬时导数为正不排斥中观平方根。反向交易可由内点户的充足买入空间支持，未违反第 11 页的双向限制。
+\newpage
+\head{13}{同一市场中可以观察到两个尺度}
+\sub{先核对供给，再反演价格}
+下图固定 $n=4\,096$，共有 $8\,192$ 个账户。左侧绿线在 $x=e=1/64$ 处停止上升。初始内点户全部卖出后，新增的满仓户继续提供证券。右侧表示同一供给曲线的反演。两条虚线分别为 $2q$ 和 $2\sqrt q$，没有拟合参数。
+
+\begin{center}
+\includegraphics[width=\linewidth]{regimes.pdf}
+\end{center}
+\note{两轴均为对数。竖点线分别标记 $e$ 和 $D_+(e)$。两个实心点为下表第二行。转变处原有供给突然耗尽，有限曲线可急剧变陡，不能将整段当作固定指数幂律。}
+
+\sub{有理数核算}
+取 $n=m^4$，$q_{\rm L}=m^{-3}$，$q_{\rm H}=m^{-1}$。令 $k=\lfloor nx\rfloor$，(6) 中求和恰为 $kx-k(k+1)/(2n)$。因 $e$ 也在 $1/n$ 网格上，可先找到包住目标量的两个相邻价格，再在该格内精确线性反演。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$&$n$&$Q_{\rm L}$&$Q_{\rm H}$&
+$I_{\rm L}/(2q_{\rm L})$&$I_{\rm H}/(2\sqrt{q_{\rm H}})$\\\midrule
+4&256&8&128&0.986692&0.937369\\
+8&4,096&16&1,024&0.998176&0.968418\\
+16&65,536&32&8,192&0.999764&0.984266\\
+32&1,048,576&64&65,536&0.999970&0.992158\\\bottomrule
+\end{tabular}
+\end{center}
+
+\idea{\textbf{结论}\quad 若只观察内点人数或一阶导数，这些市场几乎没有区别。按第 7 页拆分后，两个尺度的差异可由原有库存的可交付量直接解释。要检验这一机制，必须同时记录旧账户在测试窗口内的剩余供给，以及新账户开始与停止追加报价的位置。}
+
+\note{附带程序另对 498 组有限状态逐户求最优持仓，核对 (6)、(7) 与反演。大市场用精确求和，不需逐户模拟。数值核对只验证实现，定理的证明不依赖这些计算。}
+\label{end}
+\end{document}
