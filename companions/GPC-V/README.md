@@ -24,6 +24,18 @@ Start with 07, pp. 3–4, 8 and 19–21. Page 8 identifies a conditional equival
 
 Pages 22–24 distinguish public experimental evidence from synthetic checks. The theory assumes price taking, fixed private exposures, and specified updating opportunities. The archive does not establish those hypotheses for actual metaorders. The early models below explore different markets. Their assumptions must be checked separately.
 
+## Open questions and new working notes
+
+The following notes are separate from the dated synthesis. Each specifies its own experiment and assumptions. The three results do not establish a dynamic strategic equilibrium.
+
+| Question | Development | Remaining gap |
+| --- | --- | --- |
+| [08 · Repeated execution](research/08-execution.md) | Derive the terminal price scale from inventory depletion and the remaining plan deviation. Two schedules with the same endpoints give different critical coefficients. | Transfer to observed midquotes and relax common updating. |
+| [09 · Behavioral identification](research/09-identification.md) | Invert three marginal price thresholds, reserve a fourth for testing, and revisit a single-unit auction panel. | Obtain multi-quantity responses and plan histories independently of aggregate impact. |
+| [10 · Strategic pricing and arrival](research/10-incentives.md) | Compare two auction payment rules and construct an optimal stopping counterexample. | Endogenize learning and future quotes in the repeated game. |
+
+[Checks and data instructions](research/README.md) · [Execution results](research/execution.csv) · [Behavioral results](research/panel.csv)
+
 ## Earlier research notes
 
 | Question | Manuscript | Source and checks |
