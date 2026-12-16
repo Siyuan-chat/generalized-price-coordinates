@@ -26,6 +26,8 @@ Pages 22–24 distinguish public experimental evidence from synthetic checks. Th
 
 ## Analytical scope
 
+[14 · Cash needs and optimal orders](research/14-cash-and-orders.md) derives the small-order distribution and solves the first auction with strategic quantities. A family of weighted rules changes submitted orders while preserving equilibrium fills. [14b · Private information](research/14b-private.md) extends the leading impact coefficient to independent private types. [14c · Anticipation](research/14c-anticipation.md) studies a separate complete-information game in which traders can wait for a second clearing. [Checks](research/14-checks.md) cover unilateral deviations, finite-market effects and the limiting price equations.
+
 [13 · Research plan](research/13-classification-plan.md) separates rule-based limits, the next clearing after a rationed trade, and the signed average over a trading window. [13a · Attainable exponents](research/13a-allocation.md) proves a conditional interval for a two-round experiment, including the effect of splitting orders and the converse for proportional allocation. The first-round orders are held fixed across rules.
 
 [11 · Net order flow and observed impact](research/11-net-flow.md) derives the linear and square-root regimes from a finite grid of quoting accounts and independent background trades. It compares the resulting curve with published bins and separates the role of the trading clock from the exponent of individual supply.
