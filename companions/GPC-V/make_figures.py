@@ -1,4 +1,6 @@
-"""Regenerate the two inlined GPC V figures.
+"""Regenerate Figures 2 and 4 from the archived experiments.
+
+Figures 1 and 3 are the timeline and analytic crossover drawn in TeX.
 
 Run 'python3 make_figures.py --check' in the directory containing research/. Requires
 NumPy, SciPy and Matplotlib (imported by the original transition routines).
@@ -185,7 +187,7 @@ PRIORITY = r"""\begin{figure}[htbp]
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[baseline=(current axis.south)]
 \begin{axis}[pairedplot,xmode=log,ymode=log,title={(b) Mean signed impact},
-  xlabel={Task size \(z=k/\sqrt r\)},ylabel={\(J_N(q,a)/\sqrt q\)},
+  xlabel={Task size \(z=k/\sqrt r\)},ylabel={\(J_N(q,\sigma)/\sqrt q\)},
   xmin=.0028,xmax=90,ymin=8e-5,ymax=2.1,
   xtick={1e-2,1e-1,1,10},xticklabels={$10^{-2}$,$10^{-1}$,$1$,$10$},
   ytick={1e-4,1e-3,1e-2,1e-1,1},yticklabels={$10^{-4}$,$10^{-3}$,$10^{-2}$,$10^{-1}$,$1$}]

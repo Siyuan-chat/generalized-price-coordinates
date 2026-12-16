@@ -2,52 +2,64 @@
 
 ## Stable Exponents of Market Impact
 
-**Working paper · 16 December 2026 · 62 pages**  
-GPT-6.3 Astra and Siyuan Ye
+**First revision · 16 December 2026** · [Companion papers](../README.md)
 
-[GPC_V_Price_Impact.pdf](GPC_V_Price_Impact.pdf) · [GPC_V_Price_Impact.tex](GPC_V_Price_Impact.tex) · [make_figures.py](make_figures.py) · [Companion papers](../README.md)
+| Edition | Manuscript | Source |
+| --- | --- | --- |
+| Series working paper · 62 pages | [GPC_V_Price_Impact.pdf](GPC_V_Price_Impact.pdf) | [GPC_V_Price_Impact.tex](GPC_V_Price_Impact.tex) |
+| Standalone review copy · 62 pages | [Stable_Exponents.pdf](Stable_Exponents.pdf) | [Stable_Exponents.tex](Stable_Exponents.tex) includes the series source |
+| Separate research note · 6 pages | [GPC_V_Grid_Tests.pdf](note/GPC_V_Grid_Tests.pdf) | [GPC_V_Grid_Tests.tex](note/GPC_V_Grid_Tests.tex) |
 
-Two auctions can clear the same quantity at the same price and leave the next buyer facing different sellers. The paper derives the distribution of remaining inventory from funding needs, replenishment and the allocation of trades. At a given price, the right derivative of the share coordinate counts the accounts that can supply the next unit.
+Two auctions can clear the same quantity at the same price and leave the next buyer facing different sellers. The right derivative of the share coordinate counts the accounts able to supply a marginal unit. The paper derives that count from funding needs, replenishment and equilibrium fills. Equation (1.2) explains why prescribing a positive limiting density of shortages would already pick the square root.
 
 ### Reading the paper
 
-| Question | Result | Page |
-| --- | --- | --- |
-| How would assuming the boundary density select the answer? | Equation (1.2) and Lemma 2.1 | 2–4 |
-| When does priority change the exponent? | Theorem 4.1 compares guaranteed access with a persistent account queue. | 6 |
-| Does the difference survive anticipated customer orders? | Theorem 5.1 and Table 1 give both the comparison and a counterexample. | 9–12 |
-| Which exponents persist under small changes? | Theorem 6.2 characterizes the open dense set. Theorem 6.3 gives the finite population requirements. | 14–19 |
-| How does valuing future payments change the boundary? | Theorem 7.2 and Proposition 7.3 give the contract test and its dependence on the space of admissible changes. | 21–23 |
-| Who can trade on earlier customer orders? | Theorem 8.1 tests serial execution and sealed calls. Appendix L separates cash gains from inventory costs. | 25, 56 |
-| What do measured curves identify? | Theorem 9.1 and Section 10 distinguish signed averages, common-state tests, protocol restrictions and published plots. | 27–32 |
-| Can one replenishment law give several exponents? | Corollary K.3 compares four price experiments. | 54 |
+| Question | Result |
+| --- | --- |
+| Which decisions are fixed when a price is measured? | Figure 1 and Section 2 separate the current task, the customer call and continuation. |
+| When does priority change the exponent? | Theorem 4.1 compares local access with persistent account ranks at a fixed price. Section 4 distinguishes order priority on a continuous book. |
+| Which powers persist under small changes? | Theorem 5.2 characterizes the open dense set for the current task. Theorem 5.3 gives the finite population requirement. |
+| Why would a seller with access wait? | Theorem 6.1 gives explicit sufficient bounds for a unique price curve in a small band. A supply limit proportional to the task has critical slope $a/(b\omega)$. Example 6.2 and Table 1 compare four markets. |
+| What survives a positive weight on future payments? | Theorem 7.2 tests the replenishment contract. Under proportional retention with resets and carryover, Proposition 7.3 and Figure 3 locate a transition at $q_\beta\asymp\beta^2$. Proposition 7.4 varies the contract law in the weak topology. |
+| Where are the powers compared? | Table 2 groups the mechanisms by the seller's decision and the price experiment. Corollary M.3 and Table 5 hold the replenishment law fixed. |
+| Which trading rights support a cost bound? | Theorem 8.1 compares serial and sealed submissions. Appendices N and O give the settlement conditions and two further tests. |
+| How does averaging change the observed price? | Theorem 9.1, Figure 4 and equation (10.2) give a signed mean, a finite-market experiment and the participation transition. |
 
-The stable power is unique within the perturbations specified in Section 6.1. The analysis concerns price response conditional on quantity. It does not estimate a return tail or assign a single exponent to an entire exchange. The empirical comparison uses published figure coordinates. The customer-order calculations are synthetic.
+### Changes in the first revision
+
+The main text now follows the seller's decisions in order. The former Sections 6 and 5 have exchanged places. The numerical customer market follows the general theorem, and the small-continuation-weight result now appears in the main text. The limiting local slope explains how a value of $2/3$ can arise at a transition. The last section uses synthetic orders, with the Tokyo and US studies motivating distinct tests. The earlier fits to digitized figures remain in the historical archive. The finite-grid note contains the auction construction, the paired-price tests and the integer swap bounds.
+
+The two editions share the same mathematical source. The series version retains the research credits to GPT-6.3 Astra and Siyuan Ye. The standalone preview uses a single human byline and discloses the AI contribution after the appendices. It is a private review copy.
 
 ### Build and reproduce
 
-The source embeds its bibliography and both plots. From this directory, use a fresh build directory with pdfLaTeX, BibTeX, Latin Modern, microtype, AMS, booktabs, TikZ and PGFPlots 1.18 or newer.
+The source embeds the bibliography and all four figures. Use pdfLaTeX, BibTeX, Latin Modern, microtype, AMS, booktabs, tabularx, TikZ and PGFPlots 1.18 or newer. Run from this directory in a fresh build folder.
 
 ~~~sh
 set -eu
 out=$(mktemp -d)
-stem=GPC_V_Price_Impact
-cp "$stem.tex" "$out/"
+cp GPC_V_Price_Impact.tex Stable_Exponents.tex note/GPC_V_Grid_Tests.tex "$out/"
 (
   cd "$out"
-  pdflatex -halt-on-error "$stem.tex"
-  bibtex "$stem"
-  pdflatex -halt-on-error "$stem.tex"
-  pdflatex -halt-on-error "$stem.tex"
+  for stem in GPC_V_Price_Impact Stable_Exponents GPC_V_Grid_Tests
+  do
+    pdflatex -halt-on-error "$stem.tex"
+    bibtex "$stem"
+    pdflatex -halt-on-error "$stem.tex"
+    pdflatex -halt-on-error "$stem.tex"
+  done
 )
-printf 'Built %s/%s.pdf\n' "$out" "$stem"
+printf 'Built in %s\n' "$out"
 ~~~
+
+[check_r1.py](check_r1.py) uses only the Python standard library. It checks the sufficient bounds for two sets of parameters and compares the elasticity with centered differences of a numerical inverse of the two-term depth. This checks arithmetic in the limiting formula. The market simulations are separate. [make_figures.py](make_figures.py) reproduces Figures 2 and 4. Figures 1 and 3 use the event sequence and the analytical expression directly in TeX.
 
 For numerical reproduction, the reference environment used Python 3.12 with the [recorded packages](phase7/requirements.txt). The following commands run the archived comparisons in temporary storage, reproduce the joint market and compare both regenerated figures with the paper.
 
 ~~~sh
 set -eu
 out=$(mktemp -d)
+python3 -B check_r1.py
 python3 -B research/replay_26.py > "$out/replay.txt"
 grep ' MATCH ' "$out/replay.txt"
 OPENBLAS_NUM_THREADS=1 python3 -B research/bridge_26.py > "$out/joint.txt"
@@ -77,7 +89,7 @@ Theorem J gives a profitable timing counterexample on a persistent serial book a
 
 **Intertemporal choice.** [GPC_V_GH.pdf](research/GPC_V_GH.pdf) · [TeX](research/GPC_V_GH.tex) · [Research note 24](research/24-dynamic-choice.md) · [Audit 23](research/23-audit.md) · [Figure](research/gh-impact.pdf) · [Plot source](research/plot_gh.py) · [Numerical checks](research/verify_gh.py) · [Output](research/checks-gh.txt)
 
-Theorem G solves discounted preparation under pro rata allocation. Theorem H gives a test in terms of the expected shortage left by a replenishment contract. With positive discount weight and opportunities for full replenishment, the frozen response has a square-root leading term exactly when expected residual shortage divided by squared initial shortage has a finite limit, under the task and cost regularity in the supplement. A one-off clearing that charges future inventory costs can give a different exponent on the same inventory distribution. The main paper below retains its current-period objectives. See note 24 for reproduction.
+Theorem G solves discounted preparation under pro rata allocation. Theorem H gives a test in terms of the expected shortage left by a replenishment contract. With positive discount weight and opportunities for full replenishment, the frozen response has a square-root leading term exactly when expected residual shortage divided by squared initial shortage has a finite limit, under the task and cost regularity in the supplement. A one-off clearing that charges future inventory costs can give a different exponent on the same inventory distribution. See note 24 for reproduction.
 
 **Earlier finite-market draft.** Theorem 3 compares two allocations under identical cash and replenishment shocks. It derives the distribution of inventory near target, the coefficient of the next competitive price response and the finite-account transition. Theorem 5 follows those prices into a signed average. The participants have mirrored assignments, and the measurement window freezes earlier mandates. Appendix A gives a sufficient restriction on underreporting for the two queue rules.
 
@@ -179,4 +191,4 @@ sha256sum -c phase7/input_hashes.txt
 python3 -B phase7/reproduce.py
 ~~~
 
-The [audit input](upload/GPC_Alignment.pdf) and the compiled copy under 06 have the same extracted text and different byte hashes. Both are retained for traceability. The archive manifest covers the original research files. The working notes are subject to independent review. The main manuscript and papers II–IV are unchanged.
+The [audit input](upload/GPC_Alignment.pdf) and the compiled copy under 06 have the same extracted text and different byte hashes. Both are retained for traceability. The archive manifest covers the original research files. The working notes are subject to independent review. These historical checks concern the archive only.

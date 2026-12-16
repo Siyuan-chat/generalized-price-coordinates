@@ -7,7 +7,7 @@ Private research manuscripts. The four papers use the coordinates of [GPC I](../
 | II · Cross-Impact and the Cost of Round Trips | [PDF](GPC-II/GPC_II_Cross_Impact.pdf) · [LaTeX](GPC-II/GPC_II_Cross_Impact.tex) | Introduction for the main results, Section 2 for the local threshold, Section 3 for the domain test and Sections 4–5 for hidden states and memory |
 | III · Equilibrium with Entry and Capacity Constraints | [PDF](GPC-III/GPC_III_Equilibrium.pdf) · [LaTeX](GPC-III/GPC_III_Equilibrium.tex) | Introduction for the main contributions, Section 1 for notation, Sections 8–9 for small supply and the sharp count, Table 3 for feasibility, Section 11 for the capacity boundary and the appendix for a later block |
 | IV · Forced Sales under Continuous Execution | [PDF](GPC-IV/GPC_IV_Forced_Sales.pdf) · [LaTeX](GPC-IV/GPC_IV_Forced_Sales.tex) | Introduction for the main results and resource coordinates, Section 3 for recovery, Section 4 for the division of proceeds and Section 5 for equilibrium bids |
-| V · Stable Exponents of Market Impact | [PDF](GPC-V/GPC_V_Price_Impact.pdf) · [LaTeX](GPC-V/GPC_V_Price_Impact.tex) · [Research archive](GPC-V/README.md) | Sections 4–5 for order priority, Section 6 for stability, Section 7 for replenishment and Sections 8–10 for timing and observable restrictions |
+| V · Stable Exponents of Market Impact | [PDF](GPC-V/GPC_V_Price_Impact.pdf) · [LaTeX](GPC-V/GPC_V_Price_Impact.tex) · [Research archive](GPC-V/README.md) | Section 4 for allocation, Section 5 for stability, Sections 6–7 for anticipation and Table 2 for the impact regimes |
 
 ## Results and assumptions
 
@@ -137,9 +137,11 @@ Proposition 10 shows sharpness. In the stress test of Section 5.4 a newly constr
 
 ### V · Stable exponents of market impact
 
-With a binding quota, the first auction determines how many sellers can supply the next buyer at negligible marginal cost. Theorem 4.1 compares a rule that guarantees access to a fraction of capacity with a persistent queue. Theorem 5.1 includes anticipated customer orders. A limit tied to the funding task preserves the difference between square-root and linear impact. Removing that limit can make both responses linear.
+Under a binding quota, Theorem 4.1 compares local access with a persistent queue of accounts at a fixed price. Theorem 5.2 characterizes the perturbations under which the square root is the unique stable power for the current funding objective. Theorem 6.1 solves the customer market in a small price band and locates the critical limit on supply. A seller may choose to wait even with access to execution.
 
-Theorem 6.2 gives the precise perturbations under which the square root is the unique stable power. Proposition 7.3 shows why the conclusion changes with forward-looking agents and a different space of contracts. Theorem 8.1 states the submission rights for the expected round-trip cost bound. Section 10 compares measurements from common initial states, with a separate diagnostic using published curves.
+Proposition 7.3 and Figure 3 show how proportional retention with occasional resets produces a linear range of order $\beta^2$ as the continuation weight $\beta$ vanishes. Proposition 7.4 describes weak changes to the contract law. Table 2 compares the powers. Sections 8–10 distinguish round-trip costs, the signed response and its duration dependence.
+
+The [standalone review copy](GPC-V/Stable_Exponents.pdf) uses the same mathematical source. [Tests for Price Impact on a Finite Grid](GPC-V/note/GPC_V_Grid_Tests.pdf) treats auctions and integer swaps separately.
 
 ## Reproduce the checks
 
