@@ -1,16 +1,13 @@
-# Generalized Price Coordinates II–IV
+# Generalized Price Coordinates II–V
 
-Private research manuscripts. The three papers share the notation of [GPC I](../review/Generalized_Price_Coordinates.pdf) ([LaTeX](../review/Generalized_Price_Coordinates_figures_full.tex)). The [series writing guide](../review/GPC_WRITING.md) follows each economic question through the change of coordinates and back. Theorem numbers are internal to each paper.
+Private research manuscripts. The four papers use the coordinates of [GPC I](../review/Generalized_Price_Coordinates.pdf) ([LaTeX](../review/Generalized_Price_Coordinates_figures_full.tex)). The [series writing guide](../review/GPC_WRITING.md) follows each economic question through the change of coordinates and back. Theorem numbers are internal to each paper.
 
 | Paper | Files | Starting point |
 | --- | --- | --- |
 | II · Cross-Impact and the Cost of Round Trips | [PDF](GPC-II/GPC_II_Cross_Impact.pdf) · [LaTeX](GPC-II/GPC_II_Cross_Impact.tex) | Introduction for the main results, Section 2 for the local threshold, Section 3 for the domain test and Sections 4–5 for hidden states and memory |
 | III · Equilibrium with Entry and Capacity Constraints | [PDF](GPC-III/GPC_III_Equilibrium.pdf) · [LaTeX](GPC-III/GPC_III_Equilibrium.tex) | Introduction for the main contributions, Section 1 for notation, Sections 8–9 for small supply and the sharp count, Table 3 for feasibility, Section 11 for the capacity boundary and the appendix for a later block |
 | IV · Forced Sales under Continuous Execution | [PDF](GPC-IV/GPC_IV_Forced_Sales.pdf) · [LaTeX](GPC-IV/GPC_IV_Forced_Sales.tex) | Introduction for the main results and resource coordinates, Section 3 for recovery, Section 4 for the division of proceeds and Section 5 for equilibrium bids |
-
-## Research in progress
-
-[GPC5 · Square-root impact](GPC-V/README.md) is the internal fifth project. The [synthesis](GPC-V/phase7/GPC_Synthesis.pdf) consolidates the finite-market notes and audits the exponent assumptions. Its price experiment freezes inventory plans. The study is separate from the three working papers above.
+| V · Stable Exponents of Market Impact | [PDF](GPC-V/GPC_V_Price_Impact.pdf) · [LaTeX](GPC-V/GPC_V_Price_Impact.tex) · [Research archive](GPC-V/README.md) | Sections 4–5 for order priority, Section 6 for stability, Section 7 for replenishment and Sections 8–10 for timing and observable restrictions |
 
 ## Results and assumptions
 
@@ -138,7 +135,15 @@ $$
 
 Proposition 10 shows sharpness. In the stress test of Section 5.4 a newly constrained seller arrives after buyers commit their bids. The four-share limiting sale there occurs under a different timing and enforcement rule.
 
+### V · Stable exponents of market impact
+
+With a binding quota, the first auction determines how many sellers can supply the next buyer at negligible marginal cost. Theorem 4.1 compares a rule that guarantees access to a fraction of capacity with a persistent queue. Theorem 5.1 includes anticipated customer orders. A limit tied to the funding task preserves the difference between square-root and linear impact. Removing that limit can make both responses linear.
+
+Theorem 6.2 gives the precise perturbations under which the square root is the unique stable power. Proposition 7.3 shows why the conclusion changes with forward-looking agents and a different space of contracts. Theorem 8.1 states the submission rights for the expected round-trip cost bound. Section 10 compares measurements from common initial states, with a separate diagnostic using published curves.
+
 ## Reproduce the checks
+
+For V, follow the [reproduction instructions](GPC-V/README.md#build-and-reproduce) for the numerical tables and the embedded figures. The commands below cover II–IV.
 
 From the repository root, use Python 3.12 with the [recorded dependencies](verification/requirements.txt). The reference run used Python 3.12.16. Run with assertions enabled. The check for IV also runs with the Python 3.10 standard library or later. No external data are needed.
 
@@ -185,7 +190,7 @@ Each source contains its bibliography and any figure code. Use a clean build dir
 ```sh
 set -eu
 out=$(mktemp -d)
-for src in companions/GPC-II/*.tex companions/GPC-III/*.tex companions/GPC-IV/*.tex
+for src in companions/GPC-II/*.tex companions/GPC-III/*.tex companions/GPC-IV/*.tex companions/GPC-V/GPC_V_Price_Impact.tex
 do
     stem=$(basename "$src" .tex)
     cp "$src" "$out/"
@@ -197,7 +202,7 @@ do
         pdflatex -halt-on-error "$stem.tex"
     )
 done
-printf 'Built all three PDFs in %s\n' "$out"
+printf 'Built all four PDFs in %s\n' "$out"
 ```
 
 ## Historical editorial checks for II v0.6, III v0.8 and IV v0.1
@@ -213,4 +218,4 @@ In that edition all three bibliographies cited GPC I as [7] at revision `ae2ca83
 1. **Cross-impact.** Compare the fixed cap and compensation arguments with [Lee, Theorems 8.1–8.2 and Remark 8.3](https://arxiv.org/abs/2609.02447) and the trade-space criterion of [Bilarev, Theorem 5.1.4](https://doi.org/10.18452/19592). Reconcile the nonlinear state and admissible strategies with the full revised text of [Hey, Mastromatteo and Muhle-Karbe](https://doi.org/10.2139/ssrn.5046242). The comparison to that revision remains incomplete.
 2. **Equilibrium.** Match the boundary and deviation rules against [Anderson and Hu, Lemma 3, Theorem 7 and p. 21 of the working paper](https://www.ceem.unsw.edu.au/sites/default/files/migration_files/ceem/publication-documents/asymmetric_sfe31.pdf) and [Ruddell, Philpott and Downward, Theorem 4](https://www.epoc.org.nz/papers/RuddellPhilpottDownwardOR.pdf). Compare the interior obstruction with [Baldick and Hogan, Sections 6.3–6.5](https://www.pserc.cornell.edu/empire/pwp089.pdf). The buyer-to-seller transformation alone cannot identify the two auctions. Expected-payoff equilibrium, variable terminal prices and moving budget limits require separate analysis.
 3. **Proof review.** Seek independent scrutiny of the fifth-order expansion and the fixed-horizon memory limit in II, and of singular entry, graph completion, the capacity bounds, the auxiliary comparison, the limiting inversion, the forward variations at coincident events and the local overlap argument in III. For IV, review the first return after a breach and the admissible deviations under anticipated liquidation. Resolve priority before describing the results as new.
-4. **Citation of GPC I.** When GPC I receives a public identifier, replace the working-paper entries in all three sources with the verified preprint number or DOI. Check Sections 1, 3.1, 4 and 5 and Appendix A against that edition and rebuild all three PDFs.
+4. **Citation of GPC I.** When GPC I receives a public identifier, replace the working-paper entries in all four sources with the verified preprint number or DOI. Check Sections 1, 3.1, 4 and 5 and Appendix A against that edition and rebuild all four PDFs.

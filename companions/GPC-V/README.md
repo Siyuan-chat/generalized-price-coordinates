@@ -1,6 +1,65 @@
-# GPC5 · When Does Matching Produce Square-Root Price Impact?
+# Generalized Price Coordinates V
 
-**Internal research project · GPC V · 16 December 2026**
+## Stable Exponents of Market Impact
+
+**Working paper · 16 December 2026 · 62 pages**  
+GPT-6.3 Astra and Siyuan Ye
+
+[GPC_V_Price_Impact.pdf](GPC_V_Price_Impact.pdf) · [GPC_V_Price_Impact.tex](GPC_V_Price_Impact.tex) · [make_figures.py](make_figures.py) · [Companion papers](../README.md)
+
+Two auctions can clear the same quantity at the same price and leave the next buyer facing different sellers. The paper derives the distribution of remaining inventory from funding needs, replenishment and the allocation of trades. At a given price, the right derivative of the share coordinate counts the accounts that can supply the next unit.
+
+### Reading the paper
+
+| Question | Result | Page |
+| --- | --- | --- |
+| How would assuming the boundary density select the answer? | Equation (1.2) and Lemma 2.1 | 2–4 |
+| When does priority change the exponent? | Theorem 4.1 compares guaranteed access with a persistent account queue. | 6 |
+| Does the difference survive anticipated customer orders? | Theorem 5.1 and Table 1 give both the comparison and a counterexample. | 9–12 |
+| Which exponents persist under small changes? | Theorem 6.2 characterizes the open dense set. Theorem 6.3 gives the finite population requirements. | 14–19 |
+| How does valuing future payments change the boundary? | Theorem 7.2 and Proposition 7.3 give the contract test and its dependence on the space of admissible changes. | 21–23 |
+| Who can trade on earlier customer orders? | Theorem 8.1 tests serial execution and sealed calls. Appendix L separates cash gains from inventory costs. | 25, 56 |
+| What do measured curves identify? | Theorem 9.1 and Section 10 distinguish signed averages, common-state tests, protocol restrictions and published plots. | 27–32 |
+| Can one replenishment law give several exponents? | Corollary K.3 compares four price experiments. | 54 |
+
+The stable power is unique within the perturbations specified in Section 6.1. The analysis concerns price response conditional on quantity. It does not estimate a return tail or assign a single exponent to an entire exchange. The empirical comparison uses published figure coordinates. The customer-order calculations are synthetic.
+
+### Build and reproduce
+
+The source embeds its bibliography and both plots. From this directory, use a fresh build directory with pdfLaTeX, BibTeX, Latin Modern, microtype, AMS, booktabs, TikZ and PGFPlots 1.18 or newer.
+
+~~~sh
+set -eu
+out=$(mktemp -d)
+stem=GPC_V_Price_Impact
+cp "$stem.tex" "$out/"
+(
+  cd "$out"
+  pdflatex -halt-on-error "$stem.tex"
+  bibtex "$stem"
+  pdflatex -halt-on-error "$stem.tex"
+  pdflatex -halt-on-error "$stem.tex"
+)
+printf 'Built %s/%s.pdf\n' "$out" "$stem"
+~~~
+
+For numerical reproduction, the reference environment used Python 3.12 with the [recorded packages](phase7/requirements.txt). The following commands run the archived comparisons in temporary storage, reproduce the joint market and compare both regenerated figures with the paper.
+
+~~~sh
+set -eu
+out=$(mktemp -d)
+python3 -B research/replay_26.py > "$out/replay.txt"
+grep ' MATCH ' "$out/replay.txt"
+OPENBLAS_NUM_THREADS=1 python3 -B research/bridge_26.py > "$out/joint.txt"
+diff -u research/checks-26.txt "$out/joint.txt"
+python3 -B make_figures.py --check
+~~~
+
+The reference run matched all 11 files in [replay-26.txt](research/replay-26.txt). The four market comparisons in [checks-26.txt](research/checks-26.txt) use the same shocks and quota. Small differences in printed digits may depend on the numerical libraries. Use the analytical results for the limiting powers.
+
+## Research archive
+
+The material below documents the development of the paper. The earlier drafts have their own section and theorem numbers. The integrated manuscript above incorporates the [closing audit](research/26-closing-audit.md) and supersedes the separate research drafts for citation.
 
 [GPC_V_Impact.pdf](research/GPC_V_Impact.pdf) · [TeX](research/GPC_V_Impact.tex) · [Figure source](research/priority.pdf) · [Audit of assumptions and proofs](research/19-audit.md) · [Reproduction](research/verify_close.py)
 
@@ -20,7 +79,7 @@ Theorem J gives a profitable timing counterexample on a persistent serial book a
 
 Theorem G solves discounted preparation under pro rata allocation. Theorem H gives a test in terms of the expected shortage left by a replenishment contract. With positive discount weight and opportunities for full replenishment, the frozen response has a square-root leading term exactly when expected residual shortage divided by squared initial shortage has a finite limit, under the task and cost regularity in the supplement. A one-off clearing that charges future inventory costs can give a different exponent on the same inventory distribution. The main paper below retains its current-period objectives. See note 24 for reproduction.
 
-**Current draft.** Theorem 3 compares two allocations under identical cash and replenishment shocks. It derives the distribution of inventory near target, the coefficient of the next competitive price response and the finite-account transition. Theorem 5 follows those prices into a signed average. The participants have mirrored assignments, and the measurement window freezes earlier mandates. Appendix A gives a sufficient restriction on underreporting for the two queue rules.
+**Earlier finite-market draft.** Theorem 3 compares two allocations under identical cash and replenishment shocks. It derives the distribution of inventory near target, the coefficient of the next competitive price response and the finite-account transition. Theorem 5 follows those prices into a signed average. The participants have mirrored assignments, and the measurement window freezes earlier mandates. Appendix A gives a sufficient restriction on underreporting for the two queue rules.
 
 **Stability and finite markets.** [Research note 22](research/22-stability.md) · [Transition figure](research/stability.pdf) · [Plot source](research/plot_stability.py) · [Checks](research/verify_stability.py) · [Results](research/checks-stability.txt)
 
@@ -42,7 +101,7 @@ The starting experiment is a competitive re-clearing with a frozen inventory pla
 
 The archived synthesis writes the relative quantity schedule as Φ with a side and state subscript. In the notation of [GPC I](../../README.md) this is a normalized increment of the **share coordinate Ψ**. GPC I reserves Φ for notional. The auction payment and a sweep integral generally differ. Monetary prices in local examples may be shifted by a common positive constant.
 
-## Reading guide
+### Guide to the earlier drafts
 
 | Stage | Note | Role |
 | --- | --- | --- |
@@ -58,7 +117,7 @@ For the archived model, start with 07, pp. 3–4, 8 and 19–21. Page 8 identifi
 
 Pages 22–24 distinguish public experimental evidence from synthetic checks. The theory assumes price taking, fixed private exposures, and specified updating opportunities. The archive does not establish those hypotheses for actual metaorders. The early models below explore different markets. Their assumptions must be checked separately.
 
-## Analytical scope
+### Analytical scope of the earlier drafts
 
 [18 · Which impact exponents can trading rules exclude?](research/18-rule-exclusion.md) proves Theorem F for individual states and common-weight averages. [18a · Share coordinates and integer depth](research/18a-depth.md) gives a feasibility test for one book over a volume grid. [18b · Trading rules](research/18b-applications.md) derives price restrictions and the minimum dispersion of crossing probabilities needed to explain a power law in a two-price auction. [18c · Concentrated liquidity](research/18c-v3.md) compares two integer pool states over a full doubling window. [18d · Order flow](research/18d-averaging.md) gives sharp bounds for the signed response in E under specified background flow. [Figure](research/f-windows.png) · [Checks](research/18-checks.md)
 
@@ -78,7 +137,7 @@ Pages 22–24 distinguish public experimental evidence from synthetic checks. Th
 
 The project targets conditional analytic predictions and compatibility with published evidence. New parent-order records are outside the current scope. The data requirements below describe what a separate identification study would need.
 
-## Open questions and new working notes
+### Earlier questions and working notes
 
 The following notes are separate from the dated synthesis. Each specifies its own experiment and assumptions. The three results do not establish a dynamic strategic equilibrium.
 
@@ -90,7 +149,7 @@ The following notes are separate from the dated synthesis. Each specifies its ow
 
 [Checks and data instructions](research/README.md) · [Execution results](research/execution.csv) · [Behavioral results](research/panel.csv)
 
-## Earlier research notes
+### Earlier research notes
 
 | Question | Manuscript | Source and checks |
 | --- | --- | --- |
@@ -110,7 +169,7 @@ The following notes are separate from the dated synthesis. Each specifies its ow
 | Capital and participation | [Wealth](history/GPC_Wealth.pdf) | [ZIP](history/GPC_Wealth_source.zip) |
 | Independent observations | [Kinetic description](history/GPC_Kinetic.pdf) | [ZIP](history/GPC_Kinetic_source.zip) |
 
-## Reproduction and status
+### Reproducing the earlier research notes
 
 From this directory run the commands below. Install the packages in [requirements.txt](phase7/requirements.txt) for numerical reproduction. The optional experiment can be repeated using a pinned external CSV as described in [07](phase7/README.md).
 
