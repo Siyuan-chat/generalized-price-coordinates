@@ -36,10 +36,12 @@ def main():
         tex=(ROOT.parent/"papers"/n/"paper.tex").read_text()
         rows=[s for s in table.splitlines() if "`GPC."+n+"." in s]
         for row in rows:
-            labels = re.findall(r"\[([^\]]+)\]\(../papers/"+n+"/paper.tex#L(\d+)\)",row)
+            prefix = re.escape(f"../papers/{n}/paper.tex#L")
+            labels = re.findall(r"\[([^\]]+)\]\(" + prefix + r"(\d+)\)",row)
             require(labels, "Missing manuscript anchor "+row)
             for label,line in labels:
-                require("\\label{"+label+"}" in tex.splitlines()[int(line)-1],
+                require(1 <= int(line) <= len(tex.splitlines()) and
+                        "\\label{"+label+"}" in tex.splitlines()[int(line)-1],
                         "Stale manuscript label "+label)
     query = "import GPC\n" + "".join("#print axioms "+name+"\n" for name in names)
     r = subprocess.run(["lean","-DwarningAsError=true","--stdin"],input=query,cwd=ROOT,
