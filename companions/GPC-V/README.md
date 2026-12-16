@@ -1,10 +1,14 @@
-# GPC5 · When Does Competitive Clearing Produce Square-Root Price Impact?
+# GPC5 · When Does Matching Produce Square-Root Price Impact?
 
 **Internal research project · GPC V · 16 December 2026**
 
 [GPC_V_Impact.pdf](research/GPC_V_Impact.pdf) · [TeX](research/GPC_V_Impact.tex) · [Figure source](research/priority.pdf) · [Audit of assumptions and proofs](research/19-audit.md) · [Reproduction](research/verify_close.py)
 
-**Current draft.** The paper follows a single market from cash shortfalls through strategic allocation to signed price changes. A positive pro rata share protects small fills. Under persistent rationing, fixed FIFO leaves a calculable fraction at the inventory boundary. The audit distinguishes conditions on raw inputs from conditions equivalent to a square root and records the corrections to the linear case. This is a conditional model with a selected active equilibrium and competitive re-clearing.
+[Contribution and prior work](research/21-contribution-and-novelty.md) · [Market evidence and protocol bounds](research/20-empirical-implications.md) · [Figure data comparisons](research/impact-comparison.csv) · [Numerical checks](research/compare_impact.py)
+
+**Current draft.** Theorem 3 compares two allocations under identical cash and replenishment shocks. It derives the distribution of inventory near target, the coefficient of the next competitive price response and the finite-account transition. Theorem 5 follows those prices into a signed average. The participants have mirrored assignments, and the measurement window freezes earlier mandates. Appendix A gives a sufficient restriction on underreporting for the two queue rules.
+
+**Applications.** Section 8 distinguishes observed Paris auction responses from a protocol restriction for Uniswap v3. Proposition 7 covers four fully executed one-step swaps from a common state. Appendix C checks the two rounding directions. Section 9 uses published Tokyo and US figure coordinates for a descriptive comparison of three curves. None of these exercises identifies the inventory mechanism on a particular exchange.
 
 **Earlier work.** [Read the 26-page synthesis](phase7/GPC_Synthesis.pdf) · [TeX](phase7/GPC_Synthesis.tex) · [Source bundle](phase7/GPC_Synthesis_source.zip) · [Reproduction](phase7/README.md) · [Series](../README.md)
 

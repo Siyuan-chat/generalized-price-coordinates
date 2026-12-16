@@ -45,14 +45,15 @@
 \end{center}
 \smalltitle{ABSTRACT}\par
 \begingroup\small
-Two markets face the same cash obligations, replenishment opportunities and trading tasks. They differ in how they allocate trades at one price. We show that this choice can change the exponent of the \emph{next} competitive price response. With regular overlap of cash and obligations, quadratic costs and an independent positive chance of full replenishment, any fixed positive pro rata share in a two-stage queue protects a set of small trades. The next impact is asymptotically proportional to the square root of quantity. Under persistent excess demand for execution, fixed time priority leaves a positive fraction of accounts at the price boundary and gives linear impact. We compute both coefficients. The first result holds from the second preparation round and has a sharp finite-account threshold. A signed average over independent background trades can be linear even when the underlying response has exponent one half. We give a finite-window exclusion test and construct a two-price auction in which every book violates the exact square-root law while its fixed-weight mean satisfies it.
+Who trades at a given price affects the next clearing price. We compare two markets with the same cash obligations, replenishment opportunities and trading tasks. In a strategic quantity game with mirrored accounts, any fixed positive pro rata share protects small fills. Under regular overlap of cash and obligations, quadratic costs and independent full replenishment with positive probability, the next competitive price impact follows a square root. Under persistent rationing, fixed time priority leaves a positive fraction of accounts at target inventory and gives linear impact. We derive both coefficients and the exact scale at which finite account counts interrupt the square root. Averaging over background trades can make both regimes look linear for small signed tasks. A two-price auction shows how averaging can also create an exact square root. We contrast evidence from Paris auctions with a restriction on terminal prices in a single liquidity range of Uniswap v3 that survives common sampling across sizes.
+
 \par\endgroup
 \section{The question}
 A trader arriving at an auction with a single trading price cares about how much will execute. A later trader cares about who executed. An unfilled seller at target inventory can submit again at almost no incremental inventory cost. A seller who just sold has a higher marginal cost of selling another unit. How much of the first allocation survives in the next price?
 
 We study two roles. Traders supply or demand the asset. An intermediary matches orders, settles payments and holds no inventory. The preparation stage is a game of quantity announcements. The measurement stage is a sequence of competitive clearings under a frozen inventory mandate. All strategic optimality claims refer to specified decisions in these stages. Preparation agents optimize a current assignment. Coordination, financing arrangements and future replenishment remain features of the environment.
 
-Write $q$ for the extra shares bought divided by the capacity of one side. An impact law concerns the response to $q$. The distribution of the size of a price change would additionally depend on the distribution of tasks. We distinguish the marginal displacement above the first ask, a signed change from a midpoint, and the tail of a random variable.
+Write $q$ for extra shares bought divided by the capacity of one side. We study the response above the first ask and the signed change from a midpoint. A distributional tail would also depend on the distribution of tasks.
 
 \para{The identification problem.}
 In the quadratic model let $X$ be a seller's post-trade shortage relative to target inventory. Let $b$ be the inventory cost curvature and $p$ the price premium divided by $b$. A seller supplies $(p-X)_+$ in the local domain. If the lower support endpoint of $X$ is zero, then, with $H(p)=\Pp(X\le p)$,
@@ -64,10 +65,15 @@ In the quadratic model let $X$ be a seller's post-trade shortage relative to tar
 \end{equation}
 Here $I(q)=bD^{-1}(q)$ is impact above the reference price. The first equivalence is inversion of the share coordinate. For the second, bracket $H(p)$ by the backward and forward difference quotients of $D$ over intervals of length $\varepsilon p$, take $p$ to zero and then $\varepsilon$ to zero. This argument needs only monotonicity. Postulating a positive finite limiting density at the inventory boundary therefore selects the answer in this model. We derive the boundary probability before computing the price.
 
-\para{Relation to earlier work.}
-Alfonsi, Fruth and Schied \cite{afs} invert cumulative depth in a book of general shape. Donier et al.\ \cite{donier} obtain nonlinear impact in a locally linear latent book with dynamic liquidity. Our quantity coordinate is the normalized increment of the share coordinate $\Psi$. The matching experiment supplies its shape. At a uniform clearing price the payment is price times quantity. Integrating marginal prices gives a different cash flow for a sweep.
+\para{Contribution.}
+Theorem~\ref{thm:main} holds shocks, costs, quota and measurement fixed. It derives the near-zero inventory distribution under protected access and the mass at zero under fixed priority. For protected access and divisible trades, the deterministic square-root limit holds exactly when $N^2q\to\infty$ as $q\downarrow0$ with $N$ accounts per side.
 
-Strategic reports under single-peaked preferences can implement the same uniform allocation across rules \cite{bochet}. Here the required property is weaker. A rule need only protect the fills that can affect the next local price. The high-volume fills may differ. The averaging of signed net flows also has a direct precedent in Bucci et al.\ \cite{co}. We derive a price curve from a preceding allocation, control the finite market and treat tasks as small as one unit. The inverse question is which curves a rule can exclude when the sampling distribution is unknown.
+\para{Relation to earlier work.}
+Alfonsi, Fruth and Schied \cite{afs} invert cumulative depth in a general book. Our depth is a normalized increment of the share coordinate $\Psi$. At uniform clearing the payment is the clearing price times quantity. A sweep integrates marginal prices and has a different cash flow. Donier et al.\ \cite{donier} analyze impact in a locally linear latent book. Donier and Bouchaud \cite{walras} vary time between auctions and derive a linear region that shrinks as trading becomes continuous. Itkin \cite{itkin} uses the same positive-part integral as \eqref{eq:depth} for a counterflow \emph{rate}. His threshold measure can have an atom at zero or a positive density there, producing a linear or quadratic leading term. Our question is how an earlier allocation generates the measure for the next \emph{quantity} clearing.
+
+Field and Large \cite{field} compare strategic reports and displayed depth under time priority and pro rata matching. Bochet, Sakai and Thomson \cite{bochet} study implementation of the uniform allocation through preference reports. Yang et al.\ \cite{yang} simulate secondary priority rules with heterogeneous traders. We use a local property of realized fills. Rules may disagree on large allocations while protecting exactly the same set of small inventory shortfalls.
+
+Bucci et al.\ \cite{co} already obtain linear small-task impact by averaging a signed power over background flow. Theorem~\ref{thm:average} transmits the allocation result through this averaging operation with a random finite book, down to a one-unit task. Section~\ref{sec:tests} asks which powers even a mixture of admissible states can exclude. Section~\ref{sec:outside} gives two applications with different price measurements.
 
 \section{The market before the price measurement}\label{sec:prep}
 There are $N$ pairs of quoting accounts. Each pair owns one share in total. Holdings at the end of a preparation round are $(1-X_i,X_i)$, with $0\le X_i\le1$. The first account will sell and the second will buy in the next preparation round. The sides have identical assignments and the same queue order. Further traders carry external tasks during measurement. The mirror assumption gives an explicit implementation of two sides. It makes no assertion about pairwise symmetry in transaction data.
@@ -196,12 +202,12 @@ Markov's inequality suffices for the additional counts, even if the actual fills
 Monotonicity and a finite mesh give uniform convergence on compact intervals and justify integration. The first limit implies $g_N/s\to0$ in probability. Bracketing the inverse on either side of the limiting root proves the coefficient. Neither a stationary distribution of the entire vector nor a density for realized inventories was needed.
 
 \para{Sharpness at the first ask.}
-At $u=v/N$ the expected number of additional accounts is $o(1)$. The point process of $NX_i$ on bounded intervals therefore has the limit of the independent full restorations, a Poisson process of rate $c\rho/\kappa$. Indeed each disjoint interval $(a,b]$ has individual probability $\rho c(b-a)/(\kappa N)+o(1/N)$, so the multinomial generating function gives independent Poisson counts. Write $T_1<T_2<\dots$ for the limiting points. If $N^2q\to v\in(0,\infty)$ then
+Finite trader counts also affect the boundary of the quote distribution in Kanazawa et al.\ \cite[Appendix E]{kinetic}. Here it is the lowest post-allocation shortage that sets the ask. At $u=v/N$ the expected number of additional accounts is $o(1)$. The point process of $NX_i$ on bounded intervals therefore has the limit of the independent full restorations, a Poisson process of rate $c\rho/\kappa$. Indeed each disjoint interval $(a,b]$ has individual probability $\rho c(b-a)/(\kappa N)+o(1/N)$, so the multinomial generating function gives independent Poisson counts. Write $T_1<T_2<\dots$ for the limiting points. If $N^2q\to v\in(0,\infty)$ then
 \[
  \frac{NI_N(q)}b\ \Rightarrow\
  \inf\left\{y:\sum_j(y-T_j)_+\ge v\right\}-T_1 .
 \]
-On a bounded interval the finite sum is continuous in the points, and the positive-level inverse is continuous on strictly increasing portions. The first point plus the level bounds the inverse, which removes the truncation. The limit equals $v$ if $T_2-T_1>v$ and is smaller if the inequality reverses. When $N^2q\to0$ only the first account responds with probability tending to one and $I_N=bNq$. Subsequences give the necessity assertion. This result is specific to the ask baseline and divisible quotes.
+On a bounded interval the finite sum is continuous in the points, and the positive-level inverse is continuous on strictly increasing portions. The first point plus the level bounds the inverse, which removes the truncation. The limit equals $v$ when $T_2-T_1>v$ and is smaller when the inequality reverses. Its mass at $v$ is therefore $\exp(-c\rho v/\kappa)$. When $N^2q\to0$ only the first account responds with probability tending to one and $I_N=bNq$. Subsequences give the necessity assertion. This result is specific to the ask baseline and divisible quotes.
 
 \subsection{Fixed time priority}
 Run independent upper chains $Y_{i,n}^+$ in \eqref{eq:free}, sharing innovations with the actual accounts. Since actual fills cannot exceed ideal fills and the unconstrained update is monotone, $X_{i,n}\le Y_{i,n}^+$ at every round. Consequently the actual targets dominate the upper chains' targets $t^+_{i,n}$. The latter are independent across accounts at each time and have a mean $\mu_n\le\mu$ tending to $\mu$. This follows by coupling from the largest possible initial state with a stationary copy.
@@ -221,7 +227,14 @@ The first term has expectation at most $F(v/\kappa)$ since $Y_{i,n}^+\ge\kappa L
 \para{The back of the queue.}
 Fix $d/\mu<\gamma<1$ and an integer $J\ge1$. In each of the last $J$ rounds, for $n$ sufficiently large, the first $\lfloor\gamma N\rfloor$ upper-chain targets have total mean exceeding $Nd$ by a fixed multiple of $N$. A bounded-sum concentration inequality and a union bound show that this prefix exhausts the quota in all $J$ rounds except on an event of probability at most $J e^{-c_1 N}$. No later account trades. Every such account restored at least once during those rounds is at precisely zero shortage. These restoration indicators have independent frequencies with mean $1-(1-\rho)^J$. We can intersect the two events without assuming their independence. The resulting lower limit for $H_N(0)$ is at least $(1-\gamma)[1-(1-\rho)^J]$. First increase $J$ and then decrease $\gamma$ to $d/\mu$.
 
-Since $H_N(0)\le D_N(v)/v\le H_N(v)$, inversion proves the linear law and finishes Theorem~\ref{thm:main}. Taking $J=1$ also gives $\Pp(H_N(0)<c_2)\le e^{-c_3N}$ for some positive constants at all sufficiently late rounds. The proof requires persistent priority and a strict inequality $d<\mu$. At $d=\mu$ the limiting fraction $w$ vanishes, so the coefficient formula cannot be continued to the boundary.
+Since $H_N(0)\le D_N(v)/v\le H_N(v)$, inversion proves the linear law and finishes Theorem~\ref{thm:main}. Taking $J=1$ also gives $\Pp(H_N(0)<c_2)\le e^{-c_3N}$ for some positive constants at all sufficiently late rounds. The coefficient uses persistent priority and a strict inequality $d<\mu$. At $d=\mu$ the limiting fraction $w$ vanishes, so the coefficient formula cannot be continued to the boundary.
+
+\para{Rotating priority.}
+The order of magnitude survives a weaker assumption. Allow a common permutation of the two queues each round, with the entire sequence independent of all innovations. Keep $d<\mu$ and $n_N\to\infty$. Conditional on the permutations, the final prefix of size $\lfloor\gamma N\rfloor$ still exhausts the quota with high probability by the upper-chain bound. In the suffix the fraction of all accounts restored in that round tends to $\rho(1-\gamma)$. Thus for each $0<\zeta<\rho(1-d/\mu)$, with probability tending to one,
+\[
+ H_N(0)\ge\zeta,\qquad bq\le I_N(q)\le bq/\zeta .
+\]
+Indeed choose $\gamma>d/\mu$ with $\rho(1-\gamma)>\zeta$ and use $\zeta p\le D_N(p)\le p$. The exact coefficient $b/w$ need not follow. An order of arrival chosen in response to the current task requires a separate argument.
 
 \para{Why the qualifications matter.}
 A fixed positive $\theta$ gives a protected local price range $p<\theta d$. If $\theta\downarrow0$, the count below any $u<\theta d$ lies between the counts of $\{R=0,L\le u/\kappa\}$ and $\{L\le u/\kappa\}$. Thus for $N\theta\to\infty$ and $p/\theta$ fixed in $(0,d)$, $pH_N(p/2)/2\le D_N(p)\le pH_N(p)$ gives order $\theta^2$ with high probability. This bound alone gives no exact coefficient at the edge. Uniform tasks in the examples below use $A=0$ and $Y$ uniform on $[0,m]$. This satisfies the small-gap expansion directly, outside the density assumptions of Lemma~\ref{lem:overlap}. In the fully restored population with $L$ uniform on $(0,1)$, $d=\kappa/4$ and order independent of tasks, the FIFO segment fills a fraction $(1-\theta)/2$ of accounts. The suffix has mass $r_0=(1+\theta)/2$. There the pro rata equilibrium fills are $\min(t,\ell)$ by Appendix~\ref{app:extension} applied to the residual reports. The single marginal account has zero limiting mass. Thus
@@ -327,7 +340,7 @@ All translations vanish uniformly. The fourth moment of $U$ is at most three. Tr
 \para{The linear case requires care.}
 Exponential rarity alone cannot control an arbitrarily small denominator. Take full restoration, uniform $L$, $\kappa=1/2$, $d=0.1$ and FIFO. With probability $0.05^N$ every target is in $[0.025,0.05]$. All fill, the first ask premium is at least $0.025b$ and the state passes the test with $p_c=0.2$ and sufficiently small $0<v_0<0.15$. Take $r=N^2$, $k=N$ and $\chi=e^{-N^2}/N$. Then $a=q=e^{-N^2}$. The probability of $|S_r|<k$ has a positive limit and the two prices in \eqref{eq:signed} straddle the spread on that event. The average divided by $q$ diverges. One may instead preselect states with $H_N(0)$ bounded below.
 
-\section{Which exponents can a trading rule exclude?}
+\section{Which exponents can a trading rule exclude?}\label{sec:tests}
 Fix a price convention and a grid $0<q_1<\dots<q_J$. An admissible scenario $\omega$ specifies a common initial state and an allowed execution policy at all sizes. Restart from that state for each test. Exclude unfilled tests and report an empty feasible set separately. For a nonnegative response vector $y$, candidate exponent $\xi>0$ and $z_j=y_j/q_j^\xi$ define
 \begin{equation}\label{eq:error}
  e_\xi(y)=\inf_{K'>0}\max_j|z_j/K'-1|
@@ -359,6 +372,56 @@ Suppose the only possible upward moves are zero and one tick $\tau$. Every indiv
 
 Consider a closing auction with two crossed adjacent eligible quotes, inside the applicable price limits, and a volume-maximizing clearing rule. These restrictions can arise under Rules 501L(6) and 501M(1) of the Hong Kong exchange \cite{hk}. Freeze all other orders. At the two prices put one bid unit each and offers of $2j$ and $2(L_0+1-j)$ units respectively, for states $j=1,\dots,L_0$. Assume order sizes are permitted. For $2k$ incoming unpriced buy units, $0\le k\le L_0$, matched volumes at the low and high prices are $\min(2k+2,2j)$ and $2k+1$. There is no tie. The task fills and the move from $k=0$ is $\tau\ind_{\{k\ge j\}}$. Selecting state $j$ with probability $[j^\xi-(j-1)^\xi]/L_0^\xi$ yields mean $\tau(k/L_0)^\xi$. The weights have been deliberately chosen to prove nonidentification. They provide no explanation of their own empirical frequency.
 
+\section{Two markets outside the inventory game}\label{sec:outside}
+A published reconstruction and a protocol calculation answer different questions. The former measures a response in observed books. The latter restricts every eligible state before data are averaged. Neither requires the mirrored accounts of Section~\ref{sec:prep}.
+
+\subsection{Paris opening and closing auctions}
+Salek, Challet and Muni Toke \cite{paris} reconstruct auctions for 34 liquid Euronext Paris stocks over two to five years per stock during 2013--2017. Adding a market order to a frozen auction book often leaves the clearing price unchanged over a substantial volume range. Beyond that range they report a local linear segment on more than 90 percent of days. Larger orders frequently give superlinear responses. These findings concern the auction price at clearing. They impose no such shape on the average impact of a metaorder executed over time.
+
+Let $Q_0$ be the extra buy quantity absorbed at the original price. For a positive log-price increment $x$, let $s(x)$ and $d_b(x)$ measure new offers and bids that cease to compete per unit displacement. In a continuous approximation the upper end of the executable quantity interval is
+\[
+ D_{\rm auc}(x)=Q_0+\int_0^x\{s(v)+d_b(v)\}\,dv.
+\]
+A nearly constant sum $d_0>0$ gives $I_{\rm auc}(Q)\simeq (Q-Q_0)_+/d_0$ locally. Both sides of the book enter the share coordinate. The zero region and subsequent slope are features of the published evidence. Exact breakpoints require the price grid and tie rules. This example gives no estimate of the FIFO inventory mass $w$.
+
+\subsection{A test before averaging}
+Consider a terminal price statistic $P$ as a function of signed quantity. Use the same joint law of the state and background $W$ for each size, with an independent fair task sign. All paths must be feasible and the responses integrable. Write
+\[
+ J(q)=\tfrac12\E[P(W+q)-P(W-q)] .
+\]
+If $P$ is increasing and $C^1$ with convex $P'$ throughout $[W-hq,W+hq]$ in every state, then $J(hq)\ge hJ(q)$ for $h>1$. Indeed the statewise ratio of the response to $q$ is the symmetric interval mean of $P'$. It increases weakly with radius by the integral mean inequality of Dragomir \cite{drag}. To see this directly, its derivative is the difference between the endpoint average and the interval average, divided by the radius. Convexity makes the difference nonnegative. Strict convexity on a set of states of positive probability gives strict inequality. The background itself need not be symmetric.
+
+For $P=D^{-1}$ with $D\in C^3$ and $D'>0$, this test uses the sign of $3(D'')^2-D'D'''$ since $P'''$ is this expression divided by $(D')^5$ at $P(u)$. At $h=4$, \eqref{eq:error} gives $e_{1/2}\ge1/3$ whenever $J(q)>0$. The test concerns convexity of the \emph{derivative}. Convexity of the price alone does not imply the result.
+
+\subsection{Uniswap v3 within a liquidity range}
+Use raw token units. Let $s$ be the square root of the pool price in token 1 per token 0. Record the terminal log price of token 1 in token 0, $-2\log s$. Hold active liquidity $\mathcal L>0$ fixed. In the continuous calculation, $u$ is net token 1 removed, with token 1 inputs counted after fees. From $u=\mathcal L(s_0-s)$ \cite{v3,lehar}, with $C=\mathcal Ls_0$,
+\[
+ P(u)-P(0)=-2\log(1-u/C),\qquad
+ J(q)=2\E\left[\operatorname{arctanh}\frac{q}{C-W}\right].
+\]
+At $u>0$ the first formula describes a purchase. The second pairs directions even at $W=0$. If all paths stay in the range, $P'$ is strictly convex and $J(4q)>4J(q)$. With equal token 1 quantities measured \emph{before} fees on the input side, the paired response in a state becomes $\log[(C-W+\alpha q)/(C-W-q)]$, where $\alpha\in(0,1]$ is the input fraction after fees. It too is strictly convex for $q>0$ and vanishes at zero.
+
+\begin{prop}[Integer swaps with a common starting state]\label{prop:integer}
+For each state, restart four swaps from the same pool snapshot after any background trades. Test exact output of $q$ and $4q$ units of token 1 and, in reverse, exact gross input of those amounts. Use positive integer $q$, a positive fee below one, ordinary token transfers and sufficient balances. Require full execution with positive output strictly inside one swap step in each test and finite mean responses. Pair the terminal log prices by taking half the difference between the two directions and average over the same states at both sizes. Then
+\[
+ J(4q)>3J(q),\qquad e_{1/2}\big((J(q),J(4q))\big)>1/5 .
+\]
+\end{prop}
+\begin{proof}
+Write $B=2^{96}$, let $S$ be the initial \textsf{sqrtPriceX96} and let $\alpha=1-f/10^6$ for the fee parameter $f$. The interior step in \cite{core} gives final stored prices $S-n$ and $S+k$, with
+\[
+ n=\left\lceil Bq/\mathcal L\right\rceil,\qquad
+ k=\left\lfloor B\lfloor\alpha q\rfloor/\mathcal L\right\rfloor .
+\]
+Positive reverse output implies $k\ge1$, and $f>0$ gives $k<n$. The larger trades have $n_4\ge4n-3$ and $k_4\ge4k$. Put $R=n+k\ge3$ and $A=n-k\ge1$. The paired response is $J_S(q)=\log[(S+k)/(S-n)]=2\operatorname{arctanh}(R/(2S-A))$. By monotonicity in each increment,
+\[
+ J_S(4q)\ge 2\operatorname{arctanh}\frac{4R-3}{2S-4A+3}
+ >3J_S(q).
+\]
+Indeed $4R-3\ge3R$, $2S-4A+3\le2S-A$, and the arguments are in $(0,1)$ by feasibility. Strict convexity of the inverse hyperbolic tangent gives the last step. Average and use \eqref{eq:error}.
+\end{proof}
+In particular the one-step condition must be checked against both the next step target and the price limit, even if liquidity would stay constant across a boundary. Appendix~\ref{app:steps} gives the checks and a near-boundary example. The bound concerns the stored terminal price. It makes no prediction for execution costs, arbitrary splitting, other routes, or averages that reselect pools at each quantity. It is a protocol implication, with no estimate of how often trades satisfy its hypotheses.
+
 \section{A common numerical example and observable implications}
 Let $m=2$, $a_D=b=1$, $d=1/16$. Cash and obligations are independent uniforms on $[0,m]$ before conditioning. Then $F(l)=2l-l^2$. Use $R=0$ or $1$ with equal probabilities. Since $\rho\kappa\E L=1/12>d$, the strict quota condition holds. The protected rule gives $K=1$ and $\delta=1/2$. Under FIFO an independent calculation of \eqref{eq:free} gives $\mu\simeq0.12335$, hence $w\simeq0.4933$ and $b/w\simeq2.03$.
 
@@ -374,12 +437,31 @@ The numerical calculation rounds the unconstrained chain down and up on a grid o
 \para{What a comparison with trades can test.}
 The large-task branch still requires a small fraction of total capacity. Both a small-task and a large-task limit are feasible. Take $\chi=1/N$, $r=\lfloor v_0 N/2\rfloor$ and compare $k=1$, $k=\lfloor\sqrt r\rfloor$ and $k=\lfloor N^{3/4}\rfloor$. All are inside the same capacity range for sufficiently large $N$.
 
-The Tokyo study of Sato and Kanazawa \cite{tokyo} focuses on a nonlinear regime and also reports a pooled small-size crossover in its supplement. The US institutional results of Bucci et al.\ \cite{us,cross} distinguish size, participation and duration. A common mechanism can therefore be compatible with both. Let $\mathcal D$ be the number of equal volume units per day, $T=(r+k)/\mathcal D$ and $\eta=k/(r+k)$. Then $z=\eta\sqrt{\mathcal D T}/\sqrt{1-\eta}$. Holding $z$ fixed gives a crossover participation rate of order $T^{-1/2}$ for large $\mathcal D T$ at fixed daily unit count. This exponent comes from background variance and would survive a change in the mechanical exponent.
+The Tokyo study of Sato and Kanazawa \cite{tokyo} focuses on a nonlinear regime and also reports a pooled small-size crossover in its supplement. The US institutional results of Bucci et al.\ \cite{us,cross} distinguish size, participation and duration. Both observations are consistent with the same crossover. They do not determine the inventory distribution. Let $\mathcal D$ be the number of equal volume units per day, $T=(r+k)/\mathcal D$ and $\eta=k/(r+k)$. Then $z=\eta\sqrt{\mathcal D T}/\sqrt{1-\eta}$. Holding $z$ fixed gives a crossover participation rate of order $T^{-1/2}$ for large $\mathcal D T$ at fixed daily unit count. This exponent comes from background variance and would survive a change in the mechanical exponent.
+
+\para{A comparison using published figures.}
+We digitized the pooled bins in Sato and Kanazawa \cite[Figure S17(b)]{tokyo} and the blue start-to-end curve of Bucci et al.\ \cite[Figure 1, left]{us}. Write $\phi$ for the task fraction of daily volume and $J$ for the response in the source's own units. We compare the Gaussian average $C\sqrt B F_{1/2}(\phi/B)$ with $C(\sqrt{\phi+B}-\sqrt B)$ from linear plus quadratic depth and a logarithmic alternative $C\log(1+\phi/B)$ motivated by \cite{logfit}. For each of eight equal intervals in $\log\phi$ we omit its points, refit $C>0$ and $-20\le\log B\le3$ by least squares on $J/\sqrt\phi$, and predict the omitted points.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Sample & Range of $\phi$ & Bins & Flow average & Mixed depth & Logarithm\\
+\midrule
+Tokyo & $10^{-5}$ to $10^{-1}$ & 41 & 0.0330 & 0.0827 & 0.3378\\
+US & $10^{-5}$ to $10^{-1}$ & 90 & 0.0522 & 0.0570 & 0.0647\\
+US & $10^{-5}$ to $10^{-2}$ & 75 & 0.0556 & 0.0527 & 0.0572\\
+\bottomrule
+\end{tabular}\par
+\end{center}
+The entries are pooled root mean square errors on the omitted bins with equal bin weights. Compare only within a row. The US ranking changes with the upper limit. With four intervals the two smallest Tokyo errors are 0.0908 and 0.0925. The exercise checks curve shapes using published averages. It cannot recover uncertainty across orders, establish stability over time or identify the allocation mechanism.
 
 Daily normalization, grouped observation times and order signs need not satisfy the assumptions of \eqref{eq:signed}. Dividing by a random daily range requires checking direction symmetry after weighting by its reciprocal. A decline in the mean divided by $\sqrt q$ at the largest sizes and delayed responses after zero immediate movement lie outside the explanation given here. An empirical comparison would require recorded eligibility, order priority, inventory or its proxies, and a common observation protocol to distinguish the mechanisms.
 
 \section{Conclusion}
-The identity of traders rationed today changes the inventory available at the next price. A protected allocation and a fixed queue give distinct exponents for the same tasks, while small signed averages can have the same exponent under both. This separation suggests an empirical comparison around a change in allocation rules. The most informative intermediate observation would be the fraction of re-eligible accounts at or close to their inventory target after rationing. An observed square root on its own does not identify that fraction, the replenishment technology or the trading rule.
+At an unchanged execution price, the identity of the accounts that trade determines how many can supply the next buyer at low marginal cost. In our model the same positive probability of full restoration produces two distinct outcomes. With local access, a restored account typically trades again and only a small cash shortfall leaves it near target. Under persistent rationing, restored accounts at the back of the queue can remain exactly at target. This difference determines the next local exponent.
+
+The most informative observation around a change in priority would be the fraction of eligible accounts at or near their inventory target after allocation. Haynes and Onur \cite{haynes} document a temporary switch in two-year US Treasury futures from a partly proportional rule to FIFO. Their evidence concerns queue position, order behavior and price efficiency. Testing the mechanism here would additionally require measuring rationing, rank persistence, re-entry and the price response at a common horizon. Order time priority alone does not establish persistent account ranks. Nor does a signed mean identify the inventory distribution, as the two-price construction shows.
 
 \appendix
 \section{Scope of the strategic claims}\label{app:extension}
@@ -391,6 +473,9 @@ For a strictly increasing continuous $\varphi$ mapping $[0,1]$ onto itself with 
 Remove zero capacities. The multiplier is unique until full execution. Increasing a report lowers the multiplier weakly and cannot raise others' fills. Continuity follows by bracketing the root in congestion and by vanishing total unfilled reports at the slack boundary. A full report obtains at least $dC_i$ because $\ell\ge d$ whenever $\ell<1$. The local protection argument thus applies.
 
 More precisely, in equilibrium any account below target achieves its maximum. Raising its report to capacity leaves its fill unchanged, so conservation and weakly decreasing rival fills leave all other fills unchanged as well. A full reporter has the highest fill per unit of capacity. Thus every constrained account attains the same highest ratio $\ell_*$ and $f_i=\min(t_i,\ell_*C_i)$. In congestion solve $\sum\min(t_i,\ell_*C_i)=Nd$. Reports $C_i\varphi^{-1}(\min\{t_i/(\ell_*C_i),1\})$ implement these fills. This argument establishes equality of fills even if reports differ. For the time-priority segment followed by pro rata allocation, accounts strictly inside the first segment fill their targets. This follows successively since each can secure its own remaining priority quota up to capacity, and a report crossing the priority threshold receives a strictly positive residual share. At most one report straddles the boundary. After deducting its priority fill, the residual segment is the proportional problem with the reduced capacity and target for that account. For an explicit equilibrium in congestion, use targets to compute the priority fills $u_i$ and set $a_i=t_i-u_i$, $C'_i=C_i-u_i$. Solve $\sum_i\min(a_i,\ell C'_i)=\theta Q$. The solution is positive and unique when total targets exceed $Q$. Report $u_i+\min(C'_i,a_i/\ell)$. Priority fills remain unchanged since every account strictly before the threshold reports its target. Residual reports then sum to $\theta Q/\ell$. Every account attains its target or reports full capacity. These reports are measurable, since the root is the infimum of rational levels at which the required quantity is reached. The fully restored example in Section~\ref{sec:main} follows by the law of large numbers for the ordered targets and their truncated sums.
+
+\para{Coordination in the two specified queues.}
+One can dispense with selecting identical reports for these two rules. Exclude only announcements $w_i<\min(t_i,Q)$. Each is weakly dominated by reporting $\min(t_i,Q)$, since a fill increases weakly and cannot overshoot the target. There is strict improvement when all other accounts on the same side report zero and the opposite partner reports $\min(t_i,Q)$. The explicit equilibria above obey this restriction. If total targets on each side equal $T$, each side now reports at least $\min(T,Q)$ in aggregate. For $T\le Q$ that much must trade, and no equilibrium fill can exceed its target since a smaller report can attain the target by continuity. Hence all targets are met. For $T>Q$ both sides face the one-sided quota $Q$. The unique fills just derived for the mixed rule, or \eqref{eq:fifo} for fixed priority, then give identical paired fills. This argument uses mirrored tasks and ranks. For a general protected rule we retain the coordinated implementation of Section~\ref{sec:prep}.
 
 \para{A one-clearing incentive bound.}
 At measurement we impose price taking. Its accuracy can be quantified for one extra buy clearing from the prepared state. At price premium $bp$ with $0<p<1$ let $l\ge2$ accounts be strictly active and let $y_i=(p-X_i)_+$. Keep all other schedules fixed and restrict deviations to full uniform-price clearing at a premium in the same domain. A lower price cannot improve the deviator's optimized payoff. At a higher normalized price $p'$ the other $l-1$ active sellers increase supply by $(l-1)(p'-p)$ or more. An inactive seller cannot gain. For an active seller let $\Delta=y_i-y'_i\ge(l-1)(p'-p)$. The increase in profit is bounded by
@@ -422,16 +507,51 @@ After rescaling, a feasible cumulative probability sequence $h_0=0,h_1,\ldots,h_
 \end{proof}
 For a square root on 16 sizes the minimum ratio is $4+\sqrt{15}$ at zero tolerance and approximately $5.0721$ at five percent. A larger ratio is only a necessary test on any specific empirical distribution. If jump sizes differ across states, the test applies to probabilities weighted by the size of the jump.
 
-\begin{thebibliography}{9}
+\section{Checking the integer restriction}\label{app:steps}
+Use Proposition~\ref{prop:integer} with $B=2^{96}$. From each snapshot take the nearer of the step target returned by the tick bitmap and the specified limit on each side \cite{core}. Write these effective targets as $T_-<S<T_+$. For $v=q,4q$ compute $n_v,k_v$ as in the proposition. Sufficient interior checks are
+\[
+ v<\left\lfloor\frac{(S-T_-)\mathcal L}{B}\right\rfloor,\quad S-n_v>T_-,
+ \qquad \lfloor\alpha v\rfloor<\left\lceil\frac{(T_+-S)\mathcal L}{B}\right\rceil,
+ \quad S+k_v<T_+.
+\]
+Also require $\lfloor B\mathcal L k_v/[S(S+k_v)]\rfloor\ge1$ for positive reverse output and the usual feasibility of both transfers. Rounding can move the stored price by very little. Subtracting floating-point log prices can lose the entire change. An exact check of the ratio bound is
+\[
+ (S+k_{4q})(S-n_q)^3>(S-n_{4q})(S+k_q)^3 .
+\]
+
+\para{A constructed snapshot.}
+Set $S=\lfloor9B/10\rfloor$, $\mathcal L=9B$, $f=500$ and choose limits $S\pm\lfloor B/10^7\rfloor$ inside the current tick. An active position from tick $-2200$ to $-2000$ covers the initial tick $-2108$. The four tests at $q=10$ give $(n_q,k_q)=(2,1)$ and $(n_{4q},k_{4q})=(5,4)$. The reverse swaps deliver 11 and 44 units of token 0. Thus
+\[
+ \frac{J_S(40)}{J_S(10)}
+ =\frac{\log((S+4)/(S-5))}{\log((S+1)/(S-2))}
+ =3+3.54\ldots\times10^{-57}.
+\]
+The relative error bound of one fifth can therefore be approached very closely under the integer conventions. Observing only the tick index would give four zero changes in this example.
+
+\clearpage
+\begin{thebibliography}{99}
 \small
+\raggedright
 \bibitem{afs} A. Alfonsi, A. Fruth and A. Schied. Optimal execution strategies in limit order books with general shape functions. \emph{Quantitative Finance} 10 (2010), 143--157. \href{https://arxiv.org/abs/0708.1756}{arXiv:0708.1756}, Section 2.
-\bibitem{bochet} O. Bochet, T. Sakai and W. Thomson. Preference manipulations lead to the uniform rule. \emph{Journal of Economic Theory} 220 (2024), 105879. \href{https://doi.org/10.1016/j.jet.2024.105879}{doi:10.1016/j.jet.2024.105879}.
-\bibitem{co} F. Bucci, I. Mastromatteo, Z. Eisler, F. Lillo, J.-P. Bouchaud and C.-A. Lehalle. Co-impact: Crowding effects in institutional trading activity. \href{https://arxiv.org/abs/1804.09565}{arXiv:1804.09565}, Appendix B.1, equations (24)--(26).
-\bibitem{cross} F. Bucci, M. Benzaquen, F. Lillo and J.-P. Bouchaud. Crossover from linear to square-root market impact. \href{https://arxiv.org/abs/1811.05230}{arXiv:1811.05230}, Figures 1--2.
-\bibitem{us} F. Bucci, M. Benzaquen, F. Lillo and J.-P. Bouchaud. Slow decay of impact in equity markets: insights from the ANcerno database. \href{https://arxiv.org/abs/1901.05332}{arXiv:1901.05332}, Figure 1.
 \bibitem{donier} J. Donier, J. Bonart, I. Mastromatteo and J.-P. Bouchaud. A fully consistent, minimal model for non-linear market impact. \href{https://arxiv.org/abs/1412.0141}{arXiv:1412.0141}, Sections III--IV.
+\bibitem{walras} J. Donier and J.-P. Bouchaud. From Walras' auctioneer to continuous time double auctions. A general dynamic theory of supply and demand. \href{https://arxiv.org/abs/1506.03758}{arXiv:1506.03758}, Figure 5 and equations (29)--(32).
+\bibitem{itkin} A. Itkin. A generalized Langevin model of latent liquidity and concave price impact. \href{https://arxiv.org/abs/2609.37872}{arXiv:2609.37872} (2026), equation (20), Proposition 2 and Remark 1.
+\bibitem{field} J. Field and J. Large. \href{https://www.bayes.citystgeorges.ac.uk/__data/assets/pdf_file/0004/128083/Large.pdf}{Pro-rata matching in one-tick markets}. Working paper, 15 March 2012, Propositions 4.2--4.3, 4.5 and Corollary 4.6.
+\bibitem{bochet} O. Bochet, T. Sakai and W. Thomson. Preference manipulations lead to the uniform rule. \emph{Journal of Economic Theory} 220 (2024), 105879. \href{https://doi.org/10.1016/j.jet.2024.105879}{doi:10.1016/j.jet.2024.105879}.
+\bibitem{yang} X. Yang, J. Chen, D. Ryu and J. Zhang. Heterogeneous agent-based model, artificial stock market, and secondary priority rules. \emph{Expert Systems with Applications} 314 (2026), \href{https://doi.org/10.1016/j.eswa.2026.131454}{131454}.
+\bibitem{co} F. Bucci, I. Mastromatteo, Z. Eisler, F. Lillo, J.-P. Bouchaud and C.-A. Lehalle. Co-impact: Crowding effects in institutional trading activity. \href{https://arxiv.org/abs/1804.09565}{arXiv:1804.09565}, Appendix B.1.1--B.1.2, equations (23)--(29).
+\bibitem{kinetic} K. Kanazawa, T. Sueshige, H. Takayasu and M. Takayasu. Kinetic theory for finance Brownian motion from microscopic dynamics. \href{https://arxiv.org/abs/1802.05993}{arXiv:1802.05993}, Appendix E.
 \bibitem{hk} The Stock Exchange of Hong Kong. \href{https://www.hkex.com.hk/-/media/HKEX-Market/Services/Rules-and-Forms-and-Fees/Rules/SEHK/Securities/Rules/Chap_5_eng.pdf?la=en}{Rules of the Exchange, Chapter 5}, Rules 501L(6), 501M(1) and 517(1)(a).
+\bibitem{paris} M. Salek, D. Challet and I. Muni Toke. Price impact in equity auctions: zero, then linear. \href{https://arxiv.org/abs/2301.05677}{arXiv:2301.05677}, Sections III, V.A and VI.
+\bibitem{drag} S. S. Dragomir. Two mappings in connection to Hadamard's inequalities. \href{https://doi.org/10.1016/0022-247X(92)90233-4}{\emph{Journal of Mathematical Analysis and Applications} 167 (1992), 49--56}, Theorem 1.
+\bibitem{v3} H. Adams, N. Zinsmeister, M. Salem, R. Keefer and D. Robinson. \href{https://app.uniswap.org/whitepaper-v3.pdf}{Uniswap v3 Core}. White paper, March 2021, Section 6.2.3, equations (6.13)--(6.16).
+\bibitem{lehar} A. Lehar, C. A. Parlour and M. Zoican. Fragmentation and optimal liquidity supply on decentralized exchanges. \href{https://arxiv.org/abs/2307.13772}{arXiv:2307.13772}, Appendix A, equation (A.10).
+\bibitem{core} Uniswap. \textsf{v3-core}, revision \textsf{5ea68a7}. \href{https://github.com/Uniswap/v3-core/blob/5ea68a77cb541c6b3812df783be71ba8c081e25f/contracts/libraries/SqrtPriceMath.sol}{\textsf{SqrtPriceMath.sol}}, lines 68--195, \href{https://github.com/Uniswap/v3-core/blob/5ea68a77cb541c6b3812df783be71ba8c081e25f/contracts/libraries/SwapMath.sol}{\textsf{SwapMath.sol}}, lines 38--97, and \href{https://github.com/Uniswap/v3-core/blob/5ea68a77cb541c6b3812df783be71ba8c081e25f/contracts/UniswapV3Pool.sol}{\textsf{UniswapV3Pool.sol}}, lines 640--684.
 \bibitem{tokyo} Y. Sato and K. Kanazawa. Strict universality of the square-root law in price impact across stocks: a complete survey of the Tokyo stock exchange. \href{https://arxiv.org/abs/2411.13965}{arXiv:2411.13965}, Supplementary Figure S17.
+\bibitem{us} F. Bucci, M. Benzaquen, F. Lillo and J.-P. Bouchaud. Slow decay of impact in equity markets: insights from the ANcerno database. \href{https://arxiv.org/abs/1901.05332}{arXiv:1901.05332}, Figure 1.
+\bibitem{cross} F. Bucci, M. Benzaquen, F. Lillo and J.-P. Bouchaud. Crossover from linear to square-root market impact. \href{https://arxiv.org/abs/1811.05230}{arXiv:1811.05230}, Figures 1--2.
+\bibitem{logfit} E. Zarinelli, M. Treccani, J. D. Farmer and F. Lillo. Beyond the square root: evidence for logarithmic dependence of market impact on size and participation rate. \href{https://arxiv.org/abs/1412.2152}{arXiv:1412.2152}, Figure 5.
+\bibitem{haynes} R. Haynes and E. Onur. Precedence rules in matching algorithms. \emph{Journal of Commodity Markets} 19 (2020), \href{https://doi.org/10.1016/j.jcomm.2019.100109}{100109}.
 \end{thebibliography}
 \label{last}
 \end{document}
