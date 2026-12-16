@@ -6,6 +6,10 @@
 
 [Contribution and prior work](research/21-contribution-and-novelty.md) · [Market evidence and protocol bounds](research/20-empirical-implications.md) · [Figure data comparisons](research/impact-comparison.csv) · [Numerical checks](research/compare_impact.py)
 
+**Closing audit.** [GPC_V_Audit.pdf](research/GPC_V_Audit.pdf) · [TeX](research/GPC_V_Audit.tex) · [Research note 26 and corrections](research/26-closing-audit.md) · [Input versions](research/inputs-26.txt) · [Replay](research/replay_26.py) · [Replay output](research/replay-26.txt) · [New checks](research/bridge_26.py) · [Output](research/checks-26.txt)
+
+The audit compares the hypotheses in the three manuscripts at 6fedeb9. Proposition 1 solves a fully restored population market with binding quotas, anticipated customer orders and sealed discretionary submissions. Under the same task-based quoting limit the two priority rules give square-root and linear impact. When quoting depends only on inventory, both give linear impact. Proposition 2 distinguishes four price experiments on one replenishment law. Proposition 3 shows why a boundary condition in Appendix D matters. The frozen manuscripts remain unchanged.
+
 **Recurring orders and round trips.** [GPC_V_J.pdf](research/GPC_V_J.pdf) · [TeX](research/GPC_V_J.tex) · [Research note 25](research/25-round-trips.md) · [Figure](research/j-impact.pdf) · [Results](research/checks-j.txt)
 
 Theorem J gives a profitable timing counterexample on a persistent serial book and an expected round-trip cost bound for irrevocable quantities in sealed calls. Suppliers anticipate customer arrivals in both competitive models. Section 3 holds the task and customer laws fixed and varies the quoting limit. Section 4 carries customer fills into the next inventory decision. Changing the recurring volume and probing a fixed prepared book can give different exponents. Section 5 states the separate settlement-risk assumption for a cash-arbitrage result across mandated roles. Section 6 gives exact tests for public price curves and finite feedback trees. Note 25 includes the reproduction commands.

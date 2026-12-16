@@ -1,0 +1,277 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage[top=23mm,bottom=24mm,left=24mm,right=24mm,headheight=22pt,headsep=14pt,footskip=25pt]{geometry}
+\usepackage{graphicx,xcolor,booktabs,fancyhdr,microtype,array}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142D40}
+\definecolor{slate}{HTML}{365465}
+\definecolor{sea}{HTML}{00736F}
+\definecolor{rulecol}{HTML}{ABCBCD}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Closing audit of GPC V | GPC V}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{sea}GENERALIZED PRICE COORDINATES \enspace V}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}CLOSING AUDIT}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Research audit \enspace / \enspace 16 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\footnotesize\color{ink}\thepage\enspace / \enspace\pageref*{last}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.2pt plus .6pt minus .6pt}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}[prop]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\para}[1]{\par\textbf{\color{sea}#1}\enspace}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\begin{center}
+{\LARGE\bfseries Which Results Hold in the Same Market?\par}\vspace{5pt}
+{\large\color{slate}GPC V \enspace / \enspace Closing audit and two comparisons}
+\end{center}
+\textbf{\sffamily\small\color{sea}DECISION}\par
+The central comparison is ready for synthesis with a conditional claim. A binding allocation rule changes the distribution of inventory before a later auction. We show that the square-root versus linear contrast can persist when suppliers anticipate repeated customer orders and a discretionary trader chooses when to trade. The same contrast disappears under a change in quoting rights. This audit supplies an extra argument where the earlier hypotheses differ.
+
+\para{Scope of review.}
+The frozen repository is \href{https://github.com/Siyuan-chat/generalized-price-coordinates/tree/6fedeb9e7db27032abab9677d83bf4177b7dbaa8/companions/GPC-V/research}{revision 6fedeb9}. Write M for \emph{When Does Matching Produce Square-Root Price Impact?} (25 pages), GH for \emph{Intertemporal Inventory Choice and Price Impact} (14 pages), and J for \emph{Recurring Orders and Round Trips} (14 pages). SHA-256 prefixes of the PDFs are \textsf{6468333da835}, \textsf{2194ffd0e315}, and \textsf{5dbaa5c424c4}. The propositions in this audit are additional deductions. They do not amend those files.
+
+\section{Three price experiments}
+Net quantities are normalized by one side's capacity. At an inventory threshold $p$ let $D(p)$ count the shares sold and let $g(p)$ give the marginal premium. If the lower active threshold is $p_0$, the price response from the initial ask is
+\[
+ I(q)=g(D^{-1}(q))-g(p_0).
+\]
+This is the role of the share coordinate in GPC. It separates allocation, the price schedule and the baseline. In a uniform clearing the cash paid is still quantity times the clearing price.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.35\linewidth}>{\raggedright\arraybackslash}p{.40\linewidth}@{}}
+\toprule
+Source & Choice before the price test & What varies in the response\\
+\midrule
+M, Theorem 3 & Current task, binding quota in the FIFO comparison & Frozen prepared book, one extra net quantity\\
+GH, Theorem H and Section 5 & Discounted task stream, possible congestion & Frozen book or a separate unexpected trade charged its continuation cost\\
+J, Section 3 & Customer receipts in the objective, slack quota & Actual size on a fixed equilibrium schedule, full restoration\\
+J, Section 4 & Paired venues, actual carry, slack quota & Solve again at each recurring size or change imbalance on a given book\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+M needs $d<\mu$ for a positive limiting unserved fraction. J makes preparation slack. Thus simply joining their conclusions leaves the primary priority comparison unproved under anticipation. Section 2 solves this problem for a fully restored market. Section 3 compares two different continuation problems under partial restoration.
+\clearpage
+\section{A binding quota with anticipated customer flow}\label{quota}
+\para{One set of primitives.}
+Use the single sealed call of J, Section 3. Both sides have unit population mass with mirrored assignments. The intermediary only matches and settles. Use a product population of uniform fixed ranks and task histories, so each fresh cross-section has law $dr\,dF(l)$ on both sides. Only current and past tasks are observed. Stocks are fully restored before the next preparation. Marginal cost curvatures are one. Two independent uniforms on $[0,m]$, $m>2$, give $L=(Y-A)/m$ conditional on $Y>A$. Hence $F(l)=2l-l^2$ and $\E L=1/3$.
+
+The preparation price is $m$, its quota $d=1/16$. At the next call an independent customer task has fair hidden sign and magnitude $Q$ uniform on $(0,\bar Q)$, $\bar Q=1/2000$. This conditional law holds after every history. Each account may quote up to $h(L)$ subject to stock, even if unfilled in preparation. The continuous limit $h$ satisfies $h(l)\ge l$. Use the preferences and reversal obligations of J, Sections 3 and 5. Suppliers take prices as given. Use the active mirrored allocation with one report per account and an idle discretionary trader in equilibrium. Test unilateral deviations by that trader over finite horizons with terminal flatness.
+
+\begin{prop}[Joint comparison]\label{joint}
+For each rule, pro rata or persistent first-in-first-out (FIFO), the anticipated call has a unique equilibrium price curve in the class of continuous nonnegative premiums $R$ on $[0,\bar Q]$ with $R(0)=0$ and $R\le\bar p=1/32$. Both preparation quotas bind.
+
+For $h(l)=l$, as $q\downarrow0$ the two actual call premiums satisfy
+\[
+ \boxed{\quad R_{\rm pro}(q)\sim \frac{\sqrt5}{4}\sqrt q,\qquad
+ R_{\rm FIFO}(q)\sim\frac{q}{1-s_*},\quad \frac38\le s_*\le\frac38+\frac{3}{8000}.\quad}
+\]
+Here $s_*$ is the served rank fraction. For $h(l)=1$ both responses are linear to first order. For either limit and rule, the expected cash cost of a discretionary flat strategy is at least $\E\sum_t v_t^2$ under the information and quantity rights below.
+\end{prop}
+
+\begin{proof}
+At a candidate $R$, the desired preparation fill $f_R(l)$ solves
+\begin{equation}\label{f}
+ f_R(l)=\left[\frac l2-\frac14\E_Q\min\{(R(Q)-f_R(l))_+,h(l)\}\right]_+ .
+\end{equation}
+Indeed the optimal additional fill is $y=\min((R-f)_+,h(l))$. Differentiating the minimized loss in J, Section 3, gives marginal $2f-l+\E_Q y/2$ on $[0,l/2]$, with slope at least $3/2$. It is nonnegative at $l/2$ and the loss increases thereafter. Consequently $f_R$ is continuous, its sup norm changes by at most one third of a change in $R$, and
+\[
+ (l/2-\bar p/4)_+\le f_R(l)\le l/2,\qquad
+ \mu_R=\E f_R(L)\ge1/6-\bar p/4=61/384>d .
+\]
+This establishes congestion in the anticipated market itself.
+
+\para{Implementation.}
+For pro rata solve $\E\min(f_R,\lambda)=d$. The solution is unique since the left side is strictly increasing until saturation, and $\lambda\ge d$. Reporting $\min(f_R/\lambda,1)$ yields total reports $d/\lambda$ per side, giving precisely the chosen fill $X=\min(f_R,\lambda)$. The feasible fill of an infinitesimal account ranges from zero to $\lambda$, proving optimality. For FIFO report $f_R$ on both sides. The cutoff rank is $s=d/\mu_R$. Before it the target is met, beyond it an individual cannot displace earlier reports. The cutoff itself has zero mass. This proves optimality on the active path. Full restoration and fresh tasks repeat the problem at every date.
+
+\para{Clearing.}
+For $0\le p\le\bar p$ write
+\[
+ D_R(p)=\E\min((p-f_R(L))_+,h(L)),\qquad D_{\rm zero}(p)=\E\min(p,h(L)).
+\]
+The pro rata cap cannot affect supply in this range since $\bar p<d$. Thus pro rata depth is $D_R$. FIFO depth at a trial rank fraction $s$ is $D_{s,R}=sD_R+(1-s)D_{\rm zero}$. All these depths dominate
+\[
+ \E\min((p-L/2)_+,L)=\int_0^p[F(2v)-F(2v/3)]\,dv
+ =\frac43p^2-\frac{32}{27}p^3 .
+\]
+At $\bar p$ this is $35/27648>\bar Q$. The inverse is continuous because $f_R(0)=0$, $f_R(1)=1/2$ and every open interval of intermediate fills has positive mass. A uniform change $e$ in preparation moves each inverse by at most $e$, by comparing the shifted price $p+e$ or applying the endpoint bound. For each fixed $s$, $R\mapsto D_{s,R}^{-1}$ thus contracts by $1/3$ on the closed curve space. Write $R_s$ for its fixed point. The case $s=1$ is the pro rata price calculation only.
+
+\para{The FIFO cutoff is endogenous.}
+It suffices to search $0\le s\le3/4$ by the bound on $\mu_R$. Varying $s$ at fixed $R$ changes depth by at most $\bar p|\Delta s|$. Its slope in price is bounded below by $(1-s)\Pr(L>\bar p)\ge(1-\bar p)^2/4$. Taking account of the previous contraction gives
+\[
+ \|R_s-R_{s'}\|_\infty\le
+ \frac{\bar p|s-s'|}{(1-\bar p)^2(1-1/3)/4}
+ =\frac{192}{961}|s-s'|.
+\]
+Using even the weaker $\mu_R\ge1/12$, the map $s\mapsto d/\mu_{R_s}$ takes the interval into itself and contracts by at most $d(12)^2(192/961)/3=576/961$. This gives the unique FIFO cutoff and price in the stated class.
+
+
+\para{Leading terms.}
+With $h(l)=l$, equation~\eqref{f} has a positive solution for $l>0$. Since $R(Q)>0$ almost surely, the expected minimum divided by $l$ tends to one as $l\downarrow0$. Thus $f_R(l)\sim l/4$. Using
+\[
+ D_R(p)=\E(p-f_R)_+-\E(p-f_R-L)_+
+\]
+and $F(l)\sim2l$ gives $D_R(p)\sim(4-4/5)p^2$. Meanwhile $D_{\rm zero}(p)=p-p^2+p^3/3$. The FIFO suffix gives the linear leading term. For $h(l)=1$, the zero-fill mass is $w_R=F(\E R(Q)/2)>0$ by \eqref{f}. Bounded convergence gives depth slopes $w_R$ and $1-s+s w_R$ respectively, each evaluated at its own equilibrium. This proves the negative control.
+
+\para{Volume checks for $h(l)=l$.}
+Integrate \eqref{f} without the positive part to get $\mu_R=1/6-\E_Q D_R(R(Q))/4$. Under pro rata this gives $\mu_R=1/6-1/16000$. A reduction of the target from $L/2$ requires $L/2<R(Q)$ for some order and lies below $\lambda$. Thus
+\[
+ \lambda-2\lambda^2+\tfrac43\lambda^3=d+1/16000 .
+\]
+Under FIFO, $s_*=6d+(3/2)\E_Q[s_*D_{R_{s_*}}(R_{s_*}(Q))]$. The term inside the expectation lies in $[0,Q]$. This proves the displayed interval for $s_*$.
+
+\para{Timing.}
+At any history, let $B_t$ denote signed customer quantity. The discretionary trader commits a net market quantity $v_t$ before seeing its direction. For example allow $|v_t|\le1/2000$ and bounded cumulative holdings with collateral. The lower capacity bound exceeds $1/1000$. Each signed price curve $P_t$ is centered at $m$ and its slope is at least one because depth is 1-Lipschitz. Therefore
+\[
+ v_t[P_t(B_t+v_t)-P_t(B_t)]\ge v_t^2,\qquad
+ \E_t P_t(B_t)=m .
+\]
+Sum and use terminal flatness. After a call the customer reverses $B_t$ and suppliers reverse their net $-(B_t+v_t)$ at $m$. A collateralized passive trader takes $-v_t$ to balance the stock and cash. The timer cannot elect to trade at this price. Reversing preparation closes each pair. Thus the bound applies at every permitted history.
+\end{proof}
+
+\para{The assumption doing the work.}
+With $h(l)=\eta l$, $1\le\eta<2$, the same argument gives $f_R(l)\sim(1/2-\eta/4)l$ and a pro rata square root. At $\eta=2$ the linear term cancels. The equation of J, Proposition 2, applies locally since pro rata clipping starts above $\bar p$. It gives $1/\sqrt2$ for uniform positive customer magnitudes. For $h(l)=2l/(1+l)$ the local calculation in J yields $2/3$ under pro rata. FIFO stays linear because some accounts are unserved and $h(L)>0$ almost surely. Conversely $h(l)=l+\epsilon$ with any $\epsilon>0$ makes zero fill optimal for an interval of positive tasks and makes both rules linear. The square root survives the specified slope changes and fails under changes opening access at zero.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Access & Rule & $\lambda$ or $s_*$ & $\Pr(X=0)$ & $R(\bar Q)$ & Secant \\
+\midrule
+$L$ & Pro rata & .072592 & .000000 & .018948 & .50002 \\
+$L$ & FIFO & .375000 & .625000 & .000800 & .99999 \\
+Stock only & Pro rata & .072576 & .009375 & .015051 & .99658 \\
+Stock only & FIFO & .375000 & .625150 & .000799 & .99998 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The independent discretization in \textsf{bridge\_26.py} uses probability-weighted cells, exact inversion between discrete knots and 65,536 task cells in this table. The secant is $\log 4/\log[D(4p)/D(p)]$ at $p=10^{-5}$. The theorem uses nested contractions. The numerical solver updates both maps together and checks their residuals. Cells and quadrature nodes represent integration weights.
+
+
+\section{One replenishment law and four exponents}
+For this comparison return to the slack quota in J, Section 4. Take $a=b=1$, $m>2$, $d>1/2$, $0<\rho,\beta<1$ and uniform $L$. Restore completely with probability $\rho$ and otherwise leave $(x-J)_+$. Let $\mathcal A(p)=\Pr(J\le p)$ be the offer cdf conditional on the latter branch, and $S$ the full random residual map. The two functions denoted by $A$ in the earlier supplements satisfy
+\begin{equation}\label{eq:contract}
+ \underbrace{\E S(p)}_{\mathrm{GH}}=(1-\rho)\int_0^p
+ \underbrace{\mathcal A(v)}_{\mathrm{J}}\,dv .
+\end{equation}
+The GH value starts before replenishment, the J value after it. At zero customer volume, $V_{\rm GH}(x)=\E V_{\rm J,0}(S(x))$ by substitution in the Bellman equations and uniqueness. The total charge $U$ and its marginal $g_0$ agree. The quota is slack since an optimal preparation fill is at most $(1-z)/2$.
+
+\begin{prop}[What anticipation changes]\label{compare}
+Suppose $\mathcal A$ is continuous with $\mathcal A(p)\sim C p^\alpha$ for $C>0$ and $0<\alpha<1$. Then
+\begin{center}
+\small
+\begin{tabular}{@{}llc@{}}
+\toprule
+Preparation & Price measurement & Exponent \\
+\midrule
+GH, no anticipated call & Frozen inventory charge & $1/(1+\alpha)$\\
+GH, same book & Unexpected order with continuation & $\alpha/(1+\alpha)$\\
+J, paired calls & Change recurring size and re-solve & $\alpha/(1+\alpha)$\\
+J, fixed positive size on the branch & Symmetrically replace total imbalances & $\alpha$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $I_0^{\rm carry}$ for row two. With $\theta=1/2$ the premium in row three satisfies
+\[
+ \lim_{q\downarrow0}\frac{u(q)}{I_0^{\rm carry}(q)}
+ =(1+\theta\alpha)^{-\alpha/(1+\alpha)} .
+\]
+\end{prop}
+\begin{proof}
+Let $\Pi_0$ be the stationary probability of a zero residual without customers. Set $B=\beta(1-\rho)Ck_0(0)>0$, using J's marginal envelope. Equation~\eqref{eq:contract} and GH, Theorem H, give
+\[
+ D_0(p)\sim\Pi_0 Bp^{1+\alpha}/(1+\alpha),\qquad
+ g_0(p)\sim Bp^\alpha .
+\]
+The first two rows follow by using respectively $p$ and $g_0(p)$ to read the inverse. In J, Proposition 4, $u\sim Bp^\alpha$ and
+\[
+ Q(p)\sim\Pi_0 B\left(\frac{1-\theta}{1+\alpha}+\theta\right)p^{1+\alpha}
+       \sim(1+\theta\alpha)D_0(p).
+\]
+This proves row three and the coefficient ratio by inversion. At a fixed positive volume on the proved equilibrium branch the prepared shortage has a positive atom at zero, so the quantity inverse is linear to first order. Its marginal price is of order $p^\alpha$ with a finite positive leading coefficient by J, Proposition 4. This gives row four.
+\end{proof}
+
+For $J$ the square of a uniform draw, the exponents are $2/3,1/3,1/3,1/2$ in that order. The ratio for the two continuation prices tends to $(4/5)^{1/3}\simeq0.92832$. This compares two definitions in different experiments at the same order size. It measures no empirical change on an exchange.
+
+\para{Why the coefficient comparison can reverse.}
+Instead give $J$ an atom $\eta>0$ at zero with an otherwise continuous law, and put $j=(1-\rho)\eta$, $s=g_0(0)>0$. Let $P$ be the stationary mass replenished to zero through the exogenous reset or the continuous component at zero customer volume. The no-customer mass of zero post-preparation shortage solves $w_0=s(P+jw_0)$. Under small positive recurring calls only the inactive fraction can pass on this zero. Hence J, Proposition 5, gives
+\[
+ w_0=\frac{sP}{1-js},\qquad
+ r_*=\frac{sP}{1-j(1-\theta)s}<w_0.
+\]
+For $g_0(p)-s\sim Cp^\delta$ with $C,\delta>0$, the same proposition gives $Q\sim r_*p$ and $u-s\sim g_0(p)-s$. The price from the same limiting ask divided by its unexpected counterpart now tends to $(w_0/r_*)^\delta>1$. At $\eta=1$ use the pure-retention calculation in J. The atom changes the comparison itself.
+
+\para{What a square-root test assumes.}
+At $p_0=0$ under unrestricted residual supply and $g(p)=bp$, monotone difference quotients give
+\[
+ I(q)\sim K\sqrt q\quad\Longleftrightarrow\quad D(p)\sim b^2p^2/K^2
+ \quad\Longleftrightarrow\quad \Pr(X\le p)\sim 2b^2p/K^2 .
+\]
+The last relation would be circular as a primitive. M derives it from inputs, including local access and independent small tasks. For capped supply, the right derivative of $D$ counts $\Pr(X\le p<X+h(L))$, so the last equivalence cannot be imported unchanged. For anticipated prices the function $g$ can itself have a singular derivative.
+
+In the atomless class, monotonicity of $\mathcal A$ makes a finite limit of $\E S(p)/p^2$ equivalent to a finite limit of $\mathcal A(p)/p$, by difference quotients in \eqref{eq:contract}. Existence matters. Take $\mathcal A(p)=p[1+\epsilon\sin(\log p)]$ on $0<p\le1$, zero at zero, $0<\epsilon<1/\sqrt2$. It is an increasing cdf and
+\[
+ \frac{\E S(p)}{(1-\rho)p^2}
+ =\frac12+\frac{\epsilon}{5}(2\sin(\log p)-\cos(\log p)).
+\]
+The ratio stays bounded yet has no limit. The price can have square-root order without a fixed asymptotic coefficient.
+
+
+\section{Finite resolution and what a data series can identify}
+\para{An omitted step in M, Appendix D.}
+For the common-population coefficient in lines 746--754 define $a(x)=\Pr_T(T(x)\le0)$ for a fresh offer. The displayed no-boundary hypothesis and Fubini imply that at almost every $x$ under the stationary shortage law the indicator is continuous in $x$ for almost every fresh offer. Dominated convergence gives continuity of $a$ at those $x$. Test the converging empirical laws against $w(v)a(x)$ for continuous type weights. Replacing the conditional expectation by realized indicators costs conditional variance at most $\|w\|_\infty^2/N$. This justifies the limit. Joint continuity of the raw indicator in both arguments need not hold even at an identically zero map.
+
+\begin{prop}[Why a boundary atom matters]
+In M, Appendix D, the population coefficient need not transfer to the joint finite limit if the no-boundary restriction is deleted, even with $N\sqrt q\to\infty$.
+\end{prop}
+\begin{proof}
+Use unit curvatures, uniform tasks, weighted pro rata, $T(x)=x-r$ with $r=1/4$ and $d=3/16$. At the population fixed point $X=\min(L/2,r)$ since $\E\min(L/2,r)=r-r^2=d$. Every residual is zero. Half the population lies at the threshold $r$, and the predicted population coefficient is one.
+
+At the penultimate date, compare actual shortages with those obtained from the same tasks and a vector of zero residuals. The weighted allocation is ordered as in M, Appendix D, so actual shortages dominate the comparison vector. Fix $a>0$. With probability bounded away from zero,
+\[
+ N^{-1}\sum_i\min(L_i/2,r+a/\sqrt N)<d .
+\]
+Indeed the centered sum at $r$ has a nondegenerate central limit and increasing the cap changes the mean by at most $a/\sqrt N$. On this event the comparison multiplier exceeds $r+a/\sqrt N$. Also the fraction with $L_i/2\ge r+a/\sqrt N$ tends to $1/2$ in probability, so these conditions coexist with positive limiting lower probability. At least $(1/2-o(1))N$ accounts then enter the final date with residual at least $a/\sqrt N$.
+
+Take $s=N^{-3/4}$ and $q=s^2$. At $p=1.3s$ these accounts cannot supply. Conditional on the past, each remaining account's depth is at most $(p-L_{\rm new}/2)_+$ since its preparation cap cannot bind below $d$. These upper bounds are conditionally independent, with mean $p^2$ and second moment $2p^3/3$. Hence $D_N(1.3s)/s^2\le 1.3^2/2+o_{\Pr}(1)<1$ on these histories. The first ask offset is $o_{\Pr}(s)$ by the independent small-task blocks in M, lines 737--743, for sufficiently late dates. Therefore the finite response divided by $\sqrt q$ exceeds $1.2$ with probability bounded away from zero. This contradicts convergence to one without the no-boundary condition. It leaves the statement with that condition intact.
+\end{proof}
+
+\para{Three resolution tests.}
+M, Theorem W, concerns divisible quantities in three specified independent experiments. The transition criterion is $NH_e(p_*)\to\infty$. To fit even one positive order on a quantity lattice of mesh $\chi$ strictly inside $q\ll q_*$ one additionally needs $\chi/q_*\to0$. To fit the background scale of M, Theorem 5, inside the same range requires $\chi\sqrt r/q_*\to0$. For example $e=N^{-3/4}$ resolves the second transition under W but $q_*\asymp N^{-9/4}$ lies below $\chi=1/N$. These are distinct tests. In GH's cash example the separate joint criterion $N(w+\sqrt q)\to\infty$ handles a changing atom on the prescribed path. The finite deviation bound there is an ex ante statement about one account under verifiable reports, strict congestion, independent stationary initialization and compulsory rebalancing.
+
+\para{A signed grid counterexample.}
+M, line 645, attributes a signed nonidentification result to a one-sided auction construction. A direct example uses two accounts per side and grid spacing $\chi>0$ small. Compare $X=(\chi/2,3\chi/2)$ with $(\chi,\chi)$. At every feasible nonzero grid point $|u|\ge\chi$ both books have inverse $p_N(|u|)=|u|+\chi$. Both settle zero at $m$. Their signed means under every common feasible grid of tasks and fair background prints agree, though first asks and inventories differ. To realize both states with positive probability take full restoration, $\kappa=1/2$, $d=0.1$, and tasks drawn from a $90\%$ uniform law plus $10\%$ equally divided between $\chi,2\chi,3\chi$. Choose $3\chi/2<d$. This law has $F(l)\sim0.9l$. The example uses M's general task assumption, outside the continuous-density version of Lemma 1.
+
+\para{Serial trade rights are consequential at finite size.}
+The three-print example in J uses sublinear asymptotics. For a fixed finite book the initial segment is linear above the ask. If $g_N>0$ is the smallest shortage with multiplicity $M_0$, the positive-side price there is $m+b(g_N+Nu/M_0)$. Let two independent fair customer trades have size $h$ with $2h$ inside the segment. After a first buy sell $\alpha h$ from inventory and reverse after the second print, otherwise abstain. Using $P(0)=m$ the conditional expected profit per unit of one side's capacity is
+\[
+ b\alpha h(g_N/2-N\alpha h/M_0)>0
+ \quad\text{for}\quad 0<\alpha<\min(1,M_0g_N/(2Nh)).
+\]
+A second buy loses money. This is a test of expected gain under explicitly added serial trading rights. The sealed-call theorem uses a different filtration and tally.
+
+\section{Decisions for the integrated paper}
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Use M, Theorem 3, as the primary finite matched-market result. Use Proposition~\ref{joint} as a repeated-customer test in a population market. Keep its negative control beside the positive result. A persistent priority rank with a binding quota is stronger than time priority for individual orders.
+\item State Theorem S in its own topology with current-period objectives. GH, Proposition 1, allows positive continuation weights and small probabilities of no new capacity. Both linear and square-root classes can be dense there. Contract stability is different from convergence of inventory at a fixed contract.
+\item Report exponents using Proposition~\ref{compare} only with the specified price definition. Neither a conditional price curve nor its signed mean gives a tail law for unconditional price changes. A separate distributional model is needed for that question.
+\item Keep the cost bound for a discretionary trader separate from the cash result for other roles. With guaranteed restoration at $m$, mandated suppliers can earn a sure spread conditional on trading. J, Proposition 6, adds independent, sufficiently wide, nontransferable settlement risk. Its statement is finite horizon with fixed mandates. Reopening conditional orders, unilateral unmatched quantities or settlement rights changes that result.
+\item For M, line 528, the midpoint is one minimizer. When $\min z=0<\max z$, every scale at least $\max z/2$ gives error one. Keep common states and weights across sizes in all exclusion tests. An empty feasible set is a separate outcome.
+\item M, Section 9, is a shape check. The US 90-point series includes two vector points outside the printed frame. The corresponding 88-point comparison gives eight-block errors $0.051299,0.054177,0.064335$ for flow, depth and logarithmic curves. At a 75-point cutoff depth does better than flow. Notes 17 and 20 should use $0.04932$ for the separate dynamic model's eight-block error. The old $0.04929$ is its leave-one-out value.
+\end{enumerate}
+
+\para{Reproduction.}
+Files \textsf{replay\_26.py} and \textsf{replay-26.txt} compare eleven regenerated outputs with archived results. This verifies the implementation in the recorded environment, not a formal proof or a fresh extraction of published data. Files \textsf{bridge\_26.py} and \textsf{checks-26.txt} provide independent checks of the new calculations. The proofs in Sections 2--4 are analytic.
+
+\para{Stopping point.}
+The conditional classification and its limits are ready to write up. The current results do not show that traders choose these institutions, that every finite strategic equilibrium selects this inventory law, or that both priority regimes have been solved in one market simultaneously allowing partial carry, binding quotas and unrestricted strategic changes of quotes. Those are separate research questions.
+\label{last}
+\end{document}
