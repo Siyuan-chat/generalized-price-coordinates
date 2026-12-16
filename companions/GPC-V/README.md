@@ -26,6 +26,8 @@ Pages 22–24 distinguish public experimental evidence from synthetic checks. Th
 
 ## Analytical scope
 
+[13 · Research plan](research/13-classification-plan.md) separates rule-based limits, the next clearing after a rationed trade, and the signed average over a trading window. [13a · Attainable exponents](research/13a-allocation.md) proves a conditional interval for a two-round experiment, including the effect of splitting orders and the converse for proportional allocation. The first-round orders are held fixed across rules.
+
 [11 · Net order flow and observed impact](research/11-net-flow.md) derives the linear and square-root regimes from a finite grid of quoting accounts and independent background trades. It compares the resulting curve with published bins and separates the role of the trading clock from the exponent of individual supply.
 
 [12 · Rule-based exclusions](research/12-market-rules.md) gives a uniform doubling bound for a constant-product pool, a lock condition observable before the Hong Kong closing auction, and fixed-price comparisons in Tokyo and Taiwan. A pair of books under the same Tokyo auction rule shows the limit of predictions based on priority alone.
