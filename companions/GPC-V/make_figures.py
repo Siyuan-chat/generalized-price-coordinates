@@ -1,4 +1,4 @@
-"""Regenerate Figures 3 and 5 from the archived experiments.
+"""Regenerate Figures 3, 5 and 6 from the archived experiments and model formulas.
 
 Figures 1, 2 and 4 use the analytic formulas and event timing in TeX.
 
@@ -208,12 +208,87 @@ PRIORITY = r"""\begin{figure}[htbp]
 """
 
 
+def profiles(_):
+    """Normalize q by sigma and y by K sigma^delta. Match the endpoint prices."""
+    root = gamma(.25) / (2**1.25*np.sqrt(np.pi))
+    def average(x):
+        return root*x*hyp1f1(.25, 1.5, -.5*x**2)
+    def coords(x,y):
+        xy = [f'({a:.8g},{b:.8g})' for a,b in zip(x,y)]
+        return '\n  '.join(' '.join(xy[i:i+4]) for i in range(0,len(xy),4))
+
+    q = np.arange(0., 6.01, .0625)
+    marks = np.array([.25, 4.])
+    match = average(marks)
+    d1, d2 = np.linalg.solve(np.column_stack([match, match**2]), marks)
+    f = average(q)
+    y = 2*q/(d1+np.sqrt(d1*d1+4*d2*q))
+    assert d1 > 0 and d2 > 0
+    assert np.allclose(y[[4,64]],match)
+    assert np.all(f[5:64] > y[5:64]) and np.all(f[65:] < y[65:])
+    ratio = np.r_[1/root,q[1:]/f[1:]]
+    assert np.all(np.diff(np.diff(ratio)/np.diff(f)) > 0)
+    values = {'gauss':coords(q,f),'mixed':coords(q,y),'marks':coords(marks,match),
+              'curve':coords(f,ratio),'chord':coords([0,2.5],[d1,d1+2.5*d2]),
+              'chordmarks':coords(match,marks/match)}
+    result = PROFILES
+    for k,v in values.items():
+        result = result.replace('@'+k+'@',v)
+    return result
+
+
+PROFILES = r"""\begin{figure}[htbp]
+\centering
+\pgfplotsset{twosizes/.style={paperplot,scale only axis,width=.37\linewidth,
+  height=3.85cm,major grid style={black!10},ymajorgrids=true}}
+\tikzset{flowavg/.style={deepblue,very thick,no marks},
+ volmix/.style={rust,thick,dashed,no marks},
+ matched/.style={only marks,mark=*,mark size=2pt,mark options={fill=white,draw=black,line width=.85pt}}}
+\begin{tikzpicture}[baseline=(current axis.south)]
+\begin{axis}[twosizes,title={(a) Two matched orders},xlabel={Size \(q\)},
+ ylabel={Impact \(y\)},xmin=0,xmax=6.35,ymin=0,ymax=2.86,
+ xtick={0,1,2,3,4,5,6},ytick={0,1,2},
+ legend style={at={(.015,.985)},anchor=north west,font=\scriptsize,draw=none,fill=none}]
+\addplot[flowavg] coordinates {
+  @gauss@};
+\addlegendentry{Background orders}
+\addplot[volmix] coordinates {
+  @mixed@};
+\addlegendentry{Two supply terms}
+\addplot[matched] coordinates {
+  @marks@};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[baseline=(current axis.south)]
+\begin{axis}[twosizes,title={(b) Supply per unit of impact},
+ xlabel={Impact \(y\)},ylabel={\(q/y\)},
+ xmin=0,xmax=2.6,ymin=.96,ymax=2.62,
+ xtick={0,.5,1,1.5,2,2.5},ytick={1,1.5,2,2.5}]
+\addplot[flowavg] coordinates {
+  @curve@};
+\addplot[volmix] coordinates {
+  @chord@};
+\addplot[matched] coordinates {
+  @chordmarks@};
+\end{axis}
+\end{tikzpicture}
+\caption{Separating two transitions to a square root. The circles
+match $F_{1/2}(q)$ and the inverse of $q=d_1y+d_2y^2$ at
+$q=1/4$ and $4$ in normalized units. At $q=2$, averaging predicts
+$1.344$ and the two supply terms give $1.214$. In price coordinates
+the averaged response gives a strictly convex curve through the
+two circles.}\label{fig:shape}
+\end{figure}
+"""
+
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--research', type=Path, default=Path('research'))
     parser.add_argument('--out', type=Path, default=Path('.'))
     parser.add_argument('--check', action='store_true',
-                        help='compare both figures with the paper without writing files')
+                        help='compare all three figures with the paper without writing files')
     args = parser.parse_args()
     if args.check:
         paper = (Path(__file__).resolve().parent / 'GPC_V_Price_Impact.tex').read_text(encoding='utf-8')
@@ -221,8 +296,9 @@ if __name__ == '__main__':
     if not args.check:
         args.out.mkdir(parents=True, exist_ok=True)
     for name, func, src in [('stability', stability, 'plot_stability.py'),
-                            ('priority', priority, 'verify_close.py')]:
-        tex = func(load_module(args.research / src))
+                            ('priority', priority, 'verify_close.py'),
+                            ('profiles', profiles, None)]:
+        tex = func(load_module(args.research / src) if src else None)
         assert '@' not in tex and '\0' not in tex
         if args.check:
             if paper.count(tex.strip()) != 1:
