@@ -2,38 +2,40 @@
 
 ## Stable Exponents of Market Impact
 
-**First revision · 16 December 2026** · [Companion papers](../README.md)
+**Structural revision, Pass 2 · 17 December 2026** · [Companion papers](../README.md)
 
 | Edition | Manuscript | Source |
 | --- | --- | --- |
-| Series working paper · 62 pages | [GPC_V_Price_Impact.pdf](GPC_V_Price_Impact.pdf) | [GPC_V_Price_Impact.tex](GPC_V_Price_Impact.tex) |
-| Standalone review copy · 62 pages | [Stable_Exponents.pdf](Stable_Exponents.pdf) | [Stable_Exponents.tex](Stable_Exponents.tex) includes the series source |
+| Series working paper · 68 pages | [GPC_V_Price_Impact.pdf](GPC_V_Price_Impact.pdf) | [GPC_V_Price_Impact.tex](GPC_V_Price_Impact.tex) |
+| Standalone review copy · 68 pages | [Stable_Exponents.pdf](Stable_Exponents.pdf) | [Stable_Exponents.tex](Stable_Exponents.tex) includes the series source |
 | Separate research note · 6 pages | [GPC_V_Grid_Tests.pdf](note/GPC_V_Grid_Tests.pdf) | [GPC_V_Grid_Tests.tex](note/GPC_V_Grid_Tests.tex) |
 
-Two auctions can clear the same quantity at the same price and leave the next buyer facing different sellers. The right derivative of the share coordinate counts the accounts able to supply a marginal unit. The paper derives that count from funding needs, replenishment and equilibrium fills. Equation (1.2) explains why prescribing a positive limiting density of shortages would already pick the square root.
+Two groups of sellers hold the same inventory. One group can deliver its remaining stock. In the other, a customer's purchase from each seller is capped by the square of her funding task. In the opening example these two markets have square-root and cube-root impact. The paper asks when the earlier allocation of trades can itself produce a different power.
 
-### Reading the paper
+### Reading guide
 
-| Question | Result |
-| --- | --- |
-| Which decisions are fixed when a price is measured? | Figure 1 and Section 2 separate the current task, the customer call and continuation. |
-| When does priority change the exponent? | Theorem 4.1 compares local access with persistent account ranks at a fixed price. Section 4 distinguishes order priority on a continuous book. |
-| Which powers persist under small changes? | Theorem 5.2 characterizes the open dense set for the current task. Theorem 5.3 gives the finite population requirement. |
-| Why would a seller with access wait? | Theorem 6.1 gives explicit sufficient bounds for a unique price curve in a small band. A supply limit proportional to the task has critical slope $a/(b\omega)$. Example 6.2 and Table 1 compare four markets. |
-| What survives a positive weight on future payments? | Theorem 7.2 tests the replenishment contract. Under proportional retention with resets and carryover, Proposition 7.3 and Figure 3 locate a transition at $q_\beta\asymp\beta^2$. Proposition 7.4 varies the contract law in the weak topology. |
-| Where are the powers compared? | Table 2 groups the mechanisms by the seller's decision and the price experiment. Corollary M.3 and Table 5 hold the replenishment law fixed. |
-| Which trading rights support a cost bound? | Theorem 8.1 compares serial and sealed submissions. Appendices N and O give the settlement conditions and two further tests. |
-| How does averaging change the observed price? | Theorem 9.1, Figure 4 and equation (10.2) give a signed mean, a finite-market experiment and the participation transition. |
+At inventory threshold $p$, count a seller from the point at which she starts to trade until her delivery limit binds. Integrating this fraction gives cumulative supply $D(p)$. When the sellers share a marginal premium schedule, the ratio of the price order to the supply order gives the impact exponent. Figure 1 and Table 1 distinguish a limiting power from a local slope measured at a transition.
 
-### Changes in the first revision
+| Comparison | What to look for | Main results and proofs |
+| --- | --- | --- |
+| Same quota, different access | A protected fill and a persistent account rank at a fixed reference price leave different numbers of sellers at target. In the protected market with divisible shares the deterministic square-root limit requires $N^2q\to\infty$. | Theorem 3.1, Section 3.2, Appendices A–B |
+| Changes in costs, payments and replenishment | Four strict inequalities characterize stability for the current objective. Three perturbations have different finite population requirements. | Proposition 4.1, Theorems 4.2–4.3, Figure 3, Appendices C–D |
+| Sellers anticipate a customer | The critical slope for $h(l)=\xi l$ is $a/(b\omega)$. Two limits with the same tangent yield different exponents. A common customer price curve can conceal different preparation costs. | Theorem 5.1, Example 5.2, Proposition 5.3, Tables 2–3, Appendices E–F including Proposition E.1 |
+| Sellers anticipate future payments | A contract test determines the response. With proportional retention and occasional full resets, the crossover volume is of order $\beta^2$ as the weight on future costs vanishes. | Theorems 6.1–6.2, Propositions 6.3–6.4, Figure 4, Appendix G |
+| Who pays for a change in tomorrow's stock? | Change the quote on a given book, then compare a new equilibrium for each size with a replacement order on a fixed positive-volume book. | Propositions 6.5–6.6, Table 4, Appendix M |
+| Submission and observation | Compare serial and sealed submissions. Distinguish a signed average over background orders from impact on a given book. | Theorems 7.1–7.2, Figure 5, equation (8.2) |
 
-The main text now follows the seller's decisions in order. The former Sections 6 and 5 have exchanged places. The numerical customer market follows the general theorem, and the small-continuation-weight result now appears in the main text. The limiting local slope explains how a value of $2/3$ can arise at a transition. The last section uses synthetic orders, with the Tokyo and US studies motivating distinct tests. The earlier fits to digitized figures remain in the historical archive. The finite-grid note contains the auction construction, the paired-price tests and the integer swap bounds.
+### Scope of this revision
+
+Sections 1–2 introduce the market and the share and cash coordinates. Pass 2 integrates the arguments and proofs in Sections 3–6 and the linked appendices. Sections 7–9 bring the existing timing, measurement and interpretation results into the new numbering. Their detailed revision and a final manuscript audit remain separate steps.
+
+The scale $q_\theta$ in Section 3.2 is the upper end of the exact square-root range in a fully restored uniform market. In the separate continuation experiment of Proposition 6.3, the square root appears above $q_\beta$ as both order size and continuation weight approach zero. The two experiments vary different primitives.
 
 The two editions share the same mathematical source. The series version retains the research credits to GPT-6.3 Astra and Siyuan Ye. The standalone preview uses a single human byline and discloses the AI contribution after the appendices. It is a private review copy.
 
 ### Build and reproduce
 
-The source embeds the bibliography and all four figures. Use pdfLaTeX, BibTeX, Latin Modern, microtype, AMS, booktabs, tabularx, TikZ and PGFPlots 1.18 or newer. Run from this directory in a fresh build folder.
+The source embeds the bibliography and all five figures. Use pdfLaTeX, BibTeX, Latin Modern, microtype, AMS, booktabs, tabularx, TikZ and PGFPlots 1.18 or newer. Run from this directory in a fresh build folder.
 
 ~~~sh
 set -eu
@@ -52,7 +54,9 @@ cp GPC_V_Price_Impact.tex Stable_Exponents.tex note/GPC_V_Grid_Tests.tex "$out/"
 printf 'Built in %s\n' "$out"
 ~~~
 
-[check_r1.py](check_r1.py) uses only the Python standard library. It checks the sufficient bounds for two sets of parameters and compares the elasticity with centered differences of a numerical inverse of the two-term depth. This checks arithmetic in the limiting formula. The market simulations are separate. [make_figures.py](make_figures.py) reproduces Figures 2 and 4. Figures 1 and 3 use the event sequence and the analytical expression directly in TeX.
+[check_r1.py](check_r1.py) uses only the Python standard library. It checks the sufficient bounds for two sets of parameters and compares the elasticity with centered differences of a numerical inverse of the two-term depth. This checks arithmetic in the limiting formula. The market simulations are separate. [make_figures.py](make_figures.py) reproduces Figures 3 and 5. Figures 1, 2 and 4 use analytic formulas and the event sequence directly in TeX.
+
+[check_pass2.py](check_pass2.py) checks the opening cubic volume, the residual quota at six pro rata shares, and the powers and coefficient ratio in Table 4. For the four vanishing caps in Table 3 it iterates the seller's first-order condition and cumulative customer supply using NumPy. Funding tasks and order sizes are uniform, with maximum customer size $10^{-5}$. The impact powers enter only after the iteration, for comparison. The calculation uses two logarithmic grids and a price secant from $10^{-38}$ to $10^{-27}$ to isolate the mathematical limit. These synthetic scales have no empirical calibration.
 
 For numerical reproduction, the reference environment used Python 3.12 with the [recorded packages](phase7/requirements.txt). The following commands run the archived comparisons in temporary storage, reproduce the joint market and compare both regenerated figures with the paper.
 
@@ -60,6 +64,7 @@ For numerical reproduction, the reference environment used Python 3.12 with the 
 set -eu
 out=$(mktemp -d)
 python3 -B check_r1.py
+python3 -B check_pass2.py
 python3 -B research/replay_26.py > "$out/replay.txt"
 grep ' MATCH ' "$out/replay.txt"
 OPENBLAS_NUM_THREADS=1 python3 -B research/bridge_26.py > "$out/joint.txt"

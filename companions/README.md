@@ -7,7 +7,7 @@ Private research manuscripts. The four papers use the coordinates of [GPC I](../
 | II · Cross-Impact and the Cost of Round Trips | [PDF](GPC-II/GPC_II_Cross_Impact.pdf) · [LaTeX](GPC-II/GPC_II_Cross_Impact.tex) | Introduction for the main results, Section 2 for the local threshold, Section 3 for the domain test and Sections 4–5 for hidden states and memory |
 | III · Equilibrium with Entry and Capacity Constraints | [PDF](GPC-III/GPC_III_Equilibrium.pdf) · [LaTeX](GPC-III/GPC_III_Equilibrium.tex) | Introduction for the main contributions, Section 1 for notation, Sections 8–9 for small supply and the sharp count, Table 3 for feasibility, Section 11 for the capacity boundary and the appendix for a later block |
 | IV · Forced Sales under Continuous Execution | [PDF](GPC-IV/GPC_IV_Forced_Sales.pdf) · [LaTeX](GPC-IV/GPC_IV_Forced_Sales.tex) | Introduction for the main results and resource coordinates, Section 3 for recovery, Section 4 for the division of proceeds and Section 5 for equilibrium bids |
-| V · Stable Exponents of Market Impact | [PDF](GPC-V/GPC_V_Price_Impact.pdf) · [LaTeX](GPC-V/GPC_V_Price_Impact.tex) · [Research archive](GPC-V/README.md) | Section 4 for allocation, Section 5 for stability, Sections 6–7 for anticipation and Table 2 for the impact regimes |
+| V · Stable Exponents of Market Impact | [PDF](GPC-V/GPC_V_Price_Impact.pdf) · [LaTeX](GPC-V/GPC_V_Price_Impact.tex) · [Research archive](GPC-V/README.md) | Table 1 for the regimes, Sections 3–4 for access and stability, Sections 5–6 for anticipation and the cost of delivery |
 
 ## Results and assumptions
 
@@ -137,9 +137,9 @@ Proposition 10 shows sharpness. In the stress test of Section 5.4 a newly constr
 
 ### V · Stable exponents of market impact
 
-Under a binding quota, Theorem 4.1 compares local access with a persistent queue of accounts at a fixed price. Theorem 5.2 characterizes the perturbations under which the square root is the unique stable power for the current funding objective. Theorem 6.1 solves the customer market in a small price band and locates the critical limit on supply. A seller may choose to wait even with access to execution.
+In the Pass 2 manuscript, the exponent is the ratio of the order of marginal cost to the order of available volume at a common inventory threshold. Table 1 maps the results. Theorem 3.1 compares protected access with persistent account ranks at a fixed price. Theorems 4.2 and 4.3 distinguish stability under changes in market primitives from the population needed to see the resulting power.
 
-Proposition 7.3 and Figure 3 show how proportional retention with occasional resets produces a linear range of order $\beta^2$ as the continuation weight $\beta$ vanishes. Proposition 7.4 describes weak changes to the contract law. Table 2 compares the powers. Sections 8–10 distinguish round-trip costs, the signed response and its duration dependence.
+Theorem 5.1 treats an anticipated customer. Table 3 shows how two delivery limits with the same tangent can have different exponents. Theorem 6.2 tests a replenishment contract under future inventory costs. Proposition 6.3 locates the transition at order $\beta^2$ for proportional retention with full resets. Proposition 6.5 changes the charge on the same stationary inventories. Table 4 separates that comparison from recurring orders. Sections 7–8 cover trading costs, signed averages and duration.
 
 The [standalone review copy](GPC-V/Stable_Exponents.pdf) uses the same mathematical source. [Tests for Price Impact on a Finite Grid](GPC-V/note/GPC_V_Grid_Tests.pdf) treats auctions and integer swaps separately.
 

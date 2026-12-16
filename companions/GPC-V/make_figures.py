@@ -1,6 +1,6 @@
-"""Regenerate Figures 2 and 4 from the archived experiments.
+"""Regenerate Figures 3 and 5 from the archived experiments.
 
-Figures 1 and 3 are the timeline and analytic crossover drawn in TeX.
+Figures 1, 2 and 4 use the analytic formulas and event timing in TeX.
 
 Run 'python3 make_figures.py --check' in the directory containing research/. Requires
 NumPy, SciPy and Matplotlib (imported by the original transition routines).
