@@ -6,6 +6,10 @@
 
 [Contribution and prior work](research/21-contribution-and-novelty.md) · [Market evidence and protocol bounds](research/20-empirical-implications.md) · [Figure data comparisons](research/impact-comparison.csv) · [Numerical checks](research/compare_impact.py)
 
+**Intertemporal choice.** [GPC_V_GH.pdf](research/GPC_V_GH.pdf) · [TeX](research/GPC_V_GH.tex) · [Research note 24](research/24-dynamic-choice.md) · [Audit 23](research/23-audit.md) · [Figure](research/gh-impact.pdf) · [Plot source](research/plot_gh.py) · [Numerical checks](research/verify_gh.py) · [Output](research/checks-gh.txt)
+
+Theorem G solves discounted preparation under pro rata allocation. Theorem H gives a test in terms of the expected shortage left by a replenishment contract. With positive discount weight and opportunities for full replenishment, the frozen response has a square-root leading term exactly when expected residual shortage divided by squared initial shortage has a finite limit, under the task and cost regularity in the supplement. A one-off clearing that charges future inventory costs can give a different exponent on the same inventory distribution. The main paper below retains its current-period objectives. See note 24 for reproduction.
+
 **Current draft.** Theorem 3 compares two allocations under identical cash and replenishment shocks. It derives the distribution of inventory near target, the coefficient of the next competitive price response and the finite-account transition. Theorem 5 follows those prices into a signed average. The participants have mirrored assignments, and the measurement window freezes earlier mandates. Appendix A gives a sufficient restriction on underreporting for the two queue rules.
 
 **Stability and finite markets.** [Research note 22](research/22-stability.md) · [Transition figure](research/stability.pdf) · [Plot source](research/plot_stability.py) · [Checks](research/verify_stability.py) · [Results](research/checks-stability.txt)
