@@ -33,8 +33,10 @@ Siyuan Ye proposed measuring price moves by the trades needed to produce them. G
 
 Paper I is by Siyuan Ye. Papers II–V list GPT-6.3 Astra first and Siyuan Ye as corresponding author. Cite the specific paper using its BibTeX entry.
 
-## Review status
+## Numerical replication
 
-The five PDFs were built from the accompanying sources. The [numerical materials](REPRODUCE.md) remain in the research archive. Independent review, a unified numerical run and formal proofs are outside this edition.
+[Run all five papers](REPRODUCE.md) · [Source and inputs](checks) · [GitHub Actions](.github/workflows/reproduce.yml)
+
+After installing the pinned Python 3.12 dependencies, run `python checks/run.py --all`. The 29 cases include checks against printed values and regenerated figures. Each run writes a new summary and per-paper evidence. The separate archival seller panel is optional. These finite checks complement the analytical arguments. Independent review and formal verification remain open.
 
 [Changes](CHANGELOG.md) · [Report a correction](CONTRIBUTING.md) · [Use and distribution](NOTICE.md) · [Checksums](SHA256SUMS)

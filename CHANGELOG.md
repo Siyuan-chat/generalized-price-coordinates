@@ -1,3 +1,7 @@
+# Private numerical companion · 16 December 2026
+
+Added a five-paper runner, pinned environment, figure and table comparisons, optional archival panel and read-only CI matrix. The RC1 manuscripts and citations are unchanged.
+
 # 2026.12.16-rc1 · Private editorial freeze
 
 The [research snapshot](https://github.com/Siyuan-chat/generalized-price-coordinates/tree/432b7054de7fca77fa8e9d2a6904a2b801346ab6/) retains all earlier manuscripts, internal reviews and experiments. This branch selects one source per paper. Keep the development history private.
