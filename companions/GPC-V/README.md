@@ -24,6 +24,14 @@ Start with 07, pp. 3–4, 8 and 19–21. Page 8 identifies a conditional equival
 
 Pages 22–24 distinguish public experimental evidence from synthetic checks. The theory assumes price taking, fixed private exposures, and specified updating opportunities. The archive does not establish those hypotheses for actual metaorders. The early models below explore different markets. Their assumptions must be checked separately.
 
+## Analytical scope
+
+[11 · Net order flow and observed impact](research/11-net-flow.md) derives the linear and square-root regimes from a finite grid of quoting accounts and independent background trades. It compares the resulting curve with published bins and separates the role of the trading clock from the exponent of individual supply.
+
+[12 · Rule-based exclusions](research/12-market-rules.md) gives a uniform doubling bound for a constant-product pool, a lock condition observable before the Hong Kong closing auction, and fixed-price comparisons in Tokyo and Taiwan. A pair of books under the same Tokyo auction rule shows the limit of predictions based on priority alone.
+
+The project targets conditional analytic predictions and compatibility with published evidence. New parent-order records are outside the current scope. The data requirements below describe what a separate identification study would need.
+
 ## Open questions and new working notes
 
 The following notes are separate from the dated synthesis. Each specifies its own experiment and assumptions. The three results do not establish a dynamic strategic equilibrium.
