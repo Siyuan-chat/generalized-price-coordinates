@@ -1,0 +1,22 @@
+F6  common weights, three points: 0.0909090909 dual 1/11
+G3  individual vs equal mean: 0.24040821 0.21543809 0.11696312
+G3  pairwise minima: 0.10102051 0.11696312 0.12701665
+G3  2622 exact tests vs enumeration (39 feasible)
+G4  80 signed maxima vs enumeration
+H2  11968 states x sizes, no ties, full test fills
+H3  32 grids x 5 powers, telescoping weights
+H4  L=16 eps=0.00 minimum ratio=7.872983346 r=15
+H4  L=16 eps=0.05 minimum ratio=5.072118195 r=6
+H4  80 thresholds vs LP and constructed distributions
+FA5 150 grids vs kernel LP; max absolute gap < 1e-7
+FA7 5% H limit: 2.48382111
+FA8 Gaussian z threshold: 0.7771140153 ratio at z=.5: 1.78282857
+U1  integer sufficient condition: 0.040465593366 > 0.040262023831
+V5  pool A, q=140737488355328, ratio=2.00012210012240349064 two-point e=1.716025006519E-1
+V5  pool A, q=505919110244252, ratio=2.00043913074091073247 two-point e=1.716794125359E-1
+    (end sqrtPriceX96, gross input) [(79188560314459151382253404160, 506456244698906), (79153793817932423687661682688, 1013357388079806)]
+V5  pool B, q=140737488355328, ratio=2.00012210012240349064 two-point e=1.716025006519E-1
+V5  pool B, q=505919110244252, ratio=1.41421356237309504874 two-point e=2.134428489736E-20
+    (end sqrtPriceX96, gross input) [(79188560314459151373725315960, 506456244698906), (79174164029132648428025742947, 1013226970746389)]
+V8  exact certificates, pool B, whole window: 741/99259 < e* <= 14851/1985151
+All checks passed.
