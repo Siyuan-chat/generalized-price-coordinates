@@ -4,7 +4,7 @@
 
 Two markets can quote the same price and require different amounts of cash to move it by one tick. These five papers ask what we can learn by measuring a price move in shares and cash, and what else we need to know about the market.
 
-[Human–AI collaboration](docs/CONTRIBUTIONS.md) · [Research map](docs/RESEARCH_MAP.md) · [All five citations](references.bib) · [Build and checks](REPRODUCE.md)
+[Human–AI collaboration](docs/CONTRIBUTIONS.md) · [Research map](docs/RESEARCH_MAP.md) · [All five citations](references.bib) · [Lean proofs](formal/THEOREMS.md) · [Numerical checks](REPRODUCE.md)
 
 **Private working papers · 16 December 2026 · RC1**
 
@@ -33,10 +33,16 @@ Siyuan Ye proposed measuring price moves by the trades needed to produce them. G
 
 Paper I is by Siyuan Ye. Papers II–V list GPT-6.3 Astra first and Siyuan Ye as corresponding author. Cite the specific paper using its BibTeX entry.
 
+## Formal verification
+
+[Theorem map](formal/THEOREMS.md) · [Lean sources and build](formal) · [Proof workflow](.github/workflows/lean.yml)
+
+The Lean library checks 39 selected results across I–V. For example, [Paper IV](formal/GPC/IV.lean) constructs the first feasible sale on a linear book and proves a positive limiting sale between the exposure thresholds. The map identifies additional assumptions, special cases and open proof obligations for each paper.
+
 ## Numerical replication
 
 [Run all five papers](REPRODUCE.md) · [Source and inputs](checks) · [GitHub Actions](.github/workflows/reproduce.yml)
 
-After installing the pinned Python 3.12 dependencies, run `python checks/run.py --all`. The 29 cases include checks against printed values and regenerated figures. Each run writes a new summary and per-paper evidence. The separate archival seller panel is optional. These finite checks complement the analytical arguments. Independent review and formal verification remain open.
+After installing the pinned Python 3.12 dependencies, run `python checks/run.py --all`. The 29 cases include checks against printed values and regenerated figures. Each run writes a new summary and per-paper evidence. The separate archival seller panel is optional. These finite checks complement the analytical arguments. Independent review remains open.
 
 [Changes](CHANGELOG.md) · [Report a correction](CONTRIBUTING.md) · [Use and distribution](NOTICE.md) · [Checksums](SHA256SUMS)

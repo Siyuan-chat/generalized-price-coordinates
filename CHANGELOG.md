@@ -1,3 +1,7 @@
+# Private Lean companion · 16 December 2026
+
+Added a Lean 4.19 library with 39 named theorems, an audited manuscript map and a separate read-only CI workflow. The five RC1 papers and the numerical cases are unchanged.
+
 # Private numerical companion · 16 December 2026
 
 Added a five-paper runner, pinned environment, figure and table comparisons, optional archival panel and read-only CI matrix. The RC1 manuscripts and citations are unchanged.
