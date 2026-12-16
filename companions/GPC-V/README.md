@@ -2,7 +2,11 @@
 
 **Internal research project · GPC V · 16 December 2026**
 
-[Read the 26-page synthesis](phase7/GPC_Synthesis.pdf) · [TeX](phase7/GPC_Synthesis.tex) · [Source bundle](phase7/GPC_Synthesis_source.zip) · [Reproduction](phase7/README.md) · [Series](../README.md)
+[GPC_V_Impact.pdf](research/GPC_V_Impact.pdf) · [TeX](research/GPC_V_Impact.tex) · [Figure source](research/priority.pdf) · [Audit of assumptions and proofs](research/19-audit.md) · [Reproduction](research/verify_close.py)
+
+**Current draft.** The paper follows a single market from cash shortfalls through strategic allocation to signed price changes. A positive pro rata share protects small fills. Under persistent rationing, fixed FIFO leaves a calculable fraction at the inventory boundary. The audit distinguishes conditions on raw inputs from conditions equivalent to a square root and records the corrections to the linear case. This is a conditional model with a selected active equilibrium and competitive re-clearing.
+
+**Earlier work.** [Read the 26-page synthesis](phase7/GPC_Synthesis.pdf) · [TeX](phase7/GPC_Synthesis.tex) · [Source bundle](phase7/GPC_Synthesis_source.zip) · [Reproduction](phase7/README.md) · [Series](../README.md)
 
 The starting experiment is a competitive re-clearing with a frozen inventory plan. How much can a buyer obtain for a given increase in the marginal price? The answer depends on how many accounts become sellers and how much each can deliver. The inverse of that quantity schedule gives price impact from the initial ask. The sell-side experiment starts from the initial bid.
 
@@ -20,7 +24,7 @@ The archived synthesis writes the relative quantity schedule as Φ with a side a
 | 06 | [Theorems V and VI](phase6/GPC_Alignment.pdf) | Competitive alignment and recovery |
 | 07 | [Synthesis and audit](phase7/GPC_Synthesis.pdf) | Common model, corrected interfaces, counterexamples and proposed paper structure |
 
-Start with 07, pp. 3–4, 8 and 19–21. Page 8 identifies a conditional equivalence. In the locally linear supply model the weighted activation law already selects the exponent. Pages 20–21 vary the inventory fraction and separate a statement for almost every fraction from the special case of one half. The frozen response, a trading trajectory and a distributional tail are separate objects.
+For the archived model, start with 07, pp. 3–4, 8 and 19–21. Page 8 identifies a conditional equivalence. In the locally linear supply model the weighted activation law already selects the exponent. Pages 20–21 vary the inventory fraction and separate a statement for almost every fraction from the special case of one half. The frozen response, a trading trajectory and a distributional tail are separate objects.
 
 Pages 22–24 distinguish public experimental evidence from synthetic checks. The theory assumes price taking, fixed private exposures, and specified updating opportunities. The archive does not establish those hypotheses for actual metaorders. The early models below explore different markets. Their assumptions must be checked separately.
 
