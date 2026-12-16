@@ -1,0 +1,16 @@
+settled steps 896 reversal prices 101
+E7 tests 180 max absolute error 2.2e-16
+reset N 131072 r 4096 chi 9.5367431640625e-07 seed 161217
+k z finite exact_population_binomial Gaussian_leading (all divided by sqrt(2q))
+1 0.015625 0.10503932 0.10715568 0.10750281
+64 1.0 0.77845485 0.79368020 0.79644926
+1024 16.0 0.97824929 0.98852249 0.99950991
+5pct v and qstar/w at empty-window boundary 0.96 2.04166667
+W6 maximum relative error bound 0.036000507
+W2-W6 pairs 270
+m bounds for p_star(D(2^-m))/2^-m
+12 0.40481213 2.82842712
+50 0.75604282 1.33986731
+500 0.96700872 1.03527272
+5000 0.99618168 1.00394526
+50000 0.99957136 1.00044002
