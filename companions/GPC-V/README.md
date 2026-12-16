@@ -6,6 +6,12 @@
 
 [Contribution and prior work](research/21-contribution-and-novelty.md) · [Market evidence and protocol bounds](research/20-empirical-implications.md) · [Figure data comparisons](research/impact-comparison.csv) · [Numerical checks](research/compare_impact.py)
 
+**Recurring orders and round trips.** [GPC_V_J.pdf](research/GPC_V_J.pdf) · [TeX](research/GPC_V_J.tex) · [Research note 25](research/25-round-trips.md) · [Figure](research/j-impact.pdf) · [Results](research/checks-j.txt)
+
+Theorem J gives a profitable timing counterexample on a persistent serial book and an expected round-trip cost bound for irrevocable quantities in sealed calls. Suppliers anticipate customer arrivals in both competitive models. Section 3 holds the task and customer laws fixed and varies the quoting limit. Section 4 carries customer fills into the next inventory decision. Changing the recurring volume and probing a fixed prepared book can give different exponents. Section 5 states the separate settlement-risk assumption for a cash-arbitrage result across mandated roles. Section 6 gives exact tests for public price curves and finite feedback trees. Note 25 includes the reproduction commands.
+
+[Call equilibrium](research/verify_j.py) · [Inventory carry](research/carry_j.py) · [Cash ledger](research/ledger_j.py) · [Feedback trees](research/j_tree.py) · [Plot source](research/plot_j.py)
+
 **Intertemporal choice.** [GPC_V_GH.pdf](research/GPC_V_GH.pdf) · [TeX](research/GPC_V_GH.tex) · [Research note 24](research/24-dynamic-choice.md) · [Audit 23](research/23-audit.md) · [Figure](research/gh-impact.pdf) · [Plot source](research/plot_gh.py) · [Numerical checks](research/verify_gh.py) · [Output](research/checks-gh.txt)
 
 Theorem G solves discounted preparation under pro rata allocation. Theorem H gives a test in terms of the expected shortage left by a replenishment contract. With positive discount weight and opportunities for full replenishment, the frozen response has a square-root leading term exactly when expected residual shortage divided by squared initial shortage has a finite limit, under the task and cost regularity in the supplement. A one-off clearing that charges future inventory costs can give a different exponent on the same inventory distribution. The main paper below retains its current-period objectives. See note 24 for reproduction.

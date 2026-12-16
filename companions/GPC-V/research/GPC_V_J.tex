@@ -1,0 +1,436 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage[top=23mm,bottom=24mm,left=24mm,right=24mm,headheight=22pt,headsep=14pt,footskip=25pt]{geometry}
+\usepackage{graphicx,xcolor,booktabs,fancyhdr,microtype}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142D40}
+\definecolor{slate}{HTML}{365465}
+\definecolor{sea}{HTML}{00736F}
+\definecolor{rulecol}{HTML}{ABCBCD}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Recurring orders and round trips | GPC V}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{sea}GENERALIZED PRICE COORDINATES \enspace V}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}RECURRING ORDERS AND ROUND TRIPS}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Research supplement \enspace / \enspace 16 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\footnotesize\color{ink}\thepage\enspace / \enspace\pageref*{last}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.2pt plus .6pt minus .6pt}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\newtheorem{thj}{Theorem}
+\renewcommand{\thethj}{J}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}[prop]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\para}[1]{\par\textbf{\color{sea}#1}\enspace}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\begin{center}
+{\LARGE\bfseries Recurring Orders and Round Trips\par}\vspace{5pt}
+{\large\color{slate}Theorem J \enspace $\cdot$ \enspace Price impact under two trading protocols}
+\end{center}
+\textbf{\sffamily\small\color{sea}ABSTRACT}\par
+\begingroup\small
+A trader who can insert orders between fair customer trades can earn positive expected cash on a persistent book with any strictly sublinear power at the ask. A call auction that combines irrevocable quantities before revealing the imbalance admits a different result. We bound the expected cost of every adaptive round trip and solve two competitive markets in which suppliers anticipate the calls. With full replenishment, the rule limiting how much each account can quote changes the impact exponent. At a critical limit, two regular input densities give the exponent $1/\sqrt{2}$. With partial replenishment, customer fills enter the next inventory decision. A square root in the equilibrium price of shrinking recurring flow can coexist with a linear response to a small order on a given book. We specify who holds the shares, who bears settlement risk and which additional trading permissions invalidate the bounds.
+\par\endgroup
+
+\section{What is being tested?}
+GPC V \cite{v} fixes an inventory plan before measuring price. Theorems G and H \cite{gh} let traders plan indefinitely, but the price probes have zero weight in preparation. Here customer flow has positive probability in that decision. Traders include accounts with quoting mandates, accounts with customer tasks and a discretionary account. The intermediary matches and settles. It has no inventory. A role is a trading contract and cannot be changed freely mid-auction.
+
+All amounts are per unit of one side's capacity. Cash earns zero interest, stock is divisible, dates are discrete and $m$ is the reference price. For buys $v>0$ cash paid is positive. A round trip is an adapted sequence of trades over any finite horizon, possibly with waiting or early stopping, with $\sum v=0$ on every realized path. Its gain is minus actual net cash paid. Initial endowments or committed credit cover all admissible trades. No terminal mark is used. We distinguish
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{no profitable round trip in expectation}, under the physical law at the permitted information times,
+\item \emph{no cash arbitrage}, meaning no round trip with nonnegative gain almost surely and positive gain with positive probability.
+\end{itemize}
+The first property implies the second for the same strategies. Expected gain from anticipating order flow need not come from the trader's own impact alone. We state whose strategy is being tested each time. We make no assertion about limits of unbounded credit or the legal definition of manipulation.
+
+\para{Relation to earlier tests.}
+Gatheral \cite{gatheral} studies average costs in a propagator model. Alfonsi and Schied \cite{as} allow nonlinear depth with resilience. Alfonsi and Infante Acevedo \cite{ai} analyze time-varying books. Here the state argument, information before a fill and actual uniform settlement matter. Our cumulative book charges the endpoint price on each print. A call charges a single price for the net batch. The two settlement procedures need separate proofs.
+
+\para{Reading guide.}
+Section 2 separates serial timing from sealed execution. Sections 3 and 4 solve anticipation with full and partial replenishment. Section 5 closes the cash and stock ledgers and identifies where access restrictions matter. Section 6 gives exact tests for observable curves and for finite state feedback. Section 7 reports the checks.
+\clearpage
+\section{The timing test}\label{sec:test}
+\begin{thj}[Serial execution and sealed calls]\label{j}
+Fix the admissibility and cash conventions above.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item In a serial window, let the price of each print be $P(z)$ at the new cumulative signed quantity $z$. Suppose
+$P(z)=P(0+)+Kz^\delta+o(z^\delta)$ on the positive side, $K>0$, $0<\delta<1$. Start at zero, observe each signed print and keep customers' orders unchanged under interventions. With inventory or credit to sell, three independent customer trades of fair signs and equal size $h$, with room to insert orders after the second and third, permit a round trip of strictly positive expected gain for all sufficiently small $h$.
+\item In a sealed call, let $\mathcal F_t$ be all information available when the discretionary trader chooses $v_t$. All its orders in the call are combined into one irrevocable signed quantity. With hidden customer imbalance $B_t$ the settlement price is $P_t(B_t+v_t)$. Suppose the same realized price schedule applies to all alternative quantities in this call, with
+\[
+ (v-w)[P_t(B_t+v)-P_t(B_t+w)]\ge \ell_t(v-w)^2
+\]
+on the feasible range including zero, $\ell_t\ge0$ known at submission. Suppose
+$\E[P_t(B_t)\mid\mathcal F_t]=m$ at every admissible history. For every bounded adapted round trip,
+\begin{equation}\label{eq:J}
+ \boxed{\quad \E\sum_t v_t P_t(B_t+v_t)\ \ge\ \E\sum_t\ell_t v_t^2 .\quad}
+\end{equation}
+This includes simultaneous calls with separate imbalances and prices, even if their signs are dependent. The terminal position condition then applies to the sum across calls. Schedules in future calls may depend on earlier quantities.
+\item When the counterfactual schedules and the information process are exogenous, let $M_t(v)=\E[P_t(B_t+v)\mid\mathcal F_t]$, $M_t=M_t(0)$. Assume the conditional mean prices are continuous at zero order, uniformly bounded, and small trades of both signs can be held for a period. On a single sequence of calls, absence of positive expected round-trip gain is equivalent to $M$ being a martingale, for nondecreasing schedules.
+\end{enumerate}
+\end{thj}
+
+\begin{proof}
+After two positive prints, sell $\alpha h$, wait for the third print and buy back $\alpha h$. Otherwise abstain. Conditional expected gain at entry is
+\[
+ \alpha h\{P((2-\alpha)h)-[P(h)+P(3h)]/2\}.
+\]
+Choose $0<\alpha<2-[(1+3^\delta)/2]^{1/\delta}$, possible by strict concavity of the power. The leading coefficient is strictly positive. The event of entry has probability $1/4$. The last positive print loses money for small $h$. This example does not require a zero-quantity pricing convention, any slicing, or foreknowledge of a sign.
+
+In a sealed call subtract $v_tP_t(B_t)$ pointwise. Monotonicity gives the quadratic term. Conditional expectation prices the remaining shares at $m$. Sum and use flatness. In the last assertion a martingale replaces the constant by summation by parts against predictable carried holdings. Conversely, buy a signed $\epsilon$ on a visible event at $t$ and reverse at $t+1$. Divide expected costs by $|\epsilon|$ and pass to zero from both sides. Bounded convergence for the conditional mean curves forces $\E_t M_{t+1}=M_t$. In this argument the first trade cannot change the next curve or information.
+\end{proof}
+
+\para{What breaks the guarantee.}
+A known future buy sequence on an increasing serial book permits a sure gain. After the first buy $h$, buy $h$, wait for two more committed buys $h$ and sell $h$. Gain is $h[P(3h)-P(2h)]$. A different failure occurs with simultaneous calls of opposite imbalances $\pm Q$. If contingent supply is admissible, post both a buy below $m$ and a sell above $m$ in each call, each of size $e<Q$. Take the distance of the limit from $m$ smaller than the clearing premium at $Q-e$. Exactly one leg fills in each call and net shares vanish. With symmetric schedules gain before any supply costs equals twice $e$ times that premium. This is compensation for supplying liquidity. It rules out an unrestricted cash claim with costless access to both sides.
+
+\para{A stronger consequence for exogenous calls.}
+Under part 2 with common $m$, exogenous public shocks and no extra information from acting, suppose an order may always be reduced toward zero and a monotone path to the target is financeable. To acquire $X>0$ by a deadline, privately simulate a signed adaptive strategy with terminal quantity $X$. Execute only its positive orders, clipped at remaining demand. Their sum before clipping is at least $X$ on every path. Conditional expected premium $v\,\E_t[P_t(B_t+v)-m]$ is nonnegative and increases weakly with magnitude on each side. Clipping cannot increase expected cost. With strict slope an opposite trade is strictly worse. This argument needs exogeneity for the simulated future paths.
+
+\section{Anticipated customer orders with full replenishment}\label{sec:full}
+We first keep one call per date and restore all shares before the next date. Both cost curvatures are positive, $a,b>0$, and $m>2b$. On each side of unit mass, the population distribution of fresh tasks, common within each pair and independent over pairs and dates, $L\in[0,1]$ is the same continuous, full-support $F$, with $F(l)\sim cl$, $0<c<\infty$. This last property follows, for example, from overlapping cash densities in GPC V, Lemma 1. It is a restriction on tasks. In each period suppliers take prices as given. They can execute their desired preparation quantity $f$ at $m$ under the mirrored, slack allocation of GPC V. A quota $d>a/(a+b)$ suffices. They choose before learning that period's customer order.
+
+The order is a buy of $Q$ with probability $\theta$, a sell of the same law with probability $\theta$, and absent otherwise, $0<\theta\le1/2$. Conditional on arrival, $Q$ has continuous cdf $G$ with full support on $[0,\bar Q]$. The order has this conditional law given every permitted pre-submission history, including the fresh tasks, and is unaffected by the discretionary submission. Its sign is hidden until the call closes. Submission is as in Theorem J. A fresh supplier can quote up to a verifiable $h(L)$ for the customer call, subject to inventory. The nonnegative function $h$ is continuous, positive on $(0,1]$. We vary this rule, holding both input laws and timing fixed.
+
+\para{Individual problem.}
+Write $R(q)$ for the absolute clearing premium divided by $b$ at customer magnitude $q$, in the absence of discretionary orders. Let $C(x)=bx^2/2$, $B(l)=a(l_+)^2/2$. An active side earns the premium on its fill $y$ and carries the incremental inventory charge $C(f+y)-C(f)$. The charge is a utility cost. It is incurred before contractual restoration, with no utility rebate. Under risk neutrality in execution cash and a common discount factor below one, the preparation loss up to an additive constant is
+\begin{equation}\label{eq:full}
+ C(f)+B(l-f)+\theta\E_Q\min_{0\le y\le\min(h(l),1-f)}
+ [C(f+y)-C(f)-bR(Q)y].
+\end{equation}
+Repetition gives the same optimum by backward induction or a discounted constant continuation, since all inventory is restored and wealth does not constrain the optimum. The stock and cash payments are specified in Section~\ref{sec:ledger}. The optimizing fill at premium $bp$ is $\min\{(p-f)_+,h(l)\}$ for $0\le p<1$. It is optimal even if the imbalance differs from its anticipated value. With $\kappa=a/(a+b)$, the preparation optimum lies in $[0,\kappa l]$. Its marginal loss there is
+\begin{equation}\label{eq:foc}
+ (a+b)f-al+b\theta\E\min\{(R(Q)-f)_+,h(l)\}.
+\end{equation}
+The option of waiting raises the cost of committing one more share. Its size is expected future \emph{volume} times curvature.
+
+\begin{prop}[Prices and preparation determined together]\label{full}
+Choose $0<\bar r<\kappa$ and $\bar Q<D^0(\bar r)$, where $D^0(p)=\E\min\{(p-\kappa L)_+,h(L)\}$. There is a unique continuous competitive price curve on the order support with $R(0)=0$ and $0\le R\le\bar r$, and unique preparation. They solve the individual problem and
+\[
+ D(p)=\E\min\{(p-f(L))_+,h(L)\},\qquad R(q)=D^{-1}(q).
+\]
+At equilibrium, impact at actual customer magnitude $q$ is $bR(q)$. Every admissible discretionary round trip with $|B_t+v_t|<D(\bar r)$ satisfies \eqref{eq:J} with $\ell_t=b$, where $B_t$ now denotes signed customer flow.
+\end{prop}
+\begin{proof}
+For a trial curve $R$, \eqref{eq:foc} has slope bounded below in the difference-quotient sense by $a+b-b\theta$ and is nonnegative at $\kappa l$. Above $\kappa l$ the loss increases. Clipping at zero therefore gives a unique continuous $f_R$. It has endpoints $0,\kappa$, the latter since $\bar r<\kappa$. A sup norm perturbation $\epsilon$ of $R$ changes the marginal by at most $b\theta\epsilon$, so the optimizer moves by at most $b\theta\epsilon/(a+b-b\theta)$. This also holds at the constraint by the one-sided optimality inequality.
+
+The resulting $D_R$ dominates $D^0$. It is continuous and strictly increasing up to $\bar r$, since between any two levels there is an open set of tasks with $f_R(l)$ strictly between them and positive capacity. Shifting all prepared shortages by at most $e$ moves the inverse by at most $e$, by comparison at $p+e$ or by the upper endpoint bound. Thus the map $R\mapsto D_R^{-1}$ on the specified closed set of continuous curves is a contraction with factor $b\theta/(a+b-b\theta)<1$. Symmetry centers the conditional price at $m$. The volume schedule is 1-Lipschitz, hence the signed price has slope bounded below by $b$. Apply Theorem J.
+\end{proof}
+
+\subsection{Five exponents from the same two input densities}
+For $a=b=1$, $\theta=1/2$ and $G(q)\sim d q$, $0<d<\infty$, the following table describes the same price-taking problem. Take a common $\bar Q$ small enough for Proposition~\ref{full} in all rows. The leading powers apply to the magnitude of the \emph{total} call imbalance. An incremental order averaged over other simultaneous flow is a different measurement.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Call limit $h(l)$ & Optimal preparation near zero & Depth $D(p)$ & Impact exponent\\
+\midrule
+$1$ & zero on an interval & $\sim F(\E R/2)p$ & $1$\\
+$l$ & $\sim l/4$ & $\sim 8cp^2/5$ & $1/2$\\
+$l^2$ & $\sim l/2$ & $\sim 8cp^3/3$ & $1/3$\\
+$2l/(1+l)$ & $\sim l^2/2$ & $\sim (2\sqrt2/3)cp^{3/2}$ & $2/3$\\
+$2l$ & $\sim A l^{1+\sqrt2}$ & $\sim (c/s)A^{-1/r}p^s$ & $1/\sqrt2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row uses the constants below. Its irrational exponent arises from the joint determination of the option value and the price. The two critical rows have the same derivative of $h$ at zero. Neither requires a power-law distribution of large orders.
+
+\para{Proof of the first four rows.}
+For $h=1$ the threshold follows by evaluating \eqref{eq:foc} at zero. A positive mass $w$ at exactly zero gives $D(p)\sim wp$ by bounded convergence. Even full replenishment can therefore give a linear small-order price. For the other rows write $H_R(u)=\Pr(R(Q)\le u)$, which equals $G(D(u))$ near zero and is one beyond the price support. For $h(l)\le al/(b\theta)$ the optimum at any $l>0$ is positive since the price support reaches zero. The exact equation is
+\begin{equation}\label{eq:critical}
+ f(l)=\frac{al-b\theta h(l)}{a+b}
+       +\frac{b\theta}{a+b}\int_{f(l)}^{f(l)+h(l)}H_R(v)\,dv .
+\end{equation}
+Continuity and strict positivity separate all tasks bounded away from zero from the boundary.
+
+For $h(l)=\eta l$, $0<\eta<a/(b\theta)$, we have $f(l)\sim kl$, $k=(a-b\theta\eta)/(a+b)>0$. Subtracting the two positive-part integrals for $f$ and $f+h$ gives $D(p)\sim c\eta p^2/[2k(k+\eta)]$. More generally the same argument works for this local slope if there is no other source of zero or near-zero preparation. For $\eta>a/(b\theta)$ the marginal at zero is positive for small $l$ by dominated convergence and the response is linear.
+
+For $h=l^2$ under the table parameters, $f\sim l/2$. Bound depth between the truncated second moments on $\{f+h\le p\}$ and $\{f\le p\}$. Both are asymptotic to $c(2p)^3/3$ by integration by parts of $F$. For $h=2l/(1+l)$ the first term in \eqref{eq:critical} is $l^2/[2(1+l)]$. Thus $D(p)=O(p^{3/2})$ and the integral is $O(l^{5/2})$. It follows that $f(l)\sim l^2/2$. The second positive-part integral from $f+h$ is $O(p^2)$ and the first gives the stated leading coefficient. These calculations use strict inequality away from zero, which a local condition alone need not ensure.
+
+\begin{prop}[A critical linear limit]\label{crit}
+Take $h(l)=\eta l$.
+Suppose $F(l)\sim cl$, $G(q)\sim d q^\alpha$ with $c,d,\alpha>0$, and $b\theta\eta=a$. Put
+\[
+ h_*=\frac{b\theta}{a+b},\qquad
+ r=\frac{1+\alpha+\sqrt{(1+\alpha)^2+4\alpha}}2,\qquad
+ s=1+\frac1r,\qquad
+ K=\frac{h_*d\eta^r}{r}\left(\frac{c}{s}\right)^\alpha .
+\]
+Then $r=1+\alpha s>\alpha$ and, with $A=K^{1/(1+\alpha/r)}$,
+\[
+ f(l)\sim A l^r,\qquad
+ D(p)\sim \frac{c}{s}A^{-1/r}p^s,\qquad
+ bD^{-1}(q)\sim b\left(\frac{s A^{1/r}}{c}q\right)^{1/s}.
+\]
+In particular a positive finite customer size density at zero yields $r=1+\sqrt2$ and impact exponent $1/\sqrt2$.
+
+\end{prop}
+\begin{proof}
+The marginal loss at zero is strictly negative for positive tasks because $H_R(u)>0$ for $u>0$. At the critical parameter the optimality equation is
+\[
+ f(l)=h_*\int_{f(l)}^{f(l)+\eta l}H_R(u)\,du.
+\]
+The right side increases strictly in $l$ at a fixed lower endpoint and is $h_*$-Lipschitz in that endpoint since $0\le H_R\le 1$ and $H_R$ is nondecreasing. Thus $f$ increases strictly, and $f(l)=o(l)$ by continuity at zero. Write $j=f^{-1}$ and $j_+=(f+\eta\,\mathrm{id})^{-1}$ locally. Integrating the two positive parts gives
+\[
+ D(p)=\int_0^p [F(j(t))-F(j_+(t))]\,dt.
+\]
+The second integral is $O(p^2)$ since $j_+(t)\le t/\eta$. The first dominates $p^2$ since it is at least $pF(j(p/2))/2$ and $j(t)/t\to\infty$. Consequently, for positive constants $c_i,C_i$ and all sufficiently small arguments,
+\[
+ c_1 p j(p/2)\le D(p)\le C_1 p j(p),\qquad
+ c_2 l^{1+\alpha} j(\eta l/4)^\alpha\le f(l)
+ \le C_2 l^{1+\alpha} j(2\eta l)^\alpha.
+\]
+For the second pair of inequalities integrate over $[\eta l/2,\eta l]$ for the lower bound and enlarge to $[0,2\eta l]$ for the upper bound.
+
+It remains to justify that a pure power emerges. Put $u(l)=f(l)/l^r$ and let $m_e,M_e$ be its minimum and maximum on $[e,l_0]$ for fixed small $l_0$. Choose $0<l_1<l_0$ so both inverse arguments $j(vl)$ with $v=\eta/4,2\eta$ lie in $[l,l_0]$ whenever $0<l\le l_1$. For $e\le l\le l_1$, we have
+\[
+ (vl/M_e)^{1/r}\le j(vl)\le(vl/m_e)^{1/r}.
+\]
+Since $r=1+\alpha+\alpha/r$, the preceding bounds yield, with $t=\alpha/r<1$,
+\[
+ m_e\ge c_3 M_e^{-t},\qquad M_e\le C_3 m_e^{-t}.
+\]
+The constants can include $[l_1,l_0]$ because $0<m_e\le u(l_0)\le M_e$ and $u$ is positive and continuous on that fixed interval. Combining the two inequalities bounds $M_e$ above and $m_e$ away from zero uniformly as $e\downarrow0$.
+
+Let $m_*=\liminf_{l\downarrow0}u(l)$ and $M_*=\limsup_{l\downarrow0}u(l)$. Now squeeze the inverse with the eventual bounds $m_*-\epsilon$ and $M_*+\epsilon$ and integrate, obtaining
+\[
+ \frac{c}{s}M_*^{-1/r}\le \liminf_{p\downarrow0}\frac{D(p)}{p^s}
+ \le \limsup_{p\downarrow0}\frac{D(p)}{p^s}\le \frac{c}{s}m_*^{-1/r}.
+\]
+Integrating the resulting bounds for $G(D(u))$ in the optimality equation uses $f(l)=o(l)$ and $1+\alpha s=r$. It gives
+$m_*\ge K M_*^{-t}$ and $M_*\le K m_*^{-t}$.
+Hence $M_*/m_*\le(M_*/m_*)^t$, forcing $m_*=M_*=A$. Inversion gives the claimed impact.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{j-impact.pdf}
+\caption{Equilibrium secant $\log 4/\log[D(4p)/D(p)]$ at premium $p$, with $L$ uniform on $[0,1]$ and $Q$ uniform on $(0,0.025)$. Panel B extends the two cases with $h'(0)=2$. The dashed limits differ even where finite-scale responses almost coincide. These scales test the asymptotics in a continuum calculation. They do not imply that an actual order book can resolve them.}
+\label{fig:secant}
+\end{figure}
+
+\para{An incremental order against background flow.}
+Let $P$ be the resulting signed schedule, and suppose $B$ is uniform on $[-\bar Q,\bar Q]$, with capacity beyond those endpoints. For a deterministic increment $v$,
+\[
+ \E[P(B+v)-P(B)]\sim \frac{P(\bar Q)-P(-\bar Q)}{2\bar Q}\,v .
+\]
+Shifting the integral cancels the interior and leaves two endpoint intervals. If the background law also has an idle atom of weight $\omega$, mix this formula with $\omega[P(v)-P(0)]$, using the book prepared for that mixed law. In particular the signed mean can be linear while impact in total call size has a fractional power. This distinction matters for comparing a customer order with consolidated volume.
+
+\section{When customer fills survive to the next auction}\label{sec:persistent}
+Here both customer receipts and the physical stocks resulting from a call enter the discounted problem. Use unit curvatures, $m>2$, uniform $L$ on $[0,1]$, slack preparation and unrestricted residual capacity in the call. The aggregate state will be stationary. A construction with two simultaneous calls gives exact symmetry even though individual accounts carry inventory.
+
+\para{Two balanced calls.}
+A mass two of mirrored pairs, each holding $(1-z,z)$ after restoration, prepares to $(1-x,x)$ by transferring $x-z$ at $m$. Each pair's two accounts are assigned to opposite calls by a fresh fair orientation after preparation. Each orientation gets half of every current type in the population. Thus each call has unit mass per side with identical distributions. The customer orders are $(Q,-Q)$ in random order, each permutation equally likely conditional on every past history, current states and orientations, hidden until quantity submission closes. At equal absolute premiums each matched active pair sells on one venue and buys the same amount on the other. The remaining pairs do neither. Every individual has probability $\theta=1/2$ of being active. Orientation is a fresh lottery for a single person. Exact cross-sectional splitting and price taking are population assumptions.
+
+Let $t$ be the resulting paired shortage. With independent probability $\rho\in(0,1)$ the next shortage is reset to zero, otherwise it is $(t-J)_+$ for an independent offer $J\in[0,1]$. The conditional law of $J$ may have an atom at zero and is otherwise atomless. Task and replenishment shocks are common within each pair. The individual price-taking optimization is for the matched pair following a common assignment, evaluated per account. For any deviation it must use a common preparation quantity and a common active fill function of the absolute premium, giving equal fills at equal premiums. It chooses both taking future opportunities as given. Idiosyncratic shocks are fresh and their population frequencies equal their laws. Use $0\le\beta<1$ and $\gamma=\beta(1-\rho)$. Define $V$ just after replenishment, before the fresh task. At a candidate absolute premium $0\le u\le1$ the equations are
+\begin{align}
+ U(t)&=t^2/2+\beta\{\rho V(0)+(1-\rho)\E V((t-J)_+)\},\label{eq:ug}\\
+ W(x)&=(1-\theta)U(x)+\theta\min_{x\le t\le1}\{U(t)-u(t-x)\},\label{eq:wg}\\
+ V(z)&=\E_L\min_{z\le x\le1}\{W(x)+(L+z-x)_+^2/2\}-z^2/2 .\label{eq:vg}
+\end{align}
+The loss charges the full increment $(t^2-z^2)/2$ once. The term $-u(t-x)$ is actual execution revenue above the reference value. The stock returned on replenishment carries no further utility credit.
+
+\begin{prop}[Stationary allocation with retained customer fills]\label{prop:carry}
+Within mirrored stationary equilibria with a common deterministic absolute premium, every sufficiently small $Q>0$ has a unique competitive premium in $[0,1]$, unique optimal preparation and a unique invariant distribution at that premium. The time-consistent individual optimum is valid against history-dependent deviations taking the population prices as given. Put $g_u=U'$, $w_u=W'$. On the positive volume branch define $p$ by $g_u(p)=u$. Then
+\begin{align}
+ w_u(x)&=g_u(x)+\theta(u-g_u(x))_+,\qquad t=\max(x,p)\ \text{if active},\label{eq:wp}\\
+ k_u(z)&=\E_L w_u(x(z,L)),\qquad
+ g_u(v)=v+\gamma\E\big[\ind_{\{J\le v\}}\{k_u(v-J)-(v-J)\}\big],\label{eq:update}\\
+ Q&=\E(p-x)_+,\qquad
+ \{x\le v\}=\{z\le v,\ L\le v-z+w_u(v)\},\quad 0\le v<1.\label{eq:market}
+\end{align}
+The expectation for $Q$ uses the equilibrium distribution \emph{before} the customer trade. Actual clearing at the indicated price attains this volume on each side that trades.
+\end{prop}
+\begin{proof}
+The Bellman map on $V$ has uniform contraction factor $\beta$, continuous optimization on compact intervals and bounded period costs. Iteration from zero solves finite horizons and its uniform limit is optimal against all individual admissible strategies by the discounted remainder bound. We verify the marginal map, including corners. Start at $g(v)=v$ and consider continuous marginals with $v\le g(v)\le v+1$ and slope bounded below by $1-\gamma$. Minimizing in $t$ gives \eqref{eq:wp}, with $p=0$ if $u\le g(0)$. Hence $w$ is strictly increasing with slope at least $(1-\theta)(1-\gamma)$. In the task problem put $H(v)=v+w(v)$. For $L+z\le H(z)$ take $x=z$, otherwise take $x=H^{-1}(L+z)$. This is feasible since $H(1)\ge2$. It yields \eqref{eq:market}. For fixed $L$ the optimum is nondecreasing and 1-Lipschitz in $z$. It never exceeds $(1+z)/2$.
+
+The derivative of the minimized expression in \eqref{eq:vg} before subtracting $z^2/2$ is $w(x)$, both at the lower constraint and in the interior. They agree at the switch. Consequently $V'=k-z$. It is nonnegative, and $k$ is nondecreasing with $z\le k(z)\le z+1$ since at an interior solution $w(x)=L+z-x\le1$. Differentiation of \eqref{eq:ug} gives \eqref{eq:update}, with right derivatives at zero. Continuity uses the absence of positive atoms of $J$. Increasing $v$ by $e$ reduces the expression inside braces on the old active set by at most $e$ while new contributions are nonnegative. Thus the map preserves the marginal bounds.
+
+For two ordered input marginals $w_1\le w_2\le w_1+d$ on $[z,1]$, $x_2\le x_1$ and $0\le w_2(x_2)-w_1(x_1)\le d$. The lower inequality follows from the task equation, including waiting, and the upper from monotonicity. Taking pointwise minima and maxima gives nonexpansion in sup norm for $k$ on the relevant tail. The map $g\mapsto w$ is also nonexpanding. Thus the update for $g$ contracts by $\gamma$. Uniform convergence of the derivatives and values identifies the limit with $U'$. A premium increase $e$ raises $g_u$ pointwise by between zero and $\gamma e$, by iteration using the joint shift property of $w$. Write $s_0=g_0(0)$. Then $s_0<1$, since otherwise $k_0(0)=s_0$ and \eqref{eq:update} gives $s_0\le\gamma s_0$. For $u\le s_0$ the no-call solution persists. For $u>s_0$, $p>0$ increases strictly and continuously. Also $\|g_u-g_0\|_\infty\le\gamma(u-s_0)$.
+
+A common reset couples all initial states. Finite histories after the latest reset are continuous in $u$, and the probability of no reset in $n$ dates is $(1-\rho)^n$. This gives a unique invariant law and weak continuity. For $u_2>u_1$ let $e=p_2-p_1\ge0$. Under common draws $z_2-z_1\le e$ implies $x_2-x_1\le e$ since a higher $w$ reduces $x$ at fixed $z$. Both $\max(x,p)$ and the subsequent restoration preserve this one-sided bound. Starting at the most recent reset, $(p_2-x_2)_+\ge(p_1-x_1)_+$ pathwise, strictly on a reset and sufficiently small tasks when $p_2>0$. Therefore $Q(u)$ is continuous, zero up to $s_0$, and strictly increasing above it. Since $Q(1)>0$ the claimed branch exists. The preparation quota can exceed $1/2$ because $x-z\le(1-z)/2$.
+\end{proof}
+
+\para{An identity for uniform tasks.}
+For $w=w_u$ and $H(v)=v+w(v)$, put $R_*(s)=w(H^{-1}(s))$ on its range. Wherever $w(z)<1$,
+\begin{equation}\label{eq:uniform}
+ k_u(z)=w(z)^2+\int_{z+w(z)}^{1+z}R_*(r)\,dr .
+\end{equation}
+For $w(z)\ge1$ all tasks wait and $k_u(z)=w(z)$. The integral follows by splitting the uniform law at $L=w(z)$.
+
+\subsection{Two small-quantity experiments}\label{sec:limits}
+In the first experiment change the recurring customer magnitude $Q$ and solve the stationary market again. Measure $u(Q)-s_0$, the premium above the limiting first ask. In the second hold a positive equilibrium $Q$ fixed and simultaneously replace the two net imbalances by $+q,-q$ in the same permutation, using the prepared book and the existing continuation. Its price response from the initial ask is
+\begin{equation}\label{eq:probe}
+ I_{Q}(q)=g_u(D_u^{-1}(q))-g_u(0),\qquad D_u(v)=\E(v-x)_+ .
+\end{equation}
+This is a comparison of total imbalances. A small addition to an already nonzero imbalance uses the price difference at that imbalance.
+
+\begin{prop}[Atomless offers]\label{prop:atomless}
+Take $\gamma>0$ and an atomless offer law $A(v)=\Pr(J\le v)$, $A(0)=0$. Write $k=k_0(0)>0$,
+$\Pi_0=\rho+(1-\rho)\E[1-A(t_0)]$ with $t_0$ stationary in the market without customer flow, and $h(v)=v+\gamma k A(v)$. Then $s_0=0$ and, as $Q\downarrow0$,
+\begin{equation}\label{eq:asym}
+ u\sim h(p),\qquad
+ Q\sim \Pi_0\left\{p^2/2+(1-\theta)\int_0^p h(v)\,dv+\theta p h(p)\right\}.
+\end{equation}
+A pure square-root leading term for $u(Q)$ holds exactly when $A(p)/p$ has a finite limit, including zero. For $0<\delta<1/2$, $u(Q)\sim KQ^\delta$ for some finite positive $K$ exactly when $A(p)\sim C p^{\delta/(1-\delta)}$ for some finite positive $C$. No exponent above $1/2$ occurs in this experiment.
+
+At a fixed positive $Q$, let $r_u=\Pr(x=0)$. Then $r_u=\Pr(z=0)\theta u>0$ and
+\[
+ I_Q(q)\sim v_q+\gamma k_u(0)A(v_q),\qquad v_q=D_u^{-1}(q)\sim q/r_u .
+\]
+In particular a uniform offer gives a square root across equilibrium markets and linear response on a fixed prepared book. A squared uniform offer gives a cube root across markets and a square root on the fixed book.
+\end{prop}
+\begin{proof}
+At zero $g_u(0)=0$. In the market without calls, $L>0$ yields $x>0$ at $z=0$ and hence $k>0$. Uniform convergence $g_u\to g_0$ and the marginal bound imply $k_u(z)-z=k+o(1)$ uniformly for $0\le z\le p$. Equation~\eqref{eq:update} gives $g_u(v)=v+\gamma[k+o(1)]A(v)$ there. Also $\Pr(z=0)\to\Pi_0$ by weak continuity and continuity of $A$. Positive residuals below $p$ have mass bounded by the modulus of continuity of $A$ at $p$. Using \eqref{eq:market} for $0\le v\le p$ bounds $\Pr(x\le v)$ between $\Pr(z=0)(v+w_u(v))$ and $\Pr(z\le p)(v+w_u(v))$ for small $p$. Integration gives \eqref{eq:asym}.
+
+In particular $Q\asymp p h(p)$ and $h(p)\ge p$. If $u\sim KQ^\delta$ for a positive power, then $u\gtrsim\sqrt Q$, so $\delta\le1/2$. Set $\nu=\delta/(1-\delta)$. The ratio $h(p)/p^\nu$ is bounded above and away from zero. Denote its lower and upper limits by $m_*, M_*$. Along the upper subsequence, bounding the integral by its eventual upper power gives
+\[
+ M_*^{1/\delta}\le K^{1/\delta}\Pi_0
+ \left[\frac{\ind_{\{\nu=1\}}}{2}+
+ \left(\theta+\frac{1-\theta}{1+\nu}\right)M_*\right],
+\]
+and the reverse inequality holds at $m_*$. There is a unique positive intersection, so $m_*=M_*$. Substitution gives necessity and sufficiency without assuming a power for inventory. Finally at fixed $u>0$ evaluate \eqref{eq:market} at zero, invert $D_u(v)\sim r_u v$, and use \eqref{eq:update} at the fixed premium. The argument of $A$ is kept at $v_q$ unless replacement is justified.
+\end{proof}
+
+\begin{prop}[Partial replenishment with a chance of no offer]\label{prop:jmixed}
+Let $0<\rho,\beta,\eta<1$. Outside the reset event of probability $\rho$, $J$ is zero with probability $\eta$ and otherwise has continuous distribution function $A$ on $[0,1]$ with $A(0)=0$. Put $\lambda=\gamma\eta$, $\kappa=\gamma(1-\eta)$, $k=k_0(0)$ and $s=g_0(0)=\lambda k$. Let $y$ solve $y+g_0(y)=1$ and let $t_0$ have the stationary shortage law without calls. On the positive clearing branch as $p\downarrow0$,
+\[
+ \begin{gathered}
+ Q\sim r_* p,\qquad
+ u-s\sim
+ \frac{[1-\lambda+\lambda(g_0(y)-s)]p+\kappa k A(p)}{1-\lambda s},
+ \\[3pt]
+ r_*=\frac{s\{\rho+(1-\rho)(1-\eta)\mathbb E[1-A(t_0)]\}}
+ {1-(1-\rho)\eta(1-\theta)s}>0 .
+ \end{gathered}
+\]
+Thus $u-s$ has a finite positive leading coefficient at $Q^\delta$, $0<\delta<1$, exactly when $A(p)\sim c p^\delta$ for some $c>0$. It has a linear leading term exactly when $A(p)/p$ has a finite limit. For example, draw the positive offer as $(U_1^3+U_2^3)/2$ with independent uniform draws on $[0,1]$. Scaling both draws by $(2p)^{1/3}$ gives $A(p)=(2p)^{2/3}\int_0^1(1-v^3)^{1/3}dv$ for $p\le1/2$, hence recurrent impact of order $Q^{2/3}$ above the limiting ask.
+\end{prop}
+\begin{proof}
+Positive tasks give $k>0$. If $s\ge1$, preparation at zero always stops there, giving $k=s$, impossible. Thus $0<s<1$. As $u\downarrow s$ the marginal tends uniformly to $g_0$ and $p\downarrow0$. Conversely $u-s\le[g_0(p)-s]/(1-\gamma)$. We need a sharper estimate because an error of order $u-s$ can change the coefficient.
+
+Write $d=g_0(p)-s$, $e=\sup_{v\ge p}|g_u(v)-g_0(v)|$ and let $\omega_A$ denote the modulus of continuity of $A$. The envelope at $z$ depends only on the marginal on $[z,1]$ and is nonexpanding there. For $z\ge p$ we have $w_u=g_u$ throughout that interval, so $|k_u(z)-k_0(z)|\le e$. Elsewhere the bound is $u-s$ since $w_u$ lies between $g_u$ and $\max(g_u,u)$ and $g_0\ge s$. In the marginal recursion at $v\ge p$, only offers in $(v-p,v]$ use the latter bound. This excludes the atom at zero. Hence
+\[
+ e\le\gamma e+\kappa\omega_A(p)(u-s),\qquad
+ u-s\sim d .
+\]
+The uniform task envelope gives $k_0(p)-k=s d+(g_0(y)-s)p+o(p+d)$. Indeed, in the integral from $p+g_0(p)$ to $1+p$ the endpoint values tend to $s$ and $g_0(y)$, and the waiting term changes by $2sd+d^2$. The continuous part of the marginal update contributes $\kappa[k+o(1)]A(p)$ by continuity. Subtracting the update at zero yields the asserted premium.
+
+For $p>0$, set $r_p=\Pr(x=0)$ and $\tau_p=\min(1,w_u(0))$. Since active calls remove all zero shortages,
+\[
+ r_p=\tau_p\{\rho+(1-\rho)[(1-\eta)\mathbb E(1-A(t))+\eta(1-\theta)r_p]\}.
+\]
+By weak continuity of the stationary law, continuity of $A$ and $\tau_p\to s$, this gives $r_p\to r_*$. To bound $B_p=\Pr(0<x<p)$, a strictly positive residual below $p$ has probability at most $(1-\rho)[\eta(1-\theta)B_p+(1-\eta)\omega_A(p)]$. From residual zero the task interval giving $0<x<p$ has length at most $p+w_u(p)-w_u(0)=o(1)$. Thus $B_p\to0$. The strict inequality omits any atom at $p$, which contributes no volume. Now $r_p p\le Q\le (r_p+B_p)p$, completing the proof.
+\end{proof}
+
+\para{Pure retention outside reset.}
+If $J=0$ surely, the preceding proof with $\eta=1$ and the continuous term deleted gives $u=g_0(p)$ exactly. For $\gamma>0$ it gives $Q\sim r_*p$ and a linear premium above $s$. For $0\le v<p$ sufficiently small, $D_u(0)=0$ and
+\begin{equation}\label{eq:ode}
+ D_u'(v)=\frac{\rho(v+w_u(v))+\zeta D_u(v)}{1-\zeta w_u(v)},\qquad
+ \zeta=(1-\rho)(1-\theta).
+\end{equation}
+Indeed only a reset or an inactive previous call can give $z\le v$. Integrate \eqref{eq:market} against this law, with $v+w_u(v)<1$, and use the right derivative. When $\gamma=0$, $g_u(v)=v$, $u=p$ and $w_u(v)=(1-\theta)v+\theta p$ below $p$. Thus $Q\sim\rho(1+\theta/2)p^2$ by integration. The leading coefficient includes the current option to wait even in this myopic case.
+
+\section{Settlement, admissible deviations and cash risk}\label{sec:ledger}
+\para{Double entry.}
+In the single call, let $B$ be the signed customer order, $v$ the discretionary order, and $d_i$ the signed purchases of quoting accounts, so $\int d_i=-(B+v)$. Every print in the call pays the same $P$ per share. After the call, reverse customer and supplier changes at $m$ by contract. A passive trader takes $-v$ shares at $m$ in this reconciliation. The sum of these three changes is zero. The intermediary has no outstanding position. Each mirrored pair reverses its preparation at $m$. A passive trader with initial stock $H$ and cash $C$ now holds $H-X$ and $C+mX$ where $X$ is the cumulative discretionary position. Constraining $|X|\le X_{\max}$, $H\ge X_{\max}$ and $C\ge m X_{\max}$ finances this mandate. No discretionary order can elect to trade at $m$.
+
+For the paired calls each customer cohort offsets its opposite task at $m$ after the auctions, through the intermediary. In equilibrium the supplier pairs hold $(1-t,t)$ after their customer trades. The next contract transfers $t-z_{\rm next}$ back from the second account to the first at $m$. Hence matched customer trades survive in $t$ and the inventory in \eqref{eq:ug} is physical. Active pairs on opposite sides earn the corresponding premiums. The model's costs for inventory and unmet tasks are utility penalties, with no cash recipient.
+
+\para{Deviations in the paired market.}
+Use two precommitted market quantities $v_1,v_2$ or one of them. Restrict $|v_j|<Q$ so the imbalance signs persist, and require both net magnitudes to be feasible in both permutations. A uniform margin exists for small $Q$ since a mass $\rho$ has $z=0$ at each date, $x\le1/2$ there, and at least $\rho/2$ is available. After a deviation, if active pair fills are $y^+,y^-$ in the two calls, keep $\min(y^+,y^-)$ on both sides. Reverse only excess fills at $m$. Their signed reversals sum to $v_1+v_2$ since paired retained fills net to zero. The passive trader takes $-(v_1+v_2)$ at $m$, with the same collateral convention. Fresh orientation and task splitting restore equal distributions on both sides of both calls even if the joint inventory distribution has changed.
+
+Use the contractual schedules of \eqref{eq:wp}--\eqref{eq:market} at actual inventories for the deviation test. For a net magnitude $q$ they charge absolute premium $g_u(D_{\rm actual}^{-1}(q))$, where $D_{\rm actual}(v)=\E_{\rm actual}(v-x)_+$. At zero use $m$. Conditional on all permitted information, directions are fair and each pre-submission book is symmetric. Since $D_{\rm actual}$ is 1-Lipschitz and the marginal has slope at least $1-\gamma$, Theorem J applies with $\ell=1-\gamma$. Thus zero discretionary volume is optimal for a trader seeking only round-trip cash. The same conclusion holds after a change to the inventory distribution. Monitoring past signs, waiting, splitting across dates and choosing when to close do not improve it.
+
+This is competitive optimization for suppliers in the stationary market and a unilateral timing test against binding schedules. In the paired construction the compulsory reconciliation of unmatched fills is an extra contract. Supplier optimality after an unexpected imbalance with permission to rewrite contracts has not been imposed or proved. The single-call restoration construction has no such change in continuation. Neither construction asserts finite strategic Nash supply or unrestricted entry into both mandates.
+
+The common fill restriction is binding. Suppose a pair could increase just one active fill when $x<p$ and $u=g_u(p)>p$, then return that excess at $m$. If the extra $e$ is charged the gross inventory increment before return, the retained stock is unchanged and the net improvement on that leg is $(u-p)e-e^2/2>0$ for small $e$. The symmetry of anticipated customer orders alone cannot implement the continuation calculation.
+
+\para{Funding and preferences.}
+Preparation can use the ring-fenced payment budget of GPC V, Section 2. The premium is a separate execution receipt and cannot refinance the preceding task. The utility criterion is linear in trade cash measured relative to the reference value of delivered shares, with the stated penalties and discounting across dates. Equivalently the principal at $m$ runs through a segregated stock and collateral account. Restoration at $m$ creates no additional wealth in those units. Customers are endowed traders with assigned quantities. A new funded cohort can bear customer expenditures at each date. For any finite-horizon test, bounded per-date orders and prices permit a finite credit line large enough for every prefix. Supplier inventory can be closed by a final contractual transfer at $m$ for cash accounting. This closure gives no claim that an optimized infinite-horizon strategy also solves a newly announced last-period problem.
+
+\subsection{A stronger cash claim requires a different contract}
+With certain restoration at $m$, a single-call supplier who sells into a positive premium, or buys at a discount, earns a nonnegative cash spread on a stock loop, strictly positive with positive probability for some tasks. The inventory penalty is real in the objective but cannot be subtracted from the cash ledger. Thus a costless, unrestricted all-role cash-arbitrage claim would be false. The following optional variant states what extra risk suffices to remove the sure spread.
+
+\begin{prop}[A settlement-risk variant]\label{risk}
+Fix a finite horizon and bounded positions. In each call let the mandatory customer and supplier trades, of signed purchases $d$, each receive the additional cash $d\,\xi$ after execution. Here $\xi=\pm s_c$. Fair signs are drawn after all quantities are fixed, with one common draw within a call and independent draws across simultaneous calls and dates. Each draw is conditionally independent of all earlier information and contemporaneous orders. The constant $s_c$ strictly exceeds every absolute call premium. The single passive account receives $v\,\xi$ per call. The discretionary order receives no adjustment. These payments balance. They are inseparable from the mandates and untradeable separately.
+
+For the same price-taking preferences, with sufficient collateral, equilibrium choices and exponents are unchanged. Theorem J still applies to the discretionary trader. With only the stated rights there is no riskless positive cash gain on a flat strategy for the discretionary account, any mandatory account, the passive account, or a fixed coalition of them, testing deviations from an idle discretionary account. A coalition is an ex ante fixed set of accounts or measurable supplier mass. The passive account must be held as a whole across all the calls. Mandatory tasks, orientations, pricing schedules and settlement rights remain fixed. Only the eligible discretionary instruction may change. The coalition cannot share a hidden sign before submission, condition a fill on that sign or trade side contracts.
+\end{prop}
+\begin{proof}
+In each call all nondiscretionary signed purchases sum to $-v$. Under the physical law the adjustment has mean zero after quantities are fixed. It cannot affect the risk-neutral objectives or the stock transition. Credit must cover the extra bounded cash risk over the test horizon. The two steps below refer to cash only.
+
+Keep the conditional law of every pre-settlement shock, and conditionally give $\xi$ mean $P-m$ by assigning its positive value probability $(1+(P-m)/s_c)/2$. This defines an equivalent law on the finite history for each admissible policy. Every mandatory customer or supplier has conditional mean gain $-d(P-m)+d\,\E^*\xi=0$ in reference units, regardless of its signed fill. The only remaining discretionary gain is $-v(P-m)$, and the conditional mean of the passive adjustment is $v(P-m)$. Principal transfers at $m$ cancel on flat positions. A coalition containing both accounts therefore has zero mean gain under this law. One containing only the discretionary account in addition to mandatory claims has nonpositive mean gain by the one-call inequality $\E^*[-v(P-m)\mid\mathcal F_t]\le-\ell_t v^2$ in Theorem J, since the fresh call directions and magnitude distributions are unchanged at every history. A coalition without the discretionary account cannot choose $v$. In this unilateral or coalition test the account outside the coalition remains idle, so the passive adjustment vanishes. Thus every tested coalition has nonpositive expected gain under an equivalent law. A nonnegative physical gain with positive probability of strict improvement would contradict this.
+\end{proof}
+
+
+A single common draw across the two opposite calls would invalidate this proof. A matched active pair with trades $(-y,y)$ would eliminate the adjustment while keeping both premiums, a cash gain $2uy$ on a closed aggregate position. Likewise, at a fixed $u>0$, a bound $s_c\le u$ leaves a supplier with a nonnegative cash spread in both settlement states and a strictly positive spread in at least one. Full joint support and a sufficiently wide adjustment are consequential. The proof constructs a settlement law for each fixed policy. Without a credit limit or a no-default assumption, a negative realization cannot simply be ignored. For repeating risky settlements we assume risk-neutral participants with enforceable credit or segregation sufficient on every tested finite horizon. We claim no uniform collateral bound over an infinite run. The benchmark without the adjustment needs no such settlement shocks.
+
+\section{Two exact tests for other clock rules}
+The preceding markets separate the information in a trade instruction from the information in a realized fill. The next tests can be used when institutions grant different timing rights. They also explain why a nonnegative cost for aggregate closed flow need not protect an individual.
+
+\begin{prop}[Public curves and arbitrary finite subdivisions]\label{serial}
+At dates $0,\ldots,T$ an adapted, uniformly bounded nondecreasing curve $P_t(x)$ on a common compact position interval $K$ containing zero is visible before trading. It gives the price at the new own position, including any background state. Its evolution and the public filtration are independent of the policy in the sense of no feedback. A trader may move between any two positions by a finite number of prints on each curve. Let
+\[
+ V_t(x)=\int_0^x P_t(y)\,dy,\qquad
+ A_t(x)=\E_t V_{t+1}(x)-V_t(x).
+\]
+Then the supremum of expected flat-to-flat gain is
+\begin{equation}\label{eq:value}
+ \boxed{\quad \sum_{t<T}\E\max_{x\in K}A_t(x).\quad}
+\end{equation}
+On a finite positive-probability tree with strictly increasing curves, absence of pathwise cash arbitrage is equivalent to the following weaker condition. For every nonterminal node $v$ and every $x\in K$, at least one child $c$ satisfies $V_c(x)\le V_v(x)$.
+\end{prop}
+\begin{proof}
+A print from $x$ to $y$ costs $(y-x)P_t(y)$, at least $V_t(y)-V_t(x)$, strictly more for a nonzero print on a strictly increasing curve. Subtract this potential increment and telescope from zero to zero. Carry from date $t$ to $t+1$ at position $x$ contributes conditional expected gain $A_t(x)$. Maximizing gives the upper bound. Common Lipschitz bounds permit choosing near-maximizers measurably on deterministic finite grids. Each move to the chosen end position, including final liquidation, can be executed in $n$ equal prints with endpoint loss at most $\operatorname{diam}(K)\operatorname{osc}(P_t)/n$, including jumps. The history is exogenous, so all these choices can be realized on one path. Let the mesh vanish and $n$ increase.
+
+For the second test start from a positive-probability first-trade node. Select a child with nonpositive carry after each date according to the chosen holding. This path has positive probability and a strictly negative total gain. Conversely if all children strictly increase a fixed potential, trade only on reaching that node. Enter and liquidate one date later in sufficiently many pieces to preserve the minimum positive margin over the finite set of children.
+\end{proof}
+
+\para{An exponent restriction on a persistent coordinate.}
+By \eqref{eq:value} no expected profit requires the entire integrated curve to be a conditional supermartingale. If its law is stationary, at each fixed $x$ boundedness and equal means imply a martingale, and equal second moments force zero increments. Use a countable dense set to conclude that the entire integrated curve stays fixed almost surely. This conclusion concerns a curve indexed by the trader's \emph{persistent position}. Resetting market depth against each new trade in Theorem J uses a different state.
+
+On a finite tree suppose $P_v(x)=M_v+\operatorname{sgn}(x)K_v|x|^{\delta_v}+o(|x|^{\delta_v})$, with positive coefficients and exponents and zero interior to $K$. The first-order test in both signs gives $\E_v M_c=M_v$. Then $\delta_c\ge\delta_v$ on every positive-probability edge, since a smaller exponent dominates the parent's integrated premium. Also $\E_v[K_c\ind_{\{\delta_c=\delta_v\}}]\le K_v$. An ask measured after subtracting a positive spread does not meet the expansion at a common midpoint. For exact powers on $[-L,L]$ the martingale and edge tests together with
+\[
+ \E_v\frac{K_c L^{\delta_c-\delta_v}}{1+\delta_c}\le\frac{K_v}{1+\delta_v}
+\]
+are necessary and sufficient by monotonicity in $|x|$ after division by $|x|^{1+\delta_v}$.
+
+\begin{prop}[Finite feedback and indivisible orders]\label{tree}
+On a finite observed tree include cash, stock, history and all constraints in the state. Prune every action lacking a feasible flat terminal continuation on every supported branch. At a node $h$ write $r_i$ for actual incremental net cash gain under action $a$ on child $i$, $p_i>0$ for its conditional probability. Both may depend on $(h,a)$. At flat leaves set $B=W=0$ and $F=\mathrm{false}$. Recurse by
+\[
+ B_h=\max_a\sum_i p_i(r_i+B_i),\qquad
+ W_h=\max_a\min_i(r_i+W_i).
+\]
+Set $F_h$ true exactly when some action attaining $W_h$ has a child with $r_i+W_i>W_h$ or $F_i$ true. At a flat initial node with the option of remaining idle, no positive expected gain is equivalent to $B_0=0$. No pathwise cash arbitrage is equivalent to $W_0=0$ and $F_0$ false.
+\end{prop}
+\begin{proof}
+Backward induction gives the best expectation and the largest sure floor. For a floor-maximizing action choose floor-optimal continuations on every branch. A slack branch or a flagged child then gives strict improvement on some path without reducing the floor. Conversely if every maximizing action has all branches tight and unflagged, improving strictly anywhere while keeping the floor would require such an improvement in one of those children.
+
+Equivalently, no expected gain admits a potential $L$ with $L_0=L_T=0$ and $L_h\ge\sum p_i(r_i+L_i)$ for every action, by taking $L=B$ or telescoping. For no pathwise arbitrage replace $p$ in this certificate by some strictly positive kernels on the same supports, possibly action dependent. Sufficiency follows by telescoping and preservation of strictly positive paths. For necessity replace the minimum at each action in the $W$ recursion by $(1-\epsilon)\min+\epsilon\sum p_i(\cdot)$. The resulting values tend to $W$. At each unflagged node they equal $W$ for all small enough $\epsilon$ by induction, since all maximizing branches are tight with unflagged children and strict action gaps persist on a finite tree. The root is therefore zero. Put mass $1-\epsilon$ on a minimizing branch for each action using these new continuation values and add $\epsilon p$. This gives the certificate.
+\end{proof}
+
+\clearpage
+\section{Checks and scope}
+The two grids in \textsf{verify\_j.py} use 20,001 and 60,001 positive points per variable. For the five rules, first-order conditions, positive-part depth and direct quadratures are checked separately. The problem with $h=2l/(1+l)$ approaches its limiting slope slowly. At $p=10^{-7}$ the computed secant is about $0.682$, compared with $0.667$ in the limit. We also check 5,635 conditional cost inequalities. The grid approximates continuum supply. It does not count market participants.
+
+For pure retention, \textsf{carry\_j.py} solves the marginal fixed point, integrates \eqref{eq:ode} and checks the price relation at two resolutions. With $\rho=0.45$, $\beta=0.8$ the limiting first premium is approximately $0.131651$. At $p=0.00025$, $Q/(r_*p)$ is approximately $1.00214$. The zero-discount square-root comparison gives a ratio of $1.00008$ to its depth equivalent. The script \textsf{j\_tree.py} enumerates 256,000 policies on 2,000 synthetic feedback trees with exact arithmetic. In 400 trees a positive expected gain coexists with no cash arbitrage. The frequencies describe this test suite only.
+
+The exact rational ledger in \textsf{ledger\_j.py} checks 392 paired-call cases including the signed cash adjustments, inventory transfers and conditional means under the tilted law. The contingent-order example there earns $7/256$ with no adjustment. The tests use a linear price slope and a positive spread for transparent arithmetic.
+
+The results classify specified contracts. Customers bring assigned tasks, and a trader cannot choose which side of a hidden imbalance will accept a market order. The proofs do not identify an exchange's information set or settlement mandates. An endogenous strategic choice of these mandates, free entry across roles and equilibrium after renegotiation would change the problem.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{v} GPC V. \emph{When Does Matching Produce Square-Root Price Impact?} Research manuscript, Sections 2, 3 and 6. See also notes 14c and 23 for anticipation and the original audit. Repository snapshot \textsf{432b705}.
+\bibitem{gh} GPC V. \emph{Intertemporal Inventory Choice and Price Impact}. Theorems G and H, Sections 2--5. Same snapshot.
+\bibitem{gatheral} J. Gatheral (2010). No-dynamic-arbitrage and market impact. \emph{Quantitative Finance} 10, 749--759. \href{https://doi.org/10.1080/14697680903373692}{doi:10.1080/14697680903373692}.
+\bibitem{as} A. Alfonsi and A. Schied (2010). Optimal trade execution and absence of price manipulations in limit order book models. \emph{SIAM Journal on Financial Mathematics} 1, 490--522. \href{https://doi.org/10.1137/090762786}{doi:10.1137/090762786}.
+\bibitem{ai} A. Alfonsi and J. Infante Acevedo. Optimal execution and price manipulations in time-varying limit order books. \href{https://arxiv.org/abs/1204.2736}{arXiv:1204.2736}.
+\end{thebibliography}
+\label{last}
+\end{document}
