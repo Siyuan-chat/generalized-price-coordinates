@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "For a paper, use its citation.bib in papers/I through papers/V. This record describes the collection."
+title: "Generalized Price Coordinates — Working Papers I–V"
+version: "2026.12.16-rc1"
+authors:
+  - family-names: Ye
+    given-names: Siyuan
+  - name: "GPT-6.3 Astra"

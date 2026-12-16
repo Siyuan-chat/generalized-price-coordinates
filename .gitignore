@@ -1,10 +1,2 @@
-.venv/
-results/
-__pycache__/
-*.aux
-*.bbl
-*.blg
-*.log
-*.out
-*.fls
-*.fdb_latexmk
+build/
+.DS_Store
