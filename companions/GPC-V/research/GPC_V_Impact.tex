@@ -26,6 +26,10 @@
 \newtheorem{lem}[thm]{Lemma}
 \newtheorem{prop}[thm]{Proposition}
 \newtheorem{cor}[thm]{Corollary}
+\newtheorem{stable}{Theorem}
+\renewcommand{\thestable}{S}
+\newtheorem{windowthm}{Theorem}
+\renewcommand{\thewindowthm}{W}
 \newcommand{\E}{\mathbb E}
 \newcommand{\Pp}{\mathbb P}
 \newcommand{\ind}{\mathbf 1}
@@ -45,7 +49,7 @@
 \end{center}
 \smalltitle{ABSTRACT}\par
 \begingroup\small
-Who trades at a given price affects the next clearing price. We compare two markets with the same cash obligations, replenishment opportunities and trading tasks. In a strategic quantity game with mirrored accounts, any fixed positive pro rata share protects small fills. Under regular overlap of cash and obligations, quadratic costs and independent full replenishment with positive probability, the next competitive price impact follows a square root. Under persistent rationing, fixed time priority leaves a positive fraction of accounts at target inventory and gives linear impact. We derive both coefficients and the exact scale at which finite account counts interrupt the square root. Averaging over background trades can make both regimes look linear for small signed tasks. A two-price auction shows how averaging can also create an exact square root. We contrast evidence from Paris auctions with a restriction on terminal prices in a single liquidity range of Uniswap v3 that survives common sampling across sizes.
+Who trades at one price affects the next clearing price. Holding cash needs, costs and replenishment opportunities fixed, we derive square-root impact under protected access and linear impact under persistent rationing by fixed time priority. We then characterize exactly when the square-root exponent survives small changes in the primitives of a weighted allocation market. The stable region is open and dense when replenishment offers can exceed inventory needs and perturbations control marginal cost slopes and the density of small cash shortfalls. Restricting the contracts to proportional restoration or the preferences to a variance technology permits stable one-third and two-thirds powers. We derive the order sizes and account counts needed to observe the transitions. Finally, we distinguish changes in the mechanical response from changes induced by signed averaging, with applications to equity auctions and concentrated liquidity.
 
 \par\endgroup
 \section{The question}
@@ -68,8 +72,11 @@ Here $I(q)=bD^{-1}(q)$ is impact above the reference price. The first equivalenc
 \para{Contribution.}
 Theorem~\ref{thm:main} holds shocks, costs, quota and measurement fixed. It derives the near-zero inventory distribution under protected access and the mass at zero under fixed priority. For protected access and divisible trades, the deterministic square-root limit holds exactly when $N^2q\to\infty$ as $q\downarrow0$ with $N$ accounts per side.
 
+\para{Selection and its limits.}
+Theorem~\ref{thm:stable} asks which power persists when the inputs change. A small offer of excess replenishment capacity matters because it repeatedly returns accounts to their targets. A small change in the distribution of financing costs matters because many agents may have almost no exposure to a funding shortfall. We specify a space of such changes, prove an interior characterization and exhibit two changes of the admissible space that select different powers. Theorem~\ref{thm:window} quantifies how many accounts it takes to see this distinction. Structural stability does not assign probabilities to institutions or establish that competing markets adopt a given contract.
+
 \para{Relation to earlier work.}
-Alfonsi, Fruth and Schied \cite{afs} invert cumulative depth in a general book. Our depth is a normalized increment of the share coordinate $\Psi$. At uniform clearing the payment is the clearing price times quantity. A sweep integrates marginal prices and has a different cash flow. Donier et al.\ \cite{donier} analyze impact in a locally linear latent book. Donier and Bouchaud \cite{walras} vary time between auctions and derive a linear region that shrinks as trading becomes continuous. Itkin \cite{itkin} uses the same positive-part integral as \eqref{eq:depth} for a counterflow \emph{rate}. His threshold measure can have an atom at zero or a positive density there, producing a linear or quadratic leading term. Our question is how an earlier allocation generates the measure for the next \emph{quantity} clearing.
+Alfonsi, Fruth and Schied \cite{afs} invert cumulative depth in a general book. Our depth is a normalized increment of the share coordinate $\Psi$. At uniform clearing the payment is the clearing price times quantity. A sweep integrates marginal prices and has a different cash flow. Donier et al.\ \cite[Appendix B]{donier} establish local linearity of a latent book for a class of nonuniform order sources. Our perturbations act on the earlier inventory and allocation decisions. Donier and Bouchaud \cite{walras} vary time between auctions and derive a linear region that shrinks as trading becomes continuous. Itkin \cite{itkin} uses the same positive-part integral as \eqref{eq:depth} for a counterflow \emph{rate}. His threshold measure can have an atom at zero or a positive density there, producing a linear or quadratic leading term. Our question is how an earlier allocation generates the measure for the next \emph{quantity} clearing.
 
 Field and Large \cite{field} compare strategic reports and displayed depth under time priority and pro rata matching. Bochet, Sakai and Thomson \cite{bochet} study implementation of the uniform allocation through preference reports. Yang et al.\ \cite{yang} simulate secondary priority rules with heterogeneous traders. We use a local property of realized fills. Rules may disagree on large allocations while protecting exactly the same set of small inventory shortfalls.
 
@@ -278,14 +285,186 @@ With quadratic costs, $F(l)\sim cl$ for $c>0$, $Z$ independent of the fresh $L$,
 \]
 Divide by $u$ and apply dominated convergence. Thus a positive mass at full restoration is necessary and sufficient for an asymptotic square root with finite positive coefficient \emph{in this class}. If the mass vanishes the ratio $I(q)/\sqrt q$ diverges. This alone does not exclude logarithmic corrections at the same power.
 
-The mass need not be imposed as a parameter. Replace proportional restoration by $Z=(X^{\rm old}-U)_+$ with independent nonnegative quantities $U$ and $\Pp(U\ge u_0)>0$ for some $0<u_0<1$. On a run with $U\ge u_0$ and $L\le u_0/2$, the post-trade shortage is at most $\max(X^{\rm old}-u_0,u_0/2)$ by \eqref{eq:target}. After $\lceil1/u_0\rceil$ such rounds, one further $U\ge u_0$ forces $Z=0$. The event has fixed positive probability and places no restriction on the final task. In any stationary population obeying the local guarantee, the test above now applies. This argument proves a positive reset probability given the contract.
-
-Consider the unconstrained single-account chain at stationarity with $\kappa=1/2$ and $L,R$ each uniform on $(0,1)$. Under independence, $H(u)\le2u\Pp(RX\le u)\le2u$. The last bound gives $\E X^{-1/2}<\infty$, so independence and Markov's inequality improve it to $O(u^{3/2})$. Hence $\E X^{-1}<\infty$ and $\Pp(RX\le u)=\E\min(1,u/X)\sim u\E X^{-1}$. Proposition~\ref{prop:general} yields a cube root. The chain can be implemented with a slack quota. Now set $R=L$ while preserving both marginals. Then $X'=L(1+X)/2$ and $H(u)=2u\E(1+X)^{-1}$ for small $u$. Impact has a square-root leading term without any full restoration. A statement about reset frequencies must specify their association with small obligations.
+Dependence can change this conclusion. Take a slack quota $d>1/2$, $\kappa=1/2$ and uniform $L,R$. Under independence the proportional model below gives a cube root at stationarity. Set $R=L$ while keeping both marginals. Then $X'=L(1+X)/2$ and $H(u)=2u\E(1+X)^{-1}$ for small $u$ at stationarity. A square root returns without full restoration. The two updates contract in mean under common innovations since the Lipschitz constant is bounded by $R$.
 
 \para{The inventory mandate also matters.}
 Keep the same prepared stocks, but permit $-X_i\le y\le1-X_i$ at measurement and charge an added inventory penalty $bX_i(-y)_+$. Zero net flow still clears at the original holdings. At premium $bp>0$, the two accounts jointly supply $(p-X_i)_++\min(X_i,p)=p$. This follows by maximizing the same piecewise quadratic objective on either side of zero. The response is exactly linear for every stock distribution. Free reversal of trades within a window and permission to unwind positions held before that window have different effects.
 
 
+
+\subsection{Which power survives perturbations?}\label{sec:stability}
+A statement about stability must specify which contracts and preferences may change. Consider a seller offered $x-T(x)$ shares to restore a shortage $x$. The contract permits a purchase only up to the shortage, at the same price $m$ as before. Thus
+\[
+ Z=T(X^{\rm old})_+,\qquad T:[0,1]\to[-1,1],\qquad T(0)\le0 .
+\]
+Assume $T$ is nondecreasing and 1-Lipschitz. Then $0\le Z\le X^{\rm old}$. Both $T(x)=Rx$ and $T(x)=Rx-U$ for $0\le R,U\le1$ are allowed. An offer may exceed what is used. The offer at zero measures the limit of available capacity as the shortage vanishes. Nobody buys at zero shortage.
+
+\para{Primitive space.}
+Retain the paired implementation, timing and window mandate. Each pair has a fixed type $v\in[0,1]$ with law $\Pi$. Fresh $T$ and $L$ are independent of one another, types and the past, and independent across pairs and dates. Vary the following inputs independently, keeping $0<d<1$ fixed.
+\begin{itemize}
+\item The positive task $L$ has continuous density $f$ on $[0,1]$ and $F(l)>0$ for every $l>0$. Use uniform distance on densities.
+\item The common inventory marginal cost $B$ is strictly increasing and the financing marginal cost $A_v$ is nondecreasing. The type index replaces the common subscript $D$ on the financing cost. Both vanish at zero, are $C^1$ on $[0,1]$, and $B(1)<m$. The map $v\mapsto A_v$ is continuous in $C^1$. Use the $C^1$ norm, uniformly in type.
+\item Use weak convergence for $\Pi$ and for the law of $T$ on the space of maps with uniform distance. This compares offers before unused capacity is discarded.
+\end{itemize}
+Use the objective in Proposition~\ref{prop:general} with the corresponding integrated costs. At premium $B(p)$ the quantity schedule is still \eqref{eq:depth}. Here $p$ is an inventory increment and the actual price displacement from $m$ is $B(p)$. The impact above the ask is now $B(p_N(q))-B(g_N)$. The same optimality and budget arguments apply with inventory potential $\int_0^x B(s)\,ds$.
+
+\para{The population experiment.}
+Use the equilibrium fills common to the weighted rules of Appendix~\ref{app:extension}. The population version replaces the empirical average by expectation over types and states. With ideal fill $t$, actual fill is $\min(t,\ell(1-Z))$, where
+\begin{equation}\label{eq:weighted}
+ \E\min(t,\ell(1-Z))=\min(d,\E t).
+\end{equation}
+Take $\ell=1$ in slack conditions. Otherwise $\ell\ge d$ is unique since the left side is strictly increasing until every target is met. A stationary population is an invariant joint law of type and shortage with type marginal $\Pi$. We call a power $\xi>0$ \emph{stable} at a primitive if some relative neighborhood has the following property. At every input in it, each stationary population has shortage support reaching zero and $I(q)\sim Kq^\xi$ with $0<K<\infty$. The coefficient may vary. This is stability of the limiting exponent, without a common lower bound on the width of the power-law range.
+
+\begin{stable}[Structural stability under changes in available capacity]\label{thm:stable}
+Put $c=f(0)$, $b=B'(0)$, $a_v=A'_v(0)$ and $a_*=\min_v a_v$. The set of stable square-root primitives is exactly
+\begin{equation}\label{eq:openset}
+ \boxed{\quad c>0,\qquad b>0,\qquad a_*>0,\qquad \Pp(T(0)<0)>0.\quad}
+\end{equation}
+It is relatively open and dense. No other positive power is stable in this space. On this set the population recursion converges from every initial law with type marginal $\Pi$ to a unique stationary law. With $p_0(v)=\Pp(Z=0\mid v)$ under that law,
+\begin{equation}\label{eq:stable}
+ H(p)\sim K_Hp,\qquad K_H=c\int p_0(v)(1+b/a_v)\,\Pi(dv),
+ \qquad I(q)\sim b\sqrt{2q/K_H}.
+\end{equation}
+The same formula holds for any stationary implementation with a uniform positive lower bound on $Z_i+B_i$, using its own reset probabilities. Here $B_i$ denotes the maximum fill of Lemma~\ref{lem:access}.
+\end{stable}
+
+\begin{proof}
+Appendix~\ref{app:stability} proves existence throughout the space and convergence on \eqref{eq:openset}. We first obtain a reset probability without assuming a mass in the law of $Z$. Choose $r>0$ with $\Pp(T(0)\le-r)>0$. Then $Z\le(X^{\rm old}-r)_+$ on that event. Choose $l>0$ so small that $\max_v A_v(l)<B(r/2)$. With $L\le l$ no ideal fill raises shortage above $\max(Z,r/2)$. Actual fills never exceed ideal fills. Hence $J=\lceil1/r\rceil+1$ successive offers of this kind with small tasks on the first $J-1$ dates force $Z=0$ on the last date. This event has probability
+\[
+ \pi_*=\Pp(T(0)\le-r)^J F(l)^{J-1}>0
+\]
+and uses only this account's draws within the block. It leaves the last task free and does not depend on the type or the initial state. In particular $p_0(v)\ge\pi_*$ almost surely.
+
+Let $z_v(p)=\max\{z\in[0,1]:A_v(z)\le B(p)\}$ and extend $F$ by one above its support. At $p$ below the access bound, the same marginal test as in Proposition~\ref{prop:general} gives
+\begin{equation}\label{eq:typed}
+ H(p)=\E\left[\ind_{\{Z\le p\}}F(p-Z+z_v(p))\right].
+\end{equation}
+On \eqref{eq:openset}, $z_v(p)/p=b/a_v+o(1)$ uniformly by compactness and $a_*>0$. Divide by $p$ and apply dominated convergence. Only resets contribute to the limit. Integrating and inverting gives \eqref{eq:stable}.
+
+The three traces are continuous. Positive probability of the open event $T(0)<0$ is an open condition for weak convergence, by approximation from below with bounded continuous functions. Mixing a little uniform task density and a little probability of $T\equiv-1$ into the respective laws, and adding small positive multiples of $x$ to both marginal costs, proves density. In the cash model of Lemma~\ref{lem:overlap} with both amounts in $[0,m]$, the same conclusion for $c$ holds in the relative $L^2$ topology. The translated inner products converge uniformly under $L^2$ perturbations by Cauchy--Schwarz. Mixing a small uniform component into each original density makes their overlap positive.
+
+For necessity, keep one failed condition and make the other three strict by arbitrarily small perturbations. The following alternatives apply to every stationary law of the perturbed weighted market.
+\begin{enumerate}
+\item If $c=0$, \eqref{eq:typed} gives $H(p)=o(p)$. The support reaches zero by the reset event and $F(p)>0$, so $I(q)/\sqrt q\to\infty$.
+\item If $b=0$, $z_v(p)=o(p)$ uniformly, and $H(p)\sim c\Pp(Z=0)p$. Now $B(p)=o(p)$, so $I(q)/\sqrt q\to0$.
+\item If $a_*=0$, give an arbitrarily small positive type mass to a minimizer $v_0$. Then $z_{v_0}(p)/p\to\infty$. Its resets alone imply $H(p)/p\to\infty$ and $I(q)/\sqrt q\to0$.
+\item If $T(0)=0$ almost surely, replace $T(x)$ by $(1-2e)T(x)+ex$, $0<e<1/2$. The perturbed maps converge uniformly to the originals and take values between $ex$ and $(1-e)x$. There is no stationary mass at zero. Indeed a positive shortage stays positive and a zero shortage receives a positive fill almost surely by the positive marginal slopes, positive tasks and access. Small tasks over a sufficiently long run bring the shortage arbitrarily close to zero. Equation~\eqref{eq:typed} now gives $H(p)=o(p)$.
+\end{enumerate}
+For the comparisons with zero and infinity, use $I(D(p))/\sqrt{D(p)}=B(p)/\sqrt{\int_0^p H(u)\,du}$. Every neighborhood of a failed condition therefore contains a departure from the square root. Density rules out a stable different power.
+\end{proof}
+
+The theorem distinguishes two statements. A rule with $T\equiv0$ restores in full and gives a square root under regular costs and tasks. Its offer is exactly the shortage. Replacing it by $T(x)=ex$ leaves a positive residual for each positive shortage, however small $e$ is. An offer with slack near zero instead survives such a change. The two contracts $T\equiv0$ and $T\equiv-1$ induce the same current restoration map and have different neighborhoods of possible offers.
+
+\subsection{How changing the admissible perturbations changes the answer}
+\para{Matching rules.}
+Compare restrictions of admissible rationing maps to quota $Nd$. Use the supremum of absolute changes in a single account's fill over all market sizes, capacities, reports and accounts at this quota. The condition $\inf_i(Z_i+B_i)>0$ uniformly over these inputs is open. It is dense as well. Mixing any rule with a fixed share $\lambda>0$ of pro rata \emph{fills} preserves feasibility, continuity, monotonicity and conservation and ensures $Z_i+B_i\ge\lambda d$. The distance is at most $\lambda$. This mixture need not be the sequential rule of Section~\ref{sec:prep}. Thus the open dense condition on primitives and the open dense access condition together give the square-root order after finitely many rounds even for changing rules, provided one access bound $\eta>0$ holds over all dates and market sizes. Appendix~\ref{app:stability} proves the finite-market statement without a stationary selection.
+
+The exact test behind access is useful when small groups can be denied service. Write $X^\circ=Z+t$ and $M=Z+B_i$. Since $X=\min(X^\circ,M)$, in a given population
+\[
+ H(p)=\Pp(X^\circ\le p)+\Pp(M\le p<X^\circ).
+\]
+If the first term is asymptotic to $K_0p$, $K_0>0$, and $B'(0)>0$, a square root with finite positive coefficient holds exactly when the second term divided by $p$ has a finite limit. The original coefficient survives exactly when that limit is zero, by \eqref{eq:audit}. This comparison fixes the incoming state. A change of rule can also change that state over time.
+
+Small changes in \emph{average} fills allow a different answer. Under full restoration give the last $\lfloor eN\rfloor$ accounts access to the quota only after the rest. Use pro rata inside each group. For every profile the mean absolute change from pro rata is at most $2e$ since only the last group can lose and its lost quantity is transferred to the first. If $d<(1-e)\E t$ with homogeneous independent tasks, the first group exhausts the quota with probability tending to one. Otherwise it would have slack despite total targets exceeding the quota. The first group retains the pro rata guarantee. For positive ideal fills almost surely, the limiting mass at zero is $e$ and impact is linear. This also shows why the order of the small-perturbation and small-quantity limits matters.
+
+\para{A stable cube root with proportional restoration.}
+Suppose the only allowed offers leave $Z=RX^{\rm old}$ with a continuous density $g$ of $R$ on $[0,1]$, perturbed uniformly. This restriction forbids full restoration of a positive shortage. For clarity take homogeneous preferences with $a=A'_D(0)>0$ and $b,c>0$. The condition $g(0)>0$ is relatively open and dense. Every stationary protected population then satisfies
+\begin{equation}\label{eq:stablethird}
+ H(p)\sim c\,g(0)\,\E[X^{-1}](1/2+b/a)p^2,\qquad
+ I(q)\asymp q^{1/3}.
+\end{equation}
+Indeed $H(p)\le C p\,\Pp(RX^{\rm old}\le p)\le Cp$, so $\E X^{-1/2}<\infty$. Since $g$ is bounded, $\Pp(RX^{\rm old}\le p)\le C'\sqrt p\,\E X^{-1/2}$. Thus $H(p)=O(p^{3/2})$ and $\E X^{-1}<\infty$. Dominated convergence gives $\Pp(Z\le p)\sim g(0)p\E X^{-1}$. Apply \eqref{eq:typed} or Proposition~\ref{prop:general}. If $K_3$ is the coefficient of $p^2$ in \eqref{eq:stablethird}, then $I(q)\sim b(3q/K_3)^{1/3}$. The same argument with $g(0)=0$ gives $H(p)=o(p^2)$. The weighted population converges uniquely here since multiplying by $R$ contracts expected distance by $\E R<1$ before the nonexpanding allocation.
+
+\para{A stable two-thirds power from heterogeneity.}
+With $A_v(l)=a_v l$, $a_v>0$ almost surely, $b,c>0$ and the reset event in Theorem~\ref{thm:stable}, allow $a_*=0$ and retain local protection. The exact criterion for a finite positive square-root coefficient is
+\[
+ \int a_v^{-1}\,\Pi(dv)<\infty .
+\]
+For sufficiency dominate the integrand of \eqref{eq:typed} divided by $p$ by a constant times $1+a_v^{-1}$. For necessity use Fatou's lemma on resets and $p_0(v)\ge\pi_*$. Each type can have positive curvature while the average inverse curvature is infinite.
+
+For example, suppose a unit funding gap has random exposure $v\xi$ with $\operatorname{Var}\xi=1$ and a variance penalty of one half. Then $a_v=v^2$. Take full restoration, $B(p)=p$ and a continuous type density $g$ on $[0,1]$. The small-shortage event is $v^2L/(1+v^2)\le p$. Conditional on $L>p$ this requires $v\le\sqrt{p/(L-p)}$. For $L\le p$ all types qualify. Consequently
+\begin{equation}\label{eq:stabletwo}
+ H(p)\sim g(0)\E[L^{-1/2}]\sqrt p,\qquad
+ I(q)\sim\left(\frac{3q}{2g(0)\E[L^{-1/2}]}\right)^{2/3}
+ \quad\text{if }g(0)>0 .
+\end{equation}
+The conditional probability divided by $\sqrt p$ is bounded by a constant times $L^{-1/2}$, by treating $L\le2p$ separately. This proves the claim by dominated convergence. Positive $g(0)$ is open and dense under uniform changes in the type density at fixed variance technology. All losses are quadratic. With $L,v$ uniform, $H(p)=2\sqrt{p(1-p)}$ for sufficiently small $p$. Introducing a positive floor in $a_v$ changes the asymptotic exponent.
+
+\para{Which restrictions are necessary?}
+Two converses sharpen these examples. Assume protected access and independent fresh tasks throughout. All powers here have a finite positive coefficient.
+
+First take homogeneous $a,b,c>0$ with arbitrary residual law $G(p)=\Pp(Z\le p)$ reaching zero. For each $\nu>0$ and $C>0$,
+\begin{equation}\label{eq:residualtest}
+ G(p)\sim C p^\nu
+ \quad\Longleftrightarrow\quad
+ H(p)\sim cC\big(b/a+1/(1+\nu)\big)p^{1+\nu}.
+\end{equation}
+In fact, put $U(p)=\int_0^p G(u)\,du$ and $k=b/a$. Equation~\eqref{eq:typed} gives $H(p)/c=U(p)+kpG(p)+o(pG(p))$ by uniform approximation under the integral. If $H(p)/c\sim Kp^{1+\nu}$, positivity first gives $pG(p)=O(p^{1+\nu})$. Multiply $U'+U/(kp)\sim (K/k)p^\nu$ by $p^{1/k}$ and integrate from zero, using $U'=G$ almost everywhere. Then $U(p)\sim Kp^{1+\nu}/(1+k(1+\nu))$. Substitution recovers $G$ pointwise. The forward direction follows by integration. Thus the cube root holds exactly for a linear lower tail of residuals in this class, by the difference-quotient argument in \eqref{eq:audit}.
+
+Next take full restoration, $B(p)=p$, $A_v(l)=a_v l$ and uniform tasks. For $0<\beta<1$ and $C>0$,
+\begin{equation}\label{eq:curvaturetest}
+ \Pp(a_v\le p)\sim C p^\beta
+ \quad\Longleftrightarrow\quad
+ I(q)\sim\big((1-\beta^2)q/C\big)^{1/(1+\beta)} .
+\end{equation}
+Write $W=a_v/(1+a_v)$. Locally $H(p)=\E\min(1,p/W)$, with a unit contribution at $W=0$. This is concave and $H(p)-pH'_+(p)=\Pp(W\le p)$. A lower tail $Cp^\beta$ is equivalent for $W$ and $a_v$. Integrating the identity for $(H/p)'$ from $p$ to a fixed small point gives $H(p)\sim Cp^\beta/(1-\beta)$. Conversely the impact law implies this last equivalent by inversion and monotonicity of $H$. Concavity brackets $H'_+$ by secants as in \eqref{eq:audit}, so $pH'_+(p)/H(p)\to\beta$. The identity recovers the tail. In particular a two-thirds power requires a square-root lower tail of curvature here. The result persists if $v$ in the variance example is replaced by any $C^1$ loading $w(v)$ positive off zero with $w(0)=0$ and $w'(0)>0$. Then $C=g(0)/w'(0)$ for $\beta=1/2$, assuming $g(0)>0$, and the simple zero survives small $C^1$ changes preserving $w(0)=0$.
+
+\para{One way to distinguish mechanisms.}
+Suppose $v$ and $L$ are uniform, $a_v=v^2$ and restoration is full. Redrawing $v$ in each round or keeping it fixed gives the same one-round population impact. Write $E_n(p)=\{X_n\le p\}$. With independent redraws, $\Pp(E_{n+1}(p)\mid E_n(p))=H(p)\to0$. With fixed exposures, the two-round probability is the expectation of $\min(1,p[1+v^{-2}])^2$. Equivalently replace $L$ by $\max(L_n,L_{n+1})$ in \eqref{eq:stabletwo}. The limiting overlap conditional on activity is $(4/3)/2=2/3$. A panel of repeated eligibility measurements could distinguish these mechanisms without estimating a second price exponent.
+
+\para{What the distance measures.}
+Uniformly perturbing the actual residual $S(x)=T(x)_+$ loses the distinction between excess and exact capacity. The maps $(S-e)_+$ and $(1-2e)S+ex$ both approach $S$ uniformly. Under positive slopes and cash overlap the first forces resets and the second prevents them. Even with full restoration, for a uniform task and $A_D(l)=l$, $B(p)=p$, changing the task density to a normalized $l/(l+e)$ costs vanishing total variation and yields a cube root. Changing only the financing marginal to $l^2/(l+e)$ costs at most $e$ in uniform distance and yields a two-thirds power. These changes are large in the respective topologies of Theorem~\ref{thm:stable}.
+
+\subsection{When can a finite market see the stable power?}\label{sec:windows}
+Write $e>0$ for the size of a specified perturbation. Throughout this subsection $m>1$, $B(p)=p$, $L$ is uniform on $[0,1]$, and full restoration means $T\equiv-1$. Fix access $\eta>0$ uniformly in $N$ and $e$. Use $0<p<\min(\eta,1/4)$ and $e$ small enough for the reference points to lie in this interval. This ensures $2p<1$ and $p+\sqrt p<1$. Write $p_*$ for a stated reference point of the transition and $q_*=D(p_*)$. The reference point need not be a sharp break.
+
+\para{A small chance of a full reset.}
+Start one round at $X^{\rm old}=1$. With probability $e$ the offer covers any shortage with slack. Otherwise retain a uniform fraction. For $A_D(l)=l$,
+\[
+ H_e(p)=2ep+\tfrac32(1-e)p^2,\qquad
+ D_e(p)=ep^2+\tfrac12(1-e)p^3 .
+\]
+For the continuous part integrate $2p-z$ over $0\le z\le p$. Equal contributions to depth give $p_*=2e/(1-e)$ and $q_*=8e^3/(1-e)^2$. Appendix~\ref{app:resolution} gives the stationary extension and explains why the initial condition matters.
+
+\para{A small quadratic financing penalty.}
+With full restoration take $A_D(l)=el+l^2$. Write $p=ez+z^2$. Then $H_e(p)=p+z$ and
+\[
+ D_e(p)=p^2/2+ez^2/2+2z^3/3.
+\]
+The two terms of the marginal cost agree at $z=e$, so $p_*=2e^2$ and $q_*=7e^3/6+2e^4$. Small quantities recover the square root. Above the transition and still near zero the two-thirds power emerges.
+
+\para{A floor on individual risk.}
+In the uniform example of \eqref{eq:stabletwo}, let $a_v=e+v^2$. The smallest type reaches its cap on the task probability at $p_*=e/(1+e)$. For $p\le p_*$,
+\[
+ H_e(p)=C_e p,\qquad C_e=1+\frac{\arctan(1/\sqrt e)}{\sqrt e},
+ \qquad q_*=\tfrac12 C_e p_*^2\sim\tfrac{\pi}{4}e^{3/2}.
+\]
+The two-thirds power reappears for $p\to0$ with $e/p\to0$ by the same domination as in \eqref{eq:stabletwo}.
+
+\begin{windowthm}[Resolution of the transition]\label{thm:window}
+For each of these three experiments with independent pairs, including independently sampled types, let $e=e_N\downarrow0$. At any fixed positive multiple of $q_*$ the ratio of finite impact above the ask to population impact tends to one in probability if and only if $N H_e(p_*)\to\infty$. The requirements in order are
+\[
+ \boxed{\qquad Ne^2\to\infty,\qquad Ne\to\infty,\qquad N\sqrt e\to\infty.\qquad}
+\]
+The same conditions are necessary and sufficient for the existence of a sequence $q_N/q_*\to0$ along which the population square root is resolved.
+\end{windowthm}
+More explicitly, let $C(e)=\lim_{p\downarrow0}H_e(p)/p$, respectively $2e$, $1+1/e$ and $C_e$. Inside the transition the deterministic square-root range is
+\[
+ \frac{1}{N^2 C(e)}\ll q\ll q_*,\qquad I_N(q)\sim\sqrt{2q/C(e)}\quad\text{in probability},
+\]
+where $\ll$ means the ratio tends to zero. Indeed $NH_e(D_e^{-1}(q))\sim N\sqrt{2C(e)q}$ for $q/q_*\to0$.
+Figure~\ref{fig:stability} illustrates the test proved in Appendix~\ref{app:resolution}. At $e=N^{-3/4}$ the first two cases share $q_*\asymp N^{-9/4}$, but only the second has a diverging active count.
+
+\setlength{\intextsep}{5pt}
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.83\linewidth]{stability.pdf}
+\caption{\small Local elasticity $D_e/(pH_e)$ at fixed $q/q_*$ as $e\downarrow0$ (left) and expected count $NH_e(p_*)$ for $N=10^6$, $\eta=0.05$ (right).}
+\label{fig:stability}
+\end{figure}
+
+
+\setlength{\intextsep}{12pt}
 \section{A signed average over an execution window}
 Take $k\ge1$ units of a task with independent common sign $\epsilon=\pm1$ of equal probability. Background traders submit $r$ independent fair signs summing to $S_r$, independent of the task and the initial state. Each trade has normalized size $\chi$. Set
 \[
@@ -461,6 +640,8 @@ Daily normalization, grouped observation times and order signs need not satisfy 
 \section{Conclusion}
 At an unchanged execution price, the identity of the accounts that trade determines how many can supply the next buyer at low marginal cost. In our model the same positive probability of full restoration produces two distinct outcomes. With local access, a restored account typically trades again and only a small cash shortfall leaves it near target. Under persistent rationing, restored accounts at the back of the queue can remain exactly at target. This difference determines the next local exponent.
 
+The square root is the only stable power in the primitive space of Theorem~\ref{thm:stable}. There, it is possible to perturb unused replenishment capacity, the frequency of small funding needs and the marginal costs near zero. A restriction on any of these variations can alter the conclusion. Even inside the stable region the number of accounts needed to observe the square root can become arbitrarily large. The distinction between the stock of active accounts and the distribution of flow is therefore essential in using this result.
+
 The most informative observation around a change in priority would be the fraction of eligible accounts at or near their inventory target after allocation. Haynes and Onur \cite{haynes} document a temporary switch in two-year US Treasury futures from a partly proportional rule to FIFO. Their evidence concerns queue position, order behavior and price efficiency. Testing the mechanism here would additionally require measuring rationing, rank persistence, re-entry and the price response at a common horizon. Order time priority alone does not establish persistent account ranks. Nor does a signed mean identify the inventory distribution, as the two-price construction shows.
 
 \appendix
@@ -489,7 +670,6 @@ At a protected, resolved scale $p$ has order $\sqrt q$ and $l$ has order $N\sqrt
 \para{What the rule alone can decide.}
 If a trading protocol specifies its own additive depth in physical price units, with first nonzero right derivative of order $j$ and a one-sided $C^j$ expansion, Taylor's formula and inversion give exponent $1/j$. With an unconstrained order book this derivative must itself be explained. Alternatively, if all positive displacements lie in $[x_-,x_+]$ with $x_->0$, an $\varepsilon$-fit at sizes spanning $H$ requires $H^\xi\le(x_+/x_-)(1+\varepsilon)/(1-\varepsilon)$, by division of the endpoint bounds. A zero price movement at any tested size precludes a relative error below one for a positive coefficient. No execution is a separate outcome.
 
-\clearpage
 \section{A sharp probability test for the two-price auction}
 For the two-price construction, let all $L_0$ threshold probabilities be positive, with maximum-to-minimum ratio at most $C\ge1$. The jump size is common and the weights are fixed across all test sizes. For $0<\xi\le1$ and $0\le\varepsilon<1$, define
 \[
@@ -528,12 +708,94 @@ Set $S=\lfloor9B/10\rfloor$, $\mathcal L=9B$, $f=500$ and choose limits $S\pm\lf
 \]
 The relative error bound of one fifth can therefore be approached very closely under the integer conventions. Observing only the tick index would give four zero changes in this example.
 
-\clearpage
+\section{Inventory dynamics and uniform access}\label{app:stability}
+\para{Population existence.}
+For $z\le x\le1$ the ideal terminal shortage $x^\circ=z+t$ minimizes the sum of inventory and funding losses. Its marginal loss is $B(x)-A_v((L+z-x)_+)$. As $z$ increases, $x^\circ$ is nondecreasing and $t$ is nonincreasing. The first assertion follows by testing the old optimizer at the new marginal loss, with the new lower bound $z$. For the second, at fixed fill the marginal loss increases and the upper fill bound decreases. These comparisons include endpoint optima. Strict increase of $B$ gives a unique continuous optimizer.
+
+Couple two states with the same permanent types and fresh draws. For ordered initial shortages, the residuals $Z^-\le Z^+$ are ordered. Both $t$ and capacity are smaller in the upper system, so the multiplier in \eqref{eq:weighted} is weakly larger. Thus
+\[
+ X'=\min\{x^\circ,Z+\ell(1-Z)\}
+\]
+preserves order. Taking expectations in $X'=Z+\min(t,\ell(1-Z))$ gives
+\[
+ \E(X^{\prime+}-X^{\prime-})\le \E(Z^+-Z^-)\le \E(X^+-X^-).
+\]
+For unordered coupled states apply these inequalities to the pointwise minimum and maximum, each evolved with its own multiplier. This proves nonexpansion for the distance obtained by minimizing mean absolute difference over couplings with identical type. Equivalently this is the $L^1$ distance between conditional quantile functions, integrated over types. The equivalence follows by integrating the difference of paired threshold indicators. Shared uniform quantile draws minimize their disagreement at every threshold.
+
+Starting at zero, successive conditional distributions increase in stochastic order, by the comparison just proved. Their bounded conditional quantiles converge in $L^1$. Nonexpansion makes the limit a fixed point. Starting at one gives the upper fixed point. This proves existence without any reset condition. The population update is the limit of the weighted allocation at a fixed number of rounds for independent initial pairs. Indeed, for any convergent empirical law the fill sums at each trial multiplier converge after fresh independent draws by conditional variance bounds and continuity. Compactness and the Lipschitz dependence on the multiplier give uniform convergence. All solutions to the limiting quota equation have identical fills almost surely, by monotonicity and equality of their means. This passes the empirical law to the next round by induction.
+
+\para{Convergence under \eqref{eq:openset}.}
+On the small-task part of the reset event one can decrease $l$ so that actual shortage, as a function of $z$, has lower slope bounded by a common $0<k\le1$, independently of the multiplier. Here are the details. Choose $h<\min(r/2,d)$ in the region of uniformly positive marginal slopes. If needed decrease $l$ and recompute $\pi_*$, so that $\max_v A_v(l)<B(h)$ and all derivatives $A_v'$ on $[0,l]$ are bounded below. For $z\ge h$ the ideal fill is zero. For $z<h$ the ideal final shortage is at most $h$, so the cap $z+\ell(1-z)\ge d$ cannot bind. The interior solution of $B(x)=A_v(L+z-x)$ has derivative $A'_v/(B'+A'_v)$ in $z$, uniformly positive. The zero-fill branch has derivative one. Continuity at the junction gives the claim.
+
+Write $\Delta_j=X_j^+-X_j^-$, and $D_j=\Delta_{j-1}-(Z_j^+-Z_j^-)\ge0$ for the difference removed by replenishment at one account. On its reset event, for $j<J$,
+$\Delta_j\ge k(\Delta_{j-1}-D_j)$, and $D_J=\Delta_{J-1}$. Thus $\sum_{j=1}^J D_j\ge k^{J-1}\Delta_0$ there. At each step the expected total difference falls by at least $\E D_j$. Conditional on initial states the individual event has probability $\pi_*$, so
+\[
+ \E\Delta_J\le(1-\pi_*k^{J-1})\E\Delta_0 .
+\]
+This brings the upper and lower trajectories together geometrically and proves convergence from all initial states. The same proof with population means replaced by sample averages and expectation over innovations gives a dimension-independent block contraction for the finite weighted system. There is no requirement of a simultaneous market-wide reset.
+
+\para{Any protected rule at finite size.}
+For arbitrary nonanticipating equilibria with a common positive access bound, the two inclusions
+\[
+ \{\text{own reset event},\,L_n\le p\}\subseteq\{X_n\le p\}
+ \subseteq\{L_n\le C p\}
+\]
+hold for small $p$ by the marginal test, with fixed $C$ under \eqref{eq:openset}. For any deterministic $n\ge J$ the bounding counts are separately binomial, with probabilities of order $p$. At any fixed positive multiple of $\sqrt q$, both concentrate if $N\sqrt q\to\infty$. Using $pH_N(p/2)/2\le D_N(p)\le pH_N(p)$ and $g_N=o_{\Pp}(\sqrt q)$ gives two fixed positive bounds on $I_N(q)/\sqrt q$ with probability tending to one. The constants can be chosen locally uniformly over the primitives and rules with the indicated strict margins. This yields the exponent without convergence of the entire inventory vector. A common deterministic coefficient over all changing policies would require more.
+
+\para{A coefficient for joint time and population limits.}
+For the weighted system on \eqref{eq:openset}, suppose the types are sampled independently from $\Pi$. Let $X_*$ have the stationary marginal and let a fresh $T$ be independent. Assume
+\[
+ \Pp\big(X_*\in\partial_{[0,1]}\{x:T(x)\le0\}\big)=0.
+\]
+This excludes positive probability at a discontinuity of the reset decision. It allows offers covering the whole domain, even with equality. Consider $n_N\to\infty$ and $N\sqrt q\to\infty$, $q\downarrow0$. Then the finite impact divided by $\sqrt q$ converges in probability to $b\sqrt{2/K_H}$.
+
+Indeed, bracket the trajectory at $n_N-1$ by systems started at zero and one a fixed $j$ rounds earlier, with the same draws. At fixed $j$ both empirical laws converge by the fixed-round argument, and their mean difference tends to zero as $j\to\infty$ by block contraction. Testing bounded Lipschitz functions gives weak convergence in probability of the joint empirical law of type and prior shortage to the stationary law. Adding the independent current offers preserves convergence by conditional variance bounds. The displayed condition permits the reset indicator and continuous type weights in this limit. The fraction with $0<Z\le p_N'$ tends to zero for any deterministic $p_N'\downarrow0$, by bounding it by the fraction with $Z\le t$ minus the reset fraction, first at continuity points $t>0$ and then as $t\downarrow0$.
+
+Condition on offers, past and types. At $p=sx$ for $s=\sqrt q$ and fixed $x>0$, the empirical conditional mean in \eqref{eq:typed}, divided by $s$, therefore tends to $K_Hx$. The threshold indicators depend only on individual fresh tasks and have normalized mean variance $O(1/(Ns))$. Integration and inversion give the assertion. Theorem~\ref{thm:average} also holds in this setting with $\delta=1/2$, $K=b\sqrt{2/K_H}$ and its original execution and scale conditions. Use $s=\sqrt h$ in this argument. The independent reset events give its exponential lower-tail bound, and $\sup B'$ replaces $b$ in the envelope for the price. The sign identity is unchanged.
+
+\section{Finite resolution and a stationary transition}\label{app:resolution}
+\para{Proof of Theorem~\ref{thm:window}.}
+Take $s=p_*$, $h=H_e(s)$ and let $q/q_*\to t\in(0,\infty)$. In each example $H_e(sx)/h\to V(x)$, locally uniformly for $x\ge0$. The three continuous increasing unbounded limits, normalized at $x=1$, are
+\[
+ V_1(x)=\frac{2x+3x^2}{5},\qquad
+ V_2(x)=\frac{\sqrt{1+8x}-1}{2},\qquad
+ V_3(x)=\frac2\pi\int_0^\infty\min\left(1,\frac{x}{1+y^2}\right)dy .
+\]
+The first two follow by substitution. For the last, integrate $\min(1,p[1+(e+v^2)^{-1}])$ and substitute $v=\sqrt e\,y$. The additive $p$ changes the integral by at most $p=o(\sqrt e)$ on compact scaled intervals. Monotonicity upgrades pointwise convergence to uniform convergence there. With $d_V(x)=\int_0^x V(u)\,du$, we have $q/(sh)\to w=t d_V(1)>0$ and $I(q)/s\to d_V^{-1}(w)$, where $I$ denotes the current population curve.
+
+In all three experiments the indicators at sufficiently small thresholds are functions of independent individual draws by \eqref{eq:typed}, even when large fills interact. If $Nh\to\infty$, their relative count at $sx$ for $x>0$ concentrates by the binomial variance bound. Integration and inversion give $I_N(q)/s\to d_V^{-1}(w)$ in probability, since the first point divided by $s$ vanishes. If $Nh\to0$, the first active account alone gives $I_N(q)/s\le Nq/s\to0$ with probability tending to one. Feasibility for $q\to0$ follows by counting at a fixed small threshold in each experiment. If $Nh\to\lambda\in(0,\infty)$, multinomial counts on disjoint intervals give a Poisson point process with cumulative intensity $\lambda V$. Writing $T_1<T_2<\cdots$ for its points,
+\[
+ \frac{I_N(q)}{s}\ \Rightarrow\
+ \inf\{x:\textstyle\sum_i(x-T_i)_+\ge\lambda w\}-T_1 .
+\]
+The positive-level inverse is continuous as in Section~\ref{sec:main}. The first gap can exceed or fall below $\lambda w$, each with positive probability, so the limit is nonconstant.
+
+For $q/q_*\to0$ use instead $s=D_e^{-1}(q)=o(p_*)$. The same proof has $V(x)=x$ and $H_e(s)/H_e(p_*)$ asymptotic to a positive constant times $s/p_*$. This follows directly from the three formulas, with constants $2/5,2,1$ respectively. Hence a resolved inner sequence exists exactly when $NH_e(p_*)\to\infty$. One choice is $s=p_*/\sqrt{NH_e(p_*)}$ and $q=D_e(s)$. The three orders of $H_e(p_*)$ are $e^2,e,\sqrt e$.\hfill$\square$
+
+\para{Rare resets in a stationary population.}
+For the first experiment now iterate the contract, using the weighted population of \eqref{eq:weighted}. Write $X_e$ for its stationary shortage and $M_0=\E X_0^{-1}<\infty$ by \eqref{eq:stablethird}. The joint expansion as $e,p\downarrow0$ is
+\[
+ H_e(p)=2ep+\tfrac32 M_0p^2+o(ep+p^2),\qquad
+ D_e(p)=ep^2+\tfrac12 M_0p^3+o(ep^2+p^3).
+\]
+To prove it, couple one update with and without the reset coin. The mean change is at most $e$ by nonexpansion. The unperturbed dynamics contract by $1/2$, so the stationary laws differ by at most $2e$ in mean absolute coupling distance. For all sufficiently small $u$, the uniform bound $H_e(u)\le2u$ gives uniformly bounded negative half moments. Conditioning on the reset coin therefore improves the bound to $H_e(u)\le2eu+C u^{3/2}$ as in \eqref{eq:stablethird}.
+
+Conditional on no reset and $X_e=x>p$, the exact probability of a small shortage is $3p^2/(2x)$. The contribution of $x\le p$ is at most $2pH_e(p)$. For a fixed small continuity point $t>p$ of the limiting law, integration by parts gives
+\[
+ \E[X_e^{-1}\ind_{\{p<X_e\le t\}}]\le C'\{e(1+\log(t/p))+\sqrt t\}.
+\]
+After multiplication by $p^2$, the term with $e$ is $o(ep)$ for fixed $t$. For $x>t$ use convergence of the laws, then let $t\downarrow0$. This proves the expansion without assuming that $\E X_e^{-1}$ is finite for $e>0$. Equal leading contributions give $p_*\sim2e/M_0$ and $q_*\sim8e^3/M_0^2$. This extension concerns population depth. It does not assume that finite stationary accounts are independent.
+
+The transient can differ. With $X^{\rm old}=0$ initially and slack quota $d>1/2$, the first shortage is uniform on $(0,1/2)$. In the second round, conditional on no reset, the residual density is $2\log(1/(2z))$ on that interval. Integrating $2p-z$ against this density for $0<z<p$ and adding the reset term gives $H_{e,2}(p)=2ep+(1-e)p^2[3\log(1/(2p))+7/2]$. A second integration gives $D_{e,2}(p)=ep^2+(1-e)p^3[\log(1/(2p))+3/2]$. The transition now has a logarithmic correction.
+
+
 \begin{thebibliography}{99}
 \small
+\setlength{\itemsep}{0.5pt}
+\setlength{\parsep}{0pt}
 \raggedright
 \bibitem{afs} A. Alfonsi, A. Fruth and A. Schied. Optimal execution strategies in limit order books with general shape functions. \emph{Quantitative Finance} 10 (2010), 143--157. \href{https://arxiv.org/abs/0708.1756}{arXiv:0708.1756}, Section 2.
-\bibitem{donier} J. Donier, J. Bonart, I. Mastromatteo and J.-P. Bouchaud. A fully consistent, minimal model for non-linear market impact. \href{https://arxiv.org/abs/1412.0141}{arXiv:1412.0141}, Sections III--IV.
+\bibitem{donier} J. Donier, J. Bonart, I. Mastromatteo and J.-P. Bouchaud. A fully consistent, minimal model for non-linear market impact. \href{https://arxiv.org/abs/1412.0141}{arXiv:1412.0141}, Sections III--IV and Appendix B.
 \bibitem{walras} J. Donier and J.-P. Bouchaud. From Walras' auctioneer to continuous time double auctions. A general dynamic theory of supply and demand. \href{https://arxiv.org/abs/1506.03758}{arXiv:1506.03758}, Figure 5 and equations (29)--(32).
 \bibitem{itkin} A. Itkin. A generalized Langevin model of latent liquidity and concave price impact. \href{https://arxiv.org/abs/2609.37872}{arXiv:2609.37872} (2026), equation (20), Proposition 2 and Remark 1.
 \bibitem{field} J. Field and J. Large. \href{https://www.bayes.citystgeorges.ac.uk/__data/assets/pdf_file/0004/128083/Large.pdf}{Pro-rata matching in one-tick markets}. Working paper, 15 March 2012, Propositions 4.2--4.3, 4.5 and Corollary 4.6.

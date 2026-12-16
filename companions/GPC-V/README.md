@@ -8,6 +8,18 @@
 
 **Current draft.** Theorem 3 compares two allocations under identical cash and replenishment shocks. It derives the distribution of inventory near target, the coefficient of the next competitive price response and the finite-account transition. Theorem 5 follows those prices into a signed average. The participants have mirrored assignments, and the measurement window freezes earlier mandates. Appendix A gives a sufficient restriction on underreporting for the two queue rules.
 
+**Stability and finite markets.** [Research note 22](research/22-stability.md) · [Transition figure](research/stability.pdf) · [Plot source](research/plot_stability.py) · [Checks](research/verify_stability.py) · [Results](research/checks-stability.txt)
+
+Theorem S characterizes the interior of the square-root region for weighted allocation with independent cash and replenishment shocks. The result depends on measuring offered capacity, including unused headroom, and controlling the density of small tasks and the slopes of marginal costs. Section 5.2 gives stable one-third and two-thirds examples under restricted changes and two converse tests using the lower tails of inventory shortfalls and financing curvature. Theorem W shows exactly when independent finite accounts resolve three transitions. Stability of an exponent does not establish which contracts a market will adopt.
+
+From the research directory, use Python 3 with NumPy, SciPy and Matplotlib for the new checks. Build the paper there with pdfLaTeX using the two included figure PDFs.
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 python3 -B verify_stability.py
+python3 -B plot_stability.py
+for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error GPC_V_Impact.tex; done
+~~~
+
 **Applications.** Section 8 distinguishes observed Paris auction responses from a protocol restriction for Uniswap v3. Proposition 7 covers four fully executed one-step swaps from a common state. Appendix C checks the two rounding directions. Section 9 uses published Tokyo and US figure coordinates for a descriptive comparison of three curves. None of these exercises identifies the inventory mechanism on a particular exchange.
 
 **Earlier work.** [Read the 26-page synthesis](phase7/GPC_Synthesis.pdf) · [TeX](phase7/GPC_Synthesis.tex) · [Source bundle](phase7/GPC_Synthesis_source.zip) · [Reproduction](phase7/README.md) · [Series](../README.md)
