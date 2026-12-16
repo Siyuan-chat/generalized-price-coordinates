@@ -26,6 +26,10 @@ Pages 22–24 distinguish public experimental evidence from synthetic checks. Th
 
 ## Analytical scope
 
+[15 · Matching and the next clearing](research/15-matching.md) gives separate necessary and sufficient tests for a common equilibrium allocation and for agreement of supply near the best ask. [15a · Hybrid priority](research/15a-priority.md) solves a two-stage queue with residual pro rata allocation and identifies the exact quantity window in a uniform example.
+
+[16 · Repeated clearing and inventory](research/16-inventory.md) proves convergence under two replenishment mechanisms and characterizes the square-root coefficient in the resulting stationary markets. [16a · Boundary cases](research/16a-boundaries.md) holds mean turnover and shortage fixed across three markets with different impact laws. [16b · Limits of the rules alone](research/16b-rule-limits.md) separates direct price restrictions from the effects of inventory. [Checks](research/16-checks.md) include the [analytic figure](research/cd-windows.png) and reproducible finite examples.
+
 [14 · Cash needs and optimal orders](research/14-cash-and-orders.md) derives the small-order distribution and solves the first auction with strategic quantities. A family of weighted rules changes submitted orders while preserving equilibrium fills. [14b · Private information](research/14b-private.md) extends the leading impact coefficient to independent private types. [14c · Anticipation](research/14c-anticipation.md) studies a separate complete-information game in which traders can wait for a second clearing. [Checks](research/14-checks.md) cover unilateral deviations, finite-market effects and the limiting price equations.
 
 [13 · Research plan](research/13-classification-plan.md) separates rule-based limits, the next clearing after a rationed trade, and the signed average over a trading window. [13a · Attainable exponents](research/13a-allocation.md) proves a conditional interval for a two-round experiment, including the effect of splitting orders and the converse for proportional allocation. The first-round orders are held fixed across rules.

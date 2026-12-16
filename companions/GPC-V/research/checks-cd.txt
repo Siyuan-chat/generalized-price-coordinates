@@ -1,0 +1,22 @@
+hybrid_unilateral_deviations 7260
+hybrid N theta cap qstar I_low/sqrt(2q_low) I_mid/theta I_high/q_high
+hybrid 4096 0.015625 0.007692308 2.957858e-05 0.9692235 0.7224451 1.681426
+hybrid 65536 0.00390625 0.001945525 1.892505e-06 0.9944903 0.6191141 1.817535
+hybrid 1048576 0.0009765625 0.0004878049 1.189767e-07 0.9980469 0.5611552 1.900839
+thin_grid_adjusted_slope 3.4147561
+inventory_pairs 210
+state mean_X mean_Z mean_fill reset_frequency H(.01)/.01
+reset 0.200152 0.100129 0.100000 0.499626 1.007080
+uniform 0.200192 0.100185 0.100000 0.000000 0.099818
+uniform_negative_moment 6.416443
+half 0.200000 0.100000 0.100000 0.000000 0.000000
+amount 0.126319 0.026344 0.100000 0.639484 1.312129
+exact_windows 10 integral_identities 25 tolerance 1e-13
+m lower_upper_negative_log_ratios_converging_to_one
+12 0.8750000 1.0833333
+32 0.9628906 1.0312500
+100 0.9894000 1.0100000
+500 0.9979760 1.0020000
+2000 0.9994985 1.0005000
+auction_sequences 330
+reserve_rule_grids 6 quantities_per_grid 300
