@@ -2,12 +2,12 @@
 
 ## Stable Exponents of Market Impact
 
-**Referee revision, Pass 5 · 17 December 2026** · [Companion papers](../README.md)
+**Final working paper, Pass 6 · 17 December 2026** · [Companion papers](../README.md)
 
 | Edition | Manuscript | Source |
 | --- | --- | --- |
-| Series working paper · 75 pages | [GPC_V_Price_Impact.pdf](GPC_V_Price_Impact.pdf) | [GPC_V_Price_Impact.tex](GPC_V_Price_Impact.tex) |
-| Standalone review copy · 75 pages | [Stable_Exponents.pdf](Stable_Exponents.pdf) | [Stable_Exponents.tex](Stable_Exponents.tex) includes the series source |
+| Series working paper · 77 pages | [GPC_V_Price_Impact.pdf](GPC_V_Price_Impact.pdf) | [GPC_V_Price_Impact.tex](GPC_V_Price_Impact.tex) |
+| Standalone review copy · 77 pages | [Stable_Exponents.pdf](Stable_Exponents.pdf) | [Stable_Exponents.tex](Stable_Exponents.tex) includes the series source |
 | Separate research note · 6 pages | [GPC_V_Grid_Tests.pdf](note/GPC_V_Grid_Tests.pdf) | [GPC_V_Grid_Tests.tex](note/GPC_V_Grid_Tests.tex) |
 
 Two groups of sellers hold the same inventory. One group can deliver its remaining stock. In the other, a customer's purchase from each seller is capped by the square of her funding task. In the opening example these two markets have square-root and cube-root impact. The paper asks when the earlier allocation of trades can itself produce a different power.
@@ -23,18 +23,20 @@ At inventory threshold $p$, count a seller from the point at which she starts to
 | Sellers anticipate a customer | The critical slope for $h(l)=\xi l$ is $a/(b\omega)$. Two limits with the same tangent yield different exponents. A common customer price curve can conceal different preparation costs. | Theorem 5.1, Example 5.2, Proposition 5.3, Tables 2–3, Appendices E–F including Proposition E.1 |
 | Sellers anticipate future payments | A contract test determines the response. For $F(l)\sim cl$ with $c>0$, frozen commitments and proportional retention with both resets and carryover, the crossover volume is of order $\beta^2$ as the weight on future costs vanishes. | Theorems 6.1–6.2, Propositions 6.3–6.4, Figures 3–4, Appendix G |
 | Who pays for a change in tomorrow's stock? | Change the quote on a given book, then compare a new equilibrium for each size with a replacement order on a fixed positive-volume book. | Propositions 6.5–6.6, Table 4, Appendix M |
-| Submission and round trips | The payment bound for an aggregate path and the gain to one trader answer different questions. In exogenous sealed calls the test uses the interval between one-sided conditional mean quotes. | Theorem 7.1, Appendices N–O |
+| Submission and round trips | The payment bound for an aggregate path and the gain to one trader answer different questions. For one finite sequence of exogenous sealed calls with uniformly bounded monotone schedules, Appendix O gives a martingale test under common information and feasible small trades. | Theorem 7.1, Appendices N–O |
 | Finite markets and background orders | With protected fills the signed response resolves the larger of the task and background scales precisely when $N^2\max(q,\sigma)\to\infty$. Persistent ranks give distinct conditions in probability and in mean. | Theorem 7.2, Appendix H, Figure 5 |
 | Two ways to get a linear region | Match two sizes on each limiting curve. Test the next price by plotting volume per unit of impact against a power of impact. | Theorem 8.1, equation (8.3), Figure 6, Appendix H.1 |
 | Participation and duration | The movement of the transition with duration restricts the change in the two amplitudes. Compare all three quantities on a common sample. | Sections 8.3–8.4, equations (8.4)–(8.6) |
 
 ### Scope of this revision
 
-The [Pass 5 response](Pass_5_Response.md) maps the review to the revised arguments and computations. The main text occupies pages 1–36, with a linked proof guide on page 36. The [Pass 4 audit](Pass_4_Audit.md) refers to the earlier edition.
+The [Pass 6 closeout](Pass_6_Closeout.md) maps the second review to the final paper. The main text occupies pages 1–37, with the conclusion and proof guide on page 37. The [Pass 5 response](Pass_5_Response.md) and [Pass 4 audit](Pass_4_Audit.md) refer to earlier editions.
 
-Theorem 4.2 on page 13 fixes the allocation family and a current objective. Page 19 shows that an anticipated customer can instead make linear impact stable when the delivery limit varies. The counterexample on page 25 changes the task law and produces a transition of order $\beta^3$. Appendix L.2 separates the continuous transition coefficient from grid estimates. Proposition N.1 on page 69 specifies conditional support over the entire settlement batch.
+Theorem 4.2 on page 13 fixes the weighted allocation family and a current objective. The stationary coefficient formula extends to protected implementations using their own reset probabilities. To transfer the coefficient to finite markets, Appendix C.3 uses the weighted system under (4.3), independent draws from $\Pi$, $n_N\to\infty$, $q\downarrow0$, $N\sqrt q\to\infty$ and zero stationary mass on the boundary of a fresh reset set. For general protected rules it bounds $I_N(q)/\sqrt q$ above and away from zero with high probability.
 
-Theorem 8.1 on page 33 compares two specified profiles. Appendix H.1 begins on page 54. Its final construction gives a market without background orders that reproduces a scaled Gaussian response on an interval away from zero. Observations of account states can help distinguish such markets.
+Page 19 shows how an anticipated customer can make linear impact stable under changes in the delivery limit. Proposition 6.4 on page 26 varies the contract law in a different topology. Appendix L.2 separates the continuous transition coefficient from grid estimates. Proposition N.1 on pages 70–71 specifies conditional support over the entire settlement batch and the requirement to end flat.
+
+Theorem 8.1 on page 34 compares two specified profiles. Appendix H.1 on pages 55–56 shows that a fully restored FIFO market can match a suitably scaled Gaussian response on any prescribed impact interval strictly inside $(0,\kappa)$. With $0<w<1$ and $F(l)\sim cl$, $c>0$, the match cannot hold on a neighborhood of zero in that FIFO class. Section 8.2 identifies the assumptions needed to interpret zero fills among restored accounts.
 
 To apply the Gaussian comparison at several fixed positive ratios $q_i/\sigma$ on the same protected book, the finite market must resolve the background scale. Section 8.2 gives a sequence with $q_i/\sigma=i$ and $N^2\sigma\to0$ on which the spread dominates every size. Even in the exact limiting families, there is no uniform lower bound on the separation in noisy data.
 
@@ -42,13 +44,13 @@ Theorem 8.1 compares two exact limiting profiles with a common known exponent, a
 
 The duration comparison in Section 8.4 uses published estimates. A participation transition proportional to $T^{-1/2}$ and a square-root tail imply a gap of $0.25$ between duration exponents under a common profile. The reported US central estimates give $0.49$. Different measurement conventions and finite fitting ranges limit this comparison. The calculations below use synthetic orders.
 
-The scale $q_\theta$ in Section 3.2 is the upper end of the exact square-root range in a fully restored uniform market. In the separate continuation experiment of Proposition 6.3, the square root appears above $q_\beta$ as both order size and continuation weight approach zero. The two experiments vary different primitives.
+The scale $q_\theta$ in Section 3.2 is the upper end of the exact square-root range in a fully restored uniform market. In the separate continuation experiment of Proposition 6.3, let $q,\beta\downarrow0$ under the stated positive task density and proportional contract assumptions. The linear and square-root estimates apply for $q/q_\beta\to0$ and $q/q_\beta\to\infty$, respectively. At a finite positive limiting ratio both supply terms matter. Changing the task law to $F(l)=l^2$ gives a transition of order $\beta^3$ on page 26.
 
 The two editions share the same mathematical source. The series version retains the research credits to GPT-6.3 Astra and Siyuan Ye. The standalone preview uses a single human byline and discloses the AI contribution after the appendices. It is a private review copy.
 
 ### Build and reproduce
 
-The source embeds the bibliography and all six figures. Use pdfLaTeX, BibTeX, Latin Modern, microtype, AMS, booktabs, tabularx, capt-of, TikZ and PGFPlots 1.18 or newer. Run from this directory in a fresh build folder.
+The source embeds the bibliography and all six figures. The frozen PDFs use pdfTeX 1.40.26 with SOURCE_DATE_EPOCH=1797494400 and FORCE_SOURCE_DATE=1. Exact bytes can depend on the TeX installation. Use pdfLaTeX, BibTeX, Latin Modern, microtype, AMS, booktabs, tabularx, capt-of, TikZ and PGFPlots 1.18 or newer. Run from this directory in a fresh build folder.
 
 ~~~sh
 set -eu
@@ -77,6 +79,8 @@ printf 'Built in %s\n' "$out"
 
 [check_pass5.py](check_pass5.py) adapts the referee checks and uses only the standard library. The cash-law moment recursion encloses $A_0$ by outward rounding. The script also checks the two price profiles, the three-size match at one quarter, settlement support, second-round quota slack, moving-market slopes, quadratic funding tasks and the no-background replication of a Gaussian response.
 
+[check_pass6.py](check_pass6.py) adapts the second review's independent calculations. It checks transition values and elasticities, recovers 132 prices by adaptive integration and inversion, and compares both volume expansions at the origin. A seeded experiment varies the starting shortage under state-dependent weights outside the family of Theorem 4.2. The [closeout](Pass_6_Closeout.md) gives the argument behind that experiment.
+
 For numerical reproduction, the reference environment used Python 3.12 with the [recorded packages](phase7/requirements.txt). The following commands run the archived comparisons in temporary storage, reproduce the joint market and compare all three regenerated figures with the paper.
 
 ~~~sh
@@ -87,8 +91,10 @@ python3 -B check_pass2.py
 python3 -B check_pass3.py
 python3 -B check_pass4.py
 python3 -B check_pass5.py
+python3 -B check_pass6.py
 python3 -B research/replay_26.py > "$out/replay.txt"
 grep ' MATCH ' "$out/replay.txt"
+diff -u research/replay-26.txt "$out/replay.txt"
 OPENBLAS_NUM_THREADS=1 python3 -B research/bridge_26.py > "$out/joint.txt"
 diff -u research/checks-26.txt "$out/joint.txt"
 python3 -B make_figures.py --check

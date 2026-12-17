@@ -1,7 +1,7 @@
-% Generalized Price Coordinates V, referee revision, Pass 5. Compile in a clean directory.
+% Generalized Price Coordinates V, final working paper, Pass 6. Compile in a clean directory.
 % For the independent title page use the provided Stable_Exponents.tex wrapper.
 % Figures and bibliography are embedded. Run pdfLaTeX, BibTeX and pdfLaTeX twice.
-\begin{filecontents*}{gpc-v-p5.bib}
+\begin{filecontents*}{gpc-v-p6.bib}
 @unpublished{yeGPC,
  author={{GPT-6.3 Astra} and {Siyuan Ye}},
  title={{Generalized Price Coordinates}},
@@ -264,10 +264,11 @@ Sellers may wait for a customer or conserve inventory for future
 payments. Suppose the probability of a funding need below $l$ is
 asymptotic to $cl$ with $c>0$. Under proportional retention with
 both resets and carryover, we hold future commitments fixed when
-quoting and measure impact from the first ask. As order size and
-the continuation weight $\beta$ vanish, a transition at volume
-of order $\beta^2$ separates a linear response below it from a
-square root above it.
+quoting and measure impact from the first ask. As order size $q$
+and continuation weight $\beta$ vanish, the transition volume
+$q_\beta$ is asymptotic to a positive constant times $\beta^2$.
+Impact is linear in $q$ to leading order when $q/q_\beta\to0$
+and proportional to $\sqrt q$ when $q/q_\beta\to\infty$.
 
 Gaussian averaging of signed square-root impact gives the same
 two regimes. With a common origin, three exact impact values at
@@ -284,7 +285,8 @@ their rights to supply that buyer fixed while changing access
 to the earlier trades. A simple example first shows why those
 rights matter even at identical inventories.
 
-Consider a population of sellers who each start with one share.
+Consider two otherwise identical groups of sellers. Each
+seller starts with one share.
 A seller has a payment equal to the value of $L$ shares,
 with $L$ uniform on $(0,1)$. At the reference price she can sell
 $f$ shares before the deadline. Her loss is
@@ -403,7 +405,7 @@ can change order priority without guaranteeing a fill
 \toprule
 Experiment & Conditions & Power $\delta$ & Result\\
 \midrule
-Same quota & Common costs and recovery, protected access or persistent ranks, $d<\mu$ & $1/2$ or $1$ & Thm.~\ref{thm:main}\\
+Same quota & Protected access or persistent ranks, $d<\mu$, in the resolved large-market limit & $1/2$ or $1$ & Thm.~\ref{thm:main}\\
 Fixed rule & Weighted allocation, current obligations, varying offers, tasks, types and costs & $1/2$ only stable & Thm.~\ref{thm:stable}\\
 Restricted inputs & Continuous retention density, $f_R(0)>0$, no full resets & $1/3$ & \eqref{eq:stablethird}\\
 & Full resets, $a_v=v^2$ and $f_v(0)>0$ & $2/3$ & \eqref{eq:stabletwo}\\
@@ -420,7 +422,9 @@ Signed mean & $q/\sigma\to0$ & $K\E|G|^{1+\delta}q\sigma^{\delta-1}$ & Thm.~\ref
 \bottomrule
 \end{tabularx}
 \endgroup
-\caption{Fixed-market powers and joint limits under the stated results.
+\caption{Impact powers and joint limits. In row one, compare equal
+executed volumes as $n_N\to\infty$ in both markets. Protected
+access requires $N^2q\to\infty$ to resolve the stated limit.
 For order size, $q,\beta\downarrow0$ with $F(l)\sim cl$, $c>0$,
 proportional retention, $0<\Pr(R=0)<1$ and frozen commitments.
 For the signed mean, $G$ denotes a standard normal variable,
@@ -494,9 +498,9 @@ are necessary in the worst case. With $\delta=1/2$ and the
 responses matched at sizes $1/4$ and $4$, Figure~\ref{fig:shape}
 gives $1.344$ for Gaussian averaging and $1.214$ for the
 two supply terms at size $2$. The separation can be
-arbitrarily small. Section~\ref{sec:shape} also constructs a
-market without background orders that matches the Gaussian
-curve over an interval.
+arbitrarily small. A market without background orders can even
+match a suitably scaled Gaussian profile over an interval away
+from zero (Section~\ref{sec:shape}).
 
 \section{The market and its price coordinates}\label{sec:prep}
 Traders submit orders to an intermediary that matches them and
@@ -515,7 +519,7 @@ determines when she can sell again.
 \draw[deepblue,thin,->] (.012,0)--(.993,0);
 \foreach \j/\x/\a/\b/\c in {
  1/.081/Restore/{$X^{\rm old}\to Z$}/{Trade at $m$},
- 2/.274/Observe/{$L$ revealed}/{Payment due},
+ 2/.274/Observe/{$L$ revealed}/{Funding need},
  3/.487/Allocate/{$X=Z+f$}/{Quota $Nd$},
  4/.699/Clear/{$y$ extra shares}/{Price $P$},
  5/.911/Settle/{$+Py$ cash}/{$-y$ shares}}{
@@ -524,6 +528,8 @@ determines when she can sell again.
  \node at (\x,-.54) {\b};
  \node[font=\footnotesize] at (\x,-.94) {\c};
 }
+\draw[rust,densely dashed] (.593,-1.08)--(.593,.67);
+\node[font=\footnotesize\bfseries,text=rust] at (.593,.93) {Payment deadline};
 \draw[black!24] (.01,-1.27)--(.99,-1.27);
 \foreach \x/\a/\b in {
  .159/{Current task}/{Choose $f$ for the deadline.},
@@ -1149,13 +1155,16 @@ any stationary implementation with a uniform positive lower bound
 on $Z_i+\widehat f_i$, using its own reset probabilities.
 \end{theorem}
 \paragraph{Transfer to finite markets.}
-For independent types drawn from $\Pi$, $n_N\to\infty$ and
-$q\downarrow0$ with $N\sqrt q\to\infty$, the coefficient in
-\eqref{eq:stable} carries over in probability if a stationary
-shortage falls on the boundary of the fresh reset set
-$\{x:T(x)\le0\}$ with probability zero. A boundary atom can
-prevent this transfer even with a diverging seller count
-(Proposition~\ref{prop:reset-boundary}).
+For the weighted system of Appendix~\ref{app:extension} satisfying
+\eqref{eq:openset}, draw types independently from $\Pi$.
+Let $n_N\to\infty$, $q\downarrow0$ and $N\sqrt q\to\infty$.
+Then $I_N(q)/\sqrt q\probto b\sqrt{2/K_H}$ if the stationary shortage
+hits the relative boundary in $[0,1]$ of the fresh reset set
+$\{x:T(x)\le0\}$ with probability zero. The proof uses the
+order and contraction of the weighted system. For general protected
+rules, Appendix~\ref{app:finite-transfer} gives two-sided bounds.
+Even in the weighted system a boundary atom can prevent convergence
+to the coefficient in \eqref{eq:stable} (Proposition~\ref{prop:reset-boundary}).
 \paragraph{The role of spare capacity.}
 Repeated offers covering at least $r>0$ shares can restore even a
 seller initially far from target. Small intervening payments keep
@@ -1948,10 +1957,10 @@ $A_S(p)\sim aD(p)/(p_0 c\beta k)$. If $D(p)/p^2$ has a finite
 limit, \eqref{eq:zero} first bounds $A_S(p)/p^2$, then identifies
 its limit by subtraction. A bounded oscillating ratio need not
 give a constant coefficient.
-At the square-root boundary, if $A_S(p)/p^2\to B_0<\infty$,
+At the square-root boundary, if $A_S(p)/p^2\to L_S<\infty$,
 the coefficient is
 \[
- K=b\big\{p_0 c[(1+b/a)/2+\beta kB_0/a]\big\}^{-1/2}.
+ K=b\big\{p_0 c[(1+b/a)/2+\beta k L_S/a]\big\}^{-1/2}.
 \]
 
 \subsection{The size of the linear region}\label{sec:ber}
@@ -2035,7 +2044,10 @@ gives the limiting elasticity directly,
  =\frac{D_\beta(p)}{pH_\beta(p)}
  \ \longrightarrow\ \frac12\left(1+\frac{1}{\sqrt{1+8x}}\right).
 \end{equation}
-At $x=1$ the limiting elasticity is $2/3$ (Figure~\ref{fig:beta}).
+For example, at half the transition size, $x=1/2$, impact is
+asymptotic to $2/(1+\sqrt5)$ times the linear estimate $bq/w_\beta$.
+The limiting elasticity is about $0.724$ there and $2/3$ at $x=1$
+(Figure~\ref{fig:beta}).
 At fixed $\beta>0$ it tends to one as $q\downarrow0$.
 
 \paragraph{Varying the market along with the order.}
@@ -2090,7 +2102,7 @@ depends on the experiment. In the fully restored uniform market of
 Section~\ref{sec:theta}, a pro rata share protects the square root
 \emph{below} $q_\theta\sim\kappa\theta^2/8$ as $\theta\downarrow0$.
 Here proportional retention and a small continuation weight give a
-square root \emph{above} $q_\beta$ in the joint limit. The first scale
+square root as $q/q_\beta\to\infty$ with $q,\beta\downarrow0$. The first scale
 measures access to a fill. The second measures the incentive to wait.
 \paragraph{Why the task law matters.}
 Keep $a=b=1$, $d=0.9$ and let $R$ be zero or one with equal
@@ -2435,10 +2447,11 @@ The first has conditional mean $m v_t$. Summing proves
 
 \end{proof}
 \paragraph{When the mean price varies.}
-For exogenous sealed calls admitting small positions of either
-sign, Appendix~\ref{app:clocks} gives an exact test. Positive
-expected gain is impossible precisely when the intervals between
-the one-sided mean quotes
+Consider a single finite sequence of exogenous sealed calls with
+uniformly bounded nondecreasing price schedules. Under the common
+information and small-position feasibility assumptions of
+Appendix~\ref{app:clocks}, no round trip earns a positive expected
+gain precisely when the intervals between the one-sided mean quotes
 $M_t^\pm=\lim_{e\downarrow0}\E_t P_t(B_t\pm e)$
 contain a martingale under the physical law.
 
@@ -2707,6 +2720,7 @@ $c_2=\sigma$. At other exponents the first profile adds linear
 volume to a power supply curve. Each family has two unknown scales
 held fixed across sizes. We compare exact values of these profiles.
 
+\newpage
 \begin{theorem}[The number of order sizes needed to distinguish two profiles]\label{thm:shape}
 Fix the common exponent $\delta$ in \eqref{eq:profiles}. Both
 families fit any two observations with $q_2/q_1=\lambda>1$ and
@@ -2888,11 +2902,20 @@ and the rest stay at zero. For $0<y<1/2$,
  D(y)=\tfrac y2+\tfrac{y^2}4+\tfrac{y^3}3,\qquad
  \mathcal C=(y_3-y_1)/3>0 .
 \]
-A different task law can reproduce a scaled Gaussian profile
-exactly on a whole interval away from zero (Appendix~\ref{app:shape}).
-To test for waiting, one could observe zero fills among restored
-accounts with protected access, or track the same accounts across
-rounds as in Section~\ref{sec:restricted}.
+A different task law can reproduce a suitably scaled Gaussian
+profile on an interval strictly inside $(0,\kappa)$
+(Appendix~\ref{app:shape}).
+
+\paragraph{What account records could reveal.}
+Consider fully restored sellers with protected access, positive
+tasks and strictly positive marginal financing costs at positive
+balances. In the homogeneous current model,
+$\Pr(f=0\mid Z=0)=0$ by Lemma~\ref{lem:access}. With proportional
+retention, $0<\rho<1$ and $\beta>0$, Section~\ref{sec:ber} gives
+$\Pr(f=0\mid Z=0)=F(\tau_\beta)>0$. A mass of sellers with zero
+financing costs could also produce zero fills. Tracking the same
+accounts over time gives a further comparison
+(Section~\ref{sec:restricted}).
 \paragraph{From limits to finite books.}
 Fix $0<z_1<z_2<z_3<\infty$. For protected access use the same
 eligible states in Theorem~\ref{thm:average}, with
@@ -3019,6 +3042,7 @@ priority, one would also have to trace individual accounts across
 rounds. The linear supply coefficient in \eqref{eq:active} counts
 those at target who retain the right to deliver.
 
+\clearpage
 \section{Conclusion}
 To predict the next price, count the sellers who can still add
 volume at each inventory threshold and ask what it costs to move
@@ -3027,28 +3051,47 @@ example. Earlier allocations change it in Theorem~\ref{thm:main}.
 Charging for future inventory can change the power from $2/3$ to
 $1/3$ even with the count fixed.
 
-Under current obligations and the weighted rules, the square
-root is stable precisely on \eqref{eq:openset}. A seller who
-anticipates a customer may instead wait. Among continuous delivery
-limits in Section~\ref{sec:sealed}, those positive at zero give
-a relatively open dense set with linear impact. The decision and
-the perturbations both change.
+The stability conclusion depends on which features of the market
+can change. With current obligations and weighted allocation,
+the four strict inequalities in \eqref{eq:openset} characterize
+stable square-root impact. For the finite-market limit we use
+the order and contraction of the weighted allocation system and
+exclude mass on the reset boundary. Under general protected rules,
+Appendix~\ref{app:finite-transfer} bounds $I_N(q)/\sqrt q$ above
+and away from zero with high probability when $N\sqrt q\to\infty$
+and the market has run for enough rounds.
 
-With future payments, take $F(l)\sim cl$, $c>0$, proportional
-retention with both resets and carryover, and hold future
-commitments fixed when quoting. At fixed $\beta>0$ impact above
-the first ask is linear at zero. In the joint limit $q,\beta\downarrow0$
-the transition size is proportional to $\beta^2$, with a square
-root for orders large relative to this scale.
+When sellers anticipate a customer, they can gain by selling
+nothing today. In the space of continuous delivery limits in
+Section~\ref{sec:sealed}, those positive at zero form a relatively
+open dense set with linear impact. For future payment obligations
+and a fixed $\beta>0$, Proposition~\ref{prop:dense} varies the
+contract law in the weak topology. Contracts giving linear impact
+and those giving square-root impact are both dense there.
 
-Three exact impact values at distinct sizes distinguish this
-limiting profile from Gaussian averaging of a signed square root,
-given a common origin and scales fixed across observations.
-Other markets can reproduce the entire observed interval.
-Account histories could test directly who waited. Price data
-at different durations give a separate test of whether one
-shape explains the movement of the transition and both amplitudes.
-The published US estimates leave this question open.\par
+Consider proportional retention with both resets and carryover,
+$F(l)\sim cl$, $c>0$, and commitments held fixed when quoting.
+Impact above the first ask is linear at zero for fixed $\beta>0$.
+As $q,\beta\downarrow0$, the transition volume $q_\beta$ is
+asymptotic to a positive multiple of $\beta^2$. The linear and
+square-root regimes correspond to $q/q_\beta\to0$ and
+$q/q_\beta\to\infty$, respectively. At a finite positive ratio
+both terms in supply survive.
+
+Three exact impact values at distinct positive sizes distinguish
+this limiting profile from Gaussian averaging of a signed square
+root, given a common origin and scales fixed across sizes.
+The choice of candidate markets matters. For any prescribed
+impact interval $[u,v]\subset(0,\kappa)$, a fully restored FIFO
+market can reproduce a suitably scaled Gaussian profile there.
+With $0<w<1$ and $F(l)\sim cl$, $c>0$, the two cannot agree
+throughout a neighborhood of zero in this FIFO class
+(Appendix~\ref{app:shape}).
+
+Account records offer a separate test. Among restored sellers with
+positive funding needs, zero fills can help identify waiting when
+access and financing incentives are known. Whether a common price profile
+fits the reported US duration effects remains open.\par
 
 \medskip
 \noindent\textbf{Guide to the proofs and finite-market conditions}\par\smallskip
@@ -3451,7 +3494,7 @@ constant using $C'(p)/\sqrt{\int_0^p H(u)\,du}$. Thus the failed
 condition precludes stability. Density excludes other stable powers.
 \end{proof}
 
-\subsection{Finite markets and the reset boundary}
+\subsection{Finite markets and the reset boundary}\label{app:finite-transfer}
 \paragraph{Any protected rule at finite size.}
 For arbitrary nonanticipating equilibria with a common positive access bound, the two inclusions
 \[
@@ -4287,6 +4330,22 @@ $F(l)=[H(\kappa l)-w]/(1-w)$ is a task distribution on $[0,1]$
 with positive finite slope at zero. It can be realized with
 $A_{\rm cash}=0$ and $Y_{\rm due}=mL$. Integrating $H$ now
 gives $D(y)=q_G(y)$ throughout $[u,v]$.
+
+\paragraph{Why the scale and the interval matter.}
+Here $D'(y)=H(y)\le1$. In the unscaled example of
+Figure~\ref{fig:shape}, $F_{1/2}'(0)=\E|G|^{3/2}<
+(\E G^2)^{3/4}=1$ by strict concavity of $x^{3/4}$. The inverse
+slope therefore exceeds one already at zero and increases thereafter.
+Even after rescaling, the two volumes have different expansions
+at the origin when $F(l)\sim cl$, $c>0$, and $0<w<1$.
+\[
+ D(y)=wy+\frac{(1-w)c}{2\kappa}y^2+o(y^2),\qquad
+ q_G(y)=\frac{c_2}{c_1 F_\delta'(0)}y+O(y^3).
+\]
+The first follows by integrating $H$. The Gaussian inverse is
+smooth and odd, so it has no quadratic term. Even if the first
+derivatives agree, these volumes cannot coincide on any
+neighborhood of zero in this FIFO class.
 \section{Proportional contracts and the timing of decisions}\label{sec:prop}
 The marginal recursion controls the transition in
 Proposition~\ref{prop:small} and the duration of inaction when
@@ -5180,10 +5239,11 @@ choices unchanged.
 
 Under the stated linear cash preferences the same price-taking
 policies remain optimal and implement the same prices and exponents.
-For each account or fixed coalition, measure total trading cash
-gain from initial endowments, including compulsory adjustments and
-terminal inventory reconciliation at $m$. No cash arbitrage is
-possible in the following test.
+Measure each account's or fixed coalition's trading cash gain from
+initial endowments, including compulsory adjustments and contractual
+inventory reconciliation at $m$. The discretionary trader must end
+flat on every path and has no right to unwind at $m$. No cash
+arbitrage is possible in the following test.
 Fix the membership before trading, allowing a measurable supplier
 mass and requiring the passive account to be held as a whole.
 Keep tasks, orientations, price schedules and settlement rights
@@ -5377,8 +5437,9 @@ the entire potential almost surely. Its derivative determines
 $P_t$ almost everywhere. To recover every price on a nondegenerate
 interval, one can use the right limit at each point and the left
 limit at the upper endpoint throughout. Here the trader carries
-a position between public curves. Each sealed call in
-Theorem~\ref{thm:timing} resets depth for the next trade.
+a position between public curves. In Theorem~\ref{thm:timing} only
+the current net imbalance enters each sealed call. Earlier trades
+may change the next schedule.
 
 On a finite tree suppose $P_v(x)=M_v+\operatorname{sgn}(x)K_v|x|^{\delta_v}+o(|x|^{\delta_v})$, with positive coefficients and exponents and zero interior to $K$. The first-order test in both signs gives $\E_v M_c=M_v$. Then $\delta_c\ge\delta_v$ on every positive-probability edge, since a smaller exponent dominates the parent's integrated premium. Also $\E_v[K_c\ind_{\{\delta_c=\delta_v\}}]\le K_v$. An ask measured after subtracting a positive spread does not meet the expansion at a common midpoint. For exact powers on $[-L,L]$ the martingale and edge tests together with
 \[
@@ -5444,7 +5505,7 @@ for the claims, proofs, computations and references in this working paper.
 \phantomsection
 \addcontentsline{toc}{section}{References}
 \bibliographystyle{abbrv}
-\bibliography{gpc-v-p5}
+\bibliography{gpc-v-p6}
 \endgroup
 \clearpage
 \section{Core notation}\label{app:notation}
