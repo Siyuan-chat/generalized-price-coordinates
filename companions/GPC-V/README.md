@@ -2,26 +2,26 @@
 
 ## Stable Exponents of Market Impact
 
-**Mathematical and editorial audit, Pass 4 · 17 December 2026** · [Companion papers](../README.md)
+**Referee revision, Pass 5 · 17 December 2026** · [Companion papers](../README.md)
 
 | Edition | Manuscript | Source |
 | --- | --- | --- |
-| Series working paper · 72 pages | [GPC_V_Price_Impact.pdf](GPC_V_Price_Impact.pdf) | [GPC_V_Price_Impact.tex](GPC_V_Price_Impact.tex) |
-| Standalone review copy · 72 pages | [Stable_Exponents.pdf](Stable_Exponents.pdf) | [Stable_Exponents.tex](Stable_Exponents.tex) includes the series source |
+| Series working paper · 75 pages | [GPC_V_Price_Impact.pdf](GPC_V_Price_Impact.pdf) | [GPC_V_Price_Impact.tex](GPC_V_Price_Impact.tex) |
+| Standalone review copy · 75 pages | [Stable_Exponents.pdf](Stable_Exponents.pdf) | [Stable_Exponents.tex](Stable_Exponents.tex) includes the series source |
 | Separate research note · 6 pages | [GPC_V_Grid_Tests.pdf](note/GPC_V_Grid_Tests.pdf) | [GPC_V_Grid_Tests.tex](note/GPC_V_Grid_Tests.tex) |
 
 Two groups of sellers hold the same inventory. One group can deliver its remaining stock. In the other, a customer's purchase from each seller is capped by the square of her funding task. In the opening example these two markets have square-root and cube-root impact. The paper asks when the earlier allocation of trades can itself produce a different power.
 
 ### Reading guide
 
-At inventory threshold $p$, count a seller from the point at which she starts to trade until her delivery limit binds. Integrating this fraction gives cumulative supply $D(p)$. When the sellers share a marginal premium schedule, the ratio of the price order to the supply order gives the impact exponent. Figure 1 and Table 1 distinguish a limiting power from a local slope measured at a transition.
+At inventory threshold $p$, count a seller from the point at which she starts to trade until her delivery limit binds. Integrating this fraction gives cumulative supply $D(p)$. When the sellers share a marginal premium schedule, the ratio of the price order to the supply order gives the impact exponent. Table 1 distinguishes powers in a fixed model from expansions with several changing scales. Figure 3 compares price and local elasticity. Figure 4 changes the price order on a fixed supply curve.
 
 | Comparison | What to look for | Main results and proofs |
 | --- | --- | --- |
 | Same quota, different access | A protected fill and a persistent account rank at a fixed reference price leave different numbers of sellers at target. In the protected market with divisible shares the deterministic square-root limit requires $N^2q\to\infty$. | Theorem 3.1, Section 3.2, Appendices A–B |
-| Changes in costs, payments and replenishment | Four strict inequalities characterize stability for the current objective. Three perturbations have different finite population requirements. | Proposition 4.1, Theorems 4.2–4.3, Figure 3, Appendices C–D |
+| Changes in costs, payments and replenishment | Four strict inequalities characterize stability for the current objective. Three perturbations have different finite population requirements. | Proposition 4.1, Theorems 4.2–4.3, Figure 2, Appendices C–D |
 | Sellers anticipate a customer | The critical slope for $h(l)=\xi l$ is $a/(b\omega)$. Two limits with the same tangent yield different exponents. A common customer price curve can conceal different preparation costs. | Theorem 5.1, Example 5.2, Proposition 5.3, Tables 2–3, Appendices E–F including Proposition E.1 |
-| Sellers anticipate future payments | A contract test determines the response. With proportional retention and occasional full resets, the crossover volume is of order $\beta^2$ as the weight on future costs vanishes. | Theorems 6.1–6.2, Propositions 6.3–6.4, Figure 4, Appendix G |
+| Sellers anticipate future payments | A contract test determines the response. For $F(l)\sim cl$ with $c>0$, frozen commitments and proportional retention with both resets and carryover, the crossover volume is of order $\beta^2$ as the weight on future costs vanishes. | Theorems 6.1–6.2, Propositions 6.3–6.4, Figures 3–4, Appendix G |
 | Who pays for a change in tomorrow's stock? | Change the quote on a given book, then compare a new equilibrium for each size with a replacement order on a fixed positive-volume book. | Propositions 6.5–6.6, Table 4, Appendix M |
 | Submission and round trips | The payment bound for an aggregate path and the gain to one trader answer different questions. In exogenous sealed calls the test uses the interval between one-sided conditional mean quotes. | Theorem 7.1, Appendices N–O |
 | Finite markets and background orders | With protected fills the signed response resolves the larger of the task and background scales precisely when $N^2\max(q,\sigma)\to\infty$. Persistent ranks give distinct conditions in probability and in mean. | Theorem 7.2, Appendix H, Figure 5 |
@@ -30,7 +30,11 @@ At inventory threshold $p$, count a seller from the point at which she starts to
 
 ### Scope of this revision
 
-The [Pass 4 audit](Pass_4_Audit.md) traces which powers arise in equilibrium and which are specified in the primitives. It records a coordination counterexample to unrestricted uniqueness, the scope of the small-discount expansion and the distinction between positive expected gain and pathwise arbitrage. Read the main argument on pages 1–34. The guide on page 34 links to each group of proofs. Theorem 8.1 is on page 32 and the curvature proof starts on page 52.
+The [Pass 5 response](Pass_5_Response.md) maps the review to the revised arguments and computations. The main text occupies pages 1–36, with a linked proof guide on page 36. The [Pass 4 audit](Pass_4_Audit.md) refers to the earlier edition.
+
+Theorem 4.2 on page 13 fixes the allocation family and a current objective. Page 19 shows that an anticipated customer can instead make linear impact stable when the delivery limit varies. The counterexample on page 25 changes the task law and produces a transition of order $\beta^3$. Appendix L.2 separates the continuous transition coefficient from grid estimates. Proposition N.1 on page 69 specifies conditional support over the entire settlement batch.
+
+Theorem 8.1 on page 33 compares two specified profiles. Appendix H.1 begins on page 54. Its final construction gives a market without background orders that reproduces a scaled Gaussian response on an interval away from zero. Observations of account states can help distinguish such markets.
 
 To apply the Gaussian comparison at several fixed positive ratios $q_i/\sigma$ on the same protected book, the finite market must resolve the background scale. Section 8.2 gives a sequence with $q_i/\sigma=i$ and $N^2\sigma\to0$ on which the spread dominates every size. Even in the exact limiting families, there is no uniform lower bound on the separation in noisy data.
 
@@ -44,7 +48,7 @@ The two editions share the same mathematical source. The series version retains 
 
 ### Build and reproduce
 
-The source embeds the bibliography and all six figures. Use pdfLaTeX, BibTeX, Latin Modern, microtype, AMS, booktabs, tabularx, TikZ and PGFPlots 1.18 or newer. Run from this directory in a fresh build folder.
+The source embeds the bibliography and all six figures. Use pdfLaTeX, BibTeX, Latin Modern, microtype, AMS, booktabs, tabularx, capt-of, TikZ and PGFPlots 1.18 or newer. Run from this directory in a fresh build folder.
 
 ~~~sh
 set -eu
@@ -63,13 +67,15 @@ cp GPC_V_Price_Impact.tex Stable_Exponents.tex note/GPC_V_Grid_Tests.tex "$out/"
 printf 'Built in %s\n' "$out"
 ~~~
 
-[check_r1.py](check_r1.py) uses only the Python standard library. It checks the sufficient bounds for two sets of parameters and compares the elasticity with centered differences of a numerical inverse of the two-term depth. This checks arithmetic in the limiting formula. The market simulations are separate. [make_figures.py](make_figures.py) reproduces Figures 3, 5 and 6. Figures 1, 2 and 4 use analytic formulas and the event sequence directly in TeX.
+[check_r1.py](check_r1.py) uses only the Python standard library. It checks the sufficient bounds for two sets of parameters and compares the elasticity with centered differences of a numerical inverse of the two-term depth. This checks arithmetic in the limiting formula. The market simulations are separate. [make_figures.py](make_figures.py) reproduces Figures 2, 5 and 6. Figures 1, 3 and 4 use analytic formulas and the event sequence directly in TeX.
 
 [check_pass2.py](check_pass2.py) checks the opening cubic volume, the residual quota at six pro rata shares, and the powers and coefficient ratio in Table 4. For the four vanishing caps in Table 3 it iterates the seller's first-order condition and cumulative customer supply using NumPy. Funding tasks and order sizes are uniform, with maximum customer size $10^{-5}$. The impact powers enter only after the iteration, for comparison. The calculation uses two logarithmic grids and a price secant from $10^{-38}$ to $10^{-27}$ to isolate the mathematical limit. These synthetic scales have no empirical calibration.
 
 [check_pass3.py](check_pass3.py) uses NumPy and SciPy. It tests the quote interval with a spread, verifies 190 order-grid identities by rational arithmetic and integrates the Gaussian response independently of the figure code. Matching the endpoints $q=1/4,4$ in Figure 6 gives impacts of 1.344161 and 1.213595 at $q=2$. At $\delta=1/4$ the script constructs a three-size match at $q=1/4,2,4$ by solving for a horizontal rescaling of the average. It also checks the duration identity. These computations illustrate the analytical proof.
 
 [check_pass4.py](check_pass4.py) uses SymPy (tested with 1.14.0). It verifies both curvature identities, the fourth-order term at the cutoff, the example of a market dominated by the spread, the signs for fractional and whole lots, two size regimes under a common daily clock and the eight rows of Table 5. Include SymPy in the environment for this check.
+
+[check_pass5.py](check_pass5.py) adapts the referee checks and uses only the standard library. The cash-law moment recursion encloses $A_0$ by outward rounding. The script also checks the two price profiles, the three-size match at one quarter, settlement support, second-round quota slack, moving-market slopes, quadratic funding tasks and the no-background replication of a Gaussian response.
 
 For numerical reproduction, the reference environment used Python 3.12 with the [recorded packages](phase7/requirements.txt). The following commands run the archived comparisons in temporary storage, reproduce the joint market and compare all three regenerated figures with the paper.
 
@@ -80,6 +86,7 @@ python3 -B check_r1.py
 python3 -B check_pass2.py
 python3 -B check_pass3.py
 python3 -B check_pass4.py
+python3 -B check_pass5.py
 python3 -B research/replay_26.py > "$out/replay.txt"
 grep ' MATCH ' "$out/replay.txt"
 OPENBLAS_NUM_THREADS=1 python3 -B research/bridge_26.py > "$out/joint.txt"

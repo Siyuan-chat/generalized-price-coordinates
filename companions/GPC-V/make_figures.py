@@ -1,6 +1,6 @@
-"""Regenerate Figures 3, 5 and 6 from the archived experiments and model formulas.
+"""Regenerate Figures 2, 5 and 6 from the archived experiments and model formulas.
 
-Figures 1, 2 and 4 use the analytic formulas and event timing in TeX.
+Figures 1, 3 and 4 use the analytic formulas and event timing in TeX.
 
 Run 'python3 make_figures.py --check' in the directory containing research/. Requires
 NumPy, SciPy and Matplotlib (imported by the original transition routines).
