@@ -1,7 +1,7 @@
-% Generalized Price Coordinates V, structural revision, Pass 3. Compile in a clean directory.
+% Generalized Price Coordinates V, structural revision, Pass 4. Compile in a clean directory.
 % For the independent title page use the provided Stable_Exponents.tex wrapper.
 % Figures and bibliography are embedded. Run pdfLaTeX, BibTeX and pdfLaTeX twice.
-\begin{filecontents*}{gpc-v-p3.bib}
+\begin{filecontents*}{gpc-v-p4.bib}
 @unpublished{yeGPC,
  author={{GPT-6.3 Astra} and {Siyuan Ye}},
  title={{Generalized Price Coordinates}},
@@ -127,6 +127,16 @@
  title={{\href{https://doi.org/10.1214/ECP.v12-1240}{Martingale selection problem and asset pricing in finite discrete time}}},
  journal={Electronic Communications in Probability}, volume={12}, pages={1--8}, year={2007}
 }
+@article{toth,
+ author={T{\'o}th, B. and Lemp{\'e}ri{\`e}re, Y. and Deremble, C. and de Lataillade, J. and Kockelkoren, J. and Bouchaud, J.-P.},
+ title={{\href{https://doi.org/10.1103/PhysRevX.1.021006}{Anomalous price impact and the critical nature of liquidity in financial markets}}},
+ journal={Physical Review X}, volume={1}, pages={021006}, year={2011}
+}
+@misc{flow,
+ author={Muhle-Karbe, Johannes and Ouazzani Chahdi, Youssef and Rosenbaum, Mathieu and Szymanski, Gr{\'e}goire},
+ title={{A unified theory of order flow, market impact, and volatility}},
+ howpublished={\href{https://arxiv.org/abs/2601.23172v2}{arXiv:2601.23172v2}}, year={2026}
+}
 \end{filecontents*}
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
@@ -140,7 +150,8 @@
 \definecolor{rust}{HTML}{A04422}
 \definecolor{deepblue}{HTML}{254F68}
 \usepackage[colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue]{hyperref}
-\renewcommand{\qedsymbol}{}
+\hypersetup{bookmarksopen=true,bookmarksopenlevel=1}
+\renewcommand{\qedsymbol}{\textcolor{deepblue}{\ensuremath{\scriptstyle\Box}}}
 \AtBeginDocument{\renewcommand{\eqref}[1]{\hyperref[#1]{\textup{(\ref*{#1})}}}}
 \numberwithin{equation}{section}
 \interfootnotelinepenalty=10000
@@ -235,25 +246,25 @@
 \maketitle
 
 \begin{abstract}
-We use generalized price coordinates to classify market impact by the
-quantity sellers can deliver and the marginal cost of delivering it.
-A rationed auction determines who remains close to a target inventory.
-We derive the distribution of these shortages from cash obligations,
-replenishment and equilibrium fills. With current obligations and weighted
-pro rata allocation, the square root is the unique power stable on an
-open dense set of primitives. A persistent queue of accounts can leave
-a positive fraction at target and produce linear impact. Restricted
-replenishment and financing costs admit powers of one third and two
-thirds. When sellers anticipate a customer, a critical linear supply limit gives
-$1/\sqrt{2}$ under a regular customer size law. With proportional retention,
-occasional full replenishment and a small continuation weight $\beta$,
-a linear region of width proportional to $\beta^2$ precedes a square-root
-range. Charging future inventory costs can change the exponent from two
-thirds to one third on the same book. We derive the sharp finite-market
-resolution condition and study round-trip costs under different submission
-rules. Averaging over background orders also produces a linear region.
-For a square-root book, observations at three distinct sizes distinguish
-the two limiting transition curves even when their scales are unknown.
+A rationed auction changes the price of the next trade by changing
+which sellers remain close to their inventory targets. We derive
+their shortages from cash obligations, replenishment and equilibrium
+fills. With current obligations and weighted pro rata allocation,
+the square root is the only stable impact power. Four strict
+conditions characterize its open dense domain in the specified
+space of primitives. Persistent account priority can instead leave
+a positive mass of sellers at target and produce linear impact.
+When sellers value future inventory, even a protected fill can
+lead to linear impact at the origin. Under proportional retention
+with occasional full resets, the linear region has width of order
+$\beta^2$ as the continuation weight $\beta$ vanishes. A square-root
+region follows. Gaussian averaging over background orders gives
+the same two limiting powers. In generalized price coordinates,
+volume per unit of impact is affine in impact for the first limiting
+profile and strictly convex for the second. Three exact prices at
+distinct positive sizes separate the profiles even with unknown
+scales. We also determine when a finite market resolves the limits
+and how submission rules affect round-trip costs.
 \end{abstract}
 
 \section{Introduction}
@@ -288,13 +299,14 @@ $I_1(q)=\sqrt q$ and $I_2(q)\sim(3q/8)^{1/3}$.
 The same sellers enter at the same premiums. They run out of
 authorized volume at different prices.
 
-The quadratic cap is a deliberate change of rule in an unexpected
-trade. Our main comparison keeps the delivery rule fixed and changes
-who traded at the earlier auction. We ask when that change alters
-the exponent, which perturbations preserve it, and how large an
-order must be for a finite market to reveal it.
+The cap in this example changes what a seller can deliver.
+Our main experiment keeps that right fixed. We change who
+obtains a fill in the earlier auction and trace the effect on
+the next buyer's price.
 
 \subsection{The two quantities that determine the power}
+The general classification is summarized in Table~\ref{tab:map}.
+Appendix~\ref{app:notation} collects the notation.
 Suppose sellers share a continuous, strictly increasing marginal cost
 $\mathcal P(p)$ at inventory shortage $p$. At premium $\mathcal P(p)$, a seller with shortage $X<p$ would
 sell $p-X$ shares, subject to her delivery limit. Write $Y_{\max}$ for the seller's maximum
@@ -384,38 +396,39 @@ as $\beta,q\downarrow0$. At $x=1$ the linear and quadratic terms in
 volume contribute equally. See Propositions~\ref{prop:readout} and~\ref{prop:small}.}\label{fig:map}
 \end{figure}
 
-\paragraph{Where the square root enters.}
-With stock alone and $\mathcal P(p)=bp$, the assertion $I(q)\sim K\sqrt q$
-is equivalent to $D(p)\sim b^2p^2/K^2$, hence to
-$H(p)\sim 2b^2p/K^2$. To obtain the last implication, bound $H(p)$
-by the two difference quotients of $D$ on either side of $p$
-over intervals of length $\epsilon p$, then send $p$ and $\epsilon$
-successively to zero. A positive finite shortage density at zero would
-therefore settle the question in advance. We derive this count
-from decisions. With delivery caps $A$ can fall, so this argument
-using monotonicity applies only to $H$. If marginal costs differ
-across sellers, one must first aggregate their offers at each price.
+\paragraph{What has to be derived.}
+With stock alone and $\mathcal P(p)=bp$,
+\[
+ I(q)\sim K\sqrt q\quad\Longleftrightarrow\quad
+ D(p)\sim b^2p^2/K^2\quad\Longleftrightarrow\quad
+ H(p)\sim 2b^2p/K^2 .
+\]
+For the second equivalence, sandwich $H(p)$ between the two
+one-sided difference quotients of $D$ over intervals of length
+$\epsilon p$, then send $p$ and $\epsilon$ successively to zero.
+Assuming a positive finite shortage density at zero would settle
+the question in advance. We derive the count from equilibrium
+fills. With delivery caps, $A$ can fall and this monotonicity
+argument no longer applies. Heterogeneous marginal costs require
+aggregating offers at a common price.
 
-For current obligations under weighted pro rata allocation, four
-strict inequalities characterize stability in the space of Theorem~\ref{thm:stable}.
-The task density at zero and the inventory cost curvature at zero
-are positive, the funding curvature has a positive floor across types,
-and an offer can exceed even a small shortage with positive
-probability, $\Pr(T(0)<0)>0$ in Section~\ref{sec:stability}.
-Only the square root is stable, on this open dense set. With future
-payments and a fixed positive continuation weight, the linear and
-square-root responses are both dense under weak changes in contract
-laws (Proposition~\ref{prop:dense}).
+Theorem~\ref{thm:stable} identifies four conditions for stability
+under weighted allocation. Small tasks have positive density,
+inventory and financing costs have positive curvature at zero
+uniformly over types, and replenishment can offer spare capacity.
+These conditions concern the primitives of a current payment
+problem. With future payments, weak perturbations of the contract
+law can switch the response at zero between linear and square root
+(Proposition~\ref{prop:dense}). The width of the linear region then
+matters as much as the limiting power.
 
 \subsection{What changes across markets}
-A first auction at a fixed price allocates a limited quantity.
-If a seller can secure a fixed positive fraction of her capacity, a small payment
-after full replenishment leads to a small sale. With a persistent
-rank, the quota can repeatedly run out before a seller is served. Many of these sellers then have their
-full inventory available to the next buyer. The distinction concerns
-accounts across auctions. A later order can outrank an earlier one
-by offering a better price on a continuous book. The opportunity
-to improve a quote alone gives no lower bound on the fill.
+At the reference price a protected seller can secure a fixed
+fraction of capacity. Under persistent account priority a seller
+may repeatedly miss the quota and return fully stocked. These
+are rules for allocating a fixed quantity across accounts. Price
+improvement on a continuous book can change order priority without
+guaranteeing a fill (Section~\ref{sec:orderaccess}).
 
 \begin{table}[!ht]
 \centering
@@ -434,7 +447,7 @@ Stability & Current obligations and weighted allocation, allowing changes to off
 \midrule
 Customer limit & $h(l)=\xi l$ below or above $\xi_*=a/(b\omega)$ in the pro rata market & $1/2$ or $1$ & Thm.~\ref{thm:joint}\\
 & At $\xi_*$ with $G(q)\sim c_Gq$ and an exactly linear limit & $1/\sqrt{2}$ & Prop.~\ref{crit}\\
-Timing of cost & Same supply of order $1+\alpha$, $0<\alpha<1$, with frozen or future costs & $\frac{1}{1+\alpha}$ or $\frac{\alpha}{1+\alpha}$ & Prop.~\ref{prop:readout}\\
+Timing of cost & Same supply of order $1+\alpha$, $\alpha=1/r\in(0,1)$, with frozen or future costs & $\frac{1}{1+\alpha}$ or $\frac{\alpha}{1+\alpha}$ & Prop.~\ref{prop:readout}\\
 Order size & For $Z=RX^{\rm old}$ with $0<\rho<1$, $q\ll q_\beta$ or $q_\beta\ll q\ll1$ as $q,\beta\downarrow0$ & $1$ or $1/2$ & Prop.~\ref{prop:small}\\
 \midrule
 Resolution & Divisible shares, protected access and $N^2q\to\infty$ & $1/2$ & Thm.~\ref{thm:main}\\
@@ -448,41 +461,52 @@ The final row describes a signed average. Theorem~\ref{thm:shape}
 compares two explanations of the small-order linear region.}\label{tab:map}
 \end{table}
 
-\paragraph{Three comparisons.}
-Table~\ref{tab:map} separates three decisions. Theorem~\ref{thm:main}
-varies access to a fill at fixed objectives. A seller may keep stock
-for a customer in Theorem~\ref{thm:joint} or for a future payment in
-Theorem~\ref{thm:g}. Finally, given the stock, which costs must
-the quote cover? For instance, when $D(p)\sim K_Dp^{3/2}$,
-a premium proportional to $p$ gives $2/3$. A premium proportional
-to $\sqrt p$ gives $1/3$. In Proposition~\ref{prop:readout} both quotes arise on the same
-stationary book. The first charges for today's inventory, the second
-also for the effect on tomorrow's payment.
+\paragraph{Reading the comparisons.}
+Table~\ref{tab:map} separates allocation, preparation and pricing.
+Theorem~\ref{thm:main} changes access to a fill at fixed objectives.
+Sections~\ref{sec:sealed} and \ref{sec:g} let a seller reserve stock
+for a customer or a future payment. Proposition~\ref{prop:readout}
+then fixes inventory and changes which costs the quote must cover.
+Sections~\ref{sec:test} and \ref{sec:tests} turn to execution and
+to the response an observer measures.
 
 \paragraph{Related work.}
 Farmer et al.\ \cite[Proposition~2 and Eqs.~(16) and (19)]{farmer2013}
-combine martingale pricing with equality between the mean execution
-price and the post-trade price. In their model a Pareto exponent
-of $3/2$ for the tail of metaorder size yields asymptotically
-square-root immediate impact. Here the order can be specified by the
-buyer. The relevant probability is that a supplier has little
-inventory shortage after a previous trade.
+derive square-root impact from fair pricing and a metaorder tail
+of index $3/2$. Muhle-Karbe et al.\ \cite{flow} link the exponent
+$2-2H_0$ to persistence $H_0$ of core order flow. Here a buyer
+can specify the order size. We study the distribution of shortages
+on the supplying side.
 
-Alfonsi, Fruth and Schied \cite{afs} invert cumulative depth in a general book. Our depth is a normalized increment of the share coordinate $\Psi$. At uniform clearing the payment is the clearing price times quantity. A sweep integrates marginal prices and has a different cash flow. Donier et al.\ \cite[Appendix B]{donier} establish local linearity of a latent book for a class of nonuniform order sources. Our perturbations act on the earlier inventory and allocation decisions. Donier and Bouchaud \cite{walras} vary time between auctions and derive a linear region that shrinks as trading becomes continuous. Itkin \cite[Eq.~(20) and Remark~1]{itkin} uses the same positive-part integral as \eqref{eq:depth} for a counterflow \emph{rate}. His threshold measure can have an atom at zero or a positive density there, producing a linear or quadratic leading term. Our question is how an earlier allocation generates the measure for the next \emph{quantity} clearing.
+T\'oth et al.\ \cite{toth} derive a V-shaped mean latent book under
+diffusive price dynamics. Donier et al.\ \cite[Appendix~B]{donier}
+show how local linearity survives nonuniform order sources.
+Itkin \cite[Proposition~2 and Remark~1]{itkin} integrates
+positive parts over thresholds to obtain a counterflow rate.
+Our thresholds are inventories after equilibrium allocation.
+The perturbations act on tasks, costs and replenishment offers.
 
-Field and Large \cite{field} compare strategic reports and displayed depth under time priority and pro rata matching. Bochet, Sakai and Thomson \cite{bochet} study implementation of the uniform allocation through preference reports. Yang et al.\ \cite{yang} simulate secondary priority rules with heterogeneous traders. We use a local property of realized fills. Rules may disagree on large allocations while protecting exactly the same set of small inventory shortfalls.
+Field and Large \cite{field} study strategic depth under time
+priority and pro rata matching, Bochet et al.\ \cite{bochet}
+analyze implementation of the uniform rule, and Yang et al.\
+\cite{yang} simulate secondary priority rules. We isolate a
+property of small fills shared by rules that may allocate large
+trades differently.
 
-Bucci et al.\ \cite{co} obtain linear small-task impact by averaging
-a signed power over background flow. Theorem~\ref{thm:average}
-gives the resolution condition on a random finite book down to
-a one-unit task. Theorem~\ref{thm:shape} distinguishes this
-averaging mechanism from two terms in supply by testing the
-curvature of volume per unit of impact. For these two limiting
-profiles with known exponent $\delta$, three sizes suffice if
-$1/3\le\delta<1$ and four if $0<\delta<1/3$. The share and cash coordinates in
-Section~\ref{sec:prep} follow the generalized price coordinates
-framework \cite{yeGPC}. We derive both here, including the
-convention at a spread.
+Alfonsi et al.\ \cite{afs} invert cumulative depth in a general
+book. Section~\ref{sec:prep} derives the share and cash coordinates
+of \cite{yeGPC} directly, including the spread and the payment
+difference between a uniform clearing and a sweep.
+
+Donier and Bouchaud \cite[Fig.~5 and Eq.~(29)]{walras} obtain a
+linear region that shrinks with the time between auctions.
+Bucci et al.\ \cite[Appendix~B, Eqs.~(23)--(25)]{co} compute the
+Gaussian average of a signed square root. We derive the scale at
+which a finite book resolves this average (Theorem~\ref{thm:average})
+and compare its shape with the transition due to inventory retention.
+For a common known exponent $\delta$, Theorem~\ref{thm:shape}
+gives the minimum number of sizes needed in the worst case,
+three for $1/3\le\delta<1$ and four for $0<\delta<1/3$.
 
 \section{The market and its price coordinates}\label{sec:prep}
 Traders submit orders to an intermediary that matches them and
@@ -541,7 +565,10 @@ $R_i$ independent of $L_i$.
 Let $A_{\rm cash}$ and $Y_{\rm due}$ be independent nonnegative
 amounts with $|Y_{\rm due}-A_{\rm cash}|\le m$. Conditional on
 $Y_{\rm due}>A_{\rm cash}$ the task is $L=(Y_{\rm due}-A_{\rm cash})/m$.
-Only sellers with positive tasks participate in preparation.
+Each of the $N$ pairs draws from this conditional law every round.
+Only these accounts quote in the subsequent clearing. An additional
+positive mass of restored sellers without a task, if eligible to
+deliver, would itself create a linear term in \eqref{eq:active}.
 \begin{lemma}[Cash overlap]\label{lem:overlap}
 If the original densities $u,v\in L^2$ have positive inner product,
 then
@@ -636,9 +663,10 @@ quota, since a seller below target could otherwise increase her report.
 Copy an active equilibrium on both sides. Each faces at least $Nd$
 in opposing reports after any unilateral change on its own side.
 With total targets at most $Nd$, both sides can report their targets.
-We select the same measurable active equilibrium on both sides using
-current and past information. An internal transfer at $m$ can restore
-paired holdings after a deviation. Other coordination outcomes can coexist.
+We mirror the same measurable one-sided selection using current
+and past information. Each account's loss is assessed on its own
+executed fill before any balancing transfer at $m$
+(Appendix~\ref{app:extension}). Other coordination outcomes can coexist.
 
 \subsection{From inventory to a clearing price}\label{sec:price}
 Settle the preparation assignments. During the measurement window
@@ -672,7 +700,7 @@ A uniform clearing pays the last price for every share. The
 difference has a useful expression even at a positive spread.
 
 \begin{lemma}[Cost of a uniform clearing]\label{lem:fenchel}
-Put $\mathcal V(x)=N\int_0^{x/N}P_N(u)\,\dd u$ for $|x|\le Nd_N$,
+Assume $d_N>0$. Put $\mathcal V(x)=N\int_0^{x/N}P_N(u)\,\dd u$ for $|x|\le Nd_N$,
 and $+\infty$ outside. For $|S-m|\le b$ and $x=\Psi(S)$,
 \begin{equation}\label{eq:dual}
  S\in\partial\mathcal V(x),\qquad
@@ -698,20 +726,19 @@ Fenchel--Young at $x_0$ proves \eqref{eq:fy}.
 \end{proof}
 
 \paragraph{Economic assumptions and accounting.}
-Paired accounts balance stock at $m$. Starting from cash balances
-$C_0+mX_i$ and $C_0+m(1-X_i)$, trading at $m$ preserves this form.
-In a uniform clearing an account can retain its previous position.
-Thus $s(P-m)\Delta y\ge\Delta C$. At position $y$ the cash balance
-is at least its initial value plus $smy+C(X_i+y)-C(X_i)$, hence at
-least $C_0$ on either side.
-The payment budget is separate from trading collateral.
-External traders finance their own positions. Appendix~\ref{app:extension}
-specifies transfers and the active implementation. Replenishment, funding,
-access and the right to quote again determine the supply count.
-Charging for future commitments can change the marginal cost at
-that same count. The cost inequality compares two payments on a
-fixed book. Trading across books also requires a model of the
-information available at submission.
+Paired accounts balance stock at $m$. Trading at $m$ preserves cash
+balances of the form $C_0+mX_i$ and $C_0+m(1-X_i)$. In a uniform
+clearing the option to retain the old position gives
+$s(P-m)\Delta y\ge\Delta C$. At position $y$ the balance is at
+least its initial value plus $smy+C(X_i+y)-C(X_i)$, hence at
+least $C_0$ on either side. Payment budgets and external orders
+have separate funding (Appendix~\ref{app:extension}).
+
+The count in \eqref{eq:active} uses the resulting shortage and
+delivery rights. Pairing closes the accounts. The funding deadline,
+access to a fill and eligibility to quote again determine who
+contributes to the count. The cost charged on delivery determines
+the premium at that count.
 
 \section{Access to execution}\label{sec:main}
 
@@ -884,7 +911,7 @@ range, and $q_\theta\sim\kappa\theta^2/8$ as $\theta\downarrow0$.
 Taking the protected share to zero before reducing the order size
 can change the limiting exponent.
 
-\subsection{Order priority and access to a fill}
+\subsection{Order priority and access to a fill}\label{sec:orderaccess}
 Suppose both queues use the same permutation each round, with
 the sequence of permutations independent of all innovations.
 Keep $\theta=0$, $d<\mu$ and $n_N\to\infty$. For every
@@ -918,12 +945,10 @@ meets a vanishing fraction of sellers or a positive mass at target.
 
 \section{Stability and market size}\label{sec:selection}
 
-Section~\ref{sec:main} held the sellers' objectives fixed and changed
-the allocation. We now keep the current payment deadline and let
-the funding costs, replenishment offers and distribution of tasks
-vary. Three questions arise in turn. Which features of an account
-make its next sale cheap? Which persist when the inputs change?
-How many such accounts must be present to see the predicted price?
+We first compute how small payments, residual shortages and costs
+combine when their local orders are given. We then remove those
+power assumptions and ask which responses persist when the
+underlying functions and laws change.
 
 \subsection{The two costs of a sale}\label{sec:local-orders}
 At residual shortage $Z$ and task $L$, the seller chooses a target
@@ -1008,9 +1033,9 @@ independence and protection, \eqref{eq:local} gives
  \lim_{u\downarrow0} H(u)/u=(c/\kappa)\Pp(Z=0).
 \]
 The limit follows by dividing by $u$ and applying dominated
-convergence. When the support of $X$ reaches zero, a positive reset
-probability is therefore necessary and sufficient for a finite,
-positive square-root coefficient. If the mass vanishes, then
+convergence. When the support of $X$ reaches zero, $\Pr(Z=0)>0$
+is necessary and sufficient for a positive finite square-root
+coefficient. If that mass vanishes, then
 $D(p)=o(p^2)$ and $I(q)/\sqrt q\to\infty$, allowing logarithmic
 corrections even at exponent $1/2$.
 
@@ -1399,9 +1424,10 @@ on the unit square at every date. One can use the product of
 ranks and independent task histories. The distribution \(F\) is
 continuous with full support and \(F(l)\sim cl\), \(c>0\).
 Stocks are restored before each preparation, so a fill \(f\)
-leaves shortage \(X=f\). We compare the active mirrored allocations
-under pure pro rata and fixed FIFO. Allow any \(a,b>0\), take
-\(m>2b\), and put
+leaves shortage $X=f$. Each side first solves the one-sided game
+at quota $d$. For both pure pro rata and fixed FIFO we mirror the reports as in Section~\ref{sec:prep}.
+For FIFO we can let even the unserved ranks report their targets.
+Allow any $a,b>0$, take $m>2b$, and put
 \[
  \kappa=\frac{a}{a+b},\qquad 0<d<\kappa\E L .
 \]
@@ -1441,10 +1467,11 @@ Write \(\mu_\pi=\E f_\pi(L)\) and \(w_\pi=\Pp(f_\pi(L)=0)\).
 \begin{theorem}[Anticipated orders under a binding quota]\label{thm:joint}
 Fix the preceding primitives except for the customer size law.
 For every sufficiently small \(\bar p\in(0,d)\) and all
-sufficiently small \(\bar Q>0\) given that price bound, the quota
-binds under both rules. Each rule has a unique equilibrium curve among continuous
-\(\pi\) on \([0,\bar Q]\) with \(\pi(0)=0\) and values in \([0,\bar p]\),
-with unique fills up to null sets. Sufficient bounds are given in
+sufficiently small $\bar Q>0$ given that bound, the quota binds
+under both rules in the selected implementation. Each has a unique
+clearing curve among continuous $\pi:[0,\bar Q]\to[0,\bar p]$
+with $\pi(0)=0$, and unique actual fills up to null sets.
+Sufficient bounds are given in
 \eqref{joint:band}.
 
 Under fixed FIFO, \(s_*=d/\mu_{\pi_{\rm FIFO}}<1\) is the fraction
@@ -1804,9 +1831,10 @@ is $H$ for $p<1$. With lower endpoint zero this gives
 \begin{equation}\label{eq:ghdepth}
  D(p)=\E(p-X)_+=\int_0^p H(t)\,\dd t,\qquad I(q)=bD^{-1}(q).
 \end{equation}
-The next theorem establishes this endpoint and tests the contract
-using its action on a hypothetical shortage $p$, before solving
-for the distribution of inventories.
+The next test uses only the response of the contract to a
+hypothetical shortage $p$. The ratio involving $p^2$ below is
+a conclusion of the characterization. Section~\ref{sec:top}
+computes it from the law of offers.
 
 \begin{theorem}[A contract test for the stationary price response]\label{thm:contract}
 Suppose $\Pr(S(r)=0)>0$ for some $r>0$ and $F(l)\sim c l$ with $0<c<\infty$. Define
@@ -1855,10 +1883,11 @@ A positive threshold gives \eqref{eq:linear} by setting $p=0$ in
 \eqref{eq:h}. At zero threshold the two bounds are asymptotically
 equal. Substitute $F(l)\sim cl$ and integrate,
 using $\int_0^p d_S(t)\,\dd t=A_S(p)$, to obtain \eqref{eq:zero}.
-For $\beta>0$, if $D$ dominates $p^2$ then
-$A_S(p)\sim aD(p)/(p_0 c\beta k)$. Otherwise a positive finite
-limit of $D(p)/p^2$ determines a finite limit of $A_S(p)/p^2$
-by subtraction.
+For $\beta>0$ and $\tau=0$, if $D(p)/p^2\to\infty$, then
+$A_S(p)\sim aD(p)/(p_0 c\beta k)$. If $D(p)/p^2$ has a finite
+limit, \eqref{eq:zero} first bounds $A_S(p)/p^2$, then identifies
+its limit by subtraction. A bounded oscillating ratio need not
+give a constant coefficient.
 At the square-root boundary, if $A_S(p)/p^2\to B_0<\infty$,
 the coefficient is
 \[
@@ -1912,13 +1941,12 @@ $I_\beta(q)\sim b\sqrt{2q/K_0}$ if $q/q_\beta\to\infty$.
 \end{proposition}
 
 \paragraph{Mechanism.}
-The value of waiting raises the marginal cost at target by order
-$\beta$. A fraction of order $\beta$ of sellers then stay at
-target. At premium $bp$ these sellers offer $w_\beta p$ shares
-per account. Nearby sellers contribute a further $K_0p^2/2$ to
-leading order. The two groups contribute equally when the price
-increment is of order $\beta$, so the order size at the transition
-is of order $\beta^2$.
+Waiting raises marginal cost at target by order $\beta$.
+A fraction $w_\beta$ of order $\beta$ stays at target and offers
+$w_\beta p$ per account at premium $bp$. For $p$ comparable to
+$\beta$, nearby sellers contribute $K_0p^2/2$ to leading order.
+The terms balance at $p^\times_\beta$, giving volume of order
+$\beta^2$.
 
 \paragraph{Inverting the two volume terms.}
 Couple accounts with a common reset history.
@@ -1947,13 +1975,9 @@ gives the limiting elasticity directly,
  =\frac{D_\beta(p)}{pH_\beta(p)}
  \ \longrightarrow\ \frac12\left(1+\frac{1}{\sqrt{1+8x}}\right).
 \end{equation}
-Figure~\ref{fig:beta} shows the price response itself. Its slope
-on logarithmic axes passes through $2/3$ when
-the two groups supply equal quantities. A slope measured there
-can therefore match a different market's limiting exponent.
-The square-root range here is an intermediate asymptotic under
-proportional retention, with $q\to0$ and $\beta^2/q\to0$.
-At fixed positive continuation weight the limiting slope is one.
+At $x=1$ the limiting slope in Figure~\ref{fig:beta} is $2/3$.
+A transition can therefore mimic another market's limiting power.
+At fixed $\beta>0$ the slope tends to one as $q\downarrow0$.
 
 \begin{figure}[htbp]
 \centering
@@ -1980,9 +2004,9 @@ At fixed positive continuation weight the limiting slope is one.
 \caption{Price in the transition region. Holding $x=q/q_\beta$
 fixed as $\beta\downarrow0$ gives the solid curve
 $(\sqrt{1+8x}-1)/2$. The dashed and dotted lines give the
-linear and square-root limits. At $x=1$ both groups of sellers
-supply equal volumes, and the elasticity in \eqref{eq:betaslope}
-equals $2/3$.}\label{fig:beta}
+linear and square-root limits. At $x=1$ the two leading volumes
+are equal and the limiting elasticity in \eqref{eq:betaslope}
+is $2/3$.}\label{fig:beta}
 \end{figure}
 
 The side of the transition on which the square root appears
@@ -2022,8 +2046,9 @@ Now keep the stationary book fixed. An unexpected buyer arrives
 after the funding deadline. The seller has no new payment due.
 A sale of $y$ shares costs either $C(X+y)-C(X)$ if her future
 assignments are fixed, or $U(X+y)-U(X)$ if the shortage enters
-tomorrow's problem. In the latter experiment the individual seller
-takes tomorrow's trading opportunities as given.
+tomorrow's problem. The seller takes future opportunities as
+given. We price an additional sale. To reflect this schedule
+into strictly positive bids as well, take $m>g(1)$.
 
 For a common differentiable $U$, strong convexity implies that
 $\mathcal P(p)=g(p)$ elicits exactly $(p-X)_+$ shares at every
@@ -2032,10 +2057,9 @@ The first ask becomes $m+g(0)$, so the price increment is
 \begin{equation}\label{eq:dynamic}
  I_{\rm carry}(q)=g(D^{-1}(q))-g(0).
 \end{equation}
-Under proportional retention, Lemma~\ref{lem:regular} gives
-$0<g'(0)<\infty$ for $\E R<1$. Both premiums have order $s_P=1$
-and yield the same exponent. A different contract can change
-the order of the premium.
+With proportional retention and occasional full resets,
+Lemma~\ref{lem:regular} gives $0<g'(0)<\infty$. Both premiums
+then have order one. Changing the contract can separate them.
 
 \begin{proposition}[A change of exponent on the same book]\label{prop:readout}
 Under Theorem~\ref{thm:contract}, take $\beta>0$ and
@@ -2066,11 +2090,10 @@ $p$, including the boundary. Thus $g(0)=0$ and
 and then with $s_P=1/r$.
 \end{proof}
 
-For $r=2$ the two exponents are $2/3$ and $1/3$.
-Every seller enters at the same \emph{inventory threshold}
-in both calculations. What changes is the premium necessary
-to induce that threshold. This is the vertical move in
-Figure~\ref{fig:map}(a).
+For $r=2$ the same inventory thresholds give $2/3$ and $1/3$
+(Figure~\ref{fig:map}(a)). Here the offer law specifies $r$.
+The comparison isolates the effect of charging for future stock
+on a given distribution of inventories.
 
 \subsection{Surprise orders and recurring orders}\label{sec:recurring}
 A regular customer changes the preparation decision as well as
@@ -2101,8 +2124,11 @@ customers. Put
  I_0^{\rm carry}(q)=g_0(D_0^{-1}(q))-g_0(0),\qquad
  I_Q(q)=g_{u(Q)}(D_{u(Q)}^{-1}(q))-g_{u(Q)}(0).
 \]
-In $I_Q$ the buyer replaces the two totals by $+q,-q$ in their
-original orientation, holding the market prepared for $Q$ fixed.
+In $I_Q$ replace the two totals by $+q,-q$ in their original
+orientation. We hold the prepared book and continuation cost
+$U_{u(Q)}$ fixed and use the supply schedule optimal at each
+hypothetical common premium. Optimality at $u(Q)$ alone would
+leave the rest of that schedule undetermined.
 
 \begin{proposition}[Four price experiments]\label{cy:compare}
 In the paired market above suppose $A_J(p)\sim Cp^\alpha$
@@ -2220,8 +2246,9 @@ Start at zero with a price curve satisfying
 $P(u)=P(0+)+Ku^\delta+o(u^\delta)$ as $u\downarrow0$,
 $K>0$, $0<\delta<1$. Three customer orders of size $\eps$
 with independent fair signs are unchanged by interventions.
-A trader able to observe the prints, sell after the second
-and buy back after the third can earn positive expected gain
+After two buys the trader may sell any sufficiently small
+fraction of one customer lot and repurchase it after the third
+print on either branch. This permits positive expected gain
 for all sufficiently small $\eps$.
 
 \item \emph{Sealed calls.}
@@ -2238,8 +2265,10 @@ Every discretionary round trip satisfies
  \boxed{\quad \E\sum_t v_t P_t(B_t+v_t)
               \ \ge\ \E\sum_t\ell_t v_t^2 .\quad}
 \end{equation}
-The sum may include simultaneous calls with dependent signs
-and separate prices. Future schedules may depend on past orders.
+Simultaneous calls may have dependent signs and separate prices.
+All legs use the same reference $m$ and are committed before any
+simultaneous outcome is observed. Future schedules may depend
+on past orders.
 
 \item \emph{Exogenous calls.}
 Allow the conditional mean price to vary. Take a single sequence
@@ -2261,13 +2290,10 @@ order, this reduces to the martingale property of $\E_t P_t(B_t)$.
 \end{theorem}
 
 \paragraph{The mechanism.}
-After two buys the next customer sign is still fair. Concavity of
-the leading power lowers the expected next price. A trader who
-can sell at this point can profit on average. In a sealed call
-the trader must commit before the imbalance is revealed.
-A predictable drift then pays for taking a position only if
-it can overcome the gap between conditional buying and selling
-prices.
+After two buys, concavity lowers the expected next price even
+though the next sign is fair. Selling a small fraction exploits
+that difference. In a sealed call a trader commits earlier and
+must cover the gap between conditional buying and selling prices.
 
 \begin{proof}
 After two buys, sell $\alpha\eps$ and repurchase it just after the
@@ -2279,7 +2305,9 @@ third print. Otherwise abstain. Conditional on entry the mean gain is
 Choose $0<\alpha<2-[(1+3^\delta)/2]^{1/\delta}$.
 Strict concavity makes this interval nonempty and the leading
 coefficient positive. Entry occurs with probability $1/4$.
-A third buy causes a loss for small $\eps$.
+A third buy causes a loss for small $\eps$. Selling a whole
+lot would instead give conditional mean
+$\eps[P(\eps)-P(3\eps)]/2<0$.
 
 For each sealed call decompose the payment as
 \[
@@ -2297,24 +2325,16 @@ exists, two stopping times allow a small trade and reversal with
 positive expected gain. Appendix~\ref{app:clocks} constructs them.
 \end{proof}
 
-\paragraph{Applications to the two customer markets.}
-In Section~\ref{sec:sealed}, conditional symmetry and the
-$1$-Lipschitz volume curve give $\ell_t=b$ in \eqref{joint:cash}.
-The paired calls of Section~\ref{sec:recurring} have opposite signs.
-Under the binding schedules in Appendix~\ref{app:carry},
-$\ell_t=1-\beta(1-\rho)$ works even when a previous order has
-changed the inventories. In both applications the trader submits
-quantities. A commitment to quote on both sides would let the
-realized fill depend on the sign.
-
-\paragraph{The boundaries of the cost test.}
-Appendix~\ref{sec:ledger} shows how contingent fills can earn a
-cash spread and why inventory penalties do not offset cash gains.
-It gives a settlement contract that extends the cash test to
-specified suppliers and coalitions. Appendix~\ref{app:clocks}
-also treats a finite book with a spread, acquisition by a deadline,
-public curves indexed by persistent positions and indivisible
-trades with feedback.
+\paragraph{Applications and limits.}
+Conditional symmetry and $1$-Lipschitz supply give $\ell_t=b$
+in \eqref{joint:cash}. For paired calls with the binding schedules
+of Appendix~\ref{app:carry}, $\ell_t=1-\beta(1-\rho)$ works
+even after earlier orders change inventories. Both tests require
+precommitted quantities. A quote contingent on the realized sign
+can capture a cash spread. Appendix~\ref{sec:ledger} gives this
+counterexample and a settlement variant for fixed coalitions.
+Appendix~\ref{app:clocks} treats deadlines, public curves and
+indivisible orders with feedback.
 
 \subsection{A signed average over an execution window}\label{sec:signed}
 The same clearing price enters two calculations. In a sealed call
@@ -2357,8 +2377,9 @@ $M_t^\pm=m\pm b x_{(1)}\Pr(S_r=0)$, since only a zero
 imbalance places the settlement at the spread.
 
 \begin{theorem}[Transmission to measured impact]\label{thm:average}
-Take either market and the corresponding observation times of
-Theorem~\ref{thm:main}. For all large $N$,
+Take the primitives, allocations and observation times of
+Theorem~\ref{thm:main}, initially without a size restriction
+beyond the window above. For all large $N$,
 $\Pr(\mathcal E_N)\ge1-e^{-c_4N}$ for some $c_4>0$.
 Let $N,r\to\infty$, $u_*\to0$ and put
 $\varphi_\delta(x)=\sgn(x)|x|^\delta$,
@@ -2424,12 +2445,9 @@ fit within the quota and the law satisfies $F(l)\sim0.9l$.
 
 \section{Predictions by order size and duration}\label{sec:tests}
 
-The exponent of a signed mean depends on the scale at which we
-look. We first vary size on a common background. We then let the
-number of background trades grow with duration. These experiments
-answer different questions. The first can distinguish two causes
-of linear impact. The second tests whether the same explanation
-accounts for the transition size and the magnitude of impact.
+Varying order size at a common background separates two sources
+of linear impact. Varying duration tests whether one explanation
+fits both the location and the amplitude of the transition.
 
 \subsection{Two sizes on the same book}
 Let $J$ denote the mean of $J_N$ over a common set of eligible
@@ -2559,15 +2577,12 @@ For a common exponent $0<\delta<1$ compare two families
  \end{aligned}
  \qquad d_1,d_2,c_1,c_2>0 .
 \end{equation}
-For $\delta=1/2$ the first family is the transition in
-\eqref{eq:cross}, with $d_1=w_\beta/b$ and $d_2=K_0/(2b^2)$
-to leading order. The second has $c_1=K\sigma^\delta$ and
-$c_2=\sigma$ in \eqref{eq:mean}. The two comparisons use the
-same zero and price units. Each family permits an unknown
-horizontal and vertical scale. At other exponents the first
-family models the addition of linear volume to a power supply
-curve. We compare exact limiting profiles, holding all parameters
-fixed across sizes within each profile.
+At $\delta=1/2$, \eqref{eq:cross} gives the first profile to
+leading order with $d_1=w_\beta/b$ and $d_2=K_0/(2b^2)$.
+In \eqref{eq:mean} the second has $c_1=K\sigma^\delta$ and
+$c_2=\sigma$. At other exponents the first profile adds linear
+volume to a power supply curve. We compare exact limiting values
+at a common origin, with unknown scales fixed across sizes.
 
 \begin{theorem}[The number of order sizes needed to distinguish two profiles]\label{thm:shape}
 Fix the common exponent $\delta$ in \eqref{eq:profiles}. Both
@@ -2588,10 +2603,10 @@ one from each family, that agree at all three.
 \paragraph{The test in price coordinates.}
 Use the observed premium as the independent variable. Put
 $\nu=1/\delta-1$, $t=y^\nu$ and plot $q/y$ against $t$.
-The first family is the line $d_1+d_2t$. For the second family
-the graph is a positive rescaling of
+The first graph is the line $d_1+d_2t$. The second is
 \[
- U_\delta(t)=F_\delta^{-1}(y)/y,\qquad t=y^\nu .
+ \frac qy=\frac{c_2}{c_1}U_\delta(t/c_1^\nu),\qquad
+ U_\delta(t)=\frac{F_\delta^{-1}(t^{1/\nu})}{t^{1/\nu}} .
 \]
 Appendix~\ref{app:shape} shows that this function is strictly
 convex for $\delta\ge1/3$. For smaller exponents it is first
@@ -2731,15 +2746,27 @@ the averaged response gives a strictly convex curve through the
 two circles.}\label{fig:shape}
 \end{figure}
 
-For the finite book and the stationary population, the comparison
-applies at separated interior ratios in their respective limits. In particular, for $q_i/\sigma\to z_i$ with
-$0<z_1<z_2<z_3<\infty$, the three protected means divided by
-$K\sqrt{\sigma}$ converge to $F_{1/2}(z_i)$. With
-$q_i/q_\beta\to z_i$ in Proposition~\ref{prop:small}, the
-three premiums divided by $bp^\times_\beta$ converge to
-$(\sqrt{1+8z_i}-1)/2$. The sign test refers to the limiting
-points in these units. A mixture of the two mechanisms, or a
-different background at each size, calls for a separate model.
+\paragraph{From limits to finite books.}
+Fix $0<z_1<z_2<z_3<\infty$. For protected access use the same
+eligible states in Theorem~\ref{thm:average}, with
+$(r+k_3)\chi\le v_0$, $N,r\to\infty$, $\sigma\to0$ and
+$N^2\sigma\to\infty$. If $q_i/\sigma\to z_i$, the three means
+divided by $K\sqrt\sigma$ converge jointly in $L^1$ to
+$F_{1/2}(z_i)$. For $q_i/q_\beta\to z_i$ as $\beta\downarrow0$,
+Proposition~\ref{prop:small} gives limiting premiums
+$(\sqrt{1+8z_i}-1)/2$ in units of $bp^\times_\beta$.
+
+The scale restriction matters. Take $r=N^2$, $k_i=iN$ and
+$\chi=N^{-4}$. Then $q_i/\sigma=i$ but $\sigma=N^{-3}$.
+By Appendix~\ref{app:queue}, $Nx_{(1)}$ has a positive exponential
+limit in law. The spread in \eqref{eq:spread-weight} has weight
+tending to $\Pr(|G|<i)>0$, so $J_N/(K\sqrt\sigma)$ diverges in
+probability.
+
+Even exact separation has no uniform margin over the scales.
+Take $d_1=1$, $d_2\downarrow0$ and $c_1=c_2/F_\delta'(0)$,
+$c_2\to\infty$. Both curves approach $y=q$ uniformly on bounded
+size intervals. Noise or mixtures require a separate analysis.
 
 \subsection{Duration and participation}\label{sec:duration}
 Let $\mathcal D$ be the number of equal volume units in a day.
@@ -2763,25 +2790,24 @@ For $\delta=1$ the whole response is linear and no change in
 slope occurs at this rate.
 
 \paragraph{A second restriction on duration.}
-For $0<\delta<1$, compare the small- and large-task coefficients
-in \eqref{eq:mean}, using the same conversion to daily units.
-Write $J\sim L(T)\phi$ as $z\to0$ and $J\sim A(T)\phi^\delta$
-as $z\to\infty$. For fixed market parameters across the two
-experiments at a given duration,
+For $0<\delta<1$, suppose \eqref{eq:mean} holds in both regimes
+with common market parameters at each duration. Write
+$J\sim L(T)\phi$ as $z\to0$ and $J\sim A(T)\phi^\delta$ as
+$z\to\infty$. Then
 \begin{equation}\label{eq:duration-ratio}
  A(T)=K(\chi\mathcal D)^\delta,\qquad
  \frac{L(T)}{A(T)}
  =\E|G|^{1+\delta}
    \left(\frac{\mathcal D}{T}\right)^{(1-\delta)/2}.
 \end{equation}
-Indeed $\varrho\to0$ in the small-task limit, giving
-$\sigma\sim\chi\sqrt{\mathcal D T}$. Substitution into
-\eqref{eq:mean} proves the formulas. A common change of price
-units at each $T$ cancels from the ratio. Holding the daily unit
-count fixed across durations, a square-root book predicts a
-$T^{-1/4}$ dependence for this ratio even though the participation
-threshold moves as $T^{-1/2}$. These comparisons use many trades
-within a day and small quantities relative to capacity.
+Indeed $\varrho\to0$ for small tasks, so
+$\sigma\sim\chi\sqrt{\mathcal D T}$. Substitute into
+\eqref{eq:mean}. With a common daily count across durations,
+a square root predicts $L/A\propto T^{-1/4}$ even as the threshold
+moves as $T^{-1/2}$. For example, take $\mathcal D=N$, $\chi=1/N$,
+$r+k=\lfloor NT\rfloor$, $0<T<v_0$. Both $k=1$ and
+$k=\lfloor N^{3/4}\rfloor$ satisfy the protected resolution
+condition and give the two regimes.
 
 More generally, take a single shape
 $J=C(T)f(\phi/\phi_*(T))$ with $f(x)\sim c_0x$ at zero and
@@ -2821,66 +2847,67 @@ $0.25$ at $\lambda=\delta=1/2$. The location of the transition
 agrees with the independent-sign calculation. The two fitted
 amplitudes present a separate difficulty for that explanation.
 
-The comparison is descriptive. The regressions cover finite
-ranges and the fitted threshold need not hold the shape argument
-fixed. The studies measure signed midprice changes with their own
-normalizations, while \eqref{eq:signed} uses a terminal clearing
-price relative to $m$. A joint test would use a common price
-definition and sampling rule, estimate the three duration slopes
-on the same population and retain their covariance. Testing
-\eqref{eq:chord} also requires holding the background scale fixed
-across sizes. A fixed duration alone changes the background count
-as the order grows.
+These regressions cover finite ranges. A fitted threshold may
+move along the profile, and the studies use signed midprice changes
+where \eqref{eq:signed} uses a terminal clearing price. A joint
+test needs a common price definition and sample, with covariance
+estimates for all three slopes. For \eqref{eq:chord} one must also
+hold the background scale fixed. At fixed duration the number of
+background trades changes with order size.
 
 \paragraph{Allocation.}
-A rule change offers a different comparison. Haynes and Onur
-\cite{haynes} study a temporary switch from a partly proportional
-rule to time priority in two-year US Treasury futures on
-11--12 May 2015. The thirty-year contract retained its rule.
-That experiment changed the priority of orders at a price.
-The mechanism in Theorem~\ref{thm:main} depends on an account's
-access across rounds and its eligibility to supply the next buyer.
-One would need to follow accounts through replenishment and
-measure both their subsequent inventory shortages and their
-remaining rights to deliver. With stock alone the share at
-target determines the linear term of supply. With delivery
-limits it is the share at target that can still sell, as in
-\eqref{eq:active}.
+Haynes and Onur \cite{haynes} study a switch from partly
+proportional matching to time priority in two-year US Treasury
+futures on 11--12 May 2015. The thirty-year contract retained its
+rule. To test Theorem~\ref{thm:main} with such a change in order
+priority, one would also have to trace individual accounts across
+rounds. The linear supply coefficient in \eqref{eq:active} counts
+those at target who retain the right to deliver.
 
 \section{Conclusion}
-Two markets can open at the same ask with identical inventories
-and offer different amounts at every nearby price. In the opening
-example the delivery limits account for the difference. The allocation
-experiment in Section~\ref{sec:main} changes who still has stock.
-In both cases the share coordinate counts sellers over the part
-of the price range in which they can add volume. The marginal
-cost of moving through that range supplies the second ingredient
-of \eqref{eq:map}. Changing that cost alone can turn a two-thirds
-power into a one-third power on the same inventories.
+To predict the next price, count the sellers who can still add
+volume at each inventory threshold and ask what it costs to move
+that threshold. Delivery limits change the count in the opening
+example. Earlier allocations change it in Theorem~\ref{thm:main}.
+Charging for future inventory can change the power from $2/3$ to
+$1/3$ even with the count fixed.
 
-The square root is stable for a precise set of perturbations.
-For current funding needs, the conditions in \eqref{eq:openset}
-are open and dense in the stated space of weighted allocations
-and primitives. When a future sale has value, a seller may
-keep stock even with guaranteed access. Under proportional
-retention and occasional resets this decision produces linear
-impact at the origin. The square root survives above a volume
-of order $\beta^2$ in the small-continuation limit.
+For current obligations the square root is stable precisely under
+\eqref{eq:openset} in the specified weighted market. Under
+proportional retention with occasional resets, a positive future
+cost instead gives linear impact at the origin. As that cost
+receives less weight, the linear region shrinks at rate $\beta^2$.
 
-A buyer's transaction cost also depends on when the order
-becomes binding. A sealed instruction exposes the trader to
-the next imbalance, whereas an intervening trade can use
-information in earlier prints. Averaging over that imbalance
-can itself create a linear region. To distinguish the two
-sources of linearity, a square-root market offers a direct
-comparison. Match two points in the transition, keep the
-background fixed and measure a third. The curvature of volume
-per unit of price change then distinguishes the two limiting
-profiles. Identifying the allocation behind either curve
-requires observing both inventory and the seller's right to
-deliver it.
-
+A small-order linear region also arises from averaging over
+other trades. With a square-root tail, three exact sizes distinguish
+the two limiting profiles by the curvature of volume per unit of
+impact. Empirically the more demanding comparison is joint. The
+observed movement of the transition with duration must agree with
+the change in both amplitudes. The published US estimates leave
+this question open.
+\bigskip
+\noindent\textbf{Guide to the proofs}\par\smallskip
+\begingroup\small
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+Appendices & \textit{Question addressed}\\
+\ref{app:extension}--\ref{app:resolution}, \ref{sec:finite} &
+How do access and the number of sellers affect the first trades?\\
+\ref{app:jointproof}--\ref{app:critical} &
+When does a seller keep inventory for the customer?\\
+\ref{app:bell}, \ref{sec:prop}--\ref{app:types}, \ref{sec:cal}--\ref{app:carry} &
+Which future costs enter the quote and the replenishment decision?\\
+\ref{sec:ledger}--\ref{app:clocks} &
+Which gains are feasible under each settlement rule?\\
+\ref{app:avg}, \ref{app:shape} &
+When can order sizes distinguish the two transition curves?\\
+\end{tabularx}
+\endgroup
+\clearpage
 \appendix
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
 \section{Scope of the strategic claims}\label{app:extension}
 
 \paragraph{A feasible funding contract.}
@@ -3242,7 +3269,9 @@ For necessity, keep one failed condition and make the other three strict by arbi
 \item If $a_*=0$, give an arbitrarily small positive type mass to a minimizer $v_0$. Then $z_{v_0}(p)/p\to\infty$. Indeed, for every fixed $M>0$, $C_{\rm fin,v_0}'(Mp)=o(p)<C'(p)$ for all sufficiently small $p$. Its resets alone imply $H(p)/p\to\infty$ and $I(q)/\sqrt q\to0$.
 \item If $T(0)=0$ almost surely, replace $T(x)$ by $(1-2e)T(x)+ex$, $0<e<1/2$. The perturbed maps converge uniformly to the originals and take values between $ex$ and $(1-e)x$. There is no stationary mass at zero. Indeed a positive shortage stays positive and a zero shortage receives a positive fill almost surely by the positive marginal slopes, positive tasks and access. Given $\epsilon>0$, make $l$ small enough that $\max_v C_{\rm fin,v}'(l)<C'(\epsilon)$. Whenever $L\le l$ we then have $X'\le\max\{(1-e)X,\epsilon\}$. A sufficiently long run of such draws has positive probability and brings every initial shortage below or to $\epsilon$. Equation~\eqref{eq:typed} now gives $H(p)=o(p)$.
 \end{enumerate}
-For the comparisons with zero and infinity, use $I(D(p))/\sqrt{D(p)}=C'(p)/\sqrt{\int_0^p H(u)\,du}$. Every neighborhood of a failed condition therefore contains a departure from the square root. Density rules out a stable different power.
+In each case compare $I(D(p))/\sqrt{D(p)}$ with the desired
+constant using $C'(p)/\sqrt{\int_0^p H(u)\,du}$. Thus the failed
+condition precludes stability. Density excludes other stable powers.
 \end{proof}
 
 \subsection{Finite markets and the reset boundary}
@@ -3261,9 +3290,42 @@ For the weighted system on \eqref{eq:openset}, suppose the types are sampled ind
 \]
 This excludes positive probability at a discontinuity of the reset decision. It allows offers covering the whole domain, even with equality. Consider $n_N\to\infty$ and $N\sqrt q\to\infty$, $q\downarrow0$. Then the finite impact divided by $\sqrt q$ converges in probability to $b\sqrt{2/K_H}$.
 
-Indeed, bracket the trajectory at $n_N-1$ by systems started at zero and one a fixed $j$ rounds earlier, with the same draws. At fixed $j$ both empirical laws converge by the fixed-round argument, and their mean difference tends to zero as $j\to\infty$ by block contraction. Testing bounded Lipschitz functions gives weak convergence in probability of the joint empirical law of type and prior shortage to the stationary law. Define $a(x)=\Pr_T(T(x)\le0)$ for a fresh offer. The displayed no-boundary hypothesis and Fubini imply that at almost every $x$ under the stationary shortage law the indicator is continuous in $x$ for almost every fresh offer. Dominated convergence gives continuity of $a$ at those $x$. Test the converging empirical laws against $w(v)a(x)$ for continuous type weights. Replacing the conditional expectation by realized indicators costs conditional variance at most $\|w\|_\infty^2/N$. This justifies the limit. The argument conditions on the map because the joint indicator is discontinuous at an identically zero map. The fraction with $0<Z\le p_N'$ tends to zero for any deterministic $p_N'\downarrow0$, by bounding it by the fraction with $Z\le t$ minus the reset fraction, first at continuity points $t>0$ and then as $t\downarrow0$.
+Bracket the state at $n_N-1$ by systems started at zero and one
+$j$ rounds earlier with the same draws. At fixed $j$ the empirical
+laws converge by the fixed-round argument. Block contraction sends
+their mean distance to zero as $j\to\infty$. Testing bounded
+Lipschitz functions gives weak convergence in probability of
+the joint type and shortage law to stationarity.
 
-Condition on offers, past and types. At $p=sx$ for $s=\sqrt q$ and fixed $x>0$, the empirical conditional mean in \eqref{eq:typed}, divided by $s$, therefore tends to $K_Hx$. The threshold indicators depend only on individual fresh tasks and their normalized mean has conditional variance $O(1/(Ns))$. Integration and inversion give the assertion. Theorem~\ref{thm:average} also holds in this setting with $\delta=1/2$, $K=b\sqrt{2/K_H}$ and its original execution and scale conditions. Use $s=\sqrt{u_*}$ in this argument. The independent reset events give its exponential lower-tail bound, and $\sup C''$ replaces $b$ in the envelope for the price. The sign identity is unchanged.
+For fresh $T$ let $a(x)=\Pr_T(T(x)\le0)$. The boundary condition,
+Fubini and dominated convergence give continuity of $a$ at almost
+every stationary $x$. Thus test functions $w(v)a(x)$ with continuous
+$w$ remain valid. Replacing $a$ by realized reset indicators costs
+conditional variance at most $\|w\|_\infty^2/N$. Conditioning on the
+map here handles even $T\equiv0$. The fraction with $0<Z\le p_N'$
+vanishes for any $p_N'\downarrow0$ by subtracting the reset fraction
+from the fraction with $Z\le t$ at continuity points $t\downarrow0$.
+
+Condition on offers, past and types. At $p=sx$ with $s=\sqrt q$
+and fixed $x>0$, the empirical conditional mean in \eqref{eq:typed}
+divided by $s$ tends to $K_Hx$. Only individual fresh tasks enter
+the indicators, so the normalized mean has conditional variance
+$O(1/(Ns))$. Integration and inversion give the assertion.
+
+For the protected signed limit of Theorem~\ref{thm:average} take
+$s=\sqrt{u_*}$ instead. The same argument gives
+$\delta=1/2$, $K=b\sqrt{2/K_H}$ when $Ns\to\infty$. Independent
+reset blocks give the exponential count bound in
+Appendix~\ref{app:avg}. Concavity of $p_N-x_{(1)}$ and the bound
+$\sup C''$ give the envelope even for nonlinear premiums.
+Conversely let $Ns\le B$ on a subsequence. For every fixed $A>0$
+the event $\{L_i>CAs\ \forall i\}$ forces $x_{(1)}>As$ by the
+upper inclusion above. Its conditional probability given eligibility
+has lower limit at least $\exp(-cCAB)$, since eligibility tends to
+one. The half-spread is then at least $C'(As)\sim bAs$, and
+the response after removing the spread is nonnegative. The spread
+weight in \eqref{eq:spread-weight} rules out convergence in
+probability as in Appendix~\ref{app:avg}.
 
 \begin{proposition}[Why a boundary atom matters]
 The population coefficient need not transfer to the joint finite limit if the no-boundary restriction is deleted, even with $N\sqrt q\to\infty$.
@@ -3465,7 +3527,14 @@ times \(d\zeta/\mu_0^2\), which equals \(\Lambda\). Its unique
 fixed point gives \(s_*\) and \(\pi_{\rm FIFO}=\pi_{s_*}\).
 
 \end{proof}
-
+\paragraph{Why the implementation matters.}
+With unrestricted two-sided coordination, fix $0<s<d/\kappa$.
+At the curve $\pi_s$ let ranks below $s$ on both sides report
+their targets and all others report zero. Each side supplies
+$s\mu_{\pi_s}\in(0,d)$. The first ranks attain their targets
+and exhaust all opposing reports. No later rank can obtain a
+positive fill. Thus positive trade alone does not select the
+binding equilibrium.
 \paragraph{Bounds for Example~\ref{ex:joint}.}
 For both limits in the example, \(h(l)\ge l\). Thus
 \[
@@ -3601,7 +3670,15 @@ The marginal loss at zero is strictly negative for positive tasks because $G_\pi
 \[
  f(l)=\tau_{\rm c}\int_{f(l)}^{f(l)+\xi l}G_\pi(u)\,du.
 \]
-The right side increases strictly in $l$ at a fixed lower endpoint and is $\tau_{\rm c}$-Lipschitz in that endpoint since $0\le G_\pi\le 1$ and $G_\pi$ is nondecreasing. Thus $f$ increases strictly, and $f(l)=o(l)$ by continuity at zero. Write $j=f^{-1}$ and $j_+=(f+\xi\,\mathrm{id})^{-1}$ locally. Integrating the two positive parts gives
+The right side increases strictly in $l$ at a fixed lower endpoint
+and is $\tau_{\rm c}$-Lipschitz in that endpoint by monotonicity
+of $G_\pi$. Thus $f$ increases strictly. Since $f(l)\le\kappa l$,
+\[
+ 0\le f(l)/l\le\tau_{\rm c}\xi\,G_\pi((\kappa+\xi)l)\longrightarrow0
+\]
+by strict increase of $\pi$ and the absence of an atom of $Q$ at
+zero. Write $j=f^{-1}$ and $j_+=(f+\xi\,\mathrm{id})^{-1}$ locally.
+Integrating the two positive parts gives
 \[
  D(p)=\int_0^p [F(j(t))-F(j_+(t))]\,dt.
 \]
@@ -3920,9 +3997,13 @@ with respect to $\log z$. The equation and the expansion at zero give
  \dot a=a(1-a)+z^2(\delta-a),\qquad
  a=1-\tfrac13(1-\delta)z^2+O(z^4).
 \end{equation}
-In particular $F(z)=F'(0)z[1-(1-\delta)z^2/6+O(z^4)]$,
-so inversion gives $U_\delta(t)=1/F'(0)
-+(1-\delta)t^{2/\nu}/(6F'(0)^3)+O(t^{4/\nu})$.
+With $B=F'(0)>0$ the same equation gives
+\[
+ F(z)/B=z+\tfrac{\delta-1}{6}z^3+
+ \tfrac{(\delta-1)(\delta-3)}{120}z^5+O(z^7).
+\]
+Inverting yields $U_\delta(t)=1/B+(1-\delta)t^{2/\nu}/(6B^3)
++O(t^{4/\nu})$.
 
 We have $\dot a<0$ initially. The function cannot hit $\delta$
 from above since $\dot a=\delta(1-\delta)>0$ there. At a
@@ -3934,10 +4015,10 @@ for some $c>0$.
 For $\lambda>1$ the logarithmic derivative of $F(\lambda z)/F(z)$
 is $a(\lambda z)-a(z)<0$. The ratio decreases from $\lambda$ to
 $\lambda^\delta$, since $F(z)\sim z^\delta$ at infinity by
-dominated convergence. This proves the assertion about fitting
-two observations with the second profile. For the first, the line
-through the transformed points has positive slope and intercept
-exactly under the stated ratio restriction.
+dominated convergence. For the unique $z$ giving $y_2/y_1$,
+set $c_2=q_1/z$ and $c_1=y_1/F(z)$. For the first profile, the
+line through the transformed points has positive slope and
+intercept exactly under the stated ratio restriction.
 
 \paragraph{Curvature.}
 Write $y=F(z)$, $t=y^\nu$ and $U=U_\delta$. Since the logarithmic
@@ -3958,13 +4039,11 @@ $z^2=a^2(1-a)/[\delta(a-\delta)]$ into its derivative gives
 \begin{equation}\label{eq:crossing-sign}
  \dot H_\delta=\frac{a^3(1-a)}{\delta^2}(1+3\delta-2a).
 \end{equation}
-If $\delta>1/3$, the function starts positive and a first
-zero would have strictly positive derivative. This is impossible.
-For $\delta=1/3$, continuity in $\delta$ gives $H_\delta\ge0$.
-Indeed the Gaussian integrals for $F,F'$ are continuous in
-$\delta$ by dominated convergence on compact subintervals of
-$(0,1)$. Since $a<1$, \eqref{eq:crossing-sign} again excludes
-any zero. The graph is strictly convex. It lies strictly below
+At $\delta=1/3$ the fifth-order expansion above gives
+$H_{1/3}(z)=8z^4/45+O(z^6)$. Thus for every $\delta\ge1/3$
+the function starts positive. By \eqref{eq:crossing-sign} and
+$a<1$, a first zero would have positive derivative, which is
+impossible. The graph is strictly convex. It lies strictly below
 a chord between its endpoints and above the extended chord
 outside. Both inverse volumes increase with $y$, proving the
 direction of the third prediction.
@@ -4001,11 +4080,9 @@ slope and intercept. These are the two coefficients required in
 \end{proof}
 
 \section{Proportional contracts and the timing of decisions}\label{sec:prop}
-In the proportional contract $S(x)=Rx$, a seller who waits carries
-a random fraction of today's shortage into the next auction. First
-we bound the resulting change in marginal cost. These bounds justify
-the crossover calculation in Proposition~\ref{prop:small}. We then
-derive the exponent when replenishment never fully restores inventory.
+The marginal recursion controls the transition in
+Proposition~\ref{prop:small} and the duration of inaction when
+replenishment never fully restores inventory.
 
 \subsection{Marginal cost under proportional retention}
 \begin{lemma}[Marginal recursion]\label{lem:regular}
@@ -4019,7 +4096,10 @@ $b(1-\beta\E R^2)\le g'\le\max(a,b)$, using one-sided limits at the endpoints. P
  (1-\lambda)g(c_z)+\lambda a(l+z-c_z), &y=c_z>z .
  \end{cases}\label{eq:env}
 \end{align}
-Increasing the input marginal weakly increases the envelope $M$. Its change in uniform norm is bounded by that of the input. For $z=1$ or coincident endpoints use the limit of the applicable branch from the interior. At $\lambda=0$ use $M=g$.
+The envelope $M$ preserves order and is nonexpanding in the
+supremum norm as a function of the input marginal. At $z=1$
+the left limit is $g(1)+\lambda(al-g(1))_+$. At $\lambda=0$
+use $M=g$.
 \end{lemma}
 \begin{proof}
 For continuously differentiable increasing inputs iterate \eqref{eq:marg} from $g(x)=bx$. Differentiating $K$ in \eqref{eq:k} with respect to $z$ in each of the three regions gives \eqref{eq:env}. At the switches the branch formulas agree. For two ordered input marginals interpolate linearly. In the displayed branch order the multiplier on a perturbation of $g$ at $y$ is $1$, $a/(a+g'(y))$, or $1-\lambda$. Integration over the interpolation parameter proves monotonicity and the uniform bound. For unordered inputs the same absolute bound holds. The operator in \eqref{eq:marg} contracts with factor $\beta\E R$.
@@ -4175,9 +4255,6 @@ to zero. The atom alone gives the leading term.
 \end{proof}
 
 \section{Strategic reports in a finite market}\label{sec:finite}
-In a finite market a seller can influence the rationing multiplier.
-We bound that influence and its discounted effect on the seller's
-costs under strict congestion.
 
 Residuals and tasks $(z_i,L_i)$ are publicly verifiable before simultaneous reports at every history. Each submitted report can be verified. Start with $N$ independent mirror pairs at the stationary law for a fixed equilibrium multiplier $0<\lambda<1$. Every pair receives independent innovations, shared across its two accounts. Let $t(z,l)$ be the desired fill from \eqref{eq:k} with the same continuation $U$ but a physical upper bound $1-z$ only. Put $C_i=1-z_i$ and set
 \[
@@ -4349,7 +4426,7 @@ in $\lambda$ and differentiable away from its task thresholds.
 \paragraph{The sign of the flow response.}
 Put $q_{\mathcal C}(z)=\Pr(\mathcal C\mid z)$. The cap threshold is nondecreasing in
 $z$ since its derivative is at least $(1-\lambda)/2-\lambda>0$.
-Thus $q_C$ is nonincreasing. The two thresholds differ by at most
+Thus $q_{\mathcal C}$ is nonincreasing. The two thresholds differ by at most
 $2\lambda$, so the decreasing task density gives
 $\Pr(\mathcal I\mid z)\le F(2\lambda)=4\lambda(1-\lambda)$.
 Since $g(c_z)\ge c_z$ and $g'(c_z)\le1$,
@@ -4398,7 +4475,10 @@ This proves strict increase on the interval containing all roots.
 \end{proof}
 
 \subsection{Numerical checks}
-We solve for the stationary distribution and the common pro rata multiplier in Proposition~\ref{prop:gh-unique}. Conditional on a positive gap between two independent cash uniforms, $F(l)=2l-l^2$. This specification gives $K_0=2$, so the small-discount response tends to $\sqrt q$ above the transition. Table~\ref{tab:cash} shows the stationary solution. All inputs come from the cash and restoration laws and the fixed quota.
+The positive gap between two independent uniform cash draws gives
+$F(l)=2l-l^2$ in Proposition~\ref{prop:gh-unique}. Thus $K_0=2$
+and the response above the transition tends to $\sqrt q$ in the
+joint limit. Table~\ref{tab:cash} gives the stationary solution.
 
 \begin{table}[htbp]
 \centering\small
@@ -4432,7 +4512,20 @@ We interpolate the marginal on a grid of $n$ equal intervals. For $\ell_z=c_z-z+
 \]
 This follows by integrating the interior marginal against the survival probability and using the slope $\lambda$ in the capped tail. The program integrates each polynomial piece, checks selected points by separate quadrature and tests optimal decisions by direct minimization.
 
-For a trial multiplier, round the new shortage upwards by at most $1/n$ and iterate the conditional distribution using \eqref{eq:event}. The branch $R=0$ resets half of the law at each iteration. The stationary flow is $\E X/2$. Rounding can make the computed flow discontinuous. We check opposite signs around its approximate root. In exact arithmetic the interpolation error of the Bellman update is at most $1/n$ by the slope bound. Contraction gives marginal error at most $2/n$ plus twice the iteration residual. A marginal error $\epsilon$ changes the constrained optimizer by at most $\epsilon$ by monotonicity of $g$ and the unit slope from the funding loss. The stationary coupling then gives flow error at most $1/n+\epsilon$ before numerical iteration tolerances. The last column of Table~\ref{tab:cash} measures sensitivity to grid resolution. As $\beta$ decreases, the root converges to its unique value at zero by continuity and compactness. Equation~\eqref{eq:betascale} uses the limit $\lim_{\beta\downarrow0}w_\beta/\beta=A_0$, approximately $0.04536$. At $\beta=0.001$ the numerical ratio is $0.04538$.
+For each trial multiplier iterate \eqref{eq:event}, rounding
+the new shortage up by at most $1/n$. Half the law resets at every
+step and the flow is $\E X/2$. Rounding can create jumps, so we
+check opposite signs around each approximate root.
+
+The slope bound limits the interpolation error per update to $1/n$.
+Contraction bounds marginal error $\epsilon$ by $2/n$ plus twice
+the iteration residual. The unit funding slope and monotonicity
+of $g$ bound optimizer error by $\epsilon$. Coupling until the next
+reset gives flow error at most $1/n+\epsilon$ before numerical
+iteration tolerances. As $\beta\downarrow0$ the multiplier converges
+by uniqueness at zero and compactness. We obtain $A_0\simeq0.04536$
+in \eqref{eq:betascale}, compared with $w_\beta/\beta\simeq0.04538$
+at $\beta=0.001$.
 
 \paragraph{Recovering the price without rounding a small trade.}
 Use the unrounded multipliers underlying Table~\ref{tab:cash}. For $p<\lambda$ and $r=p+g(p)<1$, conditioning on the two values of $R$ in \eqref{eq:h} gives
@@ -4443,35 +4536,24 @@ Use the unrounded multipliers underlying Table~\ref{tab:cash}. For $p<\lambda$ a
 Indeed the nonreset term integrates $F(r-z)$ against the stationary distribution on $[0,p]$, including the atom. Integrating by parts gives the formula. Solve $D'=H$, $J_1'=pH$ from zero using the interpolated marginal. This avoids attributing a grid cell to the atom. The local elasticity $D(p)/(pH(p))$ measures how close the finite-size response comes to its limiting power.
 
 \section{Customer fills carried into the next period}\label{app:carry}
-An account that sells to a customer today may have fewer shares for tomorrow's
-task. It must decide how much to reserve before it knows which side will
-trade. Two simultaneous calls let us follow the shares through replenishment
-and compare the price of a recurring order with the price of a surprise on
-a given book.
-
+We prove the recurring-order comparison of
+Section~\ref{sec:recurring} by following both legs of a trade
+through the next replenishment.
 \subsection{The pair chooses preparation and customer supply together}
-Set both cost curvatures to one. Take \(m>2\) and a preparation quota
-\(d>1/2\). Mirrored pairs have total mass two. A pair with stocks
-\((1-z,z)\) draws a uniform task \(L\) on \([0,1]\) and transfers
-\(x-z\) shares at \(m\) to reach
-\((1-x,x)\). A fresh fair assignment then sends the two accounts to opposite
-calls, splitting every prepared type equally between orientations. Each
-call has unit mass on each side. The customer orders \(+Q,-Q\) are
-randomly permuted. Both permutations remain equally likely conditional on
-all submission information, including assignments, until both calls close.
+Use the paired market of Section~\ref{sec:recurring}. A pair
+with stocks $(1-z,z)$ transfers $x-z$ shares at $m$. A fresh fair
+assignment splits each prepared type equally between orientations,
+one account in each call. Both permutations of $+Q,-Q$ remain
+equally likely given all submission information until the calls
+close. With probability $\omega=1/2$ the pair sells in one and
+buys in the other, with capacity $1-x$ on each leg. Otherwise it
+waits. Population frequencies equal their probabilities.
 
-With probability \(\omega=1/2\) the pair is active, eligible to sell in
-one call and buy in the other up to the remaining capacity \(1-x\).
-Otherwise both accounts wait. The pair must use a common preparation
-quantity and a common fill schedule in the absolute premium, even on a
-deviation. At equal absolute premiums its stocks after trading are \((1-t,t)\).
-The customers offset their positions at \(m\). The second account returns
-\(t-S(t)\) shares to the first at \(m\), leaving \(z_{\rm next}=S(t)\).
-With probability \(0<\rho<1\) a reset gives \(S(t)=0\). Otherwise
-\(S(t)=(t-J)_+\), where \(J\in[0,1]\) has distribution function \(A_J\)
-and no positive atoms. Tasks and replenishment draws are independent,
-fresh across dates and pairs, and common within a pair. Population
-frequencies equal their probabilities.
+Even on a deviation the pair uses one preparation quantity and
+one fill schedule in the absolute premium. At equal premiums its
+final stocks are $(1-t,t)$. Customers offset at $m$. The second
+account returns $t-S(t)$ shares to the first at $m$, leaving
+$z_{\rm next}=S(t)$.
 
 For a price taker facing a recurring absolute premium \(u\in[0,1]\), let
 \(V_u\) be the loss per account after replenishment and before the task.
@@ -4828,12 +4910,17 @@ call. The discretionary trader receives no adjustment.
 The payments are inseparable from the mandates. Conditional on past
 information and current orders and prices, $\Delta_c=\pm s_c$ with
 equal probabilities, where $s_c$ is a fixed bound strictly larger
-than every absolute premium in call $c$. Use fresh draws each date
-and independent signs across simultaneous calls.
+than every absolute premium in call $c$. The signs are independent
+across calls and independent of future fundamental shocks.
+Credit covers every prefix under either sign, leaving feasible
+choices unchanged.
 
-With the stated linear cash preferences and enforceable credit, equilibrium choices
-and exponents are unchanged. No cash arbitrage is possible for any
-single account or any fixed coalition in the following test.
+Under the stated linear cash preferences the same price-taking
+policies remain optimal and implement the same prices and exponents.
+For each account or fixed coalition, measure total trading cash
+gain from initial endowments, including compulsory adjustments and
+terminal inventory reconciliation at $m$. No cash arbitrage is
+possible in the following test.
 Fix the membership before trading, allowing a measurable supplier
 mass and requiring the passive account to be held as a whole.
 Keep tasks, orientations, price schedules and settlement rights
@@ -4863,9 +4950,11 @@ With the discretionary account alone added to mandatory claims,
 its conditional gain at submission is at most $-\ell_t v^2$ by
 Theorem~\ref{thm:timing}(2). Indeed the conditional laws of fresh
 call shocks given the history have been preserved. Without the
-discretionary account, $v=0$. Every tested coalition thus has
+discretionary account, $v=0$. For each policy the tested gain has
 nonpositive expectation under an equivalent law, precluding a
-nonnegative gain with positive probability of strict improvement.
+nonnegative payoff with a positive chance of profit. The law
+may depend on the policy. A difference between policies evaluated
+on identical shocks would require a separate test.
 \end{proof}
 
 If the two opposite calls share one and the same adjustment,
@@ -4951,13 +5040,11 @@ a sure gain $\eps[P(3\eps)-P(2\eps)]$ whenever the difference
 is positive and all prints are feasible.
 
 \paragraph{Carrying a position between public books.}
-The next two tests allow different state variables. The first lets
-the trader divide a desired move into finitely many prints against
-the same curve. The second permits indivisible trades and feedback
-from current orders to the law of the next state.
+First let the trader subdivide a move on a given schedule.
+Then allow indivisible trades and feedback.
 
 \begin{proposition}[Public curves and arbitrary finite subdivisions]\label{serial}
-At dates $0,\ldots,T$ an adapted, uniformly bounded nondecreasing curve $P_t(x)$ on a common compact position interval $K$ containing zero is visible before trading. It gives the price at the trader's new position, incorporating any background state. Orders leave the public filtration and the path of future curves unchanged. A trader may move between any two positions by a finite number of prints on each curve. Let
+At dates $0,\ldots,T$ an adapted, uniformly bounded nondecreasing curve $P_t(x)$ on a common compact position interval $K$ containing zero is visible before trading. It gives the price at the trader's new position, incorporating any background state. Orders leave the public filtration and the path of future curves unchanged. A trader may move between any two positions by any finite number of prints on each curve, with all equal subdivisions admissible and collateralized. Let
 \[
  V_t(x)=\int_0^x P_t(y)\,dy,\qquad
  A_t(x)=\E_t V_{t+1}(x)-V_t(x).
@@ -4975,7 +5062,13 @@ For the second test consider any strategy with a nonzero trade. Start at a posit
 \end{proof}
 
 \paragraph{An exponent restriction on a persistent coordinate.}
-By \eqref{eq:value} no expected profit requires the entire integrated curve to be a conditional supermartingale. If its law is stationary, at each fixed $x$ boundedness and equal means imply a martingale, and equal second moments force zero increments. Use a countable dense set to conclude that the entire integrated curve stays fixed almost surely. This conclusion concerns a curve indexed by the trader's \emph{persistent position}. Resetting market depth against each new trade in Theorem~\ref{thm:timing} uses a different state.
+By \eqref{eq:value}, absence of positive expected gain requires
+$V_t(x)$ to be a supermartingale at every $x$. Under stationarity
+its constant mean gives a martingale and equal second moments
+give zero increments. A countable dense set and continuity fix
+the entire curve almost surely. Here the coordinate is the trader's
+persistent position. In Theorem~\ref{thm:timing} each call resets
+depth for the next trade.
 
 On a finite tree suppose $P_v(x)=M_v+\operatorname{sgn}(x)K_v|x|^{\delta_v}+o(|x|^{\delta_v})$, with positive coefficients and exponents and zero interior to $K$. The first-order test in both signs gives $\E_v M_c=M_v$. Then $\delta_c\ge\delta_v$ on every positive-probability edge, since a smaller exponent dominates the parent's integrated premium. Also $\E_v[K_c\ind_{\{\delta_c=\delta_v\}}]\le K_v$. An ask measured after subtracting a positive spread does not meet the expansion at a common midpoint. For exact powers on $[-L,L]$ the martingale and edge tests together with
 \[
@@ -4996,17 +5089,14 @@ Backward induction gives the best expectation and the largest sure floor. For a 
 
 Equivalently, absence of positive expected gain is certified by a potential $L$ with $L_0=L_T=0$ and $L_h\ge\sum p_i(r_i+L_i)$ for every action, by taking $L=\mathcal B$ or telescoping. For no pathwise arbitrage replace $p$ in this certificate by some strictly positive kernels on the same supports, possibly action dependent. Sufficiency follows by telescoping and preservation of strictly positive paths. For necessity replace the minimum at each action in the $W$ recursion by $(1-\epsilon)\min+\epsilon\sum p_i(\cdot)$. The resulting values tend to $W$. At each unflagged node they equal $W$ for all small enough $\epsilon$ by induction, since all maximizing branches are tight with unflagged children and strict action gaps persist on a finite tree. For a zero, unflagged root the new value is therefore zero. Put mass $1-\epsilon$ on a minimizing branch for each action using these new continuation values and add $\epsilon p$. This gives the certificate.
 \end{proof}
-
+\clearpage
 \section*{Computational materials}
 \addcontentsline{toc}{section}{Computational materials}
-The supplementary materials contain the equilibrium solvers,
-the finite-market simulation, the numerical checks of the
-small-order limits and instructions for reproducing the figures
-and tables. The checks include exact sums on the order grid and
-an independent integration of the Gaussian response in
-Figure~\ref{fig:shape}. All simulations use model-generated orders.
-The empirical studies in Section~\ref{sec:tests} supply points of
-comparison. The source includes the bibliography and all figure code.
+The source embeds all figures and references. The accompanying
+programs solve the equilibria, simulate the markets, check the
+finite sums in Section~\ref{sec:test} and verify the curvature
+identities in Appendix~\ref{app:shape}. Simulations use synthetic
+orders. Section~\ref{sec:evidence} compares published estimates.
 
 \ifdefined\StandalonePaper
 \section*{Acknowledgments and disclosure of AI assistance}
@@ -5037,12 +5127,13 @@ exponents and guided the economic interpretation of the results.
 for the claims, proofs, computations and references in this working paper.
 
 \fi
-\clearpage
+\begingroup
+\small
 \phantomsection
 \addcontentsline{toc}{section}{References}
 \bibliographystyle{abbrv}
-\bibliography{gpc-v-p3}
-
+\bibliography{gpc-v-p4}
+\endgroup
 \clearpage
 \section{Core notation}\label{app:notation}
 \begingroup

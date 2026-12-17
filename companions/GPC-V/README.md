@@ -2,12 +2,12 @@
 
 ## Stable Exponents of Market Impact
 
-**Structural revision, Pass 3 · 17 December 2026** · [Companion papers](../README.md)
+**Mathematical and editorial audit, Pass 4 · 17 December 2026** · [Companion papers](../README.md)
 
 | Edition | Manuscript | Source |
 | --- | --- | --- |
-| Series working paper · 73 pages | [GPC_V_Price_Impact.pdf](GPC_V_Price_Impact.pdf) | [GPC_V_Price_Impact.tex](GPC_V_Price_Impact.tex) |
-| Standalone review copy · 73 pages | [Stable_Exponents.pdf](Stable_Exponents.pdf) | [Stable_Exponents.tex](Stable_Exponents.tex) includes the series source |
+| Series working paper · 72 pages | [GPC_V_Price_Impact.pdf](GPC_V_Price_Impact.pdf) | [GPC_V_Price_Impact.tex](GPC_V_Price_Impact.tex) |
+| Standalone review copy · 72 pages | [Stable_Exponents.pdf](Stable_Exponents.pdf) | [Stable_Exponents.tex](Stable_Exponents.tex) includes the series source |
 | Separate research note · 6 pages | [GPC_V_Grid_Tests.pdf](note/GPC_V_Grid_Tests.pdf) | [GPC_V_Grid_Tests.tex](note/GPC_V_Grid_Tests.tex) |
 
 Two groups of sellers hold the same inventory. One group can deliver its remaining stock. In the other, a customer's purchase from each seller is capped by the square of her funding task. In the opening example these two markets have square-root and cube-root impact. The paper asks when the earlier allocation of trades can itself produce a different power.
@@ -30,7 +30,9 @@ At inventory threshold $p$, count a seller from the point at which she starts to
 
 ### Scope of this revision
 
-Sections 1–6 develop the market and equilibrium results. Pass 3 completes Sections 7–9 and revises the proofs in Appendices H, N and O. The final editorial and mathematical audit remains a separate step.
+The [Pass 4 audit](Pass_4_Audit.md) traces which powers arise in equilibrium and which are specified in the primitives. It records a coordination counterexample to unrestricted uniqueness, the scope of the small-discount expansion and the distinction between positive expected gain and pathwise arbitrage. Read the main argument on pages 1–34. The guide on page 34 links to each group of proofs. Theorem 8.1 is on page 32 and the curvature proof starts on page 52.
+
+To apply the Gaussian comparison at several fixed positive ratios $q_i/\sigma$ on the same protected book, the finite market must resolve the background scale. Section 8.2 gives a sequence with $q_i/\sigma=i$ and $N^2\sigma\to0$ on which the spread dominates every size. Even in the exact limiting families, there is no uniform lower bound on the separation in noisy data.
 
 Theorem 8.1 compares two exact limiting profiles with a common known exponent, a fixed origin and two free scales each. One adds a linear term to power supply. The other averages a signed power over a Gaussian imbalance. For $1/3\le\delta<1$, any three distinct positive sizes separate the profiles. For $0<\delta<1/3$, four are required in the worst case. In price coordinates the first curve is affine. The second departs from its intercept like $t^{2\delta/(1-\delta)}$, where $t=y^{1/\delta-1}$ and $y$ is impact. The exponent crosses one at $\delta=1/3$. Appendix H.1 proves the global curvature result, including equality.
 
@@ -67,6 +69,8 @@ printf 'Built in %s\n' "$out"
 
 [check_pass3.py](check_pass3.py) uses NumPy and SciPy. It tests the quote interval with a spread, verifies 190 order-grid identities by rational arithmetic and integrates the Gaussian response independently of the figure code. Matching the endpoints $q=1/4,4$ in Figure 6 gives impacts of 1.344161 and 1.213595 at $q=2$. At $\delta=1/4$ the script constructs a three-size match at $q=1/4,2,4$ by solving for a horizontal rescaling of the average. It also checks the duration identity. These computations illustrate the analytical proof.
 
+[check_pass4.py](check_pass4.py) uses SymPy (tested with 1.14.0). It verifies both curvature identities, the fourth-order term at the cutoff, the example of a market dominated by the spread, the signs for fractional and whole lots, two size regimes under a common daily clock and the eight rows of Table 5. Include SymPy in the environment for this check.
+
 For numerical reproduction, the reference environment used Python 3.12 with the [recorded packages](phase7/requirements.txt). The following commands run the archived comparisons in temporary storage, reproduce the joint market and compare all three regenerated figures with the paper.
 
 ~~~sh
@@ -75,6 +79,7 @@ out=$(mktemp -d)
 python3 -B check_r1.py
 python3 -B check_pass2.py
 python3 -B check_pass3.py
+python3 -B check_pass4.py
 python3 -B research/replay_26.py > "$out/replay.txt"
 grep ' MATCH ' "$out/replay.txt"
 OPENBLAS_NUM_THREADS=1 python3 -B research/bridge_26.py > "$out/joint.txt"

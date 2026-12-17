@@ -137,11 +137,13 @@ Proposition 10 shows sharpness. In the stress test of Section 5.4 a newly constr
 
 ### V · Stable exponents of market impact
 
-In the Pass 3 manuscript, the exponent is the ratio of the order of marginal cost to the order of available volume at a common inventory threshold. Table 1 maps the results. Theorem 3.1 compares protected access with persistent account ranks at a fixed price. Theorems 4.2 and 4.3 distinguish stability under changes in market primitives from the population needed to see the resulting power.
+In the Pass 4 manuscript, the exponent is the ratio of the order of marginal cost to the order of available volume at a common inventory threshold. Table 1 maps the results. Theorem 3.1 compares protected access with persistent account ranks at a fixed price. Theorems 4.2 and 4.3 distinguish stability under changes in market primitives from the population needed to see the resulting power.
 
 Theorem 5.1 treats an anticipated customer. Table 3 shows how two delivery limits with the same tangent can have different exponents. Theorem 6.2 tests a replenishment contract under future inventory costs. Proposition 6.3 locates the transition at order $\beta^2$ for proportional retention with full resets. Proposition 6.5 changes the charge on the same stationary inventories. Table 4 separates that comparison from recurring orders.
 
 Theorem 7.1 compares the expected gain from intervening between trades with the cost of a sealed submission. Theorem 7.2 gives the finite-market resolution condition for a signed average. Theorem 8.1 and Figure 6 compare two limiting explanations of the same linear-to-square-root transition. Two sizes can agree exactly, but the third separates them when the common exponent is known to be one half. Equation (8.6) links the participation threshold to two duration exponents. Section 8.4 compares this restriction with published results.
+
+The [Pass 4 audit](GPC-V/Pass_4_Audit.md) traces the assumptions behind the exponent, the equilibrium selection and the settlement tests. Section 8.2 explains why fixed size ratios alone can fail to identify a transition in a finite market.
 
 The [standalone review copy](GPC-V/Stable_Exponents.pdf) uses the same mathematical source. [Tests for Price Impact on a Finite Grid](GPC-V/note/GPC_V_Grid_Tests.pdf) treats auctions and integer swaps separately.
 
