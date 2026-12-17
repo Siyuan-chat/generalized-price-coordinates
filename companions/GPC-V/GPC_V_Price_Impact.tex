@@ -1,7 +1,7 @@
-% Generalized Price Coordinates V, final working paper, Pass 6. Compile in a clean directory.
+% Generalized Price Coordinates V, final working paper, Pass 7. Compile in a clean directory.
 % For the independent title page use the provided Stable_Exponents.tex wrapper.
 % Figures and bibliography are embedded. Run pdfLaTeX, BibTeX and pdfLaTeX twice.
-\begin{filecontents*}{gpc-v-p6.bib}
+\begin{filecontents*}{gpc-v-p7.bib}
 @unpublished{yeGPC,
  author={{GPT-6.3 Astra} and {Siyuan Ye}},
  title={{Generalized Price Coordinates}},
@@ -196,15 +196,26 @@
   \pdfglyphtounicode{contintegraltext}{222E}
   \pdfglyphtounicode{contintegraldisplay}{222E}
 \fi
+% Working paper by default. The journal wrapper sets \JournalSubmission.
+% Alternatively replace the next false setting with \journalsubmissiontrue.
+\newif\ifjournalsubmission
+\journalsubmissionfalse
+\ifdefined\JournalSubmission\journalsubmissiontrue\fi
+\ifjournalsubmission
+  \def\StandalonePaper{1}
+  \newcommand{\editionname}{Journal manuscript}
+\else
+  \newcommand{\editionname}{Working paper}
+\fi
 \ifdefined\StandalonePaper
 \hypersetup{pdftitle={Stable Exponents of Market Impact},
-  pdfauthor={Siyuan Ye}, pdfsubject={Working paper, 17 December 2026},
+  pdfauthor={Siyuan Ye}, pdfsubject={\editionname, 17 December 2026},
   pdfkeywords={inventory, order priority, market impact, equilibrium}}
 \else
 \hypersetup{
   pdftitle={Generalized Price Coordinates V: Stable Exponents of Market Impact},
   pdfauthor={GPT-6.3 Astra and Siyuan Ye},
-  pdfsubject={Working paper, 17 December 2026},
+  pdfsubject={\editionname, 17 December 2026},
   pdfkeywords={generalized price coordinates, order priority, price impact, inventory, rationing, square-root law}}
 \fi
 \newtheorem{theorem}{Theorem}[section]
@@ -243,7 +254,7 @@
   \small$^{\ast}$Corresponding author: Siyuan Ye}
 
 \fi
-\date{\normalsize Working paper\enspace\textperiodcentered\enspace 17 December 2026}
+\date{\normalsize \editionname\enspace\textperiodcentered\enspace 17 December 2026}
 \setlength{\textfloatsep}{11pt}
 \setlength{\intextsep}{10pt}
 \raggedbottom
@@ -251,71 +262,64 @@
 \maketitle
 
 \begin{abstract}
-A rationed auction affects the next buyer's price by changing
-which sellers remain close to their inventory targets. We derive
-their shortages from funding needs, replenishment and equilibrium
-fills. With current obligations and weighted pro rata allocation,
-we characterize the open dense set of primitives on which square-root
-impact is stable. No other power is stable in this space. Persistent
-account priority can leave a mass of sellers at target and produce
-linear impact.
+Who sells in a rationed auction determines how much the next
+buyer pays. We derive inventory shortages from funding needs,
+replenishment and equilibrium fills. Generalized price coordinates
+separate the volume $D(p)$ supplied by active sellers from the
+marginal cost $\mathcal P(p)$ of reaching shortage $p$. Their
+orders give the exponent $\delta=s_P/s_D$.
 
-Sellers may wait for a customer or conserve inventory for future
-payments. Suppose the probability of a funding need below $l$ is
-asymptotic to $cl$ with $c>0$. Under proportional retention with
-both resets and carryover, we hold future commitments fixed when
-quoting and measure impact from the first ask. As order size $q$
-and continuation weight $\beta$ vanish, the transition volume
-$q_\beta$ is asymptotic to a positive constant times $\beta^2$.
-Impact is linear in $q$ to leading order when $q/q_\beta\to0$
-and proportional to $\sqrt q$ when $q/q_\beta\to\infty$.
+With current obligations and weighted allocation, the square root
+is the unique stable power and holds on an open dense set.
+For an anticipated customer, linear impact is generic among
+admissible continuous delivery limits. At the critical linear cap, a positive finite
+density of customer orders at zero yields $1/\sqrt2$.
+On a fixed book, charging for future inventory can reverse the
+exponent from $2/3$ to $1/3$.
 
-Gaussian averaging of signed square-root impact gives the same
-two regimes. With a common origin, three exact impact values at
-distinct positive sizes distinguish these two limiting profiles
-even with unknown scales. We determine when a finite market
-resolves the predicted responses.
+For funding needs with distribution $F(l)\sim cl$ ($c>0$) and frozen commitments, no power is
+stable under weak changes in contract laws at fixed continuation
+weight $\beta>0$. With proportional retention, resets and carryover,
+impact crosses from linear to square root at a volume
+$q_\beta\asymp\beta^2$ as $\beta\downarrow0$. Curvature in price coordinates separates waiting from Gaussian averaging.
+Given a common origin and known exponent, three distinct sizes separate
+these exact limiting profiles for $1/3\le\delta<1$ and four are
+needed below $1/3$ in the worst case. We give sharp finite-market
+resolution conditions.
 \end{abstract}
 
 \section{Introduction}
 
-How does the allocation of trades in one auction affect the
-price paid by the next buyer? We hold sellers' objectives and
-their rights to supply that buyer fixed while changing access
-to the earlier trades. A simple example first shows why those
-rights matter even at identical inventories.
+Two auctions trade the same volume at the same price. The next
+buyer pays twice as much above the ask in one market as in the other.
 
-Consider two otherwise identical groups of sellers. Each
-seller starts with one share.
-A seller has a payment equal to the value of $L$ shares,
-with $L$ uniform on $(0,1)$. At the reference price she can sell
-$f$ shares before the deadline. Her loss is
-$\{f^2+(L-f)_+^2\}/2$. With enough demand she sells $f=L/2$.
-Her inventory shortage relative to target is now $X=L/2$.
-Both groups reach this state before learning of the next purchase.
+Three sellers each hold their target of one share. They want to
+sell $(t,x,2x)$ shares at the reference price, with $0<t<1$ and
+$0<x<1/2$. Only $2x$ shares can trade. Serving sellers in order
+$(2,3,1)$ leaves inventory shortages $(0,x,x)$. Serving seller
+three first leaves $(0,0,2x)$. At a premium $p$ a seller with
+shortage $X$ supplies $(p-X)_+$ up to her remaining stock. For
+a purchase of $0<3q<x$ shares, the first market has one active
+seller and the second has two. The premiums are $3q$ and $3q/2$.
 
-At a premium $p$, the extra cost of selling $y$ shares is $Xy+y^2/2$.
-The seller would deliver $(p-X)_+$, up to her remaining shares.
-For $0<p<1/2$, remaining stock never binds. In the first group the
-quantity available per seller is therefore
+A delivery limit can change even the power of $q$ with every
+shortage held fixed. Let a seller's payment equal the value of
+$L$ shares, with $L$ uniform on $(0,1)$. Given enough demand,
+she sells $f=L/2$ before the deadline to minimize
+$\{f^2+(L-f)_+^2\}/2$. Thus $X=L/2$. For $0<p<1/2$, stock
+alone permits average delivery
 \begin{equation}\label{eq:plain}
  D_1(p)=\int_0^{2p}(p-l/2)\,\dd l=p^2.
 \end{equation}
-In the second group the customer may take at most $L^2$ shares
-from each seller. The quantity available is now
+Cap the same seller's additional delivery at $L^2$ and we get
 \begin{equation}\label{eq:openingcap}
  D_2(p)=\int_0^{2p}\min\{p-l/2,l^2\}\,\dd l\sim\frac83p^3.
 \end{equation}
-Indeed the cap binds up to at least $2p-8p^2$, and integrating
-$l^2$ up to $2p$ gives the upper bound. For a purchase of $q$ per seller, inversion yields
-$I_1(q)=\sqrt q$ and $I_2(q)\sim(3q/8)^{1/3}$.
-The same sellers enter at the same premiums. They run out of
-authorized volume at different prices.
-
-The cap in this example changes what a seller can deliver.
-Our main experiment keeps that right fixed. We change who
-obtains a fill in the earlier auction and trace the effect on
-the next buyer's price.
+The cap binds up to at least $2p-8p^2$, while integrating $l^2$
+to $2p$ gives the upper bound. Inverting at $q$ shares per seller
+gives $I_1(q)=\sqrt q$ and $I_2(q)\sim(3q/8)^{1/3}$. Priority
+determines when a seller enters. Her delivery limit determines
+when she stops adding volume.
 
 \subsection{The two quantities that determine the power}
 The general classification is summarized in Table~\ref{tab:map}.
@@ -388,13 +392,17 @@ and replenishment can offer spare capacity. Each condition can
 be tested before solving for the shortage distribution.
 
 \subsection{What changes across markets}
-A protected seller can secure a fixed fraction of capacity.
-Under persistent account priority a seller can repeatedly miss
-the quota and return fully stocked. For a common binding quota
-these rules can produce square-root and linear impact respectively
-(Theorem~\ref{thm:main}). Price improvement on a continuous book
-can change order priority without guaranteeing a fill
-(Section~\ref{sec:orderaccess}).
+
+\paragraph{A unified phase diagram.}
+The first question in each experiment is whether an admissible
+perturbation can create an atom $w=H(0)$ at the inventory target.
+By \eqref{eq:active}, $D^\prime(0+)=\Pr(X=0,Y_{\max}>0)$.
+With $0<\mathcal P'(0)<\infty$ a positive deliverable atom
+gives linear impact. Without one, the order of active supply
+and the order of marginal cost can change together.
+Figure~\ref{fig:map}(a) varies the controls in separate slices.
+Panel~(b) shows how changing the quote alone moves a point
+vertically in $(s_D,s_P)$.
 
 \begin{table}[!ht]
 \centering
@@ -424,7 +432,7 @@ Signed mean & $q/\sigma\to0$ & $K\E|G|^{1+\delta}q\sigma^{\delta-1}$ & Thm.~\ref
 \endgroup
 \caption{Impact powers and joint limits. In row one, compare equal
 executed volumes as $n_N\to\infty$ in both markets. Protected
-access requires $N^2q\to\infty$ to resolve the stated limit.
+access requires $N\sqrt q\to\infty$ to resolve the stated limit.
 For order size, $q,\beta\downarrow0$ with $F(l)\sim cl$, $c>0$,
 proportional retention, $0<\Pr(R=0)<1$ and frozen commitments.
 For the signed mean, $G$ denotes a standard normal variable,
@@ -433,21 +441,29 @@ Theorem~\ref{thm:average} apply. In the customer experiment
 $G(q)$ is the order size distribution.}\label{tab:map}
 \end{table}
 
-\paragraph{Waiting and the price of inventory.}
-An expected customer order gives sellers a reason to wait.
-Allowing positive delivery even at a zero funding need makes
-waiting optimal for small tasks. Section~\ref{sec:sealed} shows
-that linear impact then holds on an open dense subset of the
-admissible delivery limits. Even two limits tangent at zero can
-give powers $2/3$ and $1/\sqrt{2}$ (Table~\ref{tab:limits}).
+With current obligations and a binding quota, persistent priority
+can leave $w>0$, whereas protected fills remove the atom
+(Theorem~\ref{thm:main}). The square root is the only stable power
+in the weighted family (Theorem~\ref{thm:stable}). Excluding full resets or allowing
+financing curvature to approach zero in the restricted families
+of Section~\ref{sec:restricted} preserves $1/3$ or $2/3$, respectively.
 
-Future payments create a second reason to wait. At positive
-continuation weight weak changes in the contract law can switch
-the response between linear and square root
-(Proposition~\ref{prop:dense}). Even with inventories fixed,
-charging for the effect of delivery on future costs can change
-the power from $2/3$ to $1/3$. Proposition~\ref{prop:readout}
-holds $s_D=3/2$ fixed and changes $s_P$ from one to one half.
+An anticipated customer makes waiting profitable for small tasks
+when $h(0)>0$. Such limits form a relatively open dense set on
+the fixed band under the uniform norm and give linear impact. Within $h(l)=\xi l$,
+the condition $\xi=\xi_*$ has codimension one. At this slope
+the linear cap and a curved one yield $1/\sqrt2$ and $2/3$ in
+Table~\ref{tab:limits}.
+
+At fixed $\beta>0$, the contract laws in Proposition~\ref{prop:dense}
+give both linear and square-root impact in every weak neighborhood.
+With proportional retention as in Proposition~\ref{prop:small},
+linear and quadratic supply balance at
+$q_\beta\sim4w_\beta^2/K_0\asymp\beta^2$. The square root
+reappears as $q,\beta\downarrow0$ with $q/q_\beta\to\infty$.
+Averaging over background orders produces a similar transition
+at $\sigma$ (Section~\ref{sec:signed}). Theorem~\ref{thm:shape}
+separates the two profiles by curvature in price coordinates.
 
 \paragraph{Related work.}
 Farmer et al.\ \cite[Proposition~2 and Eqs.~(16) and (19)]{farmer2013}
@@ -511,38 +527,39 @@ determines when she can sell again.
 
 \begin{figure}[!ht]
 \centering
+\definecolor{sage}{HTML}{00725D}
 \begin{tikzpicture}[x=\linewidth,y=1cm,font=\small,>=stealth,
  every node/.style={align=center,inner sep=1pt},
- event/.style={font=\small\bfseries,text=deepblue},
+ stage/.style={font=\small\bfseries,text=deepblue},
  dot/.style={circle,fill=deepblue,text=white,font=\footnotesize\bfseries,
-             inner sep=0pt,minimum size=4.7mm}]
-\draw[deepblue,thin,->] (.012,0)--(.993,0);
+             inner sep=0pt,minimum size=4.6mm}]
+\foreach \x/\z in {.079/.276,.276/.478,.478/.709,.709/.913}
+ \draw[->,deepblue,semithick,shorten <=8pt,shorten >=10pt] (\x,0)--(\z,0);
+\draw[rust,thick] (.593,-1.06)--(.593,.74);
+\node[font=\footnotesize\bfseries,text=rust] at (.593,.98) {Payment deadline};
 \foreach \j/\x/\a/\b/\c in {
- 1/.081/Restore/{$X^{\rm old}\to Z$}/{Trade at $m$},
- 2/.274/Observe/{$L$ revealed}/{Funding need},
- 3/.487/Allocate/{$X=Z+f$}/{Quota $Nd$},
- 4/.699/Clear/{$y$ extra shares}/{Price $P$},
- 5/.911/Settle/{$+Py$ cash}/{$-y$ shares}}{
- \node[event] at (\x,.48) {\a};
+ 1/.079/Restore/{$X^{\rm old}\to Z$}/{Trade at $m$},
+ 2/.276/Observe/{$L$ revealed}/{Funding need},
+ 3/.478/Allocate/{$X=Z+f$}/{Receive $mf$},
+ 4/.709/Clear/{$y$ extra shares}/{Set price $P$},
+ 5/.913/Settle/{$+Py$ cash}/{$-y$ shares}}{
+ \node[stage] at (\x,.49) {\a};
  \node[dot] at (\x,0) {\j};
- \node at (\x,-.54) {\b};
- \node[font=\footnotesize] at (\x,-.94) {\c};
+ \node at (\x,-.50) {\b};
+ \node[font=\footnotesize] at (\x,-.88) {\c};
 }
-\draw[rust,densely dashed] (.593,-1.08)--(.593,.67);
-\node[font=\footnotesize\bfseries,text=rust] at (.593,.93) {Payment deadline};
-\draw[black!24] (.01,-1.27)--(.99,-1.27);
 \foreach \x/\a/\b in {
- .159/{Current task}/{Choose $f$ for the deadline.},
- .50/{Anticipated call}/{Allow for a later sale $y$.},
- .839/{Continuation}/{Value tomorrow's inventory.}}{
- \node[event] at (\x,-1.60) {\a};
- \node[font=\footnotesize] at (\x,-2.06) {\b};
+ .158/{Current obligation}/{Meet today's payment.},
+ .500/{Anticipated order}/{Keep shares for the buyer.},
+ .842/{Continuation value}/{Price tomorrow's shortage.}}{
+ \draw[sage!65,semithick] (\x-.150,-1.22)--(\x+.150,-1.22);
+ \node[stage,text=sage] at (\x,-1.56) {\a};
+ \node[font=\footnotesize] at (\x,-2.00) {\b};
 }
 \end{tikzpicture}
-\caption{A sale in one round. Restoration precedes the funding draw.
-The seller receives $mf$ before the payment deadline. The additional
-$Py$ arrives after it. The lower line lists three objectives for
-the same seller.}\label{fig:clock}
+\caption{One round, three seller objectives. The seller receives $mf$
+before the deadline and $Py$ afterward. The value of retaining
+shares affects her decision in the first auction.}\label{fig:clock}
 \end{figure}
 
 \subsection{A cash obligation and a desired sale}
@@ -758,20 +775,14 @@ the premium at that count.
 
 \section{Access to execution}\label{sec:main}
 
-Consider two markets with three sellers each. All start at target
-and want to sell $(t,x,2x)$ shares at $m$, where $0<t<\kappa$
-and $0<x<\kappa/2$. These targets follow from \eqref{eq:target}
-with tasks $(t,x,2x)/\kappa$. The quota is $2x$ shares. Serving
-the sellers in order $(2,3,1)$ leaves shortages $(0,x,x)$.
-Order $(3,2,1)$ leaves $(0,0,2x)$. Both markets trade the same
-volume at the same price and show the same first ask.
-
-Keep the next buyer's trading rights fixed. Every seller can
-deliver up to her remaining stock. For a purchase of $3q$ shares
-with $0<q<x/3$, one seller supplies the first market and two
-supply the second. The respective premiums are $3bq$ and $3bq/2$.
-Here priority changes the coefficient. In a large market it can
-also change the power.
+In the opening auction, choose $0<t<\kappa$ and $0<x<\kappa/2$.
+For restored sellers, tasks $(t,x,2x)/\kappa$ implement the three
+desired sales by \eqref{eq:target}. The two priority orders leave
+the same first ask and charge premiums $3bq$ and $3bq/2$ for
+$0<3q<x$. Priority changes the coefficient because one seller
+remains at target in the first market and two in the second.
+In a large market the decisive question is whether the fraction
+at target stays positive as the market grows.
 
 \subsection{Two allocations of the same quota}
 To locate the end of a queue, consider a seller who can always
@@ -806,7 +817,7 @@ Lemma~\ref{lem:access} with a common $\eta>0$, take $n_N\ge2$.
 Then
 \[
  \frac{I_N(q)}{\sqrt q}\longrightarrow b\sqrt{\frac{2\kappa}{c\rho}}
- \qquad\text{if }N^2q\to\infty .
+ \quad\text{if }N\sqrt q\to\infty\quad\text{(equivalently, }N^2q\to\infty\text{)} .
 \]
 For divisible shares this condition is also necessary for the
 displayed limit.
@@ -865,7 +876,7 @@ asks affect the price even after subtracting the first ask.
 Appendix~\ref{app:queue} proves necessity by identifying the
 limiting random response when $N^2q$ tends to a positive constant.
 Feasibility for smaller orders follows by comparison with a larger
-vanishing order satisfying $N^2q\to\infty$.
+vanishing order satisfying $N\sqrt q\to\infty$.
 
 \smallskip\noindent
 \emph{Persistent ranks.}
@@ -1134,12 +1145,13 @@ support reaching zero and $I(q)\sim Kq^\delta$ with $0<K<\infty$.
 Both $K$ and the visible range may vary across that neighborhood.
 Stability imposes no common lower bound on the width of the range.
 
-For example, $T\equiv0$ and $T\equiv-1$ both restore every seller
-in full. The first offers exactly the shortage. Replacing it by
-$T(x)=ex$ leaves a positive residual for each positive shortage,
-however small $e>0$ is. The second offer has room to spare and
-survives a small reduction. Identical replenishment today can
-therefore have different stability properties.
+The offers $T\equiv0$ and $T\equiv-1$ restore exactly the same
+stock at every shortage. Yet an arbitrarily small change to
+$T(x)=ex$ leaves a residual at every positive shortage in the
+first case, while the second offer can absorb a small reduction
+and still restore every account. The fills observed today coincide, yet only the second offer
+has spare capacity to protect the square root.
+
 \begin{theorem}[Structural stability under changes in available capacity]\label{thm:stable}
 Put $c=f_L(0)$, $b=C''(0)$, $a_v=C_{\rm fin,v}''(0)$ and $a_*=\min_v a_v$. The set of stable square-root primitives is exactly
 \begin{equation}\label{eq:openset}
@@ -1753,14 +1765,13 @@ Appendix~\ref{app:critical} derives the other rows.}\label{tab:limits}
 In the third row the cap binds for nearly all sellers close to
 target. As in the opening example, volume has order three even
 though the shortage distribution has order one.
-The last two limits in Table~\ref{tab:limits} both have derivative
-two at zero. For \(h(l)=2l/(1+l)\) a remaining term
-\(l^2/[2(1+l)]\) in \eqref{eq:critical} dominates the integral.
-For \(h(l)=2l\) that term vanishes identically. The two limits
-therefore yield \(2/3\) and \(1/\sqrt2\), respectively.
-The cutoff \(\xi_*\) identifies the critical member of the
-linear family. At that slope the curvature of a more general
-allowance can still change the answer.
+The last two rows agree in both value and derivative at zero.
+What separates them is the first term left after the cancellation
+in \eqref{eq:critical}. For $2l/(1+l)$ the remainder
+$l^2/[2(1+l)]$ dominates the integral, giving $2/3$. For $2l$
+it vanishes identically, leaving preparation and supply to
+determine each other's orders. Their solution gives the
+irrational exponent $1/\sqrt2$ at precisely the same slope.
 
 \paragraph{Discretionary orders and settlement.}
 At the equilibrium \((s,\pi)\) of either rule, take the standing
@@ -1789,13 +1800,15 @@ account takes \(-v_t\) at \(m\), and each pair reverses preparation
 at \(m\). The discretionary trader has no right to these reversals.
 Appendix~\ref{sec:ledger} gives the collateral and cash accounts.
 
+Here a seller waits to serve a possible customer. Even if that
+order never arises, tomorrow's payment gives her a reason to
+keep a share today whenever a shortage can survive replenishment.
+
 \section{Future inventory costs}\label{sec:g}
 
-A seller may turn down a sale today even when no customer is expected.
-Every share sold before the deadline can leave one less share to
-finance tomorrow's payment. This changes two decisions. How much
-does the seller sell at $m$? What premium would she then require to
-supply one more share?
+A shortage carried into tomorrow changes two decisions. How much
+does the seller sell at $m$? What premium would she then require
+to supply one more share?
 
 We solve the first decision in a stationary market and initially
 hold future commitments fixed when measuring the second. This gives
@@ -2198,45 +2211,78 @@ $p$, including the boundary. Thus $g(0)=0$ and
 and then with $s_P=1/r$.
 \end{proof}
 
-For $r=2$ the same inventory thresholds give $2/3$ and $1/3$
-(Figure~\ref{fig:map}). The offer law specifies $r$. The change
-in exponent comes entirely from charging for future stock.
+Take $r=2$. At every threshold $p$ exactly the same sellers
+supply exactly the same quantities under both quotes.
+The vertical move in Figure~\ref{fig:map}(b) changes only the
+marginal cost, from order one to order $1/2$. At $s_D=3/2$
+this reverses the impact power from $2/3$ to $1/3$.
 
 \begin{figure}[!ht]
 \centering
-\begin{tikzpicture}[x=1.55cm,y=1.08cm,font=\small,>=stealth]
-\tikzset{pt/.style={circle,inner sep=0pt,minimum size=4.6pt,fill=deepblue},
-guide/.style={thin,draw=black!26,densely dashed},axis/.style={->,draw=black!65}}
-\begin{scope}[xshift=.15cm]
-\draw[axis] (.62,.56)--(7.03,.56) node[right] {$s_D$};
-\draw[axis] (.62,.56)--(.62,3.35) node[left] {$s_P$};
-\foreach \x/\v in {.85/1,2.30/{3/2},3.75/2,6.65/3}{
- \draw[black!55] (\x,.56)--++(0,-.08) node[below] {$\v$};
+\definecolor{sage}{HTML}{00725D}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,>=stealth,
+ every node/.style={inner sep=1pt},
+ head/.style={font=\small\bfseries,text=deepblue},
+ key/.style={anchor=west,font=\footnotesize\bfseries},
+ pt/.style={circle,inner sep=0pt,minimum size=4pt,fill=deepblue},
+ guide/.style={thin,draw=black!30,densely dashed},
+ axis/.style={->,draw=black!70}]
+\node[head] at (3.62,4.48) {(a) Control parameters};
+\node[head] at (11.50,4.48) {(b) Impact power $\delta=s_P/s_D$};
+\draw[black!20] (7.59,.02)--(7.59,4.65);
+\node[key] at (.02,3.97) {Protected share $\theta$};
+\node[anchor=east] at (7.20,3.97) {Restricted (\S\ref{sec:restricted}) $1/3,\ 2/3$};
+\fill[deepblue!10] (.10,3.22) rectangle (7.16,3.75);
+\draw[rust,very thick] (.10,3.21)--(.10,3.76);
+\node[anchor=west,text=rust] at (.20,3.48) {FIFO $\theta=0$: $1$};
+\node[deepblue] at (4.82,3.48) {Protected $\theta>0$: $1/2$};
+\node[key] at (.02,2.85) {Delivery slope $\xi/\xi_*$};
+\node[anchor=east,text=sage] at (7.20,2.85) {Linear cap at $\xi_*$: $1/\sqrt2$};
+\fill[deepblue!10] (.10,2.11) rectangle (3.63,2.64);
+\fill[rust!12] (3.63,2.11) rectangle (7.16,2.64);
+\draw[sage,densely dashed,thick] (3.63,1.98)--(3.63,2.73);
+\node[deepblue] at (1.85,2.37) {$\xi<\xi_*:\ 1/2$};
+\node[rust] at (5.40,2.37) {$\xi>\xi_*:\ 1\ (w>0)$};
+\node[anchor=west,text=sage] at (.07,1.75) {Curved cap with the same tangent: $2/3$};
+\node[key] at (.02,1.15) {Order size $q/q_\beta$};
+\node[anchor=east] at (7.20,1.15) {$q_\beta\asymp\beta^2$};
+\fill[rust!12] (.1,.33) rectangle (2.75,.92);
+\fill[sage!11] (2.75,.33) rectangle (4.51,.92);
+\fill[deepblue!10] (4.51,.33) rectangle (7.16,.92);
+\node[rust] at (1.42,.625) {$q\ll q_\beta:\ 1$};
+\node[text=sage] at (3.63,.625) {Both terms};
+\node[deepblue] at (5.83,.625) {$q\gg q_\beta:\ 1/2$};
+\draw[axis] (.1,.16)--(7.18,.16);
+\begin{scope}[xshift=7.97cm]
+\draw[axis] (.55,.59)--(6.85,.59) node[right] {$s_D$};
+\draw[axis] (.55,.59)--(.55,3.98) node[left] {$s_P$};
+\foreach \x/\v in {.87/1,2.25/{3/2},3.63/2,6.39/3}
+ \draw[black!60] (\x,.59)--++(0,-.08) node[below=2pt] {$\v$};
+\foreach \y/\v in {1.30/{1/2},3.23/1}{
+ \draw[guide] (.55,\y)--(6.59,\y);
+ \node[left=2pt] at (.55,\y) {$\v$};
 }
-\foreach \y/\v in {1.12/{1/2},2.50/1}{
- \draw[guide] (.62,\y)--(6.78,\y);
- \node[left] at (.6,\y) {$\v$};
+\foreach \x/\v in {.87/1,2.25/{2/3},3.63/{1/2},6.39/{1/3}}{
+ \node[pt] at (\x,3.23) {};
+ \node[above=4pt] at (\x,3.23) {$\v$};
 }
-\foreach \x in {.85,2.051,2.30,3.75,6.65} \node[pt] at (\x,2.50) {};
-\node[above] at (.89,2.57) {$1$};
-\draw[black!60] (2.051,2.41)--(1.65,1.99)--(1.42,1.99);
-\node[below] at (1.47,2.02) {$1/\sqrt{2}$};
-\node[above] at (2.36,2.57) {$2/3$};
-\node[above] at (3.75,2.57) {$1/2$};
-\node[above] at (6.65,2.57) {$1/3$};
-\draw[->,rust,very thick] (2.30,2.38)--(2.30,1.25);
-\node[pt,fill=rust] at (2.30,1.12) {};
-\node[right,rust] at (2.4,1.12) {$1/3$};
-\node[right,align=left,font=\footnotesize,text=rust] at (2.51,1.83)
-{Same supply, different\\marginal cost};
+\node[pt,fill=sage] at (2.013,3.23) {};
+\draw[sage] (2.013,3.13)--(1.58,2.60)--(1.19,2.60);
+\node[text=sage] at (1.46,2.30) {$1/\sqrt2$};
+\draw[->,rust,very thick] (2.25,3.10)--(2.25,1.44);
+\node[pt,fill=rust] at (2.25,1.30) {};
+\node[right=3pt,rust,fill=white] at (2.25,1.30) {$1/3$};
+\node[anchor=west,text=rust,align=left] at (2.52,2.32)
+{Fixed supply\\Frozen cost to\\continuation cost};
 \end{scope}
 \end{tikzpicture}
-\caption{Orders of supply and premium in \eqref{eq:map}.
-The labels show the limiting impact power $s_P/s_D$.
-At $s_D=3/2$ the arrow changes the marginal cost of delivery
-while holding all inventories fixed. The $2/3$ here is a
-fixed-market power. Figure~\ref{fig:beta}(b) gives the same
-number as a local slope during a transition.}\label{fig:map}
+\caption{Three slices of the phase diagram and their price coordinates.
+Panel (a) compares access under Theorem~\ref{thm:main}, delivery
+limits in Table~\ref{tab:limits} and the joint limit of
+Proposition~\ref{prop:small}. Shading in the last row indicates a
+crossover. Panel (b) holds $s_D=3/2$ fixed along the arrow. Its
+$2/3$ is a power, whereas Figure~\ref{fig:beta}(b) gives $2/3$ as
+a local elasticity.}\label{fig:map}
 \end{figure}
 
 \subsection{Surprise orders and recurring orders}\label{sec:recurring}
@@ -2331,8 +2377,13 @@ For uniform $J$, Proposition~\ref{cy:continuous} gives a square
 root across equilibria and a linear response on the fixed
 positive-volume book. An atom at $J=0$ can even reverse the
 coefficient comparison, as Proposition~\ref{cy:atom} shows.
-The four experiments separate a change of quote, a change of
-the stationary book, and a change of size on a given book.
+
+To interpret these quotes over time, we need to specify when a
+trader commits and how other orders enter the measured price.
+Section~\ref{sec:test} tests for profitable round trips and shows
+how background flow at scale $\sigma$ can mimic the transition
+at $q_\beta$. Theorem~\ref{thm:shape} separates the two limiting
+curves in price coordinates.
 
 \section{Timing and impact measurement}\label{sec:test}
 \subsection{Submission times and round-trip costs}
@@ -2526,7 +2577,7 @@ in $L^1$ over prepared states conditional on $\mathcal E_N$.
 \end{equation}
 \begin{enumerate}\setlength{\itemsep}{2pt}
 \item Under protected access, $(\delta,K)=(1/2,b\sqrt{2\kappa/(c\rho)})$.
-In each regime \eqref{eq:mean} holds if and only if $N^2u_*\to\infty$.
+In each regime \eqref{eq:mean} holds if and only if $N\sqrt{u_*}\to\infty$.
 This condition is necessary even for convergence in probability.
 \item Under persistent ranks, $(\delta,K)=(1,b/w)$, so all three
 lines give $bq/w$. In each regime \eqref{eq:mean} holds if and
@@ -2563,7 +2614,7 @@ and uses this decomposition to obtain both conditions.
 \paragraph{A change of background scale.}
 For protected access, set $k=1$, $\chi=q$ and $r=\lfloor c_0/q\rfloor$
 with $0<c_0<v_0$. Then $\sigma\sim\sqrt{c_0q}$. Choose $N$ with
-$N^2\sigma\to\infty$. The small-ratio line of \eqref{eq:mean}
+$N\sqrt{\sigma}\to\infty$. The small-ratio line of \eqref{eq:mean}
 gives $J_N\sim K\E|G|^{3/2}c_0^{-1/4}q^{3/4}$. Its linear
 dependence on $q$ at a common background scale therefore need
 not persist when the background changes with the task.
@@ -2579,11 +2630,16 @@ $90\%$ and split the remaining $10\%$ equally among
 $\chi,2\chi,3\chi$. The desired fills for the two realizations
 fit within the quota and the law satisfies $F(l)\sim0.9l$.
 
+Even the whole grid of signed means can therefore hide the first
+ask. For two specified mechanisms a sharper test is possible.
+Hold the background scale fixed and compare several order sizes
+on the same curve.
+
 \section{Predictions by order size and duration}\label{sec:tests}
 
-Holding the background scale fixed across sizes gives a test of
-two limiting profiles. Varying duration tests whether a common
-profile fits both the location and the amplitude of the transition.
+We first vary size to distinguish the profiles. Varying duration
+then tests whether a common profile fits both the location and
+the amplitude of the transition.
 
 \subsection{Two sizes on the same book}
 Let $J$ denote the mean of $J_N$ over a common set of eligible
@@ -2745,11 +2801,12 @@ The first graph is the line $d_1+d_2t$. The second is
  \frac qy=\frac{c_2}{c_1}U_\delta(t/c_1^\nu),\qquad
  U_\delta(t)=\frac{F_\delta^{-1}(t^{1/\nu})}{t^{1/\nu}} .
 \]
-The threshold appears at small responses. By oddness and
-\eqref{eq:gauss-ode}, $U_\delta(t)-U_\delta(0+)$ is asymptotic
-to a positive constant times $t^{2\delta/(1-\delta)}$.
-This power crosses one at $\delta=1/3$, where the next term
-gives positive curvature.
+Why does one third decide how many sizes to observe? Oddness
+and \eqref{eq:gauss-ode} make the first correction to
+$U_\delta(0+)$ a positive multiple of $t^{2\delta/(1-\delta)}$
+to leading order. Below $1/3$ that exponent falls below one,
+so the graph starts concave and a third intersection becomes
+possible. At equality the next term gives positive curvature.
 
 To follow the curvature over the whole curve, track the elasticity
 $a(z)=zF_\delta'(z)/F_\delta(z)$. It falls from one to $\delta$.
@@ -2920,7 +2977,7 @@ accounts over time gives a further comparison
 Fix $0<z_1<z_2<z_3<\infty$. For protected access use the same
 eligible states in Theorem~\ref{thm:average}, with
 $(r+k_3)\chi\le v_0$, $N,r\to\infty$, $\sigma\to0$ and
-$N^2\sigma\to\infty$. If $q_i/\sigma\to z_i$, the three means
+$N\sqrt{\sigma}\to\infty$. If $q_i/\sigma\to z_i$, the three means
 divided by $K\sqrt\sigma$ converge jointly in $L^1$ to
 $F_{1/2}(z_i)$.
 
@@ -2949,17 +3006,17 @@ size intervals. Noise or mixtures require a separate analysis.
 \subsection{Duration and participation}\label{sec:duration}
 Let $\mathcal D$ be the number of equal volume units in a day.
 Define duration in volume time $T=(r+k)/\mathcal D$, the
-participation rate $\varrho=k/(r+k)$ and the daily fraction
-$\phi=k/\mathcal D=\varrho T$. The conversion between daily
+participation rate $\vartheta=k/(r+k)$ and the daily fraction
+$\phi=k/\mathcal D=\vartheta T$. The conversion between daily
 volume and supply per account is $q=\chi\mathcal D\phi$. Hence
 \[
- \sigma=\chi\sqrt{\mathcal D T(1-\varrho)},\qquad
+ \sigma=\chi\sqrt{\mathcal D T(1-\vartheta)},\qquad
  z=\frac{k}{\sqrt r}=
- \frac{\varrho\sqrt{\mathcal D T}}{\sqrt{1-\varrho}} .
+ \frac{\vartheta\sqrt{\mathcal D T}}{\sqrt{1-\vartheta}} .
 \]
 At a fixed location $z_0>0$ in the transition the rate is
 \begin{equation}\label{eq:participation}
- \varrho_*(T)=\frac{2z_0}{z_0+\sqrt{z_0^2+4\mathcal D T}}
+ \vartheta_*(T)=\frac{2z_0}{z_0+\sqrt{z_0^2+4\mathcal D T}}
  \sim\frac{z_0}{\sqrt{\mathcal D T}}\qquad(\mathcal D T\to\infty).
 \end{equation}
 The equality gives the continuous interpolation between integer
@@ -2978,7 +3035,7 @@ $z\to\infty$. Then
  =\E|G|^{1+\delta}
    \left(\frac{\mathcal D}{T}\right)^{(1-\delta)/2}.
 \end{equation}
-Indeed $\varrho\to0$ for small tasks, so
+Indeed $\vartheta\to0$ for small tasks, so
 $\sigma\sim\chi\sqrt{\mathcal D T}$. Substitute into
 \eqref{eq:mean}. With a common daily count across durations,
 a square root predicts $L/A\propto T^{-1/4}$ even as the threshold
@@ -2991,13 +3048,15 @@ More generally, take a single shape
 $J=C(T)f(\phi/\phi_*(T))$ with $f(x)\sim c_0x$ at zero and
 $f(x)\sim c_\infty x^\delta$ at infinity. Then
 $L/A=(c_0/c_\infty)\phi_*^{\delta-1}$. If the participation
-threshold $\phi_*/T$ scales as $T^{-\lambda}$ and the two
+threshold $\vartheta_*(T)=\phi_*(T)/T$ scales as $T^{-\lambda}$ and the two
 coefficients as $T^{-b_0}$ and $T^{-b_\infty}$, we must have
 \begin{equation}\label{eq:duration-gap}
  \boxed{\quad b_0-b_\infty=(1-\lambda)(1-\delta).\quad}
 \end{equation}
-The restriction tests the common shape even if its vertical
-normalization is unknown.
+The vertical scale $C(T)$ cancels. Equation~\eqref{eq:duration-gap}
+therefore applies to every single profile with these tails and a
+fixed transition location in scaled units, irrespective of the
+dependence among trade signs.
 
 \subsection{Comparison with reported measurements}\label{sec:evidence}
 
@@ -3015,15 +3074,14 @@ waited or other trades displaced the price.
 
 \paragraph{Duration.}
 For US orders, the inset of Figure~2 in \cite{cross} reports
-a transition rate close to $T^{-1/2}$. The same paper reports
-duration exponents $0.45\pm0.05$ below the transition and
-$-0.04\pm0.02$ above it, with the respective size factors
-$\phi$ and $\sqrt\phi$ (preprint version~1, note~28).
-The central estimates differ by $0.49$. Equations
-\eqref{eq:duration-ratio}--\eqref{eq:duration-gap} give
-$0.25$ at $\lambda=\delta=1/2$. The location of the transition
-agrees with the independent-sign calculation. The two fitted
-amplitudes present a separate difficulty for that explanation.
+a participation threshold $\vartheta_*(T)$ close to a $T^{-1/2}$
+law. The reported duration exponents are $0.45\pm0.05$ below
+the transition and $-0.04\pm0.02$ above it, with respective size
+factors $\phi$ and $\sqrt\phi$ (preprint version~1, note~28).
+The central estimates differ by $0.49$. At $\lambda=\delta=1/2$,
+\eqref{eq:duration-gap} requires $0.25$. No single profile with
+these exponents can match both central values exactly, even if
+the trade signs are dependent.
 
 These regressions cover finite ranges. A fitted threshold may
 move along the profile, and the studies use signed midprice changes
@@ -3044,15 +3102,14 @@ those at target who retain the right to deliver.
 
 \clearpage
 \section{Conclusion}
-To predict the next price, count the sellers who can still add
-volume at each inventory threshold and ask what it costs to move
-that threshold. Delivery limits change the count in the opening
-example. Earlier allocations change it in Theorem~\ref{thm:main}.
-Charging for future inventory can change the power from $2/3$ to
-$1/3$ even with the count fixed.
+The three stability results occupy different slices of the phase
+diagram in Figure~\ref{fig:map}. First ask which perturbations can
+leave sellers at target with stock to offer. Then compare the
+growth of available volume with the cost of moving its inventory
+threshold. Even with every supply schedule in shares fixed, charging for future
+stock can move the exponent from $2/3$ to $1/3$.
 
-The stability conclusion depends on which features of the market
-can change. With current obligations and weighted allocation,
+With current obligations and weighted allocation,
 the four strict inequalities in \eqref{eq:openset} characterize
 stable square-root impact. For the finite-market limit we use
 the order and contraction of the weighted allocation system and
@@ -3090,8 +3147,10 @@ throughout a neighborhood of zero in this FIFO class
 
 Account records offer a separate test. Among restored sellers with
 positive funding needs, zero fills can help identify waiting when
-access and financing incentives are known. Whether a common price profile
-fits the reported US duration effects remains open.\par
+access and financing incentives are known. Duration tests the entire profile. At
+$\lambda=\delta=1/2$, the two amplitude exponents must differ
+by $1/4$ regardless of sign dependence. Testing this restriction
+requires estimating the three slopes on a common sample.\par
 
 \medskip
 \noindent\textbf{Guide to the proofs and finite-market conditions}\par\smallskip
@@ -3104,14 +3163,20 @@ Protected fills, impact above the ask. Require $N\sqrt q\to\infty$.\\
 At the three transitions of Theorem~\ref{thm:window}, the diverging counts scale as $Ne^2$, $Ne$ and $N\sqrt e$, respectively.\\
 \ref{app:jointproof}--\ref{app:critical} &
 Customer orders, waiting and the critical delivery limit.\\
-\ref{app:bell}, \ref{sec:prop}--\ref{app:carry} &
-Future costs and delivery. At the transition in the cash example,
-$N\beta\to\infty$ under the prescribed reports of Appendix~\ref{sec:finite}.\\
+\ref{app:bell}--\ref{app:types} &
+Discounted preparation, proportional contracts and differences in patience.\\
+\ref{sec:finite}--\ref{sec:cal} &
+Strategic reports and the cash example. At the transition, require
+$N\beta\to\infty$ under the prescribed reports and initialization.\\
+\ref{app:carry} & Customer fills carried into the next period.\\
+\ref{app:avg} &
+Signed means and curvature (\ref{app:shape}). Protected access
+requires $N\sqrt{u_*}\to\infty$ for $u_*=\max(q,\sigma)$.
+With persistent ranks rare spreads matter for conditional means,
+with no extra rate for convergence in probability.\\
 \ref{sec:ledger}--\ref{app:clocks} &
 Submission, round trips and joint settlement risk.\\
-\ref{app:avg}, \ref{app:shape} &
-Signed means and curvature. Protected access requires $N^2\max(q,\sigma)\to\infty$.
-Under persistent priority rare spreads matter for conditional means, with no extra rate for convergence in probability.\\
+\ref{app:notation} & Core notation.\\
 \end{tabularx}
 \par\endgroup
 \clearpage
@@ -4042,310 +4107,14 @@ inequality below one.
 Evaluation at $p^\times_\beta$ gives \eqref{eq:betascale}.
 \end{proof}
 
-\section{From a finite order grid to the limiting response}\label{app:avg}
-\begin{proof}[Proof of Theorem~\ref{thm:average}]
-\emph{Eligibility.}
-Under protected access, the independent events
-$\{R_i=0,L_i\le u/\kappa\}$ imply $X_i\le u$
-by \eqref{eq:local}. Their common probability is asymptotic to
-$c\rho u/\kappa$. Choose $0<c_5<c\rho/(2\kappa)$.
-A binomial lower-tail bound gives
-\[
- \Pr(H_N(u)<c_5u)\le e^{-c_6Nu}
-\]
-for all sufficiently small $u>0$ and a fixed $c_6>0$.
-For persistent ranks Appendix~\ref{app:queue} gives
-$\Pr(H_N(0)<c_2)\le e^{-c_3N}$. Choose $p_c\in(0,1)$
-with $p_c/2$ in the small-$u$ range above. Since
-$D_N(p_c)\ge(p_c/2)H_N(p_c/2)$, the claimed eligibility
-bound holds whenever
-$0<v_0<\min(c_5p_c^2/4,c_2p_c/2)$.
-In the rest of the proof we condition the state law on
-$\mathcal E_N$. This changes neither the sign law nor the
-independence of signs from the state.
-
-\paragraph{Averaging a given price schedule.}
-First take any odd premium $\mathcal I_N(u)$ fixed by the state
-on $[-v_0,v_0]$. Extend it constantly past either endpoint for
-estimates. For $0<\delta\le1$ write
-$W_N(x)=\mathcal I_N(u_*x)/u_*^\delta$.
-It suffices for \eqref{eq:mean} applied to this premium that
-for every $A<\infty$,
-\begin{equation}\label{eq:resolved-signed}
- \sup_{|x|\le A}|W_N(x)-K\varphi_\delta(x)|
- \xrightarrow{L^1}0,\qquad
- |W_N(x)|\le Y_N(1+|x|),\qquad
- \sup_N\E[Y_N\mid\mathcal E_N]<\infty ,
-\end{equation}
-where $Y_N$ depends only on the state.
-
-Indeed if $z\to z_0>0$ is finite, then
-$(S_r\pm k)\chi/u_*$ converge jointly in law to
-$(G\pm z_0)/\max(1,z_0)$. If $z\to\infty$, they converge in
-mean square to $\pm1$ since $\E(S_r/k)^2=1/z^2$.
-In both cases the arguments have uniformly bounded second moments.
-On a compact interval the first bound in \eqref{eq:resolved-signed}
-controls the conditional expectation in $L^1$. The contribution of
-its complement goes to zero uniformly as the interval grows, by the
-envelope, independence and the moment bound. The limiting signed
-means after division by $u_*^\delta$ are
-$KF_\delta(z_0)/\max(1,z_0)^\delta$ and $K$, respectively,
-by symmetry and homogeneity.
-
-For $z\to0$ we must control a smaller difference than the price
-scale $u_*^\delta=\sigma^\delta$. Adjoin one independent fair
-sign $\varepsilon$ to $S_r$. For a function $f$ on the integers
-and an integer shift $d'$,
-\[
- \frac{\E[S_{r+1}f(S_{r+1}+d')]}{r+1}
- =\E[\varepsilon f(S_r+\varepsilon+d')]
- =\tfrac12\E[f(S_r+d'+1)-f(S_r+d'-1)].
-\]
-The first equality uses exchangeability. Take
-$f(t)=\mathcal I_N(\chi t)$ at the given state. Sum over
-$d_j=k-1-2j$, $0\le j<k$. The differences telescope to
-\eqref{eq:signed} for the premium $\mathcal I_N$.
-Denote this signed mean by $J[\mathcal I_N]$. With
-$U=S_{r+1}/\sqrt{r+1}$ we obtain
-\[
- \frac{J[\mathcal I_N]}{q\sigma^{\delta-1}}
- =\sqrt{\frac r{r+1}}\,\frac1k
- \sum_{j=0}^{k-1}\E\left[
- U W_N\left(\sqrt{1+1/r}\,U+\frac{d_j}{\sqrt r}\right)
- \,\middle|\,\mathcal X\right].
-\]
-The largest shift in absolute value is at most $z\to0$.
-On $|U|\le A$ use \eqref{eq:resolved-signed} and uniform
-continuity of $\varphi_\delta$ on compact sets. The tail is
-bounded in $L^1$, uniformly in $j$, by a constant times
-$\E[(|U|+U^2)\ind_{\{|U|>A\}}]$, which goes to zero uniformly
-since $\E U^4\le3$. The central limit theorem thus gives
-$K\E[G\varphi_\delta(G)]=K\E|G|^{1+\delta}$, even for $k=1$.
-
-\paragraph{The weight of a spread.}
-If $z\to z_0\in(0,\infty)$ then $L_{r,k}\to\Pr(|G|<z_0)$,
-and if $z\to\infty$ then $L_{r,k}\to1$. If $z\to0$, the sign
-sum has lattice spacing two. For $k$ of the same parity as $r$
-there are $k-1$ interior sites and two endpoints of weight one
-half. Otherwise there are $k$ interior sites and no endpoints.
-Stirling's formula gives probability
-$(1+o(1))\sqrt{2/(\pi r)}$ uniformly on the indicated sites,
-since $k=o(\sqrt r)$. Thus $L_{r,k}\sim\sqrt{2/\pi}\,z$ in the
-last case. In all three cases $L_{r,k}\asymp q/u_*$, while
-the right side of \eqref{eq:mean} has order $qu_*^{\delta-1}$.
-
-\paragraph{The two finite markets.}
-Apply \eqref{eq:resolved-signed} to
-$\mathcal I_N(u)=\sgn(u)I_N(|u|)$, zero at zero.
-The positive inverse of $D_N$ is concave with right limit
-$x_{(1)}$ at zero. Therefore $I_N$ extended by $I_N(0)=0$
-is concave and nondecreasing, and the envelope holds with
-$Y_N=I_N(u_*)/u_*^\delta$.
-Under the protected scale condition, or with persistent ranks
-at any scale, Theorem~\ref{thm:main} gives pointwise convergence
-in probability to $K\varphi_\delta$. The conditioning event has
-probability tending to one. Monotonicity and a finite mesh give
-compact uniform convergence in probability. A bounded second
-moment of $Y_N$ upgrades it to \eqref{eq:resolved-signed}.
-
-Under protected access set $s=\sqrt{u_*}$ and suppose $Ns\to\infty$.
-For $xs\le p_c$, the event $p_N(u_*)>xs$ implies
-$H_N(xs/2)<2s/x$ by \eqref{eq:depth}. For $x>2/\sqrt{c_5}$ its
-conditional probability is at most $2e^{-c_6Nsx/2}$ for large
-$N$, by the first count bound. Above $p_c$ the event is empty.
-Thus $Y_N\le bp_N(u_*)/s$ has bounded second moment.
-The same count bound gives $\E[x_{(1)}\mid\mathcal E_N]=O(1/N)$
-by integrating the probability of $H_N(u)=0$ up to $p_c/2$ and
-using monotonicity thereafter. From \eqref{eq:spread-weight}
-the relative contribution of the spread is $O(1/(Ns))$ in
-$L^1$, proving sufficiency.
-
-Conversely, if $Ns\le C$ along a subsequence, for each fixed $A>0$
-\[
- \liminf\Pr(x_{(1)}>As\mid\mathcal E_N)
- \ \ge\ \exp(-c\rho AC/\kappa)>0
-\]
-along that subsequence by the first point law of
-Appendix~\ref{app:queue}. Since $J_N^\circ\ge0$, the ratio in
-\eqref{eq:mean} is at least a fixed positive multiple of
-$x_{(1)}/s$. Choosing $A$ large rules out convergence in
-probability to one.
-
-Under persistent ranks $D_N(p)\ge H_N(0)p$, so $Y_N\le b/c_2$
-when $H_N(0)\ge c_2$. On every eligible state the first seller
-alone gives $D_N(p)\ge(p-x_{(1)})_+/N$, hence $Y_N\le bN$.
-The exceptional event has exponentially small probability. This
-proves the second moment bound for every $u_*$ and gives
-$J_N^\circ/q\to b/w$ in $L^1$ since $F_1(z)=z$.
-The spread vanishes with probability tending to one, yielding
-convergence in probability for $J_N/q$. By
-\eqref{eq:spread-weight}, its contribution to $J_N/q$ vanishes
-in $L^1$ exactly when $\E[x_{(1)}\mid\mathcal E_N]=o(u_*)$.
-This expectation is at most $2e^{-c_3N}$ for all large $N$,
-which proves the stated sufficient condition.
-\end{proof}
-
-\paragraph{A rare spread can dominate the mean.}
-Take full restoration, uniform $L$, $\kappa=1/2$, $d=0.1$
-and persistent ranks. For $0<p_c<0.4$, all desired fills lie
-in $[p_c/8,p_c/4]$ with probability $(p_c/4)^N$. They are all
-served, $x_{(1)}\ge p_c/8$, and $D_N(p_c)\ge3p_c/4$ passes
-the test for small $v_0$. With $r=N^2$, $k=N$ and
-$\chi=e^{-N^2}/N$ one has $q=\sigma=e^{-N^2}$. Thus the
-conditional mean of $J_N/q$ over eligible states diverges even
-though its probability limit is $b/w$. Requiring $H_N(0)\ge c_2$
-as an additional eligibility test removes the spread.
-
-\paragraph{Other fixed price schedules.}
-For any fixed bounded odd premium $\mathcal I$ on $[-v_0,v_0]$
-with $\mathcal I(u)\sim Ku^\delta$ as $u\downarrow0$,
-$0<\delta\le1$, condition \eqref{eq:resolved-signed} follows
-directly. The relative error is uniformly small on shrinking
-intervals and $|\mathcal I(u)|\le C|u|^\delta$ on the whole
-interval. Thus \eqref{eq:mean} applies, for example, to the
-odd extensions of the two price increments in
-Proposition~\ref{prop:readout} when held fixed throughout the
-observation. Recomputing the equilibrium at every size as in
-Proposition~\ref{cy:compare} changes the schedule being averaged.
-
-\subsection{Curvature of the inverse signed response}\label{app:shape}
-\begin{proof}[Proof of Theorem~\ref{thm:shape}]
-\emph{Elasticity.}
-Write $F=F_\delta$ in this proof. Gaussian convolution makes
-$F$ smooth and odd. The signed power is locally absolutely
-continuous with derivative $\delta|x|^{\delta-1}$ away from zero.
-Hence $F'(z)=\E\varphi_\delta'(G+z)>0$.
-Differentiating the Gaussian density in this last integral gives
-$F''(z)=\E[G\varphi_\delta'(G+z)]$. Since
-$x\varphi_\delta'(x)=\delta\varphi_\delta(x)$ almost everywhere,
-\[
- F''(z)+zF'(z)=\delta F(z).
-\]
-Let $a(z)=zF'(z)/F(z)$ for $z>0$ and use a dot for a derivative
-with respect to $\log z$. The equation and the expansion at zero give
-\begin{equation}\label{eq:gauss-ode}
- \dot a=a(1-a)+z^2(\delta-a),\qquad
- a=1-\tfrac13(1-\delta)z^2+O(z^4).
-\end{equation}
-With $B=F'(0)>0$ the same equation gives
-\[
- F(z)/B=z+\tfrac{\delta-1}{6}z^3+
- \tfrac{(\delta-1)(\delta-3)}{120}z^5+O(z^7).
-\]
-Inverting yields $U_\delta(t)=1/B+(1-\delta)t^{2/\nu}/(6B^3)
-+O(t^{4/\nu})$.
-
-We have $\dot a<0$ initially. The function cannot hit $\delta$
-from above since $\dot a=\delta(1-\delta)>0$ there. At a
-first zero of $\dot a$ we would have $\ddot a=2z^2(\delta-a)<0$,
-impossible from below. Hence $a$ decreases strictly to $\delta$.
-A larger limit would force $\dot a\le 1/4-cz^2$ eventually
-for some $c>0$.
-
-For $\lambda>1$ the logarithmic derivative of $F(\lambda z)/F(z)$
-is $a(\lambda z)-a(z)<0$. The ratio decreases from $\lambda$ to
-$\lambda^\delta$, since $F(z)\sim z^\delta$ at infinity by
-dominated convergence. For the unique $z$ giving $y_2/y_1$,
-set $c_2=q_1/z$ and $c_1=y_1/F(z)$. For the first profile, the
-line through the transformed points has positive slope and
-intercept exactly under the stated ratio restriction.
-
-\paragraph{Curvature.}
-Write $y=F(z)$, $t=y^\nu$ and $U=U_\delta$. Since the logarithmic
-derivative of $z$ with respect to $y$ is $1/a$,
-\[
- \frac{tU'}{U}=\frac{1/a-1}{\nu}\in(0,1),\qquad
- \nu^2\frac{t^2U''}{U}
- = (1/a-1)(1/a-1/\delta)-\frac{\dot a}{a^3}
- =\frac{H_\delta(z)}{a^3},
-\]
-where \eqref{eq:gauss-ode} gives
-\[
- H_\delta(z)=z^2(a-\delta)-\frac{a^2(1-a)}{\delta}
- =(1-\delta)\left(1-\frac{1}{3\delta}\right)z^2+O(z^4).
-\]
-At any positive zero of $H_\delta$, substitution of
-$z^2=a^2(1-a)/[\delta(a-\delta)]$ into its derivative gives
-\begin{equation}\label{eq:crossing-sign}
- \dot H_\delta=\frac{a^3(1-a)}{\delta^2}(1+3\delta-2a).
-\end{equation}
-At $\delta=1/3$ the fifth-order expansion above gives
-$H_{1/3}(z)=8z^4/45+O(z^6)$. Thus for every $\delta\ge1/3$
-the function starts positive. By \eqref{eq:crossing-sign} and
-$a<1$, a first zero would have positive derivative, which is
-impossible. The graph is strictly convex. It lies strictly below
-a chord between its endpoints and above the extended chord
-outside. Both inverse volumes increase with $y$, proving the
-direction of the third prediction.
-
-\paragraph{Sharpness below one third.}
-For $\delta<1/3$, $H_\delta$ starts negative. By
-\eqref{eq:crossing-sign} every zero before $a$ reaches
-$(1+3\delta)/2$ would cross downwards, and every zero after
-that point crosses upwards. The former cannot occur and the
-latter can occur at most once. A possible zero at that point
-does not affect this bound on sign changes.
-
-There must be positive curvature somewhere. Indeed $U(t)/t$
-strictly decreases to one by the first derivative bound and
-$F(z)\sim z^\delta$. Also $U(t)-t\to0$. To see this, use
-$|\varphi_\delta(1+x)-1|\le2|x|$ to obtain
-$F(z)=z^\delta(1+O(1/z))$ and thus
-\[
- U(t)-t=\frac{z-F(z)^{1/\delta}}{F(z)}=O(z^{-\delta}).
-\]
-If $U$ were concave everywhere, its slope would be at least
-one, contradicting this limit since $U(t)>t$. It follows that
-$U'$ first strictly decreases and then strictly increases.
-An isolated zero of $U''$ does not affect strict monotonicity.
-Rolle's theorem bounds the intersections with any line by three.
-
-Finally fix $0<q_1<q_2<q_3$. For $y_i=F(sq_i)$ consider the
-second divided difference of $U$ at $t_i=y_i^\nu$ as $s$ runs
-from zero to infinity. It starts negative and ends positive,
-so it vanishes for some $s>0$. Then $q_i/y_i=U(t_i)/s$ are
-collinear in $t_i$. The first derivative bound ensures positive
-slope and intercept. These are the two coefficients required in
-\eqref{eq:profiles}.
-\end{proof}
-\paragraph{Replication on an interval without background orders.}
-Take $a=b=1$ and fully restored FIFO with ranks independent of
-tasks. For a target fraction $w\in(0,1)$ left at zero, set
-$d=(1-w)\kappa\E L$. The population cutoff in rank is $1-w$,
-so $H(y)=w+(1-w)F(y/\kappa)$ on $[0,\kappa]$.
-
-Let $q_G(y)=c_2F_\delta^{-1}(y/c_1)$ for $0<\delta<1$.
-Since $zF_\delta'(z)/F_\delta(z)>\delta$,
-the Gaussian equation gives $F_\delta''(z)<0$ for $z>0$.
-Hence $q_G$ is strictly convex. Fix $0<u<v<\kappa$ and choose
-$c_2$ small enough that $q_G'(v)<1$. Put $A=q_G(u)/u$,
-$B=q_G'(u)$ and choose $0<w<A<B$. Set $H=q_G'$ on $[u,v]$.
-On $[0,u]$ join
-\[
- (0,w),\qquad \left(u\,\frac{B-A}{B-w},A\right),\qquad (u,B)
-\]
-by straight lines. Their integral is $uA=q_G(u)$. Join
-$(v,q_G'(v))$ to $(\kappa,1)$ linearly. Then
-$F(l)=[H(\kappa l)-w]/(1-w)$ is a task distribution on $[0,1]$
-with positive finite slope at zero. It can be realized with
-$A_{\rm cash}=0$ and $Y_{\rm due}=mL$. Integrating $H$ now
-gives $D(y)=q_G(y)$ throughout $[u,v]$.
-
-\paragraph{Why the scale and the interval matter.}
-Here $D'(y)=H(y)\le1$. In the unscaled example of
-Figure~\ref{fig:shape}, $F_{1/2}'(0)=\E|G|^{3/2}<
-(\E G^2)^{3/4}=1$ by strict concavity of $x^{3/4}$. The inverse
-slope therefore exceeds one already at zero and increases thereafter.
-Even after rescaling, the two volumes have different expansions
-at the origin when $F(l)\sim cl$, $c>0$, and $0<w<1$.
-\[
- D(y)=wy+\frac{(1-w)c}{2\kappa}y^2+o(y^2),\qquad
- q_G(y)=\frac{c_2}{c_1 F_\delta'(0)}y+O(y^3).
-\]
-The first follows by integrating $H$. The Gaussian inverse is
-smooth and odd, so it has no quadratic term. Even if the first
-derivatives agree, these volumes cannot coincide on any
-neighborhood of zero in this FIFO class.
+\ifjournalsubmission
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{section}{Online Supplement}
+  \noindent{\large\bfseries Online Supplement}\quad
+  Appendices~\ref{sec:prop}--\ref{app:clocks}\par
+  \noindent\emph{Stable Exponents of Market Impact}\quad Siyuan Ye\par
+\fi
 \section{Proportional contracts and the timing of decisions}\label{sec:prop}
 The marginal recursion controls the transition in
 Proposition~\ref{prop:small} and the duration of inaction when
@@ -5066,8 +4835,8 @@ a positive offer.
 \subsection{A chance of no offer reverses the coefficient comparison}
 Let \(A_J(v)=\zeta_J+(1-\zeta_J)A_+(v)\) on \([0,1]\), where \(0<\zeta_J\le1\)
 and \(A_+\) is a continuous distribution function with \(A_+(0)=0\).
-Write \(j=(1-\rho)\zeta_J\), \(\lambda=\gamma\zeta_J\),
-\(\kappa=\gamma(1-\zeta_J)\), so \(s=\lambda k>0\). Define
+Write \(j=(1-\rho)\zeta_J\), \(\lambda_J=\gamma\zeta_J\),
+\(\kappa_J=\gamma(1-\zeta_J)\), so \(s=\lambda_J k>0\). Define
 \[
  P=\rho+(1-\rho)(1-\zeta_J)\E[1-A_+(t_0)],\qquad y+g_0(y)=1 .
 \]
@@ -5080,8 +4849,8 @@ Write \(w_0^*=\Pp(t_0=0)\). Along the positive branch as \(p\downarrow0\),
  Q&\sim r_*p,\qquad
  r_*=\frac{sP}{1-j(1-\omega)s}<\frac{sP}{1-js}=w_0^*,\label{cy:mass}\\
  u-s&\sim g_0(p)-s
- \sim\frac{[1-\lambda+\lambda(g_0(y)-s)]p+\kappa k A_+(p)}
-              {1-\lambda s} .\label{cy:premium}
+ \sim\frac{[1-\lambda_J+\lambda_J(g_0(y)-s)]p+\kappa_J k A_+(p)}
+              {1-\lambda_J s} .\label{cy:premium}
 \end{align}
 If \(g_0(p)-s\sim Cp^\delta\), \(C,\delta>0\), then
 \[
@@ -5114,7 +4883,7 @@ Proposition~\ref{cy:market} gives \(|k_u(z)-k_0(z)|\le e\), since
 premium comparison there. At \(v\ge p\) only offers in \((v-p,v]\)
 use this latter bound. That interval excludes zero, so
 \[
- e\le\gamma e+\kappa\Omega(p)(u-s).
+ e\le\gamma e+\kappa_J\Omega(p)(u-s).
 \]
 Thus \(e=o(u-s)\) and \(u-s\sim g_0(p)-s\), with equality when \(\zeta_J=1\).
 
@@ -5128,9 +4897,9 @@ endpoint removes \((s+o(1))(p+\Delta)\) and the upper adds
 \((g_0(y)+o(1))p\). Thus \(k_0(p)-k=s\Delta+(g_0(y)-s)p+o(p+\Delta)\).
 Subtracting \eqref{cy:marginal} at zero gives
 \[
- \Delta=(1-\lambda)p+\lambda(k_0(p)-k)+\kappa[k+o(1)]A_+(p).
+ \Delta=(1-\lambda_J)p+\lambda_J(k_0(p)-k)+\kappa_J[k+o(1)]A_+(p).
 \]
-Since \(1-\lambda s>0\), substitution gives \eqref{cy:premium}.
+Since \(1-\lambda_J s>0\), substitution gives \eqref{cy:premium}.
 Finally \(D_0(p)\sim w_0^*p\), so inversion of both depths gives the ratio.
 \end{proof}
 
@@ -5156,16 +4925,321 @@ when \(\beta>0\). For \(0\le v<p\) with \(v+w_u(v)<1\), only a reset or
 an inactive previous call can leave \(z\le v\). Integrating
 \eqref{cy:marginal} against these two parts of the residual law gives
 \[
- D'_{u,+}(v)=\frac{\rho(v+w_u(v))+\zeta D_u(v)}{1-\zeta w_u(v)},
- \qquad D_u(0)=0,\qquad \zeta=(1-\rho)(1-\omega).
+ D'_{u,+}(v)=\frac{\rho(v+w_u(v))+\zeta_{\mathrm{in}} D_u(v)}{1-\zeta_{\mathrm{in}} w_u(v)},
+ \qquad D_u(0)=0,\qquad \zeta_{\mathrm{in}}=(1-\rho)(1-\omega).
 \]
 Indeed the inactive part contributes
-\(\zeta[D_u(v)+w_u(v)\Pp(x\le v)]\) to \(\Pp(x\le v)\).
+\(\zeta_{\mathrm{in}}[D_u(v)+w_u(v)\Pp(x\le v)]\) to \(\Pp(x\le v)\).
 If instead \(\beta=0\), then \(u=p\) and
 \(w_u(v)=(1-\omega)v+\omega p\) below \(p\).
 The equation first gives \(D_u(v)=O(p^2)\) uniformly there, then
 integration gives \(Q\sim\rho(1+\omega/2)p^2\). Even a myopic pair
 reserves shares for the current call.
+
+\section{From a finite order grid to the limiting response}\label{app:avg}
+\begin{proof}[Proof of Theorem~\ref{thm:average}]
+\emph{Eligibility.}
+Under protected access, the independent events
+$\{R_i=0,L_i\le u/\kappa\}$ imply $X_i\le u$
+by \eqref{eq:local}. Their common probability is asymptotic to
+$c\rho u/\kappa$. Choose $0<c_5<c\rho/(2\kappa)$.
+A binomial lower-tail bound gives
+\[
+ \Pr(H_N(u)<c_5u)\le e^{-c_6Nu}
+\]
+for all sufficiently small $u>0$ and a fixed $c_6>0$.
+For persistent ranks Appendix~\ref{app:queue} gives
+$\Pr(H_N(0)<c_2)\le e^{-c_3N}$. Choose $p_c\in(0,1)$
+with $p_c/2$ in the small-$u$ range above. Since
+$D_N(p_c)\ge(p_c/2)H_N(p_c/2)$, the claimed eligibility
+bound holds whenever
+$0<v_0<\min(c_5p_c^2/4,c_2p_c/2)$.
+In the rest of the proof we condition the state law on
+$\mathcal E_N$. This changes neither the sign law nor the
+independence of signs from the state.
+
+\paragraph{Averaging a given price schedule.}
+First take any odd premium $\mathcal I_N(u)$ fixed by the state
+on $[-v_0,v_0]$. Extend it constantly past either endpoint for
+estimates. For $0<\delta\le1$ write
+$W_N(x)=\mathcal I_N(u_*x)/u_*^\delta$.
+It suffices for \eqref{eq:mean} applied to this premium that
+for every $A<\infty$,
+\begin{equation}\label{eq:resolved-signed}
+ \sup_{|x|\le A}|W_N(x)-K\varphi_\delta(x)|
+ \xrightarrow{L^1}0,\qquad
+ |W_N(x)|\le Y_N(1+|x|),\qquad
+ \sup_N\E[Y_N\mid\mathcal E_N]<\infty ,
+\end{equation}
+where $Y_N$ depends only on the state.
+
+Indeed if $z\to z_0>0$ is finite, then
+$(S_r\pm k)\chi/u_*$ converge jointly in law to
+$(G\pm z_0)/\max(1,z_0)$. If $z\to\infty$, they converge in
+mean square to $\pm1$ since $\E(S_r/k)^2=1/z^2$.
+In both cases the arguments have uniformly bounded second moments.
+On a compact interval the first bound in \eqref{eq:resolved-signed}
+controls the conditional expectation in $L^1$. The contribution of
+its complement goes to zero uniformly as the interval grows, by the
+envelope, independence and the moment bound. The limiting signed
+means after division by $u_*^\delta$ are
+$KF_\delta(z_0)/\max(1,z_0)^\delta$ and $K$, respectively,
+by symmetry and homogeneity.
+
+For $z\to0$ we must control a smaller difference than the price
+scale $u_*^\delta=\sigma^\delta$. Adjoin one independent fair
+sign $\varepsilon$ to $S_r$. For a function $f$ on the integers
+and an integer shift $d'$,
+\[
+ \frac{\E[S_{r+1}f(S_{r+1}+d')]}{r+1}
+ =\E[\varepsilon f(S_r+\varepsilon+d')]
+ =\tfrac12\E[f(S_r+d'+1)-f(S_r+d'-1)].
+\]
+The first equality uses exchangeability. Take
+$f(t)=\mathcal I_N(\chi t)$ at the given state. Sum over
+$d_j=k-1-2j$, $0\le j<k$. The differences telescope to
+\eqref{eq:signed} for the premium $\mathcal I_N$.
+Denote this signed mean by $J[\mathcal I_N]$. With
+$U=S_{r+1}/\sqrt{r+1}$ we obtain
+\[
+ \frac{J[\mathcal I_N]}{q\sigma^{\delta-1}}
+ =\sqrt{\frac r{r+1}}\,\frac1k
+ \sum_{j=0}^{k-1}\E\left[
+ U W_N\left(\sqrt{1+1/r}\,U+\frac{d_j}{\sqrt r}\right)
+ \,\middle|\,\mathcal X\right].
+\]
+The largest shift in absolute value is at most $z\to0$.
+On $|U|\le A$ use \eqref{eq:resolved-signed} and uniform
+continuity of $\varphi_\delta$ on compact sets. The tail is
+bounded in $L^1$, uniformly in $j$, by a constant times
+$\E[(|U|+U^2)\ind_{\{|U|>A\}}]$, which goes to zero uniformly
+since $\E U^4\le3$. The central limit theorem thus gives
+$K\E[G\varphi_\delta(G)]=K\E|G|^{1+\delta}$, even for $k=1$.
+
+\paragraph{The weight of a spread.}
+If $z\to z_0\in(0,\infty)$ then $L_{r,k}\to\Pr(|G|<z_0)$,
+and if $z\to\infty$ then $L_{r,k}\to1$. If $z\to0$, the sign
+sum has lattice spacing two. For $k$ of the same parity as $r$
+there are $k-1$ interior sites and two endpoints of weight one
+half. Otherwise there are $k$ interior sites and no endpoints.
+Stirling's formula gives probability
+$(1+o(1))\sqrt{2/(\pi r)}$ uniformly on the indicated sites,
+since $k=o(\sqrt r)$. Thus $L_{r,k}\sim\sqrt{2/\pi}\,z$ in the
+last case. In all three cases $L_{r,k}\asymp q/u_*$, while
+the right side of \eqref{eq:mean} has order $qu_*^{\delta-1}$.
+
+\paragraph{The two finite markets.}
+Apply \eqref{eq:resolved-signed} to
+$\mathcal I_N(u)=\sgn(u)I_N(|u|)$, zero at zero.
+The positive inverse of $D_N$ is concave with right limit
+$x_{(1)}$ at zero. Therefore $I_N$ extended by $I_N(0)=0$
+is concave and nondecreasing, and the envelope holds with
+$Y_N=I_N(u_*)/u_*^\delta$.
+Under the protected scale condition, or with persistent ranks
+at any scale, Theorem~\ref{thm:main} gives pointwise convergence
+in probability to $K\varphi_\delta$. The conditioning event has
+probability tending to one. Monotonicity and a finite mesh give
+compact uniform convergence in probability. A bounded second
+moment of $Y_N$ upgrades it to \eqref{eq:resolved-signed}.
+
+Under protected access set $s=\sqrt{u_*}$ and suppose $Ns\to\infty$.
+For $xs\le p_c$, the event $p_N(u_*)>xs$ implies
+$H_N(xs/2)<2s/x$ by \eqref{eq:depth}. For $x>2/\sqrt{c_5}$ its
+conditional probability is at most $2e^{-c_6Nsx/2}$ for large
+$N$, by the first count bound. Above $p_c$ the event is empty.
+Thus $Y_N\le bp_N(u_*)/s$ has bounded second moment.
+The same count bound gives $\E[x_{(1)}\mid\mathcal E_N]=O(1/N)$
+by integrating the probability of $H_N(u)=0$ up to $p_c/2$ and
+using monotonicity thereafter. From \eqref{eq:spread-weight}
+the relative contribution of the spread is $O(1/(Ns))$ in
+$L^1$, proving sufficiency.
+
+Conversely, if $Ns\le C$ along a subsequence, for each fixed $A>0$
+\[
+ \liminf\Pr(x_{(1)}>As\mid\mathcal E_N)
+ \ \ge\ \exp(-c\rho AC/\kappa)>0
+\]
+along that subsequence by the first point law of
+Appendix~\ref{app:queue}. Since $J_N^\circ\ge0$, the ratio in
+\eqref{eq:mean} is at least a fixed positive multiple of
+$x_{(1)}/s$. Choosing $A$ large rules out convergence in
+probability to one.
+
+Under persistent ranks $D_N(p)\ge H_N(0)p$, so $Y_N\le b/c_2$
+when $H_N(0)\ge c_2$. On every eligible state the first seller
+alone gives $D_N(p)\ge(p-x_{(1)})_+/N$, hence $Y_N\le bN$.
+The exceptional event has exponentially small probability. This
+proves the second moment bound for every $u_*$ and gives
+$J_N^\circ/q\to b/w$ in $L^1$ since $F_1(z)=z$.
+The spread vanishes with probability tending to one, yielding
+convergence in probability for $J_N/q$. By
+\eqref{eq:spread-weight}, its contribution to $J_N/q$ vanishes
+in $L^1$ exactly when $\E[x_{(1)}\mid\mathcal E_N]=o(u_*)$.
+This expectation is at most $2e^{-c_3N}$ for all large $N$,
+which proves the stated sufficient condition.
+\end{proof}
+
+\paragraph{A rare spread can dominate the mean.}
+Take full restoration, uniform $L$, $\kappa=1/2$, $d=0.1$
+and persistent ranks. For $0<p_c<0.4$, all desired fills lie
+in $[p_c/8,p_c/4]$ with probability $(p_c/4)^N$. They are all
+served, $x_{(1)}\ge p_c/8$, and $D_N(p_c)\ge3p_c/4$ passes
+the test for small $v_0$. With $r=N^2$, $k=N$ and
+$\chi=e^{-N^2}/N$ one has $q=\sigma=e^{-N^2}$. Thus the
+conditional mean of $J_N/q$ over eligible states diverges even
+though its probability limit is $b/w$. Requiring $H_N(0)\ge c_2$
+as an additional eligibility test removes the spread.
+
+\paragraph{Other fixed price schedules.}
+For any fixed bounded odd premium $\mathcal I$ on $[-v_0,v_0]$
+with $\mathcal I(u)\sim Ku^\delta$ as $u\downarrow0$,
+$0<\delta\le1$, condition \eqref{eq:resolved-signed} follows
+directly. The relative error is uniformly small on shrinking
+intervals and $|\mathcal I(u)|\le C|u|^\delta$ on the whole
+interval. Thus \eqref{eq:mean} applies, for example, to the
+odd extensions of the two price increments in
+Proposition~\ref{prop:readout} when held fixed throughout the
+observation. Recomputing the equilibrium at every size as in
+Proposition~\ref{cy:compare} changes the schedule being averaged.
+
+\subsection{Curvature of the inverse signed response}\label{app:shape}
+\begin{proof}[Proof of Theorem~\ref{thm:shape}]
+\emph{Elasticity.}
+Write $F=F_\delta$ in this proof. Gaussian convolution makes
+$F$ smooth and odd. The signed power is locally absolutely
+continuous with derivative $\delta|x|^{\delta-1}$ away from zero.
+Hence $F'(z)=\E\varphi_\delta'(G+z)>0$.
+Differentiating the Gaussian density in this last integral gives
+$F''(z)=\E[G\varphi_\delta'(G+z)]$. Since
+$x\varphi_\delta'(x)=\delta\varphi_\delta(x)$ almost everywhere,
+\[
+ F''(z)+zF'(z)=\delta F(z).
+\]
+Let $a(z)=zF'(z)/F(z)$ for $z>0$ and use a dot for a derivative
+with respect to $\log z$. The equation and the expansion at zero give
+\begin{equation}\label{eq:gauss-ode}
+ \dot a=a(1-a)+z^2(\delta-a),\qquad
+ a=1-\tfrac13(1-\delta)z^2+O(z^4).
+\end{equation}
+With $B=F'(0)>0$ the same equation gives
+\[
+ F(z)/B=z+\tfrac{\delta-1}{6}z^3+
+ \tfrac{(\delta-1)(\delta-3)}{120}z^5+O(z^7).
+\]
+Inverting yields $U_\delta(t)=1/B+(1-\delta)t^{2/\nu}/(6B^3)
++O(t^{4/\nu})$.
+
+We have $\dot a<0$ initially. The function cannot hit $\delta$
+from above since $\dot a=\delta(1-\delta)>0$ there. At a
+first zero of $\dot a$ we would have $\ddot a=2z^2(\delta-a)<0$,
+impossible from below. Hence $a$ decreases strictly to $\delta$.
+A larger limit would force $\dot a\le 1/4-cz^2$ eventually
+for some $c>0$.
+
+For $\lambda>1$ the logarithmic derivative of $F(\lambda z)/F(z)$
+is $a(\lambda z)-a(z)<0$. The ratio decreases from $\lambda$ to
+$\lambda^\delta$, since $F(z)\sim z^\delta$ at infinity by
+dominated convergence. For the unique $z$ giving $y_2/y_1$,
+set $c_2=q_1/z$ and $c_1=y_1/F(z)$. For the first profile, the
+line through the transformed points has positive slope and
+intercept exactly under the stated ratio restriction.
+
+\paragraph{Curvature.}
+Write $y=F(z)$, $t=y^\nu$ and $U=U_\delta$. Since the logarithmic
+derivative of $z$ with respect to $y$ is $1/a$,
+\[
+ \frac{tU'}{U}=\frac{1/a-1}{\nu}\in(0,1),\qquad
+ \nu^2\frac{t^2U''}{U}
+ = (1/a-1)(1/a-1/\delta)-\frac{\dot a}{a^3}
+ =\frac{H_\delta(z)}{a^3},
+\]
+where \eqref{eq:gauss-ode} gives
+\[
+ H_\delta(z)=z^2(a-\delta)-\frac{a^2(1-a)}{\delta}
+ =(1-\delta)\left(1-\frac{1}{3\delta}\right)z^2+O(z^4).
+\]
+At any positive zero of $H_\delta$, substitution of
+$z^2=a^2(1-a)/[\delta(a-\delta)]$ into its derivative gives
+\begin{equation}\label{eq:crossing-sign}
+ \dot H_\delta=\frac{a^3(1-a)}{\delta^2}(1+3\delta-2a).
+\end{equation}
+At $\delta=1/3$ the fifth-order expansion above gives
+$H_{1/3}(z)=8z^4/45+O(z^6)$. Thus for every $\delta\ge1/3$
+the function starts positive. By \eqref{eq:crossing-sign} and
+$a<1$, a first zero would have positive derivative, which is
+impossible. The graph is strictly convex. It lies strictly below
+a chord between its endpoints and above the extended chord
+outside. Both inverse volumes increase with $y$, proving the
+direction of the third prediction.
+
+\paragraph{Sharpness below one third.}
+For $\delta<1/3$, $H_\delta$ starts negative. By
+\eqref{eq:crossing-sign} every zero before $a$ reaches
+$(1+3\delta)/2$ would cross downwards, and every zero after
+that point crosses upwards. The former cannot occur and the
+latter can occur at most once. A possible zero at that point
+does not affect this bound on sign changes.
+
+There must be positive curvature somewhere. Indeed $U(t)/t$
+strictly decreases to one by the first derivative bound and
+$F(z)\sim z^\delta$. Also $U(t)-t\to0$. To see this, use
+$|\varphi_\delta(1+x)-1|\le2|x|$ to obtain
+$F(z)=z^\delta(1+O(1/z))$ and thus
+\[
+ U(t)-t=\frac{z-F(z)^{1/\delta}}{F(z)}=O(z^{-\delta}).
+\]
+If $U$ were concave everywhere, its slope would be at least
+one, contradicting this limit since $U(t)>t$. It follows that
+$U'$ first strictly decreases and then strictly increases.
+An isolated zero of $U''$ does not affect strict monotonicity.
+Rolle's theorem bounds the intersections with any line by three.
+
+Finally fix $0<q_1<q_2<q_3$. For $y_i=F(sq_i)$ consider the
+second divided difference of $U$ at $t_i=y_i^\nu$ as $s$ runs
+from zero to infinity. It starts negative and ends positive,
+so it vanishes for some $s>0$. Then $q_i/y_i=U(t_i)/s$ are
+collinear in $t_i$. The first derivative bound ensures positive
+slope and intercept. These are the two coefficients required in
+\eqref{eq:profiles}.
+\end{proof}
+\paragraph{Replication on an interval without background orders.}
+Take $a=b=1$ and fully restored FIFO with ranks independent of
+tasks. For a target fraction $w\in(0,1)$ left at zero, set
+$d=(1-w)\kappa\E L$. The population cutoff in rank is $1-w$,
+so $H(y)=w+(1-w)F(y/\kappa)$ on $[0,\kappa]$.
+
+Let $q_G(y)=c_2F_\delta^{-1}(y/c_1)$ for $0<\delta<1$.
+Since $zF_\delta'(z)/F_\delta(z)>\delta$,
+the Gaussian equation gives $F_\delta''(z)<0$ for $z>0$.
+Hence $q_G$ is strictly convex. Fix $0<u<v<\kappa$ and choose
+$c_2$ small enough that $q_G'(v)<1$. Put $A=q_G(u)/u$,
+$B=q_G'(u)$ and choose $0<w<A<B$. Set $H=q_G'$ on $[u,v]$.
+On $[0,u]$ join
+\[
+ (0,w),\qquad \left(u\,\frac{B-A}{B-w},A\right),\qquad (u,B)
+\]
+by straight lines. Their integral is $uA=q_G(u)$. Join
+$(v,q_G'(v))$ to $(\kappa,1)$ linearly. Then
+$F(l)=[H(\kappa l)-w]/(1-w)$ is a task distribution on $[0,1]$
+with positive finite slope at zero. It can be realized with
+$A_{\rm cash}=0$ and $Y_{\rm due}=mL$. Integrating $H$ now
+gives $D(y)=q_G(y)$ throughout $[u,v]$.
+
+\paragraph{Why the scale and the interval matter.}
+Here $D'(y)=H(y)\le1$. In the unscaled example of
+Figure~\ref{fig:shape}, $F_{1/2}'(0)=\E|G|^{3/2}<
+(\E G^2)^{3/4}=1$ by strict concavity of $x^{3/4}$. The inverse
+slope therefore exceeds one already at zero and increases thereafter.
+Even after rescaling, the two volumes have different expansions
+at the origin when $F(l)\sim cl$, $c>0$, and $0<w<1$.
+\[
+ D(y)=wy+\frac{(1-w)c}{2\kappa}y^2+o(y^2),\qquad
+ q_G(y)=\frac{c_2}{c_1 F_\delta'(0)}y+O(y^3).
+\]
+The first follows by integrating $H$. The Gaussian inverse is
+smooth and odd, so it has no quadratic term. Even if the first
+derivatives agree, these volumes cannot coincide on any
+neighborhood of zero in this FIFO class.
 
 \section{Settlement, admissible deviations and cash risk}\label{sec:ledger}
 \paragraph{Double entry.}
@@ -5460,6 +5534,7 @@ Backward induction gives the best expectation and the largest sure floor. For a 
 
 Equivalently, absence of positive expected gain is certified by a potential $L$ with $L_0=L_T=0$ and $L_h\ge\sum p_i(r_i+L_i)$ for every action, by taking $L=\mathcal B$ or telescoping. For no pathwise arbitrage replace $p$ in this certificate by some strictly positive kernels on the same supports, possibly action dependent. Sufficiency follows by telescoping and preservation of strictly positive paths. For necessity replace the minimum at each action in the $W$ recursion by $(1-\epsilon)\min+\epsilon\sum p_i(\cdot)$. The resulting values tend to $W$. At each unflagged node they equal $W$ for all small enough $\epsilon$ by induction, since all maximizing branches are tight with unflagged children and strict action gaps persist on a finite tree. For a zero, unflagged root the new value is therefore zero. Put mass $1-\epsilon$ on a minimizing branch for each action using these new continuation values and add $\epsilon p$. This gives the certificate.
 \end{proof}
+\ifjournalsubmission\clearpage\fi
 \section*{Computational materials}
 \addcontentsline{toc}{section}{Computational materials}
 The source embeds all figures and references. The accompanying
@@ -5476,10 +5551,10 @@ synthetic orders. Section~\ref{sec:evidence} compares published estimates.
 \addcontentsline{toc}{section}{Acknowledgments and disclosure of AI assistance}
 Siyuan Ye proposed the generalized price coordinates framework,
 chose the research questions and directed the interpretation.
-OpenAI's ChatGPT contributed substantially to model formulation,
-mathematical derivations, proofs and counterexamples, programming,
-literature searches, drafting and revision. Responsibility for
-the manuscript rests with the author.
+GPT-6.3 Astra, accessed through OpenAI's ChatGPT, contributed
+to model formulation, mathematical derivations, proofs and counterexamples,
+programming, numerical verification, literature searches, drafting
+and revision. Siyuan Ye takes sole responsibility for the manuscript.
 \else
 \section*{Author contributions}
 \addcontentsline{toc}{section}{Author contributions}
@@ -5505,7 +5580,7 @@ for the claims, proofs, computations and references in this working paper.
 \phantomsection
 \addcontentsline{toc}{section}{References}
 \bibliographystyle{abbrv}
-\bibliography{gpc-v-p6}
+\bibliography{gpc-v-p7}
 \endgroup
 \clearpage
 \section{Core notation}\label{app:notation}
@@ -5544,7 +5619,7 @@ $v_t,\ P_t$ & Discretionary instruction and signed price schedule for a sealed c
 $k,\ r,\ \chi,\ \sigma$ & Task units, number of background trades, volume per unit and background scale $\chi\sqrt r$.\\
 $z,\ u_*,\ J_N$ & Ratio $q/\sigma$, scale $\max(\sigma,q)$ and signed average in \eqref{eq:signed}.\\
 $F_\delta,\ \mathcal C$ & Gaussian average of the signed power and slope difference in \eqref{eq:chord}.\\
-$\mathcal D,\ T,\ \varrho,\ \phi$ & Units per day, duration in volume time, participation rate and order size as a fraction of daily volume.\\
+$\mathcal D,\ T,\ \vartheta,\ \phi$ & Units per day, duration in volume time, participation rate and order size as a fraction of daily volume.\\
 \bottomrule
 \end{tabularx}\par
 \endgroup

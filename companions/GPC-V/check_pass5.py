@@ -140,7 +140,7 @@ def quadratic_tasks():
 
 
 def fifo_replication():
-    """H.1 checks. Integrate the constructed H along y=c1 F_delta(z).
+    """M.1 checks. Integrate the constructed H along y=c1 F_delta(z).
 
     On the smooth part the H values come from the derivative series.
     A trapezoidal sum in y independently estimates the integral. The
@@ -176,7 +176,7 @@ def fifo_replication():
         quota = v-D+(kappa-v)*(1-H)/2
         assert 0 < quota < (1-w)*kappa
     assert max(errors) < 1e-7
-    print(f"H.1: 4 FIFO replications, largest absolute volume error {max(errors):.3g}.")
+    print(f"M.1: 4 FIFO replications, largest absolute volume error {max(errors):.3g}.")
 
 
 def early_round_and_scales():

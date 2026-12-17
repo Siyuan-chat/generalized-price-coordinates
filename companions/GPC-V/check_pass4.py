@@ -39,7 +39,7 @@ def curvature():
     assert sp.factor(leading-(1-d)*(1-1/(3*d))) == 0
     boundary = sp.series(h.subs(a,elast).subs(d,sp.Rational(1,3)),w,0,3).removeO()
     assert boundary == 8*w**2/45
-    print("H.1: both rational identities exact. H at delta=1/3 starts with 8 z^4/45.")
+    print("M.1: both rational identities exact. H at delta=1/3 starts with 8 z^4/45.")
 
 
 def unresolved_book():
