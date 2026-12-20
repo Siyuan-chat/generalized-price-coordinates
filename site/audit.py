@@ -24,7 +24,7 @@ class Page(HTMLParser):
             self.authors.append(a['content'])
 
 pages = {p.resolve(): Page(p) for p in Path('site').glob('*.html')}
-assert len(pages) == 12
+assert len(pages) == 24
 for path, page in pages.items():
     for link in page.links:
         name, _, fragment = link.partition('#')
@@ -87,3 +87,21 @@ for i in ('I', 'II', 'III', 'IV', 'V'):
 for name in ('index', 'I', 'II', 'III', 'IV'):
     markup = Path(f'site/{name}.html').read_text()
     assert 'application/x-tex' in markup and 'katex-error' not in markup
+
+# Keep the two language editions aligned with the same research sources.
+for page in Path('site').glob('*.zh.html'):
+    original = page.with_name(page.name.replace('.zh.html', '.html'))
+    assert original.is_file()
+    assert original.name in pages[page.resolve()].links
+    assert page.name in pages[original.resolve()].links
+    assert original.read_text().count('application/x-tex') == page.read_text().count('application/x-tex')
+for film in films:
+    assert (Path('site') / film).with_suffix('.zh.mp4').stat().st_size > 0
+for lang in ['', '.zh-CN']:
+    table = Path('formal/THEOREMS'+lang+'.md').read_text()
+    assert set(re.findall(r'GPC\.[IV]+\.\w+', table)) == set(re.findall(r'GPC\.[IV]+\.\w+', verification))
+for paper in ('I','II','III','IV','V'):
+    outline = json.loads(Path(f'site/toc-{paper}.js').read_text().removeprefix('const labelsZH=').rstrip().removesuffix(';'))
+    raw = Path(f'site/pages-{paper}.js').read_text()
+    assert len(outline) == len(json.loads(raw.removeprefix('const paper=').rstrip().removesuffix(';'))[0])
+print('Bilingual pages, video files, outlines and Lean names checked')

@@ -1,5 +1,7 @@
 # Results and evidence
 
+English · [简体中文](RESULTS_AND_EVIDENCE.zh-CN.md)
+
 | Paper | Numerical cases | Lean declarations | Source |
 |---|---:|---:|---|
 | [I](../papers/I) | 4 | 7 | [Coordinates](../formal/GPC/I.lean) |

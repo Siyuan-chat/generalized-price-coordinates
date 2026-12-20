@@ -49,3 +49,12 @@ pre,details,.claim{padding:20px;background:#eef2ea;white-space:normal;overflow-w
 article .pdf{position:static;display:flex;gap:10px;justify-content:end;margin:-12px 0 16px;text-decoration:none}
 article .pdf a{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:950px){article .pdf{justify-content:start;margin-top:-8px}}
+
+.lang{color:var(--green);border:1px solid var(--rule);border-radius:30px;padding:4px 12px}
+:lang(zh-CN) .hero h1,:lang(zh-CN) .reading h1,:lang(zh-CN) h2{letter-spacing:.015em;line-height:1.23}
+html[lang=zh-CN] p{line-height:1.85}
+html[lang=zh-CN] .hero h1{font-size:clamp(52px,6vw,86px)}
+.filmtools select{font:inherit;background:transparent;color:inherit;padding:4px;border:1px solid var(--rule)}
+#translationText{white-space:pre-line}
+.screening video{height:auto;aspect-ratio:auto 16/9}
+@media(max-width:1110px){header .bar{flex-wrap:wrap;padding:12px 0}nav{order:3;flex-wrap:wrap;width:100%;gap:8px 17px;margin-top:12px}}

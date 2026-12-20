@@ -1,5 +1,7 @@
 # Human–AI collaboration
 
+English · [简体中文](CONTRIBUTIONS.zh-CN.md)
+
 Siyuan Ye drew on the line of least resistance described by Edwin Lefèvre and on generalized coordinates in analytical mechanics. He proposed measuring price changes by the trades required to produce them, selected the questions and directed the economic interpretation. He is the human contact responsible for the claims, proofs, computations, references and corrections.
 
 GPT-6.3 Astra is the AI collaborator designation used in these manuscripts. It identifies a model accessed through ChatGPT. It implies no institutional endorsement.

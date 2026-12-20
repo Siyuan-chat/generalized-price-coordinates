@@ -1,5 +1,7 @@
 # Reproducing GPC I–V
 
+English · [简体中文](REPRODUCE.zh-CN.md)
+
 ## Run the five papers
 
 Use CPython 3.12 from the collection root. The first installation requires access to Python wheels. The calculations then run offline.

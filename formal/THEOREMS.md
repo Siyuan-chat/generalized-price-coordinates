@@ -1,5 +1,7 @@
 # Lean correspondence for the five RC3 manuscripts
 
+English · [简体中文](THEOREMS.zh-CN.md)
+
 [Build and audit](README.md) · [Collection](../README.md)
 
 Each row points to a LaTeX label in the frozen paper and names the declarations checked by Lean. **Exact** refers to the stated subclaim. **Conditional** identifies an input from the paper that this library does not derive. **Special case** narrows the model. No row certifies the rest of a paper.

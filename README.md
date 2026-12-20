@@ -1,5 +1,7 @@
 # Generalized Price Coordinates
 
+English · [简体中文](README.zh-CN.md)
+
 [Read the papers](#working-papers) · [Results and evidence](docs/RESULTS_AND_EVIDENCE.md) · [Status](docs/STATUS.md) · [Versions](docs/VERSIONS.md) · [Local site](site/README.md) · [Watch GPC I · Overview and six lectures](video/README.md)
 
 **How much trading does a price move require?**

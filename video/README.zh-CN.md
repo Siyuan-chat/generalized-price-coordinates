@@ -1,0 +1,19 @@
+# GPC I · 视频课程
+
+[English](README.md) · 简体中文
+
+[中文主页](../site/index.zh.html#films) · [视频算例](I/notes.md) · [论文](../papers/I/paper.pdf)
+
+可在本地播放器切换普通话和英文。普通话版保留英文图形与公式，并同时显示中英文字幕。GitHub 中可选择文件后下载原始视频。
+
+| 节 | 课程 | 时长 | 配音 | 字幕 |
+|---|---|---|---|---|
+| 0 | 推动价格需要多少钱？ | 05:45 | [普通话](I/GPC-I-Overview.zh.mp4) · [English](I/GPC-I-Overview.mp4) | [中](I/GPC-I-Overview.zh.vtt) · [EN](I/GPC-I-Overview.en.vtt) |
+| 1 | 从预算反推价格 | 03:25 | [普通话](I/GPC-I-Section-1.zh.mp4) · [English](I/GPC-I-Section-1.mp4) | [中](I/GPC-I-Section-1.zh.vtt) · [EN](I/GPC-I-Section-1.en.vtt) |
+| 2 | 订单簿深度与两种坐标 | 03:23 | [普通话](I/GPC-I-Section-2.zh.mp4) · [English](I/GPC-I-Section-2.mp4) | [中](I/GPC-I-Section-2.zh.vtt) · [EN](I/GPC-I-Section-2.en.vtt) |
+| 3 | 最优执行 | 02:40 | [普通话](I/GPC-I-Section-3.zh.mp4) · [English](I/GPC-I-Section-3.mp4) | [中](I/GPC-I-Section-3.zh.vtt) · [EN](I/GPC-I-Section-3.en.vtt) |
+| 4 | 期权对冲与反馈 | 03:02 | [普通话](I/GPC-I-Section-4.zh.mp4) · [English](I/GPC-I-Section-4.mp4) | [中](I/GPC-I-Section-4.zh.vtt) · [EN](I/GPC-I-Section-4.en.vtt) |
+| 5 | 策略性出清 | 02:40 | [普通话](I/GPC-I-Section-5.zh.mp4) · [English](I/GPC-I-Section-5.mp4) | [中](I/GPC-I-Section-5.zh.vtt) · [EN](I/GPC-I-Section-5.en.vtt) |
+| 6 | 理论的适用边界 | 02:38 | [普通话](I/GPC-I-Section-6.zh.mp4) · [English](I/GPC-I-Section-6.mp4) | [中](I/GPC-I-Section-6.zh.vtt) · [EN](I/GPC-I-Section-6.en.vtt) |
+
+中英文旁白均使用 Kokoro 在本地合成。两版公式与算例依据同一篇论文。

@@ -1,4 +1,6 @@
-# GPC I · Notes on the worked examples
+# GPC I · 视频教学算例
+
+[English](notes.en.md) · 简体中文
 
 ## 概览的叙事
 

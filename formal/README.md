@@ -1,5 +1,7 @@
 # Lean proofs for GPC I–V
 
+English · [简体中文](README.zh-CN.md)
+
 [Theorem correspondence and limitations](THEOREMS.md) · [Proof modules](GPC) · [CI](../.github/workflows/lean.yml)
 
 This library covers 39 named results in the five private RC3 papers. It separates statements proved from model primitives, reductions with explicit hypotheses and narrower cases. The manuscript references are checked against the source at this revision.

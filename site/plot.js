@@ -13,9 +13,9 @@ function render(){
  svg+=line(t=>xy(t,y),'#c25525',3)
  svg+='<circle cx="'+a+'" cy="'+b+'" r="6" stroke="white" stroke-width="2" fill="#c25525"/>'
  svg+='<g fill="#16483f" font-family="Georgia" font-size="18" font-style="italic"><text x="127" y="279" transform="rotate(16 127 279)">Price move</text><text x="56" y="168" transform="rotate(-29 56 168)">Depth</text><text x="410" y="23">Cash</text></g>'
- document.querySelector('#plot').innerHTML=svg
+ const cn=document.documentElement.lang==='zh-CN';document.querySelector('#plot').innerHTML=cn?svg.replace('Price move','价格变动').replace('Depth','深度').replace('Cash','现金'):svg
  document.querySelector('#d').textContent=D
- document.querySelector('#value').textContent=(10*D).toLocaleString('en-US')+' shares   ·   $'+(1050*D).toLocaleString('en-US')+' cash'
+ document.querySelector('#value').textContent=(10*D).toLocaleString('en-US')+(cn?' 股   ·   $':' shares   ·   $')+(1050*D).toLocaleString('en-US')+(cn?' 现金':' cash')
 }
 input.oninput=render
 render()

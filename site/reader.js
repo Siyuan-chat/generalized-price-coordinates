@@ -1,5 +1,8 @@
 'use strict';
 const $=s=>document.querySelector(s), main=$('main'), [toc,pages]=paper;
+const cn=document.documentElement.lang==='zh-CN';
+if(cn)toc.forEach((item,i)=>item[1]=labelsZH[i]);
+$('.lang').onclick=e=>e.currentTarget.hash='#page-'+at;
 const narrow=matchMedia('(max-width:960px)');
 let scale=1,at=1,stack=[],query='';
 function menu(open){
@@ -33,7 +36,7 @@ async function draw(el){
   if(query&&b[4].toLowerCase().includes(query))line.className='mark';
  }
  for(const b of links){
-  const a=node(el,'a');box(a,b);a.href='#page-'+b[4];a.title='Go to page '+b[4];a.setAttribute('aria-label',a.title);
+  const a=node(el,'a');box(a,b);a.href='#page-'+b[4];a.title=(cn?'跳至第 '+b[4]+' 页':'Go to page '+b[4]);a.setAttribute('aria-label',a.title);
   a.onclick=e=>{e.preventDefault();go(b[4],Math.max(0,b[5]-.06))};
  }
 }
@@ -91,7 +94,7 @@ $('#search').oninput=e=>{
  if(!query)return;
  const count=node(hits,'small');let total=0;
  pages.forEach((p,i)=>{const b=p[2].find(l=>l[4].toLowerCase().includes(query));if(b){entry(hits,b[4],i+1,Math.max(0,b[1]/100-.15));total++}});
- count.textContent=total+' matching pages';
+ count.textContent=total+(cn?' 页匹配':' matching pages');
 };
 document.onkeydown=e=>{if(e.key==='Escape')menu(false);if((e.ctrlKey||e.metaKey)&&e.key==='f'){e.preventDefault();menu(true);$('#search').focus()}};
 go(+location.hash.slice(6)||1,0,false);scroll();

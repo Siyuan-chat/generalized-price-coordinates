@@ -39,3 +39,5 @@ body.closed main{left:0}
 @media(max-width:960px){main{left:0}aside{box-shadow:10px 0 40px #0003}header strong{display:none}}
 @media(max-width:630px){:root{--top:87px}header{flex-wrap:wrap;justify-content:space-between;gap:0;padding:4px 9px}.tools{width:100%;justify-content:space-between}.tools button{padding:4px 6px}.sheet{width:calc((100% - 8px)*var(--scale,1))}main{padding:5px 0}}
 .sheet{overflow:clip}
+
+@media(max-width:630px){header a,header button{font-size:13px;padding:3px 5px}.tools a{font-size:13px}header .lang{margin-left:auto}#menu{margin-right:auto}}

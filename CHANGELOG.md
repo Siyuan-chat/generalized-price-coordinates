@@ -1,3 +1,9 @@
+# Bilingual research collection
+
+English · [简体中文](CHANGELOG.zh-CN.md)
+
+Added bilingual navigation, paper summaries, verification guides, reader outlines and Mandarin GPC I videos.
+
 # RC3 - Private manuscript revision
 
 Updated the five manuscripts and the Lean correspondence table. The numerical checks and Lean proofs are unchanged. All 30 local numerical checks, including the optional panel, and the audit of 39 Lean declarations passed.

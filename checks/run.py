@@ -1,4 +1,4 @@
-"""Run each paper in fresh isolation. Retain evidence from failures."""
+"""Run each paper in fresh isolation. Retain evidence from failures. 逐篇独立复验，保留失败记录。"""
 import argparse, csv, json, math, os, subprocess, sys, tempfile, time
 from pathlib import Path
 from importlib.metadata import version
@@ -72,13 +72,13 @@ def main():
         sys.exit('Enable assertions. Remove -O and PYTHONOPTIMIZE.')
     parser=argparse.ArgumentParser(description=__doc__)
     group=parser.add_mutually_exclusive_group()
-    group.add_argument('--paper',choices=CASES)
-    group.add_argument('--all',action='store_true')
-    parser.add_argument('--panel',type=Path,help='additional archived Note 09 check with original Data.csv')
-    parser.add_argument('--output',type=Path,default=HERE.parent/'results')
+    group.add_argument('--paper',choices=CASES,help='Choose one paper / 指定单篇论文')
+    group.add_argument('--all',action='store_true',help='Run all five papers / 复验全部五篇论文')
+    parser.add_argument('--panel',type=Path,help='additional archived Note 09 check with original Data.csv / 指定原始数据以增加历史面板复验')
+    parser.add_argument('--output',type=Path,default=HERE.parent/'results',help='Evidence directory / 证据输出目录')
     args=parser.parse_args()
     if args.panel and args.paper not in ('V',None):
-        parser.error('--panel requires V or all papers')
+        parser.error('--panel requires V or all papers / 仅第五篇或全部复验可用此参数')
     args.output.mkdir(exist_ok=True,parents=True)
     root=Path(tempfile.mkdtemp(prefix='gpc-',dir=args.output)).resolve()
     print('Evidence:',root,flush=True)

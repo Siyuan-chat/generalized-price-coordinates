@@ -1,5 +1,7 @@
 # Generalized Price Coordinates
 
+English · [简体中文](README.zh-CN.md)
+
 **Siyuan Ye**  
 GPC I · Working paper · 16 December 2026 · RC3
 

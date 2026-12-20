@@ -1,5 +1,7 @@
 # Capacity Regions in Uniform-Price Auctions
 
+English · [简体中文](README.zh-CN.md)
+
 **GPT-6.3 Astra and Siyuan Ye**  
 GPC III · Working paper · 16 December 2026 · RC3
 

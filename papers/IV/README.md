@@ -1,5 +1,7 @@
 # Nonvanishing Forced Sales from Vanishing Orders
 
+English · [简体中文](README.zh-CN.md)
+
 **GPT-6.3 Astra and Siyuan Ye**  
 GPC IV · Working paper · 16 December 2026 · RC3
 
