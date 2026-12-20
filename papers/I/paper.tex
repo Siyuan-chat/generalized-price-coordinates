@@ -1,0 +1,3822 @@
+% Generalized Price Coordinates. Working paper, 16 December 2026.
+% All main-manuscript TeX inputs, vector figures and cited BibTeX references embedded.
+% Build: pdflatex, bibtex, pdflatex, pdflatex (PGFPlots 1.18).
+\begin{filecontents*}{gpc-i-revised.bib}
+@book{lefevre1923,
+  author    = {Lefèvre, Edwin},
+  title     = {{\href{https://www.gutenberg.org/ebooks/60979}{Reminiscences of a Stock Operator}}},
+  publisher = {George H. Doran Company},
+  year      = {1923},
+  note      = {Chapter X; page references follow the digitized edition at Project Gutenberg},
+  url       = {https://www.gutenberg.org/ebooks/60979}
+}
+
+@misc{tong2015,
+  author       = {Tong, David},
+  title        = {Lectures on Classical Dynamics},
+  year         = {2015},
+  howpublished = {University of Cambridge lecture notes},
+  note         = {\href{https://www.damtp.cam.ac.uk/user/tong/dynamics/dynhtml/S2.html}{The Lagrangian formalism}, Sec.~2}
+}
+
+@article{alfonsi2010,
+  author  = {Alfonsi, Aurélien and Fruth, Antje and Schied, Alexander},
+  title   = {{\href{https://doi.org/10.1080/14697680802595700}{Optimal execution strategies in limit order books with general shape functions}}},
+  journal = {Quantitative Finance},
+  year    = {2010},
+  volume  = {10},
+  number  = {2},
+  pages   = {143--157},
+  doi     = {10.1080/14697680802595700},
+  url     = {https://arxiv.org/abs/0708.1756}
+}
+
+@article{contdelarrard2013,
+  author  = {Cont, Rama and de Larrard, Adrien},
+  title   = {{\href{https://doi.org/10.1137/110856605}{Price dynamics in a {Markovian} limit order market}}},
+  journal = {SIAM Journal on Financial Mathematics},
+  year    = {2013},
+  volume  = {4},
+  number  = {1},
+  pages   = {1--25},
+  doi     = {10.1137/110856605}
+}
+
+@article{contkukanovstoikov2014,
+  author  = {Cont, Rama and Kukanov, Arseniy and Stoikov, Sasha},
+  title   = {{\href{https://doi.org/10.1093/jjfinec/nbt003}{The price impact of order book events}}},
+  journal = {Journal of Financial Econometrics},
+  year    = {2014},
+  volume  = {12},
+  number  = {1},
+  pages   = {47--88},
+  doi     = {10.1093/jjfinec/nbt003}
+}
+
+@article{schneiderlillo2019,
+  author  = {Schneider, Michael and Lillo, Fabrizio},
+  title   = {{\href{https://doi.org/10.1080/14697688.2018.1467033}{Cross-impact and no-dynamic-arbitrage}}},
+  journal = {Quantitative Finance},
+  year    = {2019},
+  volume  = {19},
+  number  = {1},
+  pages   = {137--154},
+  doi     = {10.1080/14697688.2018.1467033},
+  url     = {https://arxiv.org/abs/1612.07742}
+}
+
+@article{lorenzschied2013,
+  author  = {Lorenz, Christopher and Schied, Alexander},
+  title   = {{\href{https://doi.org/10.1007/s00780-013-0211-x}{Drift dependence of optimal trade execution strategies under transient price impact}}},
+  journal = {Finance and Stochastics},
+  year    = {2013},
+  volume  = {17},
+  number  = {4},
+  pages   = {743--770},
+  doi     = {10.1007/s00780-013-0211-x},
+  url     = {https://arxiv.org/abs/1204.2716}
+}
+
+@article{loeper2018,
+  author  = {Loeper, Grégoire},
+  title   = {{\href{https://doi.org/10.1214/17-AAP1367}{Option pricing with linear market impact and nonlinear {Black--Scholes} equations}}},
+  journal = {The Annals of Applied Probability},
+  year    = {2018},
+  volume  = {28},
+  number  = {5},
+  pages   = {2664--2726},
+  doi     = {10.1214/17-AAP1367}
+}
+
+@article{bouchardloeperzou2016,
+  author = {Bouchard, Bruno and Loeper, Gr{\'e}goire and Zou, Yiyi},
+  title = {{\href{https://doi.org/10.1007/s00780-016-0295-1}{Almost-sure hedging with permanent price impact}}},
+  journal = {Finance and Stochastics},
+  year = {2016},
+  volume = {20},
+  pages = {741--771},
+  doi = {10.1007/s00780-016-0295-1},
+  url = {https://arxiv.org/abs/1503.05475}
+}
+
+@article{bouchardloeperzou2017,
+  author = {Bouchard, Bruno and Loeper, Gr{\'e}goire and Zou, Yiyi},
+  title = {{\href{https://doi.org/10.1137/15M1054109}{Hedging of covered options with linear market impact and gamma constraint}}},
+  journal = {SIAM Journal on Control and Optimization},
+  year = {2017},
+  volume = {55},
+  number = {5},
+  pages = {3319--3348},
+  doi = {10.1137/15M1054109},
+  url = {https://arxiv.org/abs/1512.07087}
+}
+
+@misc{jonssonkeppomeng2004,
+  author = {Jonsson, Mattias and Keppo, Jussi and Meng, Xu},
+  title = {{\href{https://doi.org/10.2139/ssrn.531802}{Option pricing with an exponential effect function}}},
+  year = {2004},
+  howpublished = {Working paper, SSRN},
+  doi = {10.2139/ssrn.531802},
+  url = {https://ssrn.com/abstract=531802}
+}
+
+@article{bechererbilarev2024,
+  author = {Becherer, Dirk and Bilarev, Todor},
+  title = {{\href{https://doi.org/10.1007/s00780-024-00531-7}{Hedging with physical or cash settlement under transient multiplicative price impact}}},
+  journal = {Finance and Stochastics},
+  year = {2024},
+  volume = {28},
+  pages = {285--328},
+  doi = {10.1007/s00780-024-00531-7}
+}
+
+@article{klemperermeyer1989,
+  author  = {Klemperer, Paul D. and Meyer, Margaret A.},
+  title   = {{\href{https://doi.org/10.2307/1913707}{Supply function equilibria in oligopoly under uncertainty}}},
+  journal = {Econometrica},
+  year    = {1989},
+  volume  = {57},
+  number  = {6},
+  pages   = {1243--1277},
+  doi     = {10.2307/1913707}
+}
+
+@article{kyle1989,
+  author  = {Kyle, Albert S.},
+  title   = {{\href{https://doi.org/10.2307/2297551}{Informed speculation with imperfect competition}}},
+  journal = {The Review of Economic Studies},
+  year    = {1989},
+  volume  = {56},
+  number  = {3},
+  pages   = {317--355},
+  doi     = {10.2307/2297551}
+}
+
+@article{rostekyoon2025,
+  author  = {Rostek, Marzena and Yoon, Ji Hee},
+  title   = {{\href{https://doi.org/10.1257/jel.20241340}{Imperfect competition in financial markets: Recent developments}}},
+  journal = {Journal of Economic Literature},
+  year    = {2025},
+  volume  = {63},
+  number  = {4},
+  pages   = {1191--1243},
+  doi     = {10.1257/jel.20241340}
+}
+
+@unpublished{glebkin2023wealth,
+  author = {Glebkin, Sergei and Malamud, Semyon and Teguia, Alberto},
+  title  = {{\href{https://sglebkin.com/stwe.html}{Strategic trading with wealth effects}}},
+  year   = {2023},
+  note   = {Working paper, version dated 20 November 2023; version metadata as listed on the author's paper page},
+  url    = {https://sglebkin.com/stwe.html}
+}
+
+@article{andersonhu2008,
+  author  = {Anderson, Edward J. and Hu, Xinmin},
+  title   = {{\href{https://doi.org/10.1287/opre.1070.0489}{Finding supply function equilibria with asymmetric firms}}},
+  journal = {Operations Research},
+  year    = {2008},
+  volume  = {56},
+  number  = {3},
+  pages   = {697--711},
+  doi     = {10.1287/opre.1070.0489}
+}
+
+@article{holmberg2008,
+  author  = {Holmberg, P{\"a}r},
+  title   = {{\href{https://doi.org/10.1016/j.eneco.2006.10.005}{Unique supply function equilibrium with capacity constraints}}},
+  journal = {Energy Economics},
+  year    = {2008},
+  volume  = {30},
+  number  = {1},
+  pages   = {148--172},
+  doi     = {10.1016/j.eneco.2006.10.005}
+}
+
+
+@article{pulido2026,
+ author = {Pulido, Sergio and Rosenbaum, Mathieu and Sfendourakis, Emmanouil},
+ title = {{\href{https://doi.org/10.1007/s00780-026-00585-9}{Understanding the worst-kept secret of high-frequency trading}}},
+ journal = {Finance and Stochastics},
+ year = {2026}, volume = {30}, pages = {329--396},
+ doi = {10.1007/s00780-026-00585-9}
+}
+
+@misc{hafsi2026,
+ author = {Hafsi, Yadh and Lillo, Fabrizio and Szymanski, Gr{\'e}goire},
+ title = {Calibration of Passive Market Impact with a Queue-Sensitive Propagator Model},
+ year = {2026}, note = {Preprint, \href{https://arxiv.org/abs/2610.38442v1}{arXiv:2610.38442v1}, 28 October 2026},
+ url = {https://arxiv.org/abs/2610.38442}
+}
+
+@misc{muhlekarbe2026flow,
+ author = {Muhle-Karbe, Johannes and Ouazzani Chahdi, Youssef and Rosenbaum, Mathieu and Szymanski, Gr{\'e}goire},
+ title = {A unified theory of order flow, market impact, and volatility},
+ year = {2026}, note = {Preprint, \href{https://arxiv.org/abs/2601.23172v2}{arXiv:2601.23172v2}, 2 February 2026},
+ url = {https://arxiv.org/abs/2601.23172}
+}
+
+@article{ackermann2026,
+ author = {Ackermann, Julia and Kruse, Thomas and Urusov, Mikhail},
+ title = {{\href{https://doi.org/10.1007/s11579-026-00416-7}{Multi-asset optimal trade execution with stochastic cross-effects: An {Obizhaeva--Wang}-type framework}}},
+ journal = {Mathematics and Financial Economics},
+ year = {2026}, volume = {20}, pages = {327--360},
+ doi = {10.1007/s11579-026-00416-7}
+}
+
+@article{hey2025,
+ author = {Hey, Natascha and Mastromatteo, Iacopo and Muhle-Karbe, Johannes and Webster, Kevin},
+ title = {{\href{https://doi.org/10.1287/opre.2023.0620}{Trading with Concave Price Impact and Impact Decay---Theory and Evidence}}},
+ journal = {Operations Research},
+ year = {2025}, volume = {73}, number = {3}, pages = {1230--1247},
+ doi = {10.1287/opre.2023.0620}
+}
+
+@misc{hey2026cross,
+ author = {Hey, Natascha and Mastromatteo, Iacopo and Muhle-Karbe, Johannes},
+ title = {Concave Cross Impact},
+ year = {2026}, note = {Working paper, \href{https://ssrn.com/abstract=5046242}{SSRN 5046242}, revised 18 July 2026},
+ doi = {10.2139/ssrn.5046242},
+ url = {https://ssrn.com/abstract=5046242}
+}
+
+@misc{lee2026,
+ author = {Lee, Minhyeok},
+ title = {Price manipulation in nonlinear transient impact models: rigidity before memory and complete positivity after memory},
+ year = {2026}, note = {Preprint, \href{https://arxiv.org/abs/2609.02447v1}{arXiv:2609.02447v1}, 2 September 2026},
+ url = {https://arxiv.org/abs/2609.02447}
+}
+
+@misc{itkin2026,
+ author = {Itkin, David and S{\'a}nchez-Betancourt, Leandro},
+ title = {When Hedging Changes the Payoff: Option Replication with Price Impact and Execution Costs},
+ year = {2026}, note = {Preprint, \href{https://arxiv.org/abs/2609.36257v2}{arXiv:2609.36257v2}, 23 November 2026},
+ url = {https://arxiv.org/abs/2609.36257}
+}
+
+@article{holmberg2009,
+ author = {Holmberg, P{\"a}r},
+ title = {{\href{https://doi.org/10.1016/j.ejor.2008.10.029}{Numerical calculation of an asymmetric supply function equilibrium with capacity constraints}}},
+ journal = {European Journal of Operational Research},
+ year = {2009}, volume = {199}, number = {1}, pages = {285--295},
+ doi = {10.1016/j.ejor.2008.10.029}
+}
+
+@techreport{philpotthoang2010,
+ author = {Philpott, Andy and Hoang, Le Nguyen},
+ title = {{\href{https://www.epoc.org.nz/papers/HVDCPaperv3.pdf}{Allocating physical capacity rights on an electricity transmission line}}},
+ institution = {Electric Power Optimization Centre, University of Auckland},
+ year = {2010}, note = {Technical report, Section 3.1},
+ url = {https://www.epoc.org.nz/papers/HVDCPaperv3.pdf}
+}
+
+@misc{capponi2025liquidity,
+ author = {Capponi, Agostino and Muhle-Karbe, Johannes and Shi, Xiaofei},
+ title = {{\href{https://ssrn.com/abstract=5176961}{A Dynamic Equilibrium Model of Liquidity Risk}}},
+ year = {2025}, note = {Working paper, 13 March 2025},
+ url = {https://ssrn.com/abstract=5176961}
+}
+@book{landau,
+ author={Landau, L. D. and Lifshitz, E. M.}, title={{\href{https://www.sciencedirect.com/book/9780750628969/mechanics}{Mechanics}}},
+ edition={3rd}, publisher={Pergamon Press}, year={1976},
+ note={Course of Theoretical Physics, vol.~1. Translated by J. B. Sykes and J. S. Bell}
+}
+@manual{gromacs,
+ author={{GROMACS Development Team}}, title={{GROMACS} 2024.4 Reference Manual},
+ year={2024}, note={\href{https://manual.gromacs.org/2024.4/reference-manual/functions/bonded-interactions.html}{Bonded interactions, harmonic potential}}
+}
+@misc{cw,
+ author={Carmona, Ren{\'e} and Webster, Kevin},
+ title={The self-financing equation in high frequency markets}, year={2013},
+ note={\href{https://arxiv.org/abs/1312.2302}{arXiv:1312.2302}}
+}
+@misc{gueant,
+ author={Gu{\'e}ant, Olivier},
+ title={Optimal execution and block trade pricing: A general framework},
+ year={2012}, note={\href{https://arxiv.org/abs/1210.6372}{arXiv:1210.6372}}
+}
+@article{fy,
+ author={Fokas, A. S. and Yortsos, Y. C.},
+ title={On the exactly solvable equation {$S_t=[(\beta S+\gamma)^{-2} S_x]_x+\alpha(\beta S+\gamma)^{-2}S_x$} occurring in two-phase flow in porous media},
+ journal={SIAM Journal on Applied Mathematics}, year={1982},
+ volume={42},number={2},pages={318--332},note={\href{https://doi.org/10.1137/0142025}{doi:10.1137/0142025}}
+}
+@phdthesis{lisle,
+ author={Lisle, Ian G.}, title={Equivalence Transformations for Classes of Differential Equations},
+ school={University of British Columbia}, year={1992}, note={Cases abb and bb, pp.~128--129}
+}
+@article{lisreid,
+ author={Lisle, Ian and Reid, Greg},title={Symmetry classification using noncommutative invariant differential operators},
+ journal={Foundations of Computational Mathematics},year={2006},volume={6},pages={353--386},
+ note={\href{https://doi.org/10.1007/s10208-005-0186-x}{doi:10.1007/s10208-005-0186-x}}
+}
+@article{pi,
+ author={Popovych, Roman O. and Ivanova, Nataliya M.},
+ title={Potential equivalence transformations for nonlinear diffusion--convection equations},
+ journal={Journal of Physics A: Mathematical and General},volume={38},year={2005},pages={3145--3155},
+ note={\href{https://arxiv.org/abs/math-ph/0402066}{arXiv:math-ph/0402066}}
+}
+@article{ps,
+ author={Popovych, Roman O. and Samoilenko, Anatoly M.},
+ title={Local conservation laws of second-order evolution equations},
+ journal={Journal of Physics A: Mathematical and Theoretical},volume={41},pages={362002},year={2008},
+ note={\href{https://arxiv.org/abs/0806.2765}{arXiv:0806.2765}}
+}
+@misc{cfr,
+ author={Carr, Peter and Fisher, Travis and Ruf, Johannes},
+ title={Why are quadratic normal volatility models analytically tractable?},
+ year={2012}, note={\href{https://arxiv.org/abs/1202.6187}{arXiv:1202.6187}}
+}
+\end{filecontents*}
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=28mm]{geometry}
+\usepackage{array,tabularx,booktabs,graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{deepblue}{HTML}{254F68}
+\usepackage[colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue]{hyperref}
+\renewcommand{\qedsymbol}{}
+\AtBeginDocument{\renewcommand{\eqref}[1]{\hyperref[#1]{\textup{(\ref*{#1})}}}}
+\numberwithin{equation}{section}
+\hypersetup{
+  pdftitle={Generalized Price Coordinates},
+  pdfauthor={Siyuan Ye},
+  pdfsubject={GPC I, working paper, 16 December 2026},
+  pdfkeywords={generalized price coordinates, market impact, order books, optimal execution, option pricing, strategic clearing}}
+\interfootnotelinepenalty=10000
+\setlength{\emergencystretch}{1.25em}
+\widowpenalty=5000
+\clubpenalty=5000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Generalized Price Coordinates}
+\author{Siyuan Ye\\[.35em]
+  \small Independent Researcher, Japan}
+\date{\normalsize GPC I\enspace\textperiodcentered\enspace Working paper\enspace\textperiodcentered\enspace 16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A generalized price coordinate (GPC) is a function of price whose
+change measures the trading required to move the price between
+two levels. In a pure sweep with marginal price response
+$dS=g(S)\,dQ$ to a signed order $dQ$, where $g>0$, the share and
+cash coordinates satisfy $\Psi'(S)=1/g(S)$ and $\Phi'(S)=S/g(S)$.
+Their increments give the net shares traded and the signed payment
+at successive execution prices. A common share coordinate works
+across order books exactly when its derivative equals each book's
+residual depth at every accessible price.
+In a self-financing sweep, the share coordinate minus inventory
+and the cash coordinate plus cash holdings both remain constant.
+For a covered option of value $u$ under permanent impact, every
+local first-order contact linearization on $1-g(S)u_{SS}>0$
+uses these two balances and time. With absolute volatility $a$,
+the classical diffusion classification yields the linearization test
+$(g/a)''=0$ and $a'''=0$.
+For constant relative volatility and $g(S)=\alpha S+\beta S^2$
+with $\alpha,\beta>0$, we price a physically settled call. At fixed positive
+time to expiry with $\alpha=\beta K=c$ at strike $K$, the at-the-money hedging
+feedback is first order in $c$, whereas the terminal adjustment is
+second order.
+In a uniform-price auction, buyers jointly determine depth.
+Using aggregate quantity as the price coordinate, we show that
+for $N$ buyers with a common initial valuation and marginal
+valuation losses of order $r$, the price gap on interior branches
+has exponent $\min\{r,N-1\}$, with a logarithmic correction at equality.
+\end{abstract}
+
+% ===== BEGIN sections/00-introduction.tex =====
+\section{Introduction}\label{sec:intro}
+A trader about to buy a block knows the best ask. To decide what
+the block will cost, the trader also needs to know how many shares
+can be bought before the ask moves and how much will be paid at
+each subsequent price. In a fixed-shape book, cumulative depth and
+integrated execution cost answer these questions
+\cite{alfonsi2010}. In a market with changing queues, however, even two
+books that agree on the first price and size can give different
+fills \cite{contdelarrard2013,contkukanovstoikov2014}.
+
+The same question about missing information arises when the
+order itself changes the state that governs the next trade. A transient impact state records the part of past
+trades relevant to liquidation \cite{lorenzschied2013}. Liquidation
+coordinates separate a large trader's own trades from price risk
+\cite{bouchardloeperzou2016}. A Legendre transform makes a nonlinear hedging equation tractable \cite{loeper2018}, and in a uniform-price auction rival schedules determine the quantity available to a deviating bidder \cite{klemperermeyer1989,andersonhu2008}. Together, these constructions leave a practical question open: which features of a useful change of variables can one infer from the market rules before solving the model?
+
+The obstacle differs across the three decisions we study. A quote may omit the state needed to predict a fill. A hedge changes the very price at which its delta is evaluated. In a clearing problem, there is no given depth to integrate because buyers jointly determine it. In each setting, a useful variable should expose what the rules fix and leave only the part that still has to be solved.
+
+Livermore's line of least resistance, in Lef\`evre's account \cite[Chapter~X]{lefevre1923}, suggests measuring resistance by the order flow required for a specified price move. Generalized coordinates in analytical mechanics offer a way to do this: choose variables in which the constraints are already satisfied as the system moves.\footnote{Generalized coordinates describe admissible configurations \cite[\S1]{landau} and \cite[Sec.~2]{tong2015}, whereas here price priority and settlement constrain increments. A single price dimension can still carry two resource measurements, shares and currency, without acquiring a second degree of freedom.} For a pure sweep with marginal response $g(S)>0$, we require the increments of two \emph{generalized price coordinates} (GPC) to be the executed shares and the signed payment. Hence
+\[
+ dS=g(S)\,dQ,\qquad
+ d\Psi=\frac{dS}{g(S)}=dQ,\qquad
+ d\Phi=\frac{S\,dS}{g(S)}=S\,dQ .
+\]
+This choice can remove the trading rate from the cash account, identify balances untouched by rebalancing and reveal which equations can be simplified before terminal data are specified. Although several of the transformations below are familiar in financial mathematics, we identify the constraints they exploit and use them to determine which changes of variables a new market permits.
+
+\paragraph{What the market determines.}
+Section~\ref{sec:gpc} tests the coordinate against order matching. While normalization fixes $\Psi$ and $\Phi$ uniquely, a single $\Psi$ works for all one-sided sweeps exactly when every book has density $\Psi'$ on its accessible prices (Proposition~\ref{prop:micro-closure}). If the quote is also to predict feasibility, books at that quote must admit the same order sizes. A failed coordinate thus identifies information the quote has lost. The same accounting gives a convex execution cost whose curvature is impact and whose conjugate has curvature equal to depth.
+
+\paragraph{Three benchmarks.}
+Section~\ref{sec:benchmarks} rederives three classical results under the stated
+benchmark assumptions. Reversing short trades isolates the
+reciprocity restriction of Schneider and Lillo \cite{schneiderlillo2019}. In the
+problem of Lorenz and Schied \cite{lorenzschied2013}, liquidation becomes a single
+constraint on the impact state, leaving a quadratic minimization.
+For Loeper's equation \cite{loeper2018}, subtracting the option value from
+the dual book cost gives a convex function whose tangent slope and
+negative intercept yield the two hedge balances that lead to the
+linear equation.
+
+\paragraph{Three further results.}
+The first asks whether those balances were a convenient choice or
+a necessary one. With position $\theta$ and cash $B$, a pure
+self-financing trade leaves
+\[
+ z=\Psi(S)-\theta,\qquad y=\Phi(S)+B
+\]
+unchanged. Starting from the other end, Theorem~\ref{thm:mixed-classification} shows that
+any first-order contact transformation in the stated class that
+linearizes the pricing equation must build its space and value
+variables from these two balances and time. Such a transformation
+exists exactly when $g/a$ is affine and absolute volatility
+$a$ is at most quadratic. Although the associated diffusion
+classification is classical \cite{lisle,pi,lisreid}, we derive the test from the
+financial equation and show what pricing information disappears
+when one passes to the differentiated two-phase flow equation of
+Fokas and Yortsos \cite{fy}.
+
+The second asks how much a hedge costs. At constant relative
+volatility, the test gives $g=\alpha S+\beta S^2$, and for positive $\alpha,\beta$,
+Theorem~\ref{thm:mixed-call} solves for a covered call by one monotone inversion.
+With $\alpha=\beta K=c$ and $v=\nu\sqrt{T-t}>0$ fixed, put $p=\mathcal N(v/2)$ for the standard normal
+distribution function $\mathcal N$. At the money, the leading feedback
+premium is $Kp(1-p)c$, while the leading cost of changing the terminal
+payoff is $K\varphi(v/2)c^2/(6v)$, with $\varphi$ the normal density.
+Proposition~\ref{prop:mixed-replication} checks physical delivery and gives an
+exponential cash identity for flat round trips.
+
+The third asks where a price response comes from when depth is
+endogenous. In Section~\ref{sec:nonlinear-equilibrium}, $N$ buyers with a common initial
+valuation choose schedules. If marginal valuation losses have order
+$r$, Theorem~\ref{thm:eq-primitive} gives the price-gap exponent $\min\{r,N-1\}$ on the
+specified interior branches, with a logarithm appearing at equality.
+With two buyers and positive linear loss slopes, a finite intercept
+after subtracting the leading logarithm follows under $C^2$
+regularity. The $C^1$ example in Appendix~\ref{subsec:eq-intercept} shows why the
+distinction matters.
+
+\paragraph{When the method applies.}
+These examples suggest three tests. Does the observed state fix
+the admissible increments? Which of those increments integrate to
+a state value or cancel in a balance? Can one turn the resulting
+solution back into a feasible trade, a financed hedge or an
+allocation that clears? Table~\ref{tab:gpc-protocol} records where
+each calculation can fail, and Section~\ref{sec:conclusion} returns to
+these tests after the applications.
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X
+ >{\raggedright\arraybackslash}X
+ >{\raggedright\arraybackslash}X
+ >{\raggedright\arraybackslash}X@{}}
+\toprule
+Market setting & Adapted coordinate & Residual obstruction & Reconstructed outcome\\
+\midrule
+Fixed-shape order-book sweep &
+Cumulative depth and notional &
+Common residual density and admissible sizes &
+Execution price and payment or failure of closure\\
+Multivariate cross-impact &
+Short-time response in each trading direction &
+Reciprocity after cancellation of self terms &
+Linearity and symmetry under the benchmark assumptions\\
+Transient-impact execution &
+Impact state and cost potential &
+Terminal constraint and variational condition &
+Optimal state and conditions for implementation\\
+Permanent-impact option pricing &
+Delta-adjusted share and cash coordinates &
+Noise compatibility and invertibility &
+Linearizable impact laws, covered price and hedge\\
+Uniform-price strategic clearing &
+Log quantity and allocation shares &
+Valuation losses relative to the exponent $N-1$ &
+Power laws, a critical logarithm and its intercept\\
+\bottomrule
+\end{tabularx}
+\caption{The four stages of a GPC reduction across five market settings.
+The first three rows connect to established constructions and
+benchmarks, whereas the final two develop exact option pricing and
+endogenous strategic clearing.}
+\label{tab:gpc-protocol}
+\end{table}
+
+Appendix~\ref{app:notation} groups the main symbols by market setting.\par
+
+% ===== END sections/00-introduction.tex =====
+
+
+% ===== BEGIN sections/01-foundations.tex =====
+\section{The GPC framework and microstructural closure}
+\label{sec:gpc}
+
+\subsection{Rectification of transaction flow}
+\label{subsec:rectification}
+
+To track how many shares and how much cash a given price move requires, we model pure impact as a rate-independent response to order flow, guided by the resistance heuristic \cite[Chapter X, pp.~120--121]{lefevre1923} and generalized coordinates in mechanics \cite[Sec.~2]{tong2015}. Let $I\subset(0,\infty)$
+be a nonempty open price interval, $S_*\in I$ a reference quote, and
+$g:I\to(0,\infty)$ a continuous marginal response. In the reversible scalar
+pure-impact model, $S$ is the marginal execution price,
+$Q$ is the cumulative signed quantity of the modeled aggressive
+executions, and $X$ is their cumulative signed execution notional.
+For $T>0$, consider continuous finite-variation paths on $[0,T]$
+with $S(t)\in I$ that satisfy
+\begin{equation}
+ dS=g(S)\,dQ,\qquad dX=S\,dQ .
+ \label{eq:pure-impact}
+\end{equation}
+In these Lebesgue--Stieltjes identities, $Q$ increases with
+purchases and decreases with sales, while unfilled orders and
+cancellations leave it unchanged; the aggressor's signed
+notional $X$ is likewise positive for purchases and negative for sales. When $Q$ records the
+trades of a single active trader in the absence of fees and other cash flows, inventory and cash satisfy $d\theta=dQ$ and $dB=-dX$.
+
+Because $g=dS/dQ$ measures the price change per share, its reciprocal $\zeta_Q=1/g$ gives quantity depth in shares per unit price, while $\zeta_X=S/g$ gives notional depth in currency per unit price.
+Along an absolutely continuous sweep, $\zeta_X(S)\dot S=\dot X$, so this first-order description neglects acceleration over the
+execution interval.\footnote{The analogy to an overdamped response
+concerns the absence of an inertial term. Whereas the imposed
+notional rate drives the motion in price units, the conjugate
+price displacement measures marginal excess payment in quantity units, so changing
+the coordinate changes the pairing. Neither the direction of
+incoming trades nor resilience between trades follows from the
+resistance law.} Reversibility means that the same $g$ governs
+both purchases and sales. Integrating these two depths from the reference
+quote $S_*$ defines the share and notional coordinates
+\begin{align}
+ \Psi(S)&=\int_{S_*}^{S}\frac{du}{g(u)}, \label{eq:share-coordinate}\\
+ \Phi(S)&=\int_{S_*}^{S}\frac{u}{g(u)}\,du. \label{eq:cash-coordinate}
+\end{align}
+Normalized to vanish at $S_*$, these pure-sweep coordinates satisfy the target identities $d\Psi=dQ$ and $d\Phi=dX$, so endpoints determine net shares traded and signed cash paid along any pure-impact path.
+
+\begin{proposition}[Existence, uniqueness and exact rectification]
+\label{thm:coordinates}
+The functions $\Psi,\Phi$ are the unique normalized $C^1$
+functions on $I$ with the target identities along every
+pure-impact path. They are strictly increasing $C^1$
+diffeomorphisms onto the open intervals $J_Q=\Psi(I)$ and
+$J_X=\Phi(I)$. For $0\le s\le t\le T$,
+\begin{equation}
+ \Psi(S(t))-\Psi(S(s))=Q(t)-Q(s),\quad
+ \Phi(S(t))-\Phi(S(s))=X(t)-X(s).
+ \label{eq:exact-increments}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Because the derivatives $1/g$ and $S/g$ are continuous and strictly positive, the inverse function theorem and the finite-variation chain rule yield the global diffeomorphisms and the endpoint increment identities. For uniqueness,
+test any normalized candidate on short monotone paths
+$S(t)=p+t$ with $p\in I$, defining $dQ=dS/g(S)$ and
+$dX=S\,dQ$; the required identities force its derivative to be
+$1/g$ or $S/g$ at every $p$, while normalization fixes the constant.
+\end{proof}
+
+\begin{corollary}[Explicit pure-impact evolution]
+\label{cor:flow}
+For $S(0)=s_0\in I$ and a continuous finite-variation input $Q$,
+a price path exists on $[0,T]$ exactly when
+$\Psi(s_0)+Q(t)-Q(0)\in J_Q$ for all $t$. In that case the unique path is
+\begin{equation}
+ S(t)=\Psi^{-1}(\Psi(s_0)+Q(t)-Q(0)).
+ \label{eq:explicit-share}
+\end{equation}
+The analogous assertion for prescribed $X$ uses $\Phi,X,J_X$.
+\end{corollary}
+
+\begin{proof}
+Proposition~\ref{thm:coordinates} forces the explicit path formula. Conversely,
+because the input has compact range inside the image interval where
+the inverse coordinate has a bounded derivative, their composition is continuous
+and of finite variation. By the chain rule, this path satisfies the pure-impact dynamics \eqref{eq:pure-impact},
+with the companion transaction input recovered from
+$dX=S\,dQ$ or $dQ=S^{-1}dX$.
+\end{proof}
+
+On the common admissible domain, the pure-impact flow
+$T_q(s)=\Psi^{-1}(\Psi(s)+q)$ forms a one-parameter group satisfying
+$T_{q_2}\circ T_{q_1}=T_{q_1+q_2}$ and $T_q^{-1}=T_{-q}$.
+Although net quantity and signed notional describe the same trajectory
+through the increment identities \eqref{eq:exact-increments}, their ranges $J_Q,J_X$
+encode distinct resource limits: a finite share
+quantity can exhaust an order book whose total notional is infinite.
+Portfolio, funding and execution constraints can further
+restrict the admissible paths.
+
+\subsection{Convex potential and resource geometry}
+\label{subsec:potential}
+
+Expressing cumulative notional in share units defines an execution cost potential. Set $e=\Psi(S)$, $P(e)=\Psi^{-1}(e)$ and
+\begin{equation}
+ C(e)=\Phi(P(e)),\qquad e\in J_Q .
+ \label{eq:potential}
+\end{equation}
+
+\begin{proposition}[Price as marginal notional]
+\label{prop:potential}
+Under Proposition~\ref{thm:coordinates}, $C\in C^2(J_Q)$,
+$C(0)=0$, and
+\begin{equation}
+ C'(e)=P(e),\qquad C''(e)=g(P(e))>0 .
+ \label{eq:potential-derivatives}
+\end{equation}
+Thus $C$ is increasing and strictly convex. Its reference-adjusted
+potential $G(e)=C(e)-S_*e$ is nonnegative and strictly convex,
+with unique minimum at $e=0$.
+\end{proposition}
+\begin{proof}
+Since the inverse derivative is $P'=g(P)$, differentiating the composition yields $C'=\Phi'(P)P'=P$
+and $C''=P'>0$. Because $P(0)=S_*$, it follows that $G(0)=G'(0)=0$.
+\end{proof}
+
+A finite pure-impact traversal from $e_a$ to $e_b$ produces the net share and signed notional increments
+\begin{equation}
+ \Delta Q=e_b-e_a,\qquad
+ \Delta X=C(e_b)-C(e_a)=\int_{e_a}^{e_b}P(v)\,dv .
+ \label{eq:finite-transition}
+\end{equation}
+For a purchase or sale, the excess cost relative to executing
+at the starting quote is the Bregman divergence of $C$,
+\begin{equation}
+ \mathcal K(e_a,e_b)=C(e_b)-C(e_a)-P(e_a)(e_b-e_a)\ge0,
+ \label{eq:bregman}
+\end{equation}
+with equality if and only if $e_a=e_b$. In particular, starting from $e_a=0$ gives
+$\mathcal K(0,e)=G(e)$. For a small trade with $e+q\in J_Q$,
+\[
+ \mathcal K(e,e+q)=\tfrac12 g(P(e))q^2+o(q^2)
+ \qquad(q\to0).
+\]
+The curvature of $C$ therefore determines the local quadratic execution
+cost. Whereas the signed notional increments telescope along any reversible path,
+benchmarking each trade against its own opening
+quote accumulates nonnegative excess costs even on a round trip.
+
+\paragraph{Convex duality.}
+To define the convex conjugate, extend $C$ by $+\infty$ outside $J_Q$.
+For each $S\in I$, the supremum
+$C^*(S)=\sup_{e\in J_Q}\{Se-C(e)\}$ is uniquely attained at
+$e=\Psi(S)$ by Proposition~\ref{prop:potential}, yielding
+\begin{equation}
+ \begin{aligned}
+ \mathcal L(S):=C^*(S)&=S\Psi(S)-\Phi(S)
+     =\int_{S_*}^{S}\Psi(u)\,du,\\
+ \mathcal L'(S)&=\Psi(S),\qquad \mathcal L''(S)=1/g(S).
+ \end{aligned}
+ \label{eq:cost-potential-dual}
+\end{equation}
+Differentiating and normalizing at $S_*$ verifies the integral
+representation. The reciprocal curvatures of $C$ and $\mathcal L$
+measure marginal impact and book depth, respectively, and the depth curvature
+governs the terminal Gamma constraint in
+Section~\ref{subsec:mixed-call}.
+
+\paragraph{What a change of coordinates measures.}
+Valuing the same position at three prices separates these two curvatures
+financially. Relative to buying $e$ shares at the initial quote,
+a pure sweep costs an extra $G(e)$, while marking the acquired shares at the
+terminal quote credits an additional $\mathcal L(S)$ above the actual
+payment. At $e=\Psi(S)$,
+\[
+ (S-S_*)e=\underbrace{C(e)-S_*e}_{G(e)}
+       +\underbrace{Se-C(e)}_{\mathcal L(S)},\qquad
+ G'(e)=S-S_*,\quad G''(e)=g(S).
+\]
+For instance, if the quote rises linearly from 100 to 102 as 100
+shares trade, the three amounts are 10,000, 10,100 and 10,200.
+The two differences agree because depth is constant, whereas with
+varying depth they need not agree. On the reverse sweep, the gain
+from marking at 102 disappears.\footnote{For a harmonic bond
+extension $r$, molecular mechanics uses $U=kr^2/2$
+\cite[Eqs.~(169)--(170)]{gromacs}, where the external holding force is
+$U'=kr$ and the restoring force has the opposite sign. Here,
+extension corresponds to executed quantity, holding force
+to $S-S_*$, tangent stiffness to $g(S)$, and compliance
+to $1/g(S)$. Because this correspondence equates work and payment
+only along a pure sweep, neither inertia nor a rate of liquidity replenishment
+follows from it.}
+While order-book duality has a direct precedent in
+Carmona and Webster \cite[Eqs.~(6.13)--(6.14)]{cw}, a quote-based model raises a further
+question: whether the same functions
+describe every residual book at that quote.
+
+\paragraph{A state value and a running objective.}
+Whereas the conjugate $\mathcal L$ is a state value measured in currency, a
+\emph{Lagrangian} for a specified participant records how
+its objective accrues per unit of a chosen parameter $\tau$.
+For an absolutely continuous path $\gamma$, one may write
+\[
+ J[\gamma]=b(\gamma_0,\gamma_1)+
+ \int_{\tau_0}^{\tau_1}\ell_J(\tau,\gamma,\gamma')\,d\tau .
+\]
+The parameter can be elapsed time, quantity or a monotone price
+gap. In clock time, the execution cost along an absolutely continuous path accrues at rate
+\[
+ \ell_{\rm cash}=S\dot Q=\frac{d(SQ)}{dt}-Q\dot S .
+\]
+Thus, the trade account and the negative gain on inventory differ by
+the change in the endpoint mark, a boundary term that vanishes on a flat round trip.\footnote{For the total derivative in analytical mechanics,
+see \cite[\S2, Eq.~(2.8)]{landau}. Fixed positions alone do not determine
+the value of a nonzero terminal holding, and for continuous stochastic
+trading the product rule also contains quadratic covariation;
+Section~\ref{subsec:mixed-verification} specifies the execution
+convention.}
+
+Under uniform settlement, by contrast, a change in the clearing price also
+revalues earlier units, and Section~\ref{sec:nonlinear-equilibrium}
+computes the resulting change in a buyer's surplus.
+Although variational execution models already exploit
+participant objectives \cite{gueant}, here the market rules fix
+the resource increments while the participant chooses the objective,
+leaving equilibrium to be determined by clearing and individual optimality.
+
+\paragraph{Gross resources.}
+The range of the notional coordinate measures the cash required
+to reach the price boundaries. With $S_-=\inf I$ and
+$S_+=\sup I$, this range is
+\begin{equation}
+ J_X=\left(-\int_{S_-}^{S_*}\frac{u}{g(u)}\,du,\
+             \int_{S_*}^{S_+}\frac{u}{g(u)}\,du\right).
+ \label{eq:domain}
+\end{equation}
+A finite endpoint integral gives the limiting notional requirement,
+whereas a divergent integral implies that the notional displacement
+grows without bound as the price approaches that endpoint.
+
+\begin{proposition}[Minimum transaction-resource distance]
+\label{prop:distance}
+The functions
+\[
+ d_Q(s_a,s_b)=|\Psi(s_b)-\Psi(s_a)|,\qquad
+ d_X(s_a,s_b)=|\Phi(s_b)-\Phi(s_a)|
+\]
+are metrics on $I$. In the unconstrained reversible
+pure-impact model, they equal the minimum gross traded
+quantity and gross traded notional, respectively, connecting
+$s_a,s_b$ in any fixed time $T>0$.
+\end{proposition}
+\begin{proof}
+For either pair $(Y,A)=(Q,\Psi)$ or $(X,\Phi)$, injectivity
+of $A$ establishes the metric axioms. Every connecting path satisfies
+$\operatorname{Var}_{[0,T]}Y\ge |Y(T)-Y(0)|=|A(s_b)-A(s_a)|$, while linear interpolation in the corresponding coordinate remains
+in its image interval and attains equality by the explicit pure-impact evolution in Corollary~\ref{cor:flow}.
+\end{proof}
+
+These metrics induce liquidity-dependent length structures
+with line elements
+\[
+ d\ell_Q=\frac{|dS|}{g(S)},\qquad
+ d\ell_X=\frac{S|dS|}{g(S)}.
+\]
+Although monotone paths attain both minima at any execution speed,
+the metrics measure only the minimum variation of the modeled
+flows, so netting opposing orders can conceal market-wide turnover.
+Moreover, gross traded notional differs from both the impact cost
+$\mathcal K$ and the funding required to execute the trade.
+
+For the power-law response $g(S)=kS^p$ with $k>0$, the notional coordinate is
+\begin{equation}
+ \Phi(S)=
+ \begin{cases}
+ (S^{2-p}-S_*^{2-p})/[k(2-p)],&p\ne2,\\
+ k^{-1}\log(S/S_*),&p=2 .
+ \end{cases}
+ \label{eq:power}
+\end{equation}
+Up to affine normalization, nominal and log price are therefore the notional-adapted
+coordinates for $p=1$ and $p=2$.
+The next subsection derives this pure-impact response law from
+price-priority order matching.
+
+% ===== END sections/01-foundations.tex =====
+
+
+% ===== BEGIN sections/02-microstructure.tex =====
+\subsection{Order matching and scalar closure}
+\label{sec:microstructure}
+
+To test when a single quote suffices to predict fills and payments, we move from a given price response to an explicit limit order book. At a single electronic venue, positive quantity measures $\mu^b$
+and $\mu^a$ on price levels describe the displayed buy and sell
+orders. When both sides are nonempty and the relevant support
+endpoints are finite, the best bid, best ask and midpoint are
+\begin{equation}
+ B=\sup\operatorname{supp}\mu^b,\qquad
+ A=\inf\operatorname{supp}\mu^a,\qquad M=(A+B)/2.
+ \label{eq:quote-projection}
+\end{equation}
+For a noncrossed book we have $B\le A$. In a discrete book the
+measures are atomic, and the full book state $\mathcal B$ can
+also record priority within each queue. How much information
+projection to a quote $\pi(\mathcal B)$ loses
+depends on the market event being modeled.
+
+In dynamic markets, queue evolution \cite{contdelarrard2013} and the empirical
+relation between order-flow imbalance and depth
+\cite{contkukanovstoikov2014} link quote changes to order submissions
+and cancellations. Trading decisions can themselves alter
+imbalance \cite{pulido2026}, passive-order impact
+can depend on queue position \cite{hafsi2026}, and persistent order flow across trades links impact to volatility in a
+stochastic scaling limit \cite{muhlekarbe2026flow}.
+
+For a single sweep in a fixed book, price priority determines
+the fill directly, and comparing this fill map across books with a
+common starting quote yields a criterion for scalar closure.
+
+\paragraph{Finite orders and marginal prices.}
+Let $I\subset(0,\infty)$ be an open price interval, $s\in I$ the
+current marginal ask, and $\ell:I\to(0,\infty)$ a continuous density
+of resting shares per unit price. Assume that during the execution under
+consideration, no cancellations, new limit orders, reference
+price changes, hidden liquidity, or other orders modify the book.
+The accessible ask book then has measure
+\[
+    \mu^a_s(dp)=\mathbf 1_{\{p\ge s\}}\ell(p)\,dp,\qquad p\in I.
+\]
+Under price priority, a market buy of $q>0$ shares consumes
+the cheapest resting shares first. Whenever $q$ lies strictly below the
+total quantity available up to the upper endpoint of $I$, the
+terminal marginal price $s'$ is determined by
+\begin{equation}
+    q=\int_s^{s'}\ell(p)\,dp.
+    \label{eq:micro-quantity}
+\end{equation}
+Because the remaining book is $\mu^a_{s'}$, the family
+$\mathcal M_\ell=\{\mu^a_s:s\in I\}$ is invariant under
+admissible buy sweeps. The matching rule that determines
+$s'$ also fixes the executed notional
+\begin{equation}
+    x=\int_s^{s'}p\ell(p)\,dp.
+    \label{eq:micro-notional}
+\end{equation}
+In this continuum model, the marginal frontier $s'$ becomes the new best ask. Writing $P_s(q)$ for this frontier as a function of
+order size, the execution amount satisfies
+\[
+ x'(q)=P_s(q),\qquad x''(q)=1/\ell(P_s(q)).
+\]
+Its volume-weighted average price $x(q)/q$ lies strictly
+between the initial and terminal frontiers for $q>0$, while an unchanged bid leaves the midpoint increment at half
+the ask increment.
+
+For a fixed reference price $S_*\in I$, introduce the cumulative quantity and
+notional functions
+\begin{equation}
+ L(s)=\int_{S_*}^{s}\ell(p)\,dp,\qquad
+ K(s)=\int_{S_*}^{s}p\ell(p)\,dp.
+ \label{eq:micro-coordinates}
+\end{equation}
+Both functions are signed relative to $S_*$, and the increment
+$L(s')-L(s)$ measures the liquidity removed from the swept
+price interval.
+
+\begin{proposition}[Exact micro-to-macro reduction for a fixed-shape book]
+\label{thm:micro-reduction}
+Under the preceding assumptions, $L$ and $K$ are strictly increasing
+$C^1$ diffeomorphisms onto their image intervals. For each admissible
+buy of size $q$ from state $s$, the price update and execution notional
+are
+\begin{equation}
+ s'=L^{-1}(L(s)+q),\qquad x=K(s')-K(s).
+ \label{eq:micro-map}
+\end{equation}
+Successive admissible buys act additively in $L$, and their
+notionals telescope in $K$. In the continuous finite-variation
+limit of nondecreasing cumulative buy quantity $Q$,
+the projected price satisfies
+\begin{equation}
+ dS=\frac{1}{\ell(S)}\,dQ,\qquad
+ dX=S\,dQ,\qquad
+ dL(S)=dQ,\quad dK(S)=dX.
+ \label{eq:micro-law}
+\end{equation}
+Thus the generalized coordinates of Proposition~\ref{thm:coordinates}
+coincide with $L$ and $K$ for the response $g=1/\ell$.
+Conversely, every continuous positive response $g$ on $I$
+has this one-sided matching representation with $\ell=1/g$,
+unique among continuous densities with the same local impact law.
+\end{proposition}
+
+\begin{proof}
+Because the density is positive and continuous, $L'=\ell>0$ and $K'=s\ell>0$,
+so the inverse function theorem gives the stated diffeomorphisms.
+The quantity-matching rule~\eqref{eq:micro-quantity} is equivalent to
+$L(s')=L(s)+q$, which determines the unique price update, while the executed-notional integral~\eqref{eq:micro-notional} gives the corresponding notional increment.
+Because removing the filled interval leaves the truncated density
+starting at $s'$, induction over successive orders yields both telescoping
+identities and, wherever the total quantity is admissible, the
+composition rule
+\[
+ T_{q_2}(T_{q_1}(s))=T_{q_1+q_2}(s),\qquad
+ T_q(s):=L^{-1}(L(s)+q).
+\]
+For a continuous nondecreasing input $Q$, define
+$S(t)=L^{-1}(L(s_0)+Q(t)-Q(0))$ on the interval of admissibility.
+On any compact time interval with prices in $I$, the inverse map is
+Lipschitz on the compact input range, so $S$ is continuous
+and of finite variation. Applying the Stieltjes chain rule gives
+$dS=dQ/\ell(S)$ and
+$dK(S)=S\ell(S)dS=S\,dQ$. Defining cumulative notional by
+the latter identity proves \eqref{eq:micro-law}. Equivalently,
+by continuity of the inverse map and of $K$, the finite-order
+formulas converge to these identities when a continuous input is
+approximated by admissible monotone step inputs.
+
+Because the response in \eqref{eq:micro-law} is $g=1/\ell$, the
+normalized functions agree with the share and notional coordinates
+\eqref{eq:share-coordinate} and \eqref{eq:cash-coordinate}. Conversely, given $g$, choosing
+$\ell=1/g$ produces the claimed matching law. Differentiating the
+finite-order map at zero order size shows that any other continuous
+density inducing the same local law must equal $1/g$.
+\end{proof}
+
+On a fixed-shape bid book, a signed sale $q<0$ consumes
+resting bids below the current best bid while leaving the ask
+book unchanged. Because the new frontier $s'<s$ satisfies
+$q=\int_s^{s'}\ell(p)\,dp$ with signed notional $x=\int_s^{s'}p\ell(p)\,dp<0$, the identities extend to
+nonincreasing $Q$ with admissible lower endpoints. Whereas a single
+reversible frontier as in Section~\ref{subsec:rectification}
+requires a common density and an update rule supporting both
+directions, Section~\ref{sec:afs} treats distinct bid and ask
+states.
+
+\paragraph{Connection to a discrete order book.}
+A sequence of discrete books approximates the continuum
+matching rule on any compact sweep interval $[s,b]\subset I$.
+For a partition into cells of maximal width $\delta$, the
+queue at each left endpoint $p_j$ has volume equal to the
+integral of $\ell$ over that cell, allowing fractional shares.
+Write $P_s(v)=L^{-1}(L(s)+v)$ for $0\le v\le L(b)-L(s)$.
+Apart from immaterial boundary conventions, the execution price for
+the $v$-th unit of a buy in the discrete book is the left endpoint
+of the cell containing $P_s(v)$, which differs from
+$P_s(v)$ by at most $\delta$. For $q$ in the interior of this
+quantity range, the post-order best ask differs from $P_s(q)$ by
+at most $\delta$, even when the order exhausts an entire
+queue. The discrete notional $x_\delta(q)$ therefore obeys
+\[
+ \left|x_\delta(q)-\int_0^q P_s(v)\,dv\right|\le q\delta.
+\]
+Substituting $v=L(p)-L(s)$ recovers the continuum executed notional
+\eqref{eq:micro-notional} as $\delta\to0$.
+In this approximation, the tick size controls both the price
+error and the cost error per share. At a fixed tick, however, a partial
+fill can leave the quote unchanged while reducing the queue
+available to the next buyer.
+
+\paragraph{Exact scalar closure.}
+To test when the quote alone predicts finite sweeps across varying books,
+consider microstates with a common ask $s$ and continuous
+positive residual densities $\ell_{\mathcal B}(p)$ above $s$.
+For a pure market buy of size $q$, let $T_q(\mathcal B)$
+denote the resulting state and write $\pi(\mathcal B)=s$.
+A closed projected update takes the form
+\begin{equation}
+ \pi(T_q(\mathcal B))=\overline T_q(\pi(\mathcal B)).
+ \label{eq:macro-closure}
+\end{equation}
+On a class closed under these transitions, requiring
+each executed share to advance a common $C^1$ coordinate
+by one unit yields the following test.
+
+\begin{proposition}[Exact quantity-normalized scalar closure]
+\label{prop:micro-closure}
+Let $\Psi:I\to\mathbb R$ be $C^1$ with $\Psi'>0$.
+Suppose each microstate has a continuous positive residual
+density on its accessible upward price interval inside $I$.
+Then for every such state and every admissible buy sweeping
+from $s$ to $s'$,
+\[
+ \Psi(s')-\Psi(s)=q
+\]
+holds if and only if
+$\ell_{\mathcal B}(p)=\Psi'(p)$ throughout each state's
+accessible sweep interval (with equality at the initial
+frontier by continuity). The analogous statement for sells
+uses their accessible downward intervals and signed quantities.
+Under the criterion, the projected update on common admissible
+inputs satisfies \eqref{eq:macro-closure} with
+$\overline T_q(s)=\Psi^{-1}(\Psi(s)+q)$.
+\end{proposition}
+
+\begin{proof}
+Because price-priority matching equates order size to integrated residual depth via $q=\int_s^{s'}\ell_{\mathcal B}(p)\,dp$,
+we can compare the coordinate increment directly against the swept interval.
+If the coordinate identity holds for all admissible sweep
+endpoints $s'$, differentiating with respect to the endpoint
+gives $\Psi'(s')=\ell_{\mathcal B}(s')$ on the accessible
+interval. Conversely, if every residual density equals $\Psi'$, integration recovers the coordinate identity, and inverting the coordinate yields the projected update on inputs
+admissible in the respective states. The sell case follows by the same argument with oriented integrals.
+\end{proof}
+
+\begin{remark}[Failure of scalar closure and domain compatibility]
+At a common ask, constant densities $c_1\ne c_2$ produce distinct price increments
+$q/c_1$ and $q/c_2$ for the same buy. Even matching depths at the ask
+leaves the cost of a finite sweep undetermined: on $p\ge s$,
+the densities $\ell_1(p)=c$ and $\ell_2(p)=c(1+(p-s)/h)$
+with $c,h>0$ coincide at $s$, yet reaching $s+\Delta S$ requires
+$c\Delta S$ and $c(\Delta S+\Delta S^2/(2h))$ shares, respectively.
+
+Feasibility imposes a separate condition. If $\mathcal A(\mathcal B)$
+denotes the quantities for which a sweep ends at an interior
+frontier, the quote determines this admissible set precisely when
+$\mathcal A(\mathcal B)=\overline{\mathcal A}(\pi(\mathcal B))$.
+For example, books of common density $c$ ending at $b_1<b_2$ give identical
+price responses on their shared domain but have different upper
+quantity limits $c(b_i-s)$. Full state closure therefore requires both
+a common input set at each quote and a consistent projection
+of all relevant book events.
+\end{remark}
+
+\subsection{The Alfonsi--Fruth--Schied order book}
+\label{sec:afs}
+
+Relative to the static fixed-price book of Section 2.3, the order-book model of Alfonsi, Fruth and Schied (AFS)
+\cite[Secs.~2--3, Eqs.~(1)--(14)]{alfonsi2010}
+shifts the book relative to a moving unaffected quote and allows depth to replenish between trades. They measure price displacement $D$ from the unaffected quote.
+Following the numbering of arXiv:0708.1756v3, we write their cumulative
+shape function $F$ as $E$. For a continuous positive shape $f$,
+put
+\[
+ E(D)=\int_0^D f(z)\,dz,\qquad H(D)=\int_0^D zf(z)\,dz .
+\]
+Here the signed depth $E(D)$ records the depletion still attributable
+to the large trader, which replenishment reduces between
+orders even when cumulative trading volume is unchanged.
+
+On either side of the book, an instantaneous trade at a fixed
+unaffected quote $a>0$ encounters density $\ell(p)=f(p-a)$ on
+the admissible interval of prices $S=a+D>0$. While AFS impose
+unlimited depth, $E(+\infty)=+\infty$ and $E(-\infty)=-\infty$,
+for their subsequent optimization analysis (Eq.~(14)),
+the coordinate correspondence below holds whether the coordinate endpoints are finite or infinite. The AFS order-size identities (their
+Eqs.~(1) and (5) on the ask side and Eq.~(9) on the bid side) give
+\begin{equation}
+ q=E(D^+)-E(D^-).
+ \label{eq:afs-share}
+\end{equation}
+Their signed execution costs (Eqs.~(11)--(12)) give
+\begin{equation}
+ x=aq+H(D^+)-H(D^-).
+ \label{eq:afs-cost}
+\end{equation}
+By Proposition~\ref{thm:micro-reduction}, normalizing at
+$S_*=a$ yields the exact coordinates on each accessible side:
+\begin{equation}
+ \begin{aligned}
+  \Psi_a(S)&=E(S-a),\\
+  \Phi_a(S)&=aE(S-a)+H(S-a),\\
+  g_a(S)&=\frac{1}{f(S-a)}.
+ \end{aligned}
+ \label{eq:afs-correspondence}
+\end{equation}
+Although these integrals extend to both sides of $D=0$ for
+a fixed reference quote, each execution uses only the appropriate
+one-sided branch at its current reference quote.
+Consequently, the order-size and cost identities~\eqref{eq:afs-share}--\eqref{eq:afs-cost}
+identify the matching map and cash cost on the positive-price
+part of the AFS domain, even when the reference process
+can take negative values.
+
+Writing $e=E(D)$ so that $D=E^{-1}(e)$ on the image interval, define
+\begin{equation}
+ G_f(e)=H(E^{-1}(e)),\qquad
+ C_a(e)=ae+G_f(e).
+ \label{eq:afs-potential}
+\end{equation}
+These match the excess-cost and total-notional
+potentials of Proposition~\ref{prop:potential} for the AFS
+shape at reference $a$. Direct differentiation gives
+\begin{equation}
+ G_f'(e)=E^{-1}(e),\qquad
+ G_f''(e)=\frac{1}{f(E^{-1}(e))}>0,\qquad
+ C_a'(e)=a+E^{-1}(e).
+ \label{eq:afs-curvature}
+\end{equation}
+While $a+E^{-1}(e)>0$ ensures that $C_a$ is increasing and
+strictly convex, the excess potential $G_f$---which coincides
+with the function $G$ in AFS Appendix B, Eqs.~(45)--(48),
+for their simplified execution problem---remains strictly
+convex on the full image of $E$ wherever the shape is defined.
+
+\paragraph{Resilience and moving reference prices.}
+
+Allowing the book to recover and the unaffected quote to move adds inter-trade resilience and reference shifts to the static sweep. AFS distinguish replenishment of depleted quantity (Model 1)
+from decay of quote displacement (Model 2) in their Eqs.~(6),
+(7) and (10). Writing the impacted price on either side as
+$S=a+D$ with depletion $e=E(D)$, we have $e(t+h)=e(t)\exp(-\rho h)$ in Model 1 and
+$D(t+h)=D(t)\exp(-\rho h)$ in Model 2 between the large trader's orders, for $\rho>0$.
+With continuous finite-variation
+signed order input $Q$ on the relevant side, Model 1 satisfies
+\begin{equation}
+ de=dQ-\rho e\,dt,\qquad
+ dS=da+\frac{dQ-\rho e\,dt}{f(D)}.
+ \label{eq:afs-model1}
+\end{equation}
+By contrast, Model 2 satisfies
+\begin{equation}
+ dD=\frac{dQ}{f(D)}-\rho D\,dt,\qquad
+ de=dQ-\rho D f(D)\,dt,\qquad S=a+D.
+ \label{eq:afs-model2}
+\end{equation}
+For a discrete order of size $q$, inverting $E$ after the
+update $e^+=e^-+q$ accounts for the changing depth across
+the entire order, whereas between trades the two recovery laws agree
+for constant density yet can replenish different quantities
+for a general shape.
+
+For continuous finite-variation $a$ and $Q$, let the replenishment rate $r(e)$ equal
+$\rho e$ in Model 1 and $\rho E^{-1}(e)f(E^{-1}(e))$ in Model 2.
+Along any admissible trajectory with $S>0$, the ordinary
+product and chain rules imply
+\begin{equation}
+ \begin{aligned}
+ de&=dQ-r(e)\,dt,\\
+ dC_a(e)&=S\,dQ-Sr(e)\,dt+e\,da.
+ \end{aligned}
+ \label{eq:afs-notional-dynamics}
+\end{equation}
+Here $S\,dQ$ measures settlement, $-Sr(e)\,dt$ records
+replenishment, and $e\,da$ revalues the depleted book.
+Although AFS also allow a stochastic unaffected quote, their
+block orders hold the reference fixed at the specified
+execution quote during each sweep.
+
+\paragraph{Two-sided books and midpoint insufficiency.}
+Whereas the preceding formulas track one side at a time, the full
+AFS book maintains separate unaffected quotes $a=A^0$ and $b=B^0$,
+with $b\le a$, and separate displacements $D^a\ge0$ and $D^b\le0$.
+The impacted best quotes and midpoint are
+\begin{equation}
+ A=a+E^{-1}(e^a),\quad
+ B=b+E^{-1}(e^b),\quad
+ M=\tfrac12(A+B).
+ \label{eq:afs-two-sided}
+\end{equation}
+A buy order adds its size to $e^a$ and a sell order adds its
+signed size to $e^b$, leaving the opposite side unchanged.
+Thus the pair $(e^a,e^b)$ records the exact trading state: its sum
+increases by the signed quantity $q$, and at fixed reference
+quotes the signed cost equals the change in $C_a(e^a)+C_b(e^b)$. Yet neither
+the summed depletion nor the midpoint reveals the depth facing
+the next order.
+
+To see why, fix $a>b>0$ and let $f(z)=c\exp(\max\{z,0\}/h)$, with $c,h>0$ carrying
+appropriate units, define a continuous positive shape with
+unlimited depth on both displacement half-lines. Although the
+states $(A,B)=(a,b)$ and $(A,B)=(a+\varepsilon,b-\varepsilon)$ with $0<\varepsilon<b$ share the same midpoint,
+buying $q>0$ shares raises the ask displacement from $D\ge0$ by
+\[
+  h\log\left(1+\frac{q}{ch}\exp(-D/h)\right).
+\]
+Because the bid does not move, the midpoint rises by half this
+amount, increasing less from $D=\varepsilon$ than from $D=0$.
+
+Consequently, while the collapsed-spread signed state in AFS
+Appendix A, Eqs.~(35)--(40), gives a lower cost bound that
+the optimal all-buy strategy attains, mixed-sign trading requires
+both depletion states.
+
+Even so, one side of the AFS book at a fixed reference quote
+already gives a microstructural construction of our coordinates:
+resting depth fixes $\zeta_Q=\ell$ and $\zeta_X=S\ell$, while
+Proposition~\ref{prop:micro-closure} tests when a single coordinate pair works
+across books. Section~\ref{sec:gpc-pricing} uses these share and cash increments
+to form the self-financing trading balances \eqref{eq:trading-flow-invariants} and uses
+$\ell$ as the strike-mixing density in the lifted call benchmark
+\eqref{eq:lift-benchmark}. When the external price innovation precedes the trade,
+the second-order terms of the matching and payment maps also
+produce the price and marked-wealth drift corrections in
+\eqref{eq:exact-flow-sde}--\eqref{eq:covered-wealth}.
+
+% ===== END sections/02-microstructure.tex =====
+
+
+% ===== BEGIN sections/03-classical-results.tex =====
+\section{Three classical benchmarks for price coordinates}
+\label{sec:benchmarks}
+
+The three benchmarks in Figure~\ref{fig:benchmark-paths} show
+how trading rules constrain price responses, execution costs, or
+hedge portfolios. Reversing a short round trip isolates reciprocity,
+liquidation imposes a linear constraint on the impact state, and
+self-financing rebalancing preserves two balances that reduce
+the nonlinear partial differential equation (PDE) for the
+hedge value to a heat equation.
+
+
+% ===== BEGIN figures/benchmark-paths.tex =====
+\begin{figure}[!htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=.91cm,y=1cm,font=\footnotesize,
+  route/.style={->,line width=.45pt},
+  subject/.style={anchor=west,align=left,text width=3.0cm,
+    inner sep=0pt},
+  result/.style={anchor=west,align=left,text width=3.35cm,
+    inner sep=0pt}]
+  \draw[route,dashed] (3.5,.95)--(4.3,.95);
+  \node[anchor=west,inner sep=2pt] at (4.3,.95) {Original route};
+  \draw[route] (8.0,.95)--(8.8,.95);
+  \node[anchor=west,inner sep=2pt] at (8.8,.95) {Argument used here};
+
+  \node[subject] at (0,0) {\textit{Schneider--Lillo}\\Cross-impact};
+  \draw[route,dashed] (3.15,.23)--node[above]{Separate round-trip tests}(10.65,.23);
+  \draw[route] (3.15,-.43)--node[above]{Reversal tests integrability}(10.65,-.43);
+  \node[result] at (10.95,0) {Symmetric\\linear impact};
+
+  \node[subject] at (0,-1.45) {\textit{Lorenz--Schied}\\Transient execution};
+  \draw[route,dashed] (3.15,-1.22)--node[above]{Remaining-cost verification}(10.65,-1.22);
+  \draw[route] (3.15,-1.88)--node[above]{Cost potential and Hilbert duality}(10.65,-1.88);
+  \node[result] at (10.95,-1.45) {Optimal state\\and value};
+
+  \node[subject] at (0,-2.90) {\textit{Loeper}\\Permanent-impact PDE};
+  \draw[route,dashed] (3.15,-2.67)--node[above]{Legendre duality}(10.65,-2.67);
+  \draw[route] (3.15,-3.33)--node[above]{Adjusted pair $(z,y)$}(10.65,-3.33);
+  \node[result] at (10.95,-2.90) {Linear\\pricing PDE};
+\end{tikzpicture}%
+}
+\caption{Two proof routes for each benchmark. Dashed arrows
+trace the original arguments, while solid arrows identify the
+response or cost structure used under the hypotheses of each
+subsection.}
+\label{fig:benchmark-paths}
+\end{figure}
+
+% ===== END figures/benchmark-paths.tex =====
+
+
+
+% ===== BEGIN sections/03a-cross-impact.tex =====
+\subsection{Cross-impact reciprocity and linearity}
+\label{sec:cross-impact-benchmark}
+
+In a multivariate transient-impact model with regular decay kernels,
+Schneider and Lillo \cite{schneiderlillo2019}, Lemmas 3.2, 3.5
+and 3.9, derive oddness, linearity, and symmetry restrictions.
+Relative to the scalar one-asset sweep in Section 2, this benchmark
+allows multiple assets whose trading rates interact through transient
+decay kernels. Here the coordinate question runs in reverse: we ask
+whether the instantaneous response permits a path-independent
+cost in share space, using time-reversed short trades to test this
+property before introducing any potential. Although nonlinearity
+and memory interact to shape round-trip costs over a finite horizon \cite{lee2026}---as models
+with concave impact illustrate \cite{hey2025,hey2026cross}---shrinking the trading horizon isolates the instantaneous
+restriction by reducing the kernels to their initial values.
+
+Let $v:[0,T]\to\mathbb R^n$ be a deterministic piecewise constant
+signed share rate. In the Schneider--Lillo model, the expected impact cost is
+\begin{equation}
+  J_T(v)=\sum_{i,j=1}^n\int_0^T v_i(t)
+       \int_0^t G_{ij}(t-s)f_{ij}(v_j(s))\,ds\,dt.
+  \label{eq:cross-cost}
+\end{equation}
+Assume $G_{ij}$ is right continuous at zero with $G_{ij}(0)=1$,
+each $f_{ij}$ is finite valued, and $f_{ij}(0)=0$,
+which assigns zero impact to an inactive channel.
+For positive nonunit initial values $G_{ij}(0)=c_{ij}$, replacing
+$G_{ij}$ by $G_{ij}/c_{ij}$ and $f_{ij}$ by $c_{ij}f_{ij}$
+preserves the cost while placing the symmetry restriction on
+the normalized coefficients. With zero spread and fees, suppose
+$J_T(v)\geq0$ for every such round trip $\int_0^T v(t)\,dt=0$
+over arbitrarily short horizons.
+
+\begin{theorem}[Short-time reciprocity]
+\label{thm:cross-reciprocity}
+Under these hypotheses there exists a constant symmetric matrix
+$H$ such that $f_{ij}(q)=H_{ij}q$ for all $i,j,q$.
+\end{theorem}
+\begin{proof}
+Shrinking the horizon freezes the decay kernels at one, so time
+reversal and block permutations isolate the symmetric linear
+response. Write $F_i(a)=\sum_j f_{ij}(a_j)$, and for a fixed piecewise constant
+round trip $w$ on $[0,1]$, set $v(t)=w(t/T)$.
+Changing variables in the expected impact cost \eqref{eq:cross-cost} and using uniform
+convergence of the kernels to one on $[0,T]$ give
+\[
+  \lim_{T\downarrow0}T^{-2}J_T(v)
+  =B(w):=\int_0^1 w(t)^\top\int_0^t F(w(s))\,ds\,dt\geq0 .
+\]
+Because only finitely many rates occur, this limit requires no growth
+condition on the rate functions. For the time-reversed rate
+$w^{\rm rev}(t)=w(1-t)$, partitioning the unit square into its
+two time orderings yields
+\[
+ B(w)+B(w^{\rm rev})
+ =\left(\int_0^1w(t)\,dt\right)^\top
+   \left(\int_0^1F(w(t))\,dt\right)=0.
+\]
+Since both terms are nonnegative, each must vanish.
+Now choose three successive equal-duration blocks with rates
+$a,b,-a-b$. Because interchanging the first two blocks preserves the
+round trip while changing $B$ only by
+$(b^\top F(a)-a^\top F(b))/9$, vanishing of the functional implies
+\[
+                 b^\top F(a)=a^\top F(b)
+                 \qquad(a,b\in\mathbb R^n).
+\]
+Taking $b$ equal to the $i$th standard basis vector
+gives $F_i(a)=a^\top F(b)$, so
+$F$ is linear, and reciprocity makes its matrix $H$ symmetric.
+Finally, evaluating $F(qb)_i=f_{ij}(q)$ at $b$ equal to the $j$th standard basis
+vector recovers the individual channels by the zero-activity normalization.
+\end{proof}
+
+In the frozen limit, symmetry of the response $dS=H\,dQ$
+makes the cost form $Q^\top H\,dQ$ exact, with potential
+$Q^\top H Q/2$. When $H$ is invertible, the cumulative shares
+are recovered as $H^{-1}(S-S_0)$.
+
+\begin{remark}[Scope of the frozen-kernel test]
+Time reversal detects only the antisymmetric part of the response.
+Whereas every symmetric $H$, including one with a negative eigenvalue,
+gives zero frozen cost on a round trip, costs over
+positive horizons also depend on the decay kernels. The
+normalization $f_{ij}(0)=0$ identifies the individual channels
+because adding constants with zero row sums leaves the
+aggregate $F$ unchanged.
+\end{remark}
+
+% ===== END sections/03a-cross-impact.tex =====
+
+
+% ===== BEGIN sections/03b-execution.tex =====
+\subsection{Optimal execution in the impact state}
+\label{sec:execution-benchmark}
+
+Unlike the frozen-horizon limit, where decay is inactive, trading over a positive horizon allows impact to decay during liquidation, so the cost of each trade
+depends on the impact remaining from earlier orders. Whereas
+multi-asset models can capture this history through stochastic
+matrices for both impact and resilience \cite{ackermann2026},
+the scalar exponential model of Lorenz and Schied
+\cite[Theorem~1]{lorenzschied2013} reduces both the liquidation constraint and the quadratic part
+of the cost to a single impact state. Following their unit-impact normalization and
+semimartingale convention, we introduce the state variables for this benchmark.
+
+Let $I$ be a bounded c\`adl\`ag semimartingale representing inventory, with
+$I_{0-}=x$ and $I_T=0$. The impact state satisfies
+\[
+ de_t=dI_t-\rho e_t\,dt,\qquad e_{0-}=0,\quad \rho>0.
+\]
+The unaffected price is $S^0=S_0+M+A$, where $M$ is a
+square-integrable martingale starting at zero and $A$ is a
+predictable finite-variation process starting at zero with square-integrable
+total variation. Working on a filtered probability space satisfying the usual conditions with a trivial initial
+sigma-field and the terminal convention $A_T=A_{T-}$,
+we write the execution cost, including covariation, as
+\[
+ J(I)=\mathbb E\left[\int S^0_{-}\,dI+[S^0,I]_T+
+              \int e_-\,dI+\tfrac12[I]_T\right].
+\]
+The inventory integrals include both the initial and terminal
+trades. Applying the semimartingale chain rule with jumps to
+the impact potential $e^2/2$ and integrating by parts against
+the unaffected price yields
+\begin{equation}
+ J(I)=-xS_0+\mathbb E\left[
+ \tfrac12 e_T^2+\rho\int_0^T e_t^2\,dt
+                 -\int_0^T I_{t-}\,dA_t\right].
+ \label{eq:execution-energy}
+\end{equation}
+Here the quadratic variation in the cost supplies the jump and
+continuous corrections in the chain rule for $e^2/2$.
+Integrating the state equation then gives the inventory reconstruction and liquidation constraint
+\begin{equation}
+ I_t=x+e_t+\rho\int_0^t e_s\,ds,\qquad
+ e_T+\rho\int_0^T e_t\,dt=-x=:q.
+ \label{eq:execution-constraint}
+\end{equation}
+
+\begin{theorem}[Direct solution in impact coordinates]
+\label{thm:quadratic-execution}
+Suppose $A_t=\int_0^t\alpha_s\,ds$ with predictable
+$\alpha\in L^2(dt\,d\mathbb P)$. In the relaxation to progressive
+square-integrable interior states and square-integrable terminal
+states satisfying \eqref{eq:execution-constraint}, there is a unique
+minimizer. Put $k=\rho/2$ and
+\[
+ N_t=\mathbb E\left[q+\tfrac12
+       \left(A_T+\rho\int_0^T A_s\,ds\right)
+                          \mid\mathcal F_t\right],
+ \qquad
+ m_t=\frac{N_0}{1+kT}
+       +\int_{(0,t]}\frac{dN_s}{1+k(T-s)} .
+\]
+Then
+\begin{equation}
+ e_t^*=\tfrac12(m_t-A_t+\alpha_t/\rho),\quad t<T,
+ \qquad e_T^*=m_T-A_T.
+ \label{eq:execution-solution}
+\end{equation}
+For every competing state the exact excess cost is
+\begin{equation}
+ J(e)-J(e^*)=\mathbb E\left[
+ \tfrac12(e_T-e_T^*)^2+\rho\int_0^T(e_t-e_t^*)^2\,dt\right].
+ \label{eq:execution-gap}
+\end{equation}
+The relaxed value is also the infimum over bounded
+finite-variation inventories, and hence over bounded
+semimartingale inventories. Attainment in either original class
+requires, and is equivalent to, the existence of an admissible
+version of the reconstructed inventory.
+\end{theorem}
+\begin{proof}
+Rewriting the cost functional solely in terms of the impact state reduces the problem to minimizing a strictly convex quadratic over a closed affine subspace, while smooth truncation and backward averaging show that bounded finite-variation inventories attain the same infimum. Specifically, Fubini's theorem and the liquidation constraint turn the cost representation
+\eqref{eq:execution-energy} into the quadratic functional
+\[
+ J(e)=-xS_0+\mathbb E\left[\tfrac12 e_T^2+A_Te_T+
+  \int_0^T\{\rho e_t^2+(\rho A_t-\alpha_t)e_t\}\,dt\right].
+\]
+The feasible set is a closed affine subspace of the product
+of the two square-integrable state spaces. Applying stochastic Fubini's theorem
+to the bounded deterministic kernel in the definition of $m$
+gives $m_T+k\int_0^T m_t\,dt=N_T$, and since
+$\int_0^T\alpha_t\,dt=A_T$, direct substitution confirms that the candidate state
+\eqref{eq:execution-solution} is feasible. For any feasible perturbation
+$\delta e$, the first variation vanishes:
+\[
+ \mathbb E[m_T\delta e_T+\rho\int_0^T m_t\delta e_t\,dt]
+ =\mathbb E[m_T(\delta e_T+\rho\int_0^T\delta e_t\,dt)]=0.
+\]
+Here the second equality uses conditional expectation together with the
+linear liquidation constraint. Expanding the quadratic functional around this stationary point yields the exact excess cost
+\eqref{eq:execution-gap}, which establishes existence and uniqueness in the relaxed space.
+
+To connect the relaxation back to the original trading classes, truncate the interior optimum and take backward moving averages after
+extending by zero to negative times. Truncation and translation
+continuity produce bounded adapted finite-variation approximants
+$e^n\to e^*$ in $L^2(dt\,d\mathbb P)$, while setting the terminal state to
+$e_T^n=q-\rho\int_0^T e_t^n\,dt$ enforces liquidation and
+converges in $L^2$. Reconstructing the inventory paths and applying the excess-cost identity \eqref{eq:execution-gap}
+yields both the infimum and the attainment criterion, since any two c\`adl\`ag
+versions that agree almost everywhere in interior time are
+indistinguishable on $[0,T)$.
+\end{proof}
+
+\paragraph{Inventory and value.}
+To recover the inventory formula and value decomposition of Lorenz--Schied, put
+\[
+ \gamma(t)=\frac1{2+\rho(T-t)},\qquad
+ Z_t=-\mathbb E[A_T+\rho\int_0^T A_s\,ds\mid\mathcal F_t].
+\]
+It follows that $m_0=\gamma(0)(-2x-Z_0)$ and $dm=-\gamma\,dZ$.
+Combining the optimal impact state \eqref{eq:execution-solution} with the inventory relation
+\eqref{eq:execution-constraint} recovers their Eq.~(11) whenever
+the reconstructed inventory admits an admissible bounded c\`adl\`ag version
+with a left limit at maturity; in particular, when $\alpha$ is bounded, integration
+by parts against $\gamma$ keeps $m$ bounded.
+
+To recover their value representation, set $h=I-e$ and
+$Y_t=Z_t+\rho\int_0^t A_s\,ds+(1+\rho(T-t))A_t$,
+which satisfy $dh=\rho e\,dt$, $dY=dZ+(\gamma^{-1}-1)\alpha\,dt$,
+$h_0=x$, $h_T=-e_T$ and $Y_T=0$.
+Using $\gamma'=\rho\gamma^2$, applying the product rule to
+$\gamma h(h+Y)$ completes the square in the cost representation \eqref{eq:execution-energy}.
+With $\chi_t=\gamma(t)Y_t/2-\alpha_t/(2\rho)$, this yields
+\[
+ J(e)=-xS_0+\gamma(0)x(x+Z_0)
+       +\rho\,\mathbb E\int_0^T
+         \big[(e_t+\gamma(t)h_t+\chi_t)^2-\chi_t^2\big]\,dt .
+\]
+Here the martingale term has zero expectation for bounded inventories,
+and $L^2$ approximation extends the identity to the relaxed state space.
+At the optimum, $R=m+2\gamma h+\gamma Y-A$ satisfies $R_0=0$
+and $dR=\rho\gamma R\,dt$, so the squared residual
+$(R/2)^2$ vanishes, giving their Eq.~(9).
+
+\begin{proposition}[Drift regularity obstruction]
+\label{prop:execution-obstruction}
+Under the stated predictable finite-variation drift assumptions,
+if $A$ has no absolutely continuous representation with
+predictable square-integrable density, the infimum over bounded
+finite-variation inventories is minus infinity.
+\end{proposition}
+\begin{proof}
+If the infimum were finite, testing the quadratic cost along elementary inventory perturbations would bound the drift pairing in mean square and force a square-integrable density. Specifically, a bounded elementary adapted perturbation $V$ with
+$V_{0-}=V_T=0$ produces the impact variation
+\[
+ \delta e_t=V_t-\rho\int_0^t e^{-\rho(t-s)}V_s\,ds,\qquad
+ \delta e_T=-\rho\int_0^T\delta e_s\,ds .
+\]
+Convolution and Cauchy--Schwarz bound its quadratic energy by
+$C\|V\|_2^2$ in $L^2(dt\,d\mathbb P)$. Fix a bounded
+finite-variation liquidation $I$. A finite lower bound on
+$J(I+cV)$, uniform in $c,V$, would bound the linear coefficient
+of this quadratic in $c$ by $C'\|V\|_2$. Because the mixed impact
+term already satisfies this bound, we obtain
+$\left|\mathbb E\int V_-\,dA\right|\le C''\|V\|_2$.
+Since the processes $V_-$ include the bounded simple predictable tests,
+density and Riesz representation yield a predictable $\alpha\in L^2$ that
+represents the functional as $\mathbb E\int V_-\alpha\,dt$.
+Rectangle tests then make $A-\int\alpha\,dt$ a predictable
+martingale of integrable variation starting at zero, which vanishes
+identically and contradicts the hypothesis.
+\end{proof}
+
+Under the terminal convention $A_T=A_{T-}$, a predictable
+$L^2$ drift density characterizes finiteness of the infimum, whereas
+attainment in the chosen trading class additionally requires
+an admissible inventory reconstructed from the optimal impact state
+\eqref{eq:execution-solution}.
+
+% ===== END sections/03b-execution.tex =====
+
+
+% ===== BEGIN sections/03c-pricing.tex =====
+\subsection{Two-coordinate linearization of permanent-impact pricing}
+\label{sec:pricing-benchmark}
+
+Turning from transient execution to option replication under permanent impact, we identify for Loeper's problem
+\cite{loeper2018} the portfolio-adjusted
+coordinates that eliminate nonlinear Gamma feedback.
+With constant volatility $\sigma>0$, zero interest rate and
+impact parameter $\lambda>0$, the pricing equation is
+\begin{equation}
+ u_t+\frac{\sigma^2}{2}
+      \frac{S^2u_{SS}}{1-\lambda S^2u_{SS}}=0,\qquad S>0 .
+ \label{eq:loeper-nonlinear}
+\end{equation}
+Here the strict Gamma gap is $D=1-\lambda S^2u_{SS}>0$.
+
+For the corresponding pure-impact response $g(S)=\lambda S^2$,
+our share and notional coordinates are
+\[
+ \Psi(S)=\lambda^{-1}(S_*^{-1}-S^{-1}),\qquad
+ \Phi(S)=\lambda^{-1}\log(S/S_*).
+\]
+Subtracting the delta position $u_S$ from the share coordinate
+and adding the cash component $u-Su_S$ to the notional coordinate
+yields the adjusted pair
+\begin{equation}
+ z=\lambda(\Psi-u_S)-S_*^{-1}=-S^{-1}-\lambda u_S,
+ \qquad
+ y=\lambda(\Phi+u-Su_S).
+ \label{eq:loeper-coordinate-pair}
+\end{equation}
+Because these two balances arise from a single tangent construction whose envelope derivative also governs the
+mixed-impact problem in Section~\ref{sec:gpc-pricing}, we develop that construction once for a general response.
+
+\paragraph{Residual depth and the dual book.}
+For general $g$, use temporarily the unscaled balances $z_0=\Psi-u_S$ and
+$y_0=\Phi+u-Su_S$, and define the net dual potential $\mathcal V(t,S)=\mathcal L(S)-u(t,S)$.
+At fixed time, a price increment $dS$ releases $dS/g$ shares from the book, of which
+the delta hedge absorbs $u_{SS}\,dS$. Consequently,
+\[
+ \mathcal V_{SS}=1/g-u_{SS}=D/g,\qquad
+ z_0=\mathcal V_S,\qquad y_0=S\mathcal V_S-\mathcal V .
+\]
+Residual depth $D/g$, measured in shares per unit price, is positive
+exactly when the dimensionless Gamma gap $D$ is positive, leaving a price
+response of $g/D$ per residual share. Geometrically, the first balance is the
+slope of the tangent and the second is minus its intercept, or
+$\mathcal V^*(t,z_0)$ on a convex price interval.\footnote{The
+Legendre transform exchanges a variable with its conjugate slope
+\cite[\S40]{landau}, which here is measured in shares. Whereas Loeper
+\cite{loeper2018} uses convex duality for quadratic-impact
+pricing, residual book depth supplies the curvature test
+for general responses.}
+
+Let $x=cz_0+dy_0$, $r=pz_0+qy_0$, $L(s)=c+ds>0$ and
+$\Delta=cq-dp\ne0$, and write $R(t,x)=r(t,S(t,x))$. For
+$u\in C^{1,2}$ with $D>0$, we have $x_S=LD/g>0$, so the continuous
+local inverse selects the stationary value of
+\[
+ F(t,s;x)=\frac{(p+qs)x-\Delta\mathcal V(t,s)}{L(s)},\qquad
+ F_s=\frac{\Delta[x-x(t,s)]}{L(s)^2}.
+\]
+On a local price interval where $x(t,\cdot)$ is strictly
+increasing, $s=S(t,x)$ is the unique maximizer for $\Delta>0$
+and the unique minimizer for $\Delta<0$. Its extremal value equals $R$ because
+$y_0=sz_0-\mathcal V$ yields
+$(p+qs)x(t,s)-\Delta\mathcal V(t,s)=L(s)r(t,s)$.
+Holding $x$ fixed on the same interval for nearby times, we bound the time difference of
+the extrema between the differences of $F$ evaluated at the old and new
+optimizers. Because both difference quotients tend to $F_t(t,S;x)$ by continuity, we obtain
+\[
+ R_t=\frac{\Delta}{L}u_t,\qquad
+ R_x=\frac{p+qS}{L},\qquad R_{xx}=\frac{\Delta g}{L^3D}.
+\]
+This envelope calculation requires no mixed derivative of $u$. To recover the adjusted pair
+\eqref{eq:loeper-coordinate-pair}, take $x=\lambda y_0$ and
+$r=\lambda z_0$, and translate $r$ by $-S_*^{-1}$.
+
+\begin{proposition}[Coordinate linearization]
+\label{prop:loeper-linearization}
+For $u\in C^{1,2}$ with $D>0$, locally invert $y(t,S)$
+and set $Z(t,y)=z(t,S(t,y))$. Then
+\eqref{eq:loeper-nonlinear} is equivalent to
+\begin{equation}
+ Z_t+\frac{\sigma^2}{2}(Z_{yy}+Z_y)=0 .
+ \label{eq:loeper-linear}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Combining the envelope derivatives above with the quadratic response $g=\lambda S^2$ gives
+\[
+ y_S=D/S,\quad z_S=D/S^2,\quad
+ Z_y=1/S,\quad Z_{yy}=-1/(SD),\quad Z_t=-\lambda u_t/S .
+\]
+Substituting these relations into the linear operator yields
+\[
+ Z_t+\frac{\sigma^2}{2}(Z_{yy}+Z_y)
+ =-\frac{\lambda}{S}\left(
+        u_t+\frac{\sigma^2}{2}\frac{S^2u_{SS}}{D}\right).
+\]
+This identity establishes the equivalence.
+\end{proof}
+
+The adjusted balances yield Eq.~(53) of Loeper
+\cite{loeper2018} directly. Whereas local volatility $\sigma(t,S)$
+turns the transformed diffusion coefficient into $\sigma^2(t,1/Z_y)/2$---leaving it dependent on the unknown gradient---constant
+volatility allows the heat kernel to provide a global solution and control
+the Gamma gap.
+
+\begin{theorem}[Strict-gap constant-volatility solution]
+\label{thm:strict-gap-pricing}
+Suppose $H$ is twice continuously differentiable on $(0,\infty)$ and
+\[
+ 0<d_-\le 1-\lambda S^2H''(S)\le d_+<\infty
+\]
+uniformly in $S$. Then \eqref{eq:loeper-nonlinear} admits a
+smooth solution before maturity with terminal convergence
+locally in $C^2$ and
+\[
+ d_-\le 1-\lambda S^2u_{SS}(t,S)\le d_+ .
+\]
+It is unique among classical $C^{1,2}$ solutions with local
+$C^2$ terminal convergence and a uniform positive lower and finite
+upper bound on $1-\lambda S^2u_{SS}$.
+\end{theorem}
+\begin{proof}
+We map the terminal payoff into the adjusted coordinates, convolve with the Gaussian heat kernel to preserve the logarithmic slope bounds on the spatial derivative, and invert the monotone price relation to reconstruct the option value. Applying the coordinate pair \eqref{eq:loeper-coordinate-pair} to $H$ and writing
+the resulting functions as $y_T,z_T$, we find from
+$d_-/S\le y_T'(S)\le d_+/S$ that $y_T$ maps
+$(0,\infty)$ increasingly onto $\mathbb R$.
+Setting $Z_T=z_T\circ y_T^{-1}$ and $h_T=Z_T'$, the coordinate
+identities yield the uniform logarithmic slope bounds
+\[
+ h_T>0,\qquad
+ \frac1{d_+}\le-\frac{h_T'}{h_T}\le\frac1{d_-}.
+\]
+In particular, $h_T$ and $Z_T$ grow at most exponentially
+in $|y|$, while $h_T$ tends to infinity at the left endpoint
+and to zero at the right endpoint.
+
+For $\tau=T-t$ and a standard normal random variable $\xi$,
+define the Gaussian convolution
+\[
+ Z(t,y)=\mathbb E\big[
+ Z_T(y+\tfrac12\sigma^2\tau+\sigma\sqrt{\tau}\,\xi)\big].
+\]
+This function is finite, smooth for $\tau>0$, and satisfies the linear pricing PDE
+\eqref{eq:loeper-linear}. Because its spatial derivative $h=Z_y$ is the
+same convolution applied to $h_T$, positivity of the
+heat kernel preserves the linear differential inequalities
+$h_T/d_+\le-h_T'\le h_T/d_-$, and hence
+\[
+ h>0,\qquad \frac1{d_+}\le-\frac{h_y}{h}\le\frac1{d_-}.
+\]
+Integrating these bounds shows that $S=1/h(t,y)$ increases strictly
+from zero to infinity, so we can denote its inverse
+by $y(t,S)$ and reconstruct
+\begin{equation}
+ u(t,S)=\lambda^{-1}\{
+ y(t,S)-\log(S/S_*)-SZ(t,y(t,S))-1\}.
+ \label{eq:loeper-reconstruction}
+\end{equation}
+Since $Z_y=1/S$, differentiation gives
+\[
+ \lambda u_S=-S^{-1}-Z,\qquad
+ \lambda u_t=-SZ_t,\qquad
+ D=S y_S=-h/h_y.
+\]
+Together with the linear equation, these identities establish the
+nonlinear PDE, while the bounds on $-h_y/h$ yield the stated Gamma bounds.
+At maturity, the reconstruction recovers $H$ exactly. Because the exponential growth bounds justify passing to the limit inside the convolution, Gaussian approximation to the identity gives local
+convergence of $Z,Z_y,Z_{yy}$ to their terminal values.
+Accordingly, the strictly monotone inverse maps converge locally,
+and the reconstruction and derivative identities give
+local $C^2$ convergence of $u$ to $H$.
+
+To prove uniqueness, take any solution in the stated class. Since
+$y_S=D/S$, the map $y(t,\cdot)$ is an increasing bijection onto
+$\mathbb R$. Because the envelope calculation in
+Section~\ref{sec:pricing-benchmark} applies at $C^{1,2}$ regularity, the transform of this solution satisfies the linear pricing PDE
+\eqref{eq:loeper-linear}, while local terminal convergence and monotone
+inversion give $Z(t,\cdot)\to Z_T$ locally uniformly.
+
+Moreover, the two reference balances stay bounded, and
+$Z_y(t,y(t,S_*))=1/S_*$ holds up to maturity. Integrating the
+uniform logarithmic slope bounds for $Z_y$ from this reference
+yields an exponential growth bound $|Z(t,y)|\le C e^{k|y|}$.
+Given two solutions, choose $p$ above both growth exponents and
+$a>\sigma^2(p^2+p)/2$, so that
+$e^{a(T-t)}\cosh(py)$ is a strict supersolution of the backward
+heat equation with drift. On sufficiently wide finite strips,
+any positive multiple of this function dominates both signs of the difference
+on the lateral and terminal boundaries. Applying the maximum principle and letting the multiple decrease to zero forces the two transforms to coincide, and reconstruction then gives uniqueness.
+\end{proof}
+
+This recovers the existence, uniqueness and Gamma estimates
+of Loeper's Theorem~5.6(i)--(ii) \cite{loeper2018} for constant
+volatility and a uniform strict gap.
+
+% ===== END sections/03c-pricing.tex =====
+
+
+In this final benchmark, the adjusted balances eliminate the
+effect of pure trading; how their diffusion
+coefficients depend on the external price innovation provides a
+criterion for extending this reduction to other impact laws.
+
+% ===== END sections/03-classical-results.tex =====
+
+
+% ===== BEGIN sections/04-exact-pricing.tex =====
+\section{Exact solvability of permanent-impact pricing equations}
+\label{sec:gpc-pricing}
+
+Relative to the quadratic-impact benchmark in the previous section, we now allow general permanent impact and local volatility. Because permanent-impact rebalancing changes the quote at which
+the hedge ratio is evaluated, eliminating the resulting trade
+from the covered replication problem at zero interest introduces
+the reciprocal Gamma gap in the pricing equation
+\begin{equation}
+ u_t+\frac{a(S)^2}{2}\frac{u_{SS}}{1-g(S)u_{SS}}=0,\qquad
+ D:=1-g(S)u_{SS}>0,\quad S>0 .
+ \label{eq:general-impact-pricing}
+\end{equation}
+In the pricing equation \eqref{eq:general-impact-pricing}, $a(S)>0$ is the absolute
+volatility of the external price innovation and $g>0$ is the
+time-independent marginal share impact. Bouchard, Loeper and
+Zou \cite[Eq.~(11)]{bouchardloeperzou2017} and Loeper
+\cite{loeper2018} derive permanent-impact pricing equations
+of this form.
+
+The two balances conserved under pure rebalancing isolate the
+effect of external noise in the leading coefficient of the normal-form PDE
+\eqref{eq:mixed-normal-form} below. Through the impact-to-volatility ratio $g/a$, this coefficient
+restricts the choice of spatial coordinate, while the remaining dependence
+on the slope determines whether a value transformation can
+linearize the equation. When relative volatility is constant and impact is
+strictly mixed, the inverse transformation below recovers
+a positive price and preserves the Gamma gap under the stated hypotheses.
+Section~\ref{subsec:mixed-verification} then verifies the hedge under
+the specified execution and delivery rules.
+
+\subsection{Trading-flow invariants and the two-coordinate normal form}
+
+Let $\Psi,\Phi$ be the share and notional coordinates of
+Proposition~\ref{thm:coordinates}. A pure self-financing
+finite-variation trade satisfies $dS=g(S)d\theta$ and
+$dB=-S\,d\theta$, where $\theta$ is the share position and
+$B$ the cash balance. Consequently,
+\begin{equation}
+ z=\Psi(S)-\theta,\qquad y=\Phi(S)+B,\qquad
+ dz=dy=0 .
+ \label{eq:trading-flow-invariants}
+\end{equation}
+These balances form a complete pair of first integrals: the map
+$(S,\theta,B)\mapsto(S,z,y)$ is invertible, and in these variables the pure-trade generator reduces to
+\[
+ \mathcal T=g\partial_S+\partial_\theta-S\partial_B
+           =g\partial_S\big|_{z,y}.
+\]
+Thus a smooth quantity is invariant under every pure trade if and
+only if it is locally a function of $z,y$ and any fixed parameters.
+The liquidation state and cash adjustments in
+\cite{bouchardloeperzou2016} provide an important financial precedent.
+For a covered delta hedge, substituting $\theta=u_S$ and $B=u-Su_S$ yields
+\begin{equation}
+ z=\Psi(S)-u_S,\qquad y=\Phi(S)+u-Su_S.
+ \label{eq:adjusted-coordinate-pair}
+\end{equation}
+Writing $p_0=u_S$ for the slope coordinate gives, at fixed time,
+\[
+ dy-S\,dz=du-p_0\,dS,\qquad z_S=D/g,\quad y_S=SD/g .
+\]
+Because this differential identity holds off the solution graph as well,
+with $(S,u,p_0)$ independent, it supplies the contact identity that
+exchanges the roles of price and slope. On the graph
+$y=y(t,z)$ we have $y_z=S$ and $y_{zz}=g/D$. More generally,
+taking $x=cz+dy$ and $R=pz+qy$ with $L=c+dS>0$ and
+$\Delta=cq-dp\ne0$, the envelope calculation from
+Section~\ref{sec:pricing-benchmark} turns
+the pricing equation \eqref{eq:general-impact-pricing} into
+\begin{equation}
+ R_t+\frac{a(S)^2L(S)^2}{2g(S)^2}R_{xx}
+       -\frac{\Delta a(S)^2}{2L(S)g(S)}=0,
+ \qquad R_x=\frac{p+qS}{L(S)} .
+ \label{eq:mixed-normal-form}
+\end{equation}
+Since $\Delta\ne0$, the fractional-linear relation for $R_x$
+determines $S$ uniquely, making the two local PDEs
+equivalent wherever the Gamma gap is positive.
+
+\paragraph{The diffusion equation behind the accounts.}
+Set $\tau_0=(T-t)/2$, $\ell_0=g/a$, $\mathcal D=1/\ell_0^2$
+and $K_0=a/\ell_0$. With $x=z$ and $R=y$, this normal form becomes
+\[
+ y_{\tau_0}=\mathcal D(S)y_{zz}-K_0(S),\qquad S=y_z .
+\]
+This potential equation has an established classification:
+Lisle \cite[pp.~128--129, cases abb and bb]{lisle} obtains
+$\mathcal D=(eS+f)^{-2}$ and
+$K_0=(AS^2+BS+C)/(eS+f)$, including the separate affine-flux
+case; see also \cite{lisreid} and the potential transformations
+of Popovych and Ivanova \cite[Theorem~3]{pi}. Because
+$\mathcal D^{-1/2}=g/a$ and $K_0/\sqrt{\mathcal D}=a$ in our units,
+the coefficient conditions below express these
+known diffusion branches in financial terms. Quadratic absolute volatility also plays
+a separate role in tractable price processes \cite{cfr}.
+Our question is why even an unrestricted choice of local contact
+coordinates must recover the self-financing balances.
+
+\begin{theorem}[Financial characterization of contact linearization]
+\label{thm:mixed-classification}
+Let $a,g$ be smooth and positive on an open price interval.
+Work locally on $D>0$. Allow a smooth invertible time change
+$\tilde t=\tau(t)$ and smooth, possibly time-dependent, locally
+invertible first-order spatial contact transformations. At fixed
+$t$ they satisfy
+\[
+  dU-P\,dX=\Lambda(du-p_0\,dS),\qquad \Lambda\ne0 ,
+\]
+with nonzero spatial derivative of $X$ along the transformed
+graph. A transformation to a linear parabolic equation with
+coefficients depending only on $(\tilde t,X)$, allowing an
+inhomogeneous term, exists as an operator identity if and only if
+\begin{equation}
+ (g/a)''=0,\qquad a'''=0 .\label{eq:contact-test}
+\end{equation}
+An operator identity here requires that after eliminating $u_t$
+by \eqref{eq:general-impact-pricing}, the transformed equation
+hold for every admissible $(t,S,u,u_S,u_{SS})$ in the local
+domain, independently of terminal data.
+These conditions hold on the price interval covered by the
+transformation. In every such linearization $X,U$ depend only
+on $(t,z,y)$, so $\mathcal TX=\mathcal TU=0$ with
+$\theta=p_0$, $B=u-Sp_0$. For $a(S)=\nu S$ with $\nu>0$,
+compatibility on the full positive axis is equivalent to
+\begin{equation}
+ g(S)=\alpha S+\beta S^2,\qquad
+         \alpha,\beta\ge0,\quad \alpha+\beta>0.
+ \label{eq:mixed-impact-family}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Matching powers of the second derivative first eliminates bare price dependence, after which matching the first-order terms pins down the spatial balance and the value map.
+
+\emph{What the highest derivative forces.}
+Absorb the time change into the target coefficients and write
+$U_t+A(t,X)U_{XX}+B_1(t,X)P+B_0(t,X)U+B_{-1}(t,X)=0$
+in original time, with $A\ne0$. Using $(z,y,S)$ as contact
+coordinates, fix the first jet, vary $r=y_{zz}>0$, and put
+$D_0=\partial_z+S\partial_y$. Along the graph,
+$dy-S\,dz=y_t\,dt$ because $y_z=S$. Applying the contact
+identity at fixed $X$ and differentiating $P$ along the graph yield
+\[
+ U_t\big|_X=U_t^{\rm exp}-P X_t^{\rm exp}+\Lambda y_t,\qquad
+ U_{XX}=\frac{D_0P+rP_S}{D_0X+rX_S},\qquad
+ y_t=-\tfrac12\mathcal D r+\tfrac12 K_0 ,
+\]
+where the explicit time derivatives keep $(z,y,S)$ fixed.
+After clearing the denominator, the coefficient of $r^2$ is
+$-\Lambda\mathcal D X_S/2$. Because this quadratic term must vanish, $X_S=0$,
+and the contact identity then forces $U_S=0$. This recovers the point-transformation
+reduction for quasilinear evolution equations
+\cite[Proposition~2]{ps} in terms of the two trading accounts.
+In particular, no bare price dependence remains in $X,U$.
+
+\emph{The spatial coordinate.}
+Write $h=X_z+S X_y$, so that $P=(U_z+S U_y)/h$,
+$\Lambda=U_y-PX_y$, and $P_S=\Lambda/h$. Matching the coefficient
+of $r$ yields
+\[
+ 2A(t,X)=\mathcal D(S)h^2=\frac{(X_z+S X_y)^2}{\ell_0(S)^2}.
+\]
+At fixed $(t,z,y)$, the slope $S$ varies freely. Since $h\ne0$, the
+ratio has constant sign locally, forcing $\ell_0(S)=c+dS=L(S)$ and making
+$(X_z,X_y)$ proportional to $(c,d)$. Hence
+$X=\chi(t,x)$ with $x=cz+dy$ and $\chi_x\ne0$,
+and undoing this independent-variable change preserves linearity.
+
+\emph{The dependent variable.}
+Complete $x$ with any $R=pz+qy$ satisfying $\Delta=cq-dp\ne0$, so that
+$U=F(t,x,R)$ with $F_R\ne0$. Since $L=g/a$,
+substituting $g=aL$ into the two-coordinate normal form \eqref{eq:mixed-normal-form} reduces the
+diffusion coefficient to $1/2$ and confines the slope dependence
+to the source term. We obtain
+\[
+ R_t+\tfrac12 R_{xx}=\tfrac12 J(w),\qquad
+ w=R_x=\frac{p+qS}{L},\qquad J(w)=\frac{\Delta a(S)}{L^2}.
+\]
+Applying $2\partial_t+\partial_{xx}$ to $U$ yields
+\[
+ 2F_t+F_{xx}+2F_{xR}w+F_{RR}w^2+F_R J(w).
+\]
+Because a linear target at fixed $(t,x,R)$ permits at most affine dependence
+on $w$, we must have $J'''=0$. Applying the chain rule $d/dw=(L^2/\Delta)d/dS$ then gives
+\[
+ J'''(w)=\frac{L^4}{\Delta^2}a'''(S),
+\]
+which proves the second necessary condition.
+
+Conversely, write $J=J_0+J_1w+J_2w^2$, so that the quadratic coefficient
+vanishes precisely when $F_{RR}+J_2F_R=0$. Setting $F_0(R)=R$ if
+$J_2=0$ and $F_0(R)=e^{-J_2R}$ otherwise, the choice $U=F_0(R)$ satisfies
+\[
+ 2U_t+U_{xx}-J_1U_x=
+ \begin{cases} J_0,& J_2=0,\\ -J_0J_2U,& J_2\ne0 .\end{cases}
+\]
+By the same ordinary differential equation, the remaining freedom at fixed $x$ is
+$U=m(t,x)F_0(R)+n(t,x)$ with $m\ne0$. Since
+$x_S=LD/g>0$, $dw/dS=\Delta/L^2\ne0$ and $F_0'\ne0$, these transformations are locally invertible,
+which proves sufficiency.
+\end{proof}
+
+The two conditions serve different purposes. For example, if
+$g(S)=a(S)=S^{3/2}$ on $S>0$, the diffusivity is constant, yet
+$a'''(S)=-3/(8S^{3/2})$ rules out linearization in this class.
+
+\paragraph{What differentiation loses.}
+When the linearization test in
+Theorem~\ref{thm:mixed-classification} holds, we have
+$L(S)=\ell_0(S)=g(S)/a(S)=c+dS$ and $a$ is at most quadratic.
+For $d\ne0$, polynomial division gives $a/L=mS+n+r_0/L$
+with constants $m,n,r_0$. Differentiating the potential equation on smooth solutions with respect to $z$ and passing to the moving
+coordinate $\zeta=z-m\tau_0$ yields
+\[
+ S_{\tau_0}=\partial_\zeta\!\left(\frac{S_\zeta}{(c+dS)^2}\right)
+               +\frac{r_0d}{(c+dS)^2}S_\zeta .
+\]
+This is the two-phase flow equation of Fokas and Yortsos
+\cite{fy}.\footnote{Saturation there corresponds to the slope $S$
+here, while the spatial coordinate is the hedge-adjusted depth $z$ before
+translation and the time variable is half the remaining maturity.
+Although this correspondence identifies the differential operators, a reservoir boundary
+condition supplies no terminal payoff, price range or delivery rule.}
+When $d=0$, the diffusivity is constant.
+
+In fixed $(\tau_0,z)$ coordinates, two positive pairs share the same
+differentiated operator if and only if, for some constant $\lambda$,
+\[
+ \widetilde a=a+\lambda\ell_0,\qquad
+ \widetilde g=g+\lambda\ell_0^2 .
+\]
+This holds because the coefficients of $S_{zz}$ and $S_z$ identify
+$\mathcal D$ and $K_0'$, respectively, fixing $\ell_0>0$ while
+leaving an additive constant undetermined in $K_0$. Whereas differentiation drops that constant, the potential equation
+retains it. In dimensionless units, for example, take
+$(a,g)=(S,S(1+S))$ and
+$(\widetilde a,\widetilde g)=(1+2S,(1+2S)(1+S))$.
+At $S=1$ and $u_{SS}=1/12$, the original local pricing rates $-u_t$
+are $1/20$ and $3/4$ despite identical differentiated operators.
+This comparison evaluates a fixed local curvature and makes no claim about
+the ratio of finite-maturity claim values.
+
+\paragraph{Constant relative volatility and noise compatibility.}
+When relative volatility is constant, $a=\nu S$, requiring the affine ratio to remain positive on the entire positive axis yields the mixed-impact family \eqref{eq:mixed-impact-family}. Rescaling the spatial balance by $\nu$ sets $L=\alpha+\beta S$ and $x=\alpha z+\beta y$, where $\alpha$ and $\beta$ have units of inverse shares and inverse notional. The coefficient of $R_{xx}$ equals half the squared external diffusion loading $aL/g=\nu$ of this balance under the execution rule in Section~\ref{subsec:mixed-verification}, and $x_S=D/S$. When $\beta>0$, setting $Z(t,x)=z(t,S(t,x))$ turns the normal-form equation \eqref{eq:mixed-normal-form} into
+\begin{equation}
+ Z_t+\tfrac12\nu^2(Z_{xx}+Z_x-\alpha Z_x^2)=0,
+ \qquad Z_x=\frac1{\alpha+\beta S}.
+ \label{eq:mixed-viscous-hj}
+\end{equation}
+When $\alpha>0$, the Cole--Hopf transformation
+\begin{equation}
+ U=\exp(-\alpha Z),\qquad
+ U_t+\tfrac12\nu^2(U_{xx}+U_x)=0
+ \label{eq:mixed-heat}
+\end{equation}
+is an invertible scalar change of variables onto its positive image. At the endpoint $\alpha=0$, the transformed equation \eqref{eq:mixed-viscous-hj} is already linear and reduces to the Loeper case of Section~\ref{sec:pricing-benchmark}, up to normalization. At the other endpoint $\beta=0$ with $\alpha>0$, setting $Y(t,x)=y(t,S(t,x))$ with $x=\alpha z$ yields $Y_x=S/\alpha$ and the linear equation $Y_t+\nu^2(Y_{xx}-Y_x)/2=0$.
+
+While the endpoint $\beta=0$ gives the exponential price response $T_q(s)=s e^{\alpha q}$ familiar from large-trader pricing \cite{jonssonkeppomeng2004}, strictly mixed coefficients $\alpha,\beta>0$ give the share and cash coordinates
+\begin{equation}
+ \Psi(S)=\frac1\alpha\log\frac{S(\alpha+\beta S_*)}
+                                  {S_*(\alpha+\beta S)},
+ \qquad
+ \Phi(S)=\frac1\beta\log\frac{\alpha+\beta S}{\alpha+\beta S_*}.
+ \label{eq:mixed-psi-phi}
+\end{equation}
+Because $\alpha\Psi+\beta\Phi=\log(S/S_*)$, the transform and its inverse take the form
+\begin{align}
+ x&=\log(S/S_*)+\beta u-(\alpha+\beta S)u_S,
+ \label{eq:mixed-x}\\
+ U&=\exp[-\alpha(\Psi(S)-u_S)],\qquad
+ w:=-U_x/U=\frac{\alpha}{\alpha+\beta S},
+ \label{eq:mixed-log-slope}\\
+ S&=\frac{\alpha}{\beta}\frac{1-w}{w},\qquad
+ z=-\alpha^{-1}\log U,\quad y=(x-\alpha z)/\beta,
+ \label{eq:mixed-inverse-price}\\
+ u&=y-\Phi(S)+S(\Psi(S)-z).
+ \label{eq:mixed-reconstruction}
+\end{align}
+Whenever $0<w<1$ and $w_x<0$, this inverse is well defined, and the curvature of $\log U$ determines the Gamma gap via
+\begin{equation}
+ D=\frac{w(1-w)}{-w_x}.
+ \label{eq:mixed-gamma-ratio}
+\end{equation}
+
+\subsection{Global solvability and preservation of the Gamma gap}
+
+\begin{theorem}[Global mixed-impact solution]
+\label{thm:mixed-global}
+Take $a(S)=\nu S$ and $g(S)=S(\alpha+\beta S)$ with
+$\alpha,\beta,\nu>0$. Assume a terminal function
+$H\in C^2((0,\infty))$ satisfying
+\[
+ 0<d_-\le D_T(S):=1-S(\alpha+\beta S)H''(S)
+       \le d_+<\infty .
+\]
+Compute $x_T$ and $U_T$ from \eqref{eq:mixed-x} and the
+definition of $U$, with $u=H$, viewing $U_T$ as a function
+of $x_T$. Then the solution of
+\eqref{eq:general-impact-pricing} is reconstructed from
+\begin{equation}
+ U(t,x)=\mathbb E\left[U_T\left(
+       x+\tfrac12\nu^2(T-t)+\nu\sqrt{T-t}\,\xi\right)\right],
+ \qquad \xi\sim N(0,1).
+ \label{eq:mixed-semigroup}
+\end{equation}
+For every $t<T$, the reconstruction is globally defined for
+all $S>0$, is smooth, and satisfies
+\begin{equation}
+ \min(d_-,1)\le1-g(S)u_{SS}(t,S)\le\max(d_+,1).
+ \label{eq:mixed-gap-bound}
+\end{equation}
+The solution converges to $H$ locally in $C^2$ at maturity,
+and is unique among classical $C^{1,2}$ solutions with this
+terminal convergence and a uniform positive lower and finite
+upper bound on $D$.
+\end{theorem}
+
+\begin{proof}
+Gaussian convolution of the positive terminal transform preserves the logarithmic slope bounds through a tilted-measure variance identity, which keeps the price inversion global and traps the Gamma gap between its terminal bounds and one. At maturity, $x_T'(S)=D_T(S)/S$ implies that $x_T$ is an increasing bijection onto the real line, and the positive transformed terminal function satisfies
+\[
+ 0<w_T=-U_T'/U_T<1,\qquad
+ -w_T'=\frac{w_T(1-w_T)}{D_T}.
+\]
+Because this logarithmic slope bound restricts $U_T$ to at most exponential growth in $|x|$, the bound on $D_T$ likewise restricts its first two derivatives to at most exponential growth. Consequently, the Gaussian convolution \eqref{eq:mixed-semigroup} is finite, positive, and smooth before maturity, and its first two spatial derivatives are obtained by convolving the corresponding terminal derivatives.
+
+To bound the Gamma gap, fix $(t,x)$ and define a tilted probability measure by weighting the Gaussian law in \eqref{eq:mixed-semigroup} by $U_T$ and normalizing by $U(t,x)$, writing $\mathbb E_*$ and $\operatorname{Var}_*$ for its expectation and variance. Logarithmic differentiation of the positive convolution gives
+\begin{align*}
+ w&=\mathbb E_*w_T,\\
+ -w_x&=\mathbb E_*\left[\frac{w_T(1-w_T)}{D_T}\right]
+                +\operatorname{Var}_*(w_T),\\
+ w(1-w)&=\mathbb E_*[w_T(1-w_T)]
+                +\operatorname{Var}_*(w_T).
+\end{align*}
+These identities immediately ensure $0<w<1$ and $w_x<0$. Moreover, they express the reciprocal gap ratio $-w_x/[w(1-w)]$ as a weighted average of values in $[1/d_+,1/d_-]$ and one, which establishes the Gamma gap bound \eqref{eq:mixed-gap-bound} via the curvature relation \eqref{eq:mixed-gamma-ratio}. Integrating this uniform positive lower bound on the derivative of $\log(w/(1-w))$ shows that $w$ decreases from one to zero across the real line, making the reconstructed price $S(t,x)$ in \eqref{eq:mixed-inverse-price} a smooth increasing bijection onto $(0,\infty)$.
+
+Reconstruct $u$ from the value formula \eqref{eq:mixed-reconstruction} using the inverse map $x(t,S)$. Because $y_x=S z_x$ follows from $z_x=w/\alpha$ and $y_x=(1-w)/\beta$, combining it with $\Phi'=S\Psi'$ yields $u_S=\Psi-z$ and $u_t=y_t-Sz_t$, where the derivatives on the right are evaluated at fixed $x$. These identities confirm that the reconstruction inverts the adjusted balances \eqref{eq:adjusted-coordinate-pair}, and since $S_x=S/D$, applying the reverse chain rule to the viscous Hamilton--Jacobi equation \eqref{eq:mixed-viscous-hj} recovers the original PDE. Because the exponential growth bounds justify differentiating under the integral and passing to the limit, Gaussian approximation to the identity gives local convergence of $U,U_x,U_{xx}$ to their terminal values. Strict monotonicity and the nonzero derivative of the terminal map then imply local convergence of the inverse maps and of $u,u_S,u_{SS}$.
+
+For uniqueness, any classical solution in the stated class has $x(t,\cdot)$ increasing onto the real line because $x_S=D/S$. Applying the envelope tangent calculation of Section~\ref{sec:pricing-benchmark} with $(c,d,p,q)=(\alpha,\beta,1,0)$ at fixed $x$ yields $Z_t=-\beta u_t/(\alpha+\beta S)$ without requiring a mixed derivative. Together with $Z_x=1/(\alpha+\beta S)$ and $S_x=S/D$, this recovers the viscous Hamilton--Jacobi equation \eqref{eq:mixed-viscous-hj} and hence the linear heat equation \eqref{eq:mixed-heat} for $U=\exp(-\alpha Z)$. Local terminal convergence and monotone inversion then yield $U(t,\cdot)\to U_T$ locally uniformly. Because both $x(t,S_*)$ and $Z(t,x(t,S_*))$ remain bounded up to maturity, integrating the logarithmic slope bound $0<-U_x/U<1$ from this reference point gives a uniform exponential bound on $U$. The heat-equation comparison argument of Theorem~\ref{thm:strict-gap-pricing} therefore forces the Gaussian representation \eqref{eq:mixed-semigroup}, and reconstruction establishes uniqueness.
+\end{proof}
+
+Under constant relative volatility, the mixed-impact family \eqref{eq:mixed-impact-family} corresponds, by Proposition~\ref{thm:micro-reduction}, to an order book with residual density $\ell(S)=1/[S(\alpha+\beta S)]$. This same density determines the price interval over which the Gamma constraint modifies a call payoff.
+
+% ===== END sections/04-exact-pricing.tex =====
+
+
+% ===== BEGIN sections/04b-call-and-verification.tex =====
+\subsection{An explicit European call construction}
+\label{subsec:mixed-call}
+
+We now apply this global reconstruction to a physically settled European call, whose kinked payoff must first be adjusted to satisfy the terminal Gamma bound. For a call on one share with strike $K>0$, the payoff $H(S)=(S-K)^+$ has distributional curvature $\delta_K$, violating the terminal condition $H''\le 1/g$. The face-lift resolves this violation by replacing the point mass with a distribution of unit mass, mean $K$, and density $1/g$ supported on a price interval. Following the convex construction for Gamma-constrained pricing \cite{bouchardloeperzou2017}, we express this adjustment through the dual book potential $\mathcal L=C^*$ from \eqref{eq:cost-potential-dual}. Because $\mathcal L''=1/g$, $\mathcal L'=\Psi$, and $\Phi=S\Psi-\mathcal L$, the face-lifted payoff takes the form
+\[
+ \widehat H=\mathcal L-(\mathcal L-H)^{**},
+\]
+where the biconjugate denotes the lower closed convex envelope after extending the function by $+\infty$ outside positive prices. Thus $\widehat H$ is the least majorant of $H$ for which
+$\mathcal L-\widehat H$ is convex on the positive price domain.
+
+\begin{theorem}[Explicit mixed-impact call solution]
+\label{thm:mixed-call}
+Let $\alpha,\beta,\nu,K>0$. Write
+\[
+ s_l=\frac{\alpha(1-e^{-\beta K})}{\beta(e^\alpha-1)},
+ \qquad s_h=s_l e^{\alpha+\beta K},
+ \quad x_0=\log(s_l/S_*).
+\]
+The terminal face-lift agrees with $H$ outside $[s_l,s_h]$,
+where $s_l<K<s_h$, and satisfies $g\widehat H''=1$ on
+$(s_l,s_h)$. Define
+\[
+ A_0=\frac{\alpha}{\alpha+\beta S_*},\qquad
+ B_0=\frac{\beta S_*}{\alpha+\beta S_*},
+ \quad C_0=B_0(e^\alpha-1),\quad
+ L_x=A_0(1-e^{-\beta K})e^{-x}.
+\]
+For $\tau=T-t>0$, put
+\[
+ d_1=\frac{\log(L_x/C_0)+\nu^2\tau/2}{\nu\sqrt\tau},
+ \qquad d_2=d_1-\nu\sqrt\tau,
+\]
+and denote the standard normal cumulative distribution
+function by $\mathcal N$. Then the heat solution for
+the face-lifted call is
+\begin{equation}
+ U(t,x)=B_0+A_0e^{-x}
+         +C_0\mathcal N(-d_2)-L_x\mathcal N(-d_1).
+ \label{eq:mixed-call-explicit}
+\end{equation}
+Equations \eqref{eq:mixed-log-slope}--\eqref{eq:mixed-reconstruction} recover the
+original call solution by one scalar monotone inversion.
+For every $t<T$ the reconstructed $u(t,S)$ solves
+\eqref{eq:general-impact-pricing}, with $0<D<1$ and
+local uniform terminal convergence to $\widehat H$.
+\end{theorem}
+
+\begin{proof}
+The two branches of $\mathcal L-H$ are
+$\mathcal L$ for $S\le K$ and $\mathcal L-S+K$ for $S\ge K$.
+Their common supporting line touches at $s_l$ and $s_h$
+when
+\[
+ \Psi(s_h)-\Psi(s_l)=1,\qquad
+ \Phi(s_h)-\Phi(s_l)=K.
+\]
+Using the mixed-impact coordinates \eqref{eq:mixed-psi-phi}, the two equations give the
+stated positive $s_l,s_h$. The inequalities $s_l<K<s_h$
+follow from $1-e^{-r}<r<e^r-1$ for $r>0$.
+The piecewise function that equals the original branches
+outside $[s_l,s_h]$ and the common tangent inside is convex,
+lies below the original function, and is maximal among
+convex minorants by the chord inequality on the interval.
+This proves the face-lift statement. In the lifted interval,
+$z=\Psi-\widehat H'$ and $y=\Phi+\widehat H-S\widehat H'$
+are constant, and $x=x_0$.
+
+Whereas the low branch has terminal coordinate
+$x=\log(S/S_*)$ with $\widehat H'=0$,
+the high branch has
+$x=\log(S/S_*)-\alpha-\beta K$ with $\widehat H'=1$.
+Since the two limiting values of $U$ at $x_0$ agree, the terminal data join into
+\[
+ U_T(x)=\max\{B_0+A_0e^{-x},\
+                B_0e^\alpha+A_0e^{-\beta K}e^{-x}\}
+       =B_0+A_0e^{-x}+(C_0-L_x)^+ .
+\]
+Because this positive continuous function grows at most exponentially,
+we may apply the Gaussian convolution \eqref{eq:mixed-semigroup}.
+Under this convolution, $e^{-x}$ preserves its
+expectation while the random multiplier of $L_x$ is
+lognormal with mean one and volatility $\nu$.
+Integrating the positive part therefore yields the elementary
+lognormal put expectation in \eqref{eq:mixed-call-explicit}.
+
+To verify global reconstruction and the Gamma gap, note that away from the single kink the weak derivative of $U_T$
+is strictly negative and
+$U_T+U_T'>0$, so positive Gaussian convolution
+preserves $0<w=-U_x/U<1$. Because
+$U_T''+U_T'=0$ on each smooth branch, the upward jump of $U_T'$ at $x_0$
+turns the distribution $U_T''+U_T'$ into a positive point mass. At any positive
+time to expiry, Gaussian smoothing therefore makes $U_{xx}+U_x>0$ everywhere, giving
+\[
+ -w_x= \frac{U_{xx}+U_x}{U}+w(1-w)>w(1-w)>0 .
+\]
+Hence $0<D<1$ follows from the Gamma-gap ratio \eqref{eq:mixed-gamma-ratio}.
+To check surjectivity of the price map, observe that the terminal weak derivative satisfies
+\[
+ A_0 e^{-\beta K}e^{-x}\le -U_T'\le A_0e^{-x},
+ \qquad B_0\le U_T+U_T'\le B_0e^\alpha
+\]
+almost everywhere. Because the Gaussian semigroup fixes constants
+and $e^{-x}$, these bounds persist after convolution and force $w\to1$ as $x\to-\infty$
+and $w\to0$ as $x\to\infty$. Thus the price map forms
+a smooth increasing bijection, and the inverse
+calculation in Theorem~\ref{thm:mixed-global} establishes
+the PDE.
+
+As maturity approaches, the convolution and its first derivative converge locally uniformly to
+$U_T,U_T'$ away from $x_0$,
+while $U$ converges locally uniformly everywhere.
+Consequently, the inverse map tends
+to the respective low or high branch for any price outside $[s_l,s_h]$, whereas for prices inside
+the interval, monotonicity and convergence on either side of $x_0$ force convergence to $x_0$, including
+at the endpoints. Because the limiting inverse
+is continuous in $S$ across the flat interval,
+monotonicity upgrades this pointwise limit to local uniform convergence. Finally, at $x_0$
+the limiting balances $z,y$ match the common tangent
+coordinates of the face-lift, so reconstruction recovers
+$\widehat H$ across the entire domain.
+\end{proof}
+
+In a book of density $\ell=1/g$, the contact conditions
+select the unique interval $[s_l,s_h]$ over which a sweep
+acquires one share at a volume-weighted average price of $K$,
+mapping the entire interval to the single kink $x_0$ in the
+dual coordinate.
+
+\subsection{Stochastic trading-flow invariants and covered replication}
+\label{subsec:mixed-verification}
+
+Moving from the deterministic pure-sweep balances to continuous
+stochastic trading introduces external price noise, while the
+terminal condition still depends on how the trader finances
+and settles the hedge. Becherer and Bilarev \cite{bechererbilarev2024}
+incorporate initial and terminal liquidation under transient
+multiplicative impact, whereas execution costs can lead to an
+implicit terminal condition when trading affects the payoff
+itself \cite{itkin2026}. Here, by contrast, the trader starts with a covered
+position at the impacted quote and delivers the call physically.
+
+Let $W$ be a Brownian motion and $\theta$ a continuous It\^o
+share position with $d\theta=b_tdt+\eta_tdW_t$. With zero
+interest and a driftless external price innovation $\nu S\,dW$,
+the price and wealth satisfy the stochastic differential
+equations
+\begin{align}
+ dS&=\nu S\,dW+g(S)d\theta+
+          g'(S)(\nu S\eta+\tfrac12g(S)\eta^2)\,dt ,
+ \label{eq:exact-flow-sde}\\
+ dV&=\theta\,dS+\tfrac12g(S)\eta^2dt ,
+ \label{eq:covered-wealth}
+\end{align}
+where $V=B+\theta S$ is marked wealth and $B$ is cash.
+The state must remain finite with $S>0$, and each strategy
+must have locally integrable coefficients as required by
+these identities.
+
+Under the exact-flow convention, the external price innovation
+precedes the trader's order. Because the matching map for an order
+of size $q$ is $T_q(s)=\Psi^{-1}(\Psi(s)+q)$, with expansion
+$T_q(s)=s+g(s)q+g'(s)g(s)q^2/2+o(q^2)$, evaluating this
+expansion at the post-innovation price yields the drift terms
+$g'\nu S\eta$ and $g'g\eta^2/2$. Similarly, the execution cost is
+$\int_0^qT_v(s)dv=sq+g(s)q^2/2+o(q^2)$, whereas the new shares
+are marked at $qT_q(s)$, so the excess of marked value over cost,
+$g(s)q^2/2+o(q^2)$, gives the wealth correction in
+\eqref{eq:covered-wealth}. Together, equations
+\eqref{eq:exact-flow-sde}--\eqref{eq:covered-wealth} define our
+continuous execution model, while Bouchard, Loeper and Zou
+\cite{bouchardloeperzou2016,bouchardloeperzou2017} analyze
+discrete-to-continuous limits under other drift conventions.
+
+For any strategy, applying It\^o's formula to the pure-trade balances
+$z=\Psi(S)-\theta$ and $y=\Phi(S)+B$ in
+\eqref{eq:trading-flow-invariants}, while accounting for the quadratic
+variation of the trade and its cross variation with the
+external price innovation, gives
+\begin{align}
+ dz&=\frac{\nu S}{g(S)}\,dW
+       -\frac{g'(S)\nu^2 S^2}{2g(S)^2}\,dt,
+ \label{eq:stochastic-share-balance}\\
+ dy&=S\,dz+\frac{\nu^2 S^2}{2g(S)}\,dt.
+ \label{eq:stochastic-adjusted-pair}
+\end{align}
+In $dz$, the $d\theta$ terms cancel while the quadratic terms
+combine into the external variance. For $dy$, substituting
+$dB=-S\,d\theta-d[S,\theta]+g\eta^2dt/2$
+from the covered wealth dynamics \eqref{eq:covered-wealth} yields the additional term $(d[S]-2g\,d[S,\theta]+g^2d[\theta])/(2g)$.
+For $L(S)=\alpha+\beta S$, the diffusion coefficient of
+$x=\alpha z+\beta y$ is $\nu S L(S)/g(S)$, and its drift is
+\[
+ \frac{\nu^2S^2}{2g(S)}
+ \left(\beta-\frac{L(S)g'(S)}{g(S)}\right).
+\]
+Under unit normalization, the noise-compatibility condition of
+Theorem~\ref{thm:mixed-classification}, $g(S)=S L(S)$, reduces the dynamics to
+\begin{equation}
+ x=\alpha z+\beta y,\qquad
+ dx=\nu\,dW-\tfrac12\nu^2dt.
+ \label{eq:unaffected-combined-coordinate}
+\end{equation}
+Once the initial portfolio fixes $x$, the external innovation
+alone determines its path. While both balances remain constant when
+$\nu=0$, under relative price noise their compatible
+combination follows a Brownian motion with drift.
+
+Whereas Theorem~\ref{thm:mixed-classification} classifies equations,
+a hedger observing a single balance faces a different question:
+can its next drift and exposure to noise be computed from that
+balance alone, without observing the quote?
+
+\begin{proposition}[A balance that evolves without the quote]
+\label{prop:scalar-balance}
+Replace $\nu S$ throughout the execution rule, including its cross
+term, by a smooth positive $a(S)$ and let $g$ be smooth and positive.
+Locally, a smooth balance $F(t,z,y)$ with nonzero diffusion loading
+whose drift and loading depend only on $(t,F)$ for every state
+exists if and only if $(g/a)''=0$ and $a''=0$.
+\end{proposition}
+\begin{proof}
+Eliminating bare price dependence from the diffusion loading pins down the linear combination of balances, and doing the same for the drift forces absolute volatility to be affine. With $a(S)$ in place of $\nu S$, the same calculation gives the stochastic balance dynamics \eqref{eq:stochastic-share-balance}--\eqref{eq:stochastic-adjusted-pair}.
+Because at fixed $(t,z,y)$ the loading
+$(F_z+SF_y)/(g/a)$ must be independent of $S$, we obtain
+$g/a=c+dS$ and locally $F=f(t,\xi)$ with $\xi=cz+dy$ and
+$f_\xi\ne0$. Direct substitution gives
+\[
+ d\xi=dW-\tfrac12 a'(S)\,dt .
+\]
+The drift of $F$, $f_t+\tfrac12 f_{\xi\xi}-\tfrac12 a'(S)f_\xi$,
+is independent of $S$ precisely when $a''=0$, in which case
+$\xi$ itself works.
+\end{proof}
+Even when a genuinely quadratic $a$ permits
+contact linearization under Theorem~\ref{thm:mixed-classification},
+the trader still needs the quote to predict the drift of
+the balance. We now return to constant relative volatility $a=\nu S$.
+
+\begin{proposition}[Covered replication and a round-trip cash identity]
+\label{prop:mixed-replication}
+Assume strictly mixed impact and zero external drift in
+\eqref{eq:exact-flow-sde}--\eqref{eq:covered-wealth}.
+\begin{enumerate}
+ \item For a nonnegative convex terminal payoff $H\in C^2((0,\infty))$
+ satisfying the strict-gap hypotheses of
+ Theorem~\ref{thm:mixed-global}, the solution implements
+ a continuous covered hedge with initial position $u_S$
+ and marked value $u$. Its terminal marked wealth is $H(S_T)$.
+ \item The call solution of Theorem~\ref{thm:mixed-call}
+ implements a covered physical-delivery hedge starting
+ with that same prescribed initial position. Almost surely,
+ the terminal holdings $(\theta_T,B_T)$ equal $(0,0)$ if
+ $S_T\le K$ and $(1,-K)$ if $S_T>K$, matching physical
+ delivery at the impacted terminal price $S_T$.
+ \item Every continuous It\^o strategy
+ $d\theta_s=b_s\,ds+\eta_s\,dW_s$ satisfying
+ \eqref{eq:exact-flow-sde}--\eqref{eq:covered-wealth} on $[t,T]$
+ with positive finite prices and $\theta_t=\theta_T=0$ satisfies
+ \begin{equation}
+  \mathbb E_t\!\left[e^{\beta(B_T-B_t)}\right]=1.\label{eq:cash-exponential}
+ \end{equation}
+ Hence no flat round trip has a nonnegative cash gain almost
+ surely and a strictly positive gain with positive probability.
+ If the cash increment is integrable, its conditional mean is
+ nonpositive.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+To construct the replicating strategy, we evolve the combined balance autonomously and invert the price map to verify the price and wealth dynamics before maturity. Start with $S=s>0$, $\theta=u_S(t,s)$ and $V=u(t,s)$.
+Compute the initial $x$ from the combined coordinate \eqref{eq:mixed-x}, evolve $x$
+according to the autonomous balance dynamics \eqref{eq:unaffected-combined-coordinate}, and define
+$S$ by the inverse price map alongside $\theta=u_S(t,S)$ and
+$V=u(t,S)$. The constructed diffusion coefficient of
+$S$ is $\nu S_x=\nu S/D$, and that of $\theta$ is
+$\eta=u_{SS}\nu S/D$. By the viscous Hamilton--Jacobi equation
+\eqref{eq:mixed-viscous-hj}, It\^o's formula
+for $Z(t,x_t)$ yields the $dz$ equation in the share-balance dynamics
+\eqref{eq:stochastic-share-balance}. Substituting
+$z=\Psi(S)-\theta$ and the diffusion coefficient of $S$
+then recovers the impacted price dynamics \eqref{eq:exact-flow-sde}. Finally,
+applying It\^o's formula to $V=u(t,S)$ and using the original PDE gives
+\[
+ dV-\theta\,dS
+ =\left(u_t+\tfrac12 u_{SS}\frac{\nu^2S^2}{D^2}\right)dt
+ =\tfrac12 g(S)\eta^2dt.
+\]
+This verifies the self-financing convention.
+
+For the smooth terminal payoff, it remains to justify the strategy
+up to $T$ using only two terminal derivatives. Using the logarithmic slope $w=-U_x/U$,
+differentiating the log heat equation for $t<T$ and evaluating
+along the autonomous balance \eqref{eq:unaffected-combined-coordinate}
+gives
+\[
+ dw=\nu w_x\,dW+\nu^2(w-1)w_x\,dt,\qquad
+ -w_x=\frac{w(1-w)}{D},\qquad
+ \frac{dU}{U}=-\nu w\,dW+\nu^2w\,dt .
+\]
+Because the gap bound controls $w_x$ uniformly, on the compact range of
+each continuous path of $x$, terminal convergence and positivity
+keep $U$ away from zero and $w$ away from zero and one. The price
+$S=\alpha(1-w)/(\beta w)$ and the hedge
+$\theta=\Psi(S)+\alpha^{-1}\log U$ are smooth functions of these
+two processes there. Localizing to compact subsets and passing to
+$T$ gives pathwise integrable drifts and square-integrable diffusion
+coefficients, so $S_T$ is finite and positive and
+terminal marked wealth is $H(S_T)$. Combined with the Gamma-gap bound
+\eqref{eq:mixed-gap-bound}, convexity gives $D\le1$ when $H$ is
+convex, by choosing the upper bound $d_+=1$,
+and hence $u_t\le0$ and $u(t,S)\ge H(S)\ge0$.
+
+For the call, because $x_T$ has a continuous Gaussian law,
+$x_T\ne x_0$ almost surely, so every such path stays away
+from the terminal kink over a sufficiently short terminal
+time interval. On compact intervals separated from
+$x_0$, the Gaussian solution and its derivatives converge
+smoothly to the corresponding smooth terminal branch
+(the kink contribution tends to zero with Gaussian tail
+bounds), keeping the inverse price positive and finite and
+the stochastic coefficients locally bounded there.
+Since smoothness and the strict gap suffice on earlier compact
+time intervals, the strategy extends to
+maturity. If $x_T<x_0$, the terminal price is below
+$s_l<K$, the position is zero, and $u=0$; if $x_T>x_0$,
+the terminal price is above $s_h>K$, the position is
+one, and $u=S_T-K$. Consequently, the cash balance $B=V-\theta S$
+takes the two stated values, and the final holdings
+implement physical delivery. Because $x_T=x_0$ has probability
+zero, $S_T$ almost surely lies outside $[s_l,s_h]$.
+Before expiry, $D<1$ implies $u_t<0$, and since the terminal
+face-lift majorizes the nonnegative payoff, marked
+wealth remains nonnegative. Both the smooth-payoff and call hedges
+therefore satisfy a zero lower bound on marked wealth, and
+pathwise local square integrability suffices for the
+stochastic integrals in the stated execution model.
+
+\emph{A cash test for arbitrary trading.}
+To establish the round-trip cash identity, seek an account $F(S,\theta,B)$ unchanged by the trader's own
+orders and affine in $S$ at fixed holdings and cash, where affinity
+removes the drift from the external innovation. Under
+the exact-flow rule, these two requirements read
+$\mathcal TF=0$ and $F_{SS}=0$. Writing $F=A(\theta,B)S+C(\theta,B)$
+and comparing powers gives
+\[
+ A_B=\beta A,\qquad C_\theta=0,\qquad A_\theta+\alpha A=C_B .
+\]
+Dependence on cash alone at a flat position requires $A(0,B)=0$,
+so $C_{BB}=\beta C_B$ and a nonconstant normalization gives
+\[
+ F=e^{\beta B}\left[1+\frac{\beta S}{\alpha}
+                       (1-e^{-\alpha\theta})\right]
+   =\frac{\alpha+\beta S_*}{\alpha}\,e^{\beta y}
+        -\frac{\beta S_*}{\alpha}\,e^x .
+\]
+Writing this account in the two balances makes integrability direct, because the stochastic balance dynamics \eqref{eq:stochastic-share-balance}--\eqref{eq:unaffected-combined-coordinate} yield
+\[
+ \frac{d e^{\beta y}}{e^{\beta y}}
+    =\nu\frac{\beta S}{\alpha+\beta S}\,dW,\qquad
+ \frac{d e^x}{e^x}=\nu\,dW .
+\]
+Because both diffusion loadings are bounded, each exponential divided by its time-$t$ value is a true martingale on the finite horizon. Since $F=e^{\beta B}$ at both flat endpoints, dividing by $e^{\beta B_t}$ and conditioning at $t$ yields the stated identity. For random starting balances, one first restricts to time-$t$ events where $S_t$ is bounded and then lets the bound tend to infinity. Strict monotonicity and conditional Jensen's inequality then yield the two cash conclusions.
+\end{proof}
+
+\begin{remark}[Initial endowment and settlement conventions]
+The covered value assumes an endowed hedge at the impacted quote, whereas starting from zero shares at the unaffected quote requires an opening block trade whose cost and feasibility follow from the pure-impact transition formula \eqref{eq:finite-transition}. Similarly, cash settlement requires a liquidation rule, and an exogenous Gamma cap alters the admissible hedges. By contrast, the round-trip comparison applies only to strategies with zero initial and terminal inventory. Finally, the martingale calculation in part~3 relies on both zero external drift and the exact-flow execution order in \eqref{eq:exact-flow-sde}--\eqref{eq:covered-wealth}, so changing either convention requires recalculating the drift.
+\end{remark}
+
+\subsection{Hedging feedback and the at-the-money premium}
+\label{subsec:atm-limit}
+
+When the two terms of $g$ contribute equally at the strike, the monotone inversion in Theorem~\ref{thm:mixed-call} maps that strike directly to the kink of the transformed terminal data for every $\tau>0$. The resulting closed-form price provides an exact benchmark for the inversion and separates the terminal payoff adjustment from dynamic hedging feedback.
+
+\begin{corollary}[Symmetric at-the-money call]
+\label{cor:atm-call}
+Use the one-share convention of Theorem~\ref{thm:mixed-call}.
+Set $\alpha=\beta K=c>0$, $p=\mathcal N(\nu\sqrt{\tau}/2)$
+and $M(c)=1+p(e^c-1)$. At $S=K$, for any reference $S_*>0$,
+\begin{equation}
+ u(t,K)=K\left(\frac{2}{c}\log M(c)-1\right),
+ \qquad u_S(t,K)=\frac{\log M(c)}{c}.
+ \label{eq:atm-call}
+\end{equation}
+At fixed $K,\nu,\tau>0$ this value increases strictly with $c$.
+Writing $C_{\rm BS}=K(2p-1)$ for the zero-rate Black--Scholes
+value at the money, we have
+\begin{equation}
+ u(t,K)=C_{\rm BS}+Kp(1-p)c+R(c),\qquad
+ |R(c)|\le \frac{Kc^2}{18\sqrt{3}} .
+ \label{eq:atm-expansion}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+When the two impact terms match at the strike, symmetry places the strike at the dual kink for all positive times to expiry. Specifically, the contact prices reduce to $s_l=Ke^{-c}$ and $s_h=Ke^c$, while at $x_0=\log(K/S_*)-c$ we have $L_{x_0}=C_0$, $A_0 e^{-x_0}=B_0e^c$ and $d_1=-d_2=\nu\sqrt{\tau}/2$. Differentiating the explicit heat solution \eqref{eq:mixed-call-explicit} cancels the normal density terms and yields
+\[
+ -U_x=A_0e^{-x}-L_x\mathcal N(-d_1),\qquad
+ U+U_x=B_0+C_0\mathcal N(-d_2).
+\]
+At $x_0$, both expressions equal $B_0 M(c)$. Hence $w=1/2$, which selects $S=\alpha/\beta=K$ uniquely via the inverse price map \eqref{eq:mixed-inverse-price}. Using $e^{-\alpha\Psi(K)}=2B_0$, we obtain $e^{cu_S(t,K)}=M(c)$, and substituting into the spatial balance \eqref{eq:mixed-x} at $x_0$ gives $u(t,K)=K(2u_S(t,K)-1)$.
+
+To establish monotonicity and the small-impact expansion, put $f(c)=\log M(c)$ and $r=f'(c)=pe^c/M(c)$, so that $f(0)=0$, $f'(0)=p$ and $f''(c)=r(1-r)>0$. Because strict convexity makes $f(c)/c$ strictly increasing on $c>0$, the call value increases with impact. Finally, Taylor's formula together with the third-derivative bound $|f'''(c)|=|r(1-r)(1-2r)|\le 1/(6\sqrt{3})$ yields the expansion \eqref{eq:atm-expansion}.
+\end{proof}
+
+Whereas Loeper \cite[Theorem~7.1, Eq.~(108)]{loeper2018} derives a small-impact expansion for pure quadratic impact $g(S)=\lambda S^2$, in the mixed family $g(S)=cS(1+S/K)$ the limit $c\downarrow0$ scales both terms simultaneously, allowing the expansion to follow directly from the exact value.
+
+\paragraph{Separating the terminal adjustment from hedging feedback.}
+For strictly mixed impact, let $C_{\rm lift}$ be the value
+of the lifted payoff $\widehat H$ under Black--Scholes dynamics at zero interest
+and volatility $\nu$. In terms of the call price
+$C_{\rm BS}(t,S;k)$ at strike $k$, this gives
+\begin{equation}
+ C_{\rm lift}(t,S)=
+ \int_{s_l}^{s_h} C_{\rm BS}(t,S;k)\,\frac{dk}{g(k)} .
+ \label{eq:lift-benchmark}
+\end{equation}
+By the curvature and tangent conditions, $\widehat H(s)=\int_{s_l}^{s_h}(s-k)^+\,dk/g(k)$. Because the one-share sweep
+in Section~\ref{subsec:mixed-call} has unit mass and mean $K$,
+convexity in strike yields $C_{\rm lift}\ge C_{\rm BS}(t,S;K)$.
+
+To isolate the effect of hedging feedback, set $\Gamma=u_{SS}$
+and rearrange the permanent-impact pricing equation \eqref{eq:general-impact-pricing} as
+\[
+ u_t+\tfrac12\nu^2 S^2 u_{SS}
+ =-\tfrac12\nu^2S^2\,g(S)\Gamma^2/D .
+\]
+Along the auxiliary diffusion $d\bar S_r=\nu\bar S_r\,dW_r$
+with $\bar S_t=S$, this gives
+\begin{equation}
+ u(t,S)-C_{\rm lift}(t,S)=
+ \mathbb E\!\int_t^T
+ \frac{\nu^2\bar S_r^2}{2}
+ \frac{g(\bar S_r)\Gamma(r,\bar S_r)^2}{D(r,\bar S_r)}\,dr .
+ \label{eq:call-feedback}
+\end{equation}
+To justify this representation, apply It\^o's formula to $u(r,\bar S_r)$
+up to $T-\varepsilon$. Because the relation
+$e^{\alpha u_S}=(U+U_x)/B_0=1+(e^\alpha-1)\mathcal N(-d_2)$
+gives $0<u_S<1$, the stochastic integral has mean zero,
+and $u(r,s)\le u(t,K)+s$ for $r\ge t$ since $u_t\le0$.
+While local uniform terminal convergence and the integrable running
+maximum of $\bar S$ justify the limit of the terminal expectation,
+monotone convergence applies to the nonnegative integral.
+
+Whereas the auxiliary diffusion prices the lifted payoff under
+external volatility alone, the terminal price
+generated by the covered hedge avoids $(s_l,s_h)$ almost surely.
+
+\paragraph{The leading cost of the terminal lift.}
+Set $\alpha=\beta K=c$ and fix $v=\nu\sqrt{\tau}>0$.
+Since the sweep buys one share at an average price of $K$,
+its first moment about the strike vanishes:
+\[
+ \int_{s_l}^{s_h}(k-K)\,\frac{dk}{g(k)}
+ =\Phi(s_h)-\Phi(s_l)-K\bigl[\Psi(s_h)-\Psi(s_l)\bigr]=0.
+\]
+In the Taylor expansion of $C_{\rm BS}(t,K;k)$ about $k=K$,
+the linear term therefore integrates to zero in the strike-mixture benchmark \eqref{eq:lift-benchmark}.
+On $[Ke^{-c},Ke^c]$, $|k-K|=O(Kc)$ and $\partial_{kk}C_{\rm BS}=O_v(1/K)$,
+so the quadratic remainder integrates to $O_v(Kc^2)$.
+
+Write $\varphi$ for the standard normal density. Under the change of variable
+$k=Ke^{cz}$, the mixing measure in the strike-mixture benchmark \eqref{eq:lift-benchmark}
+becomes $dz/(1+e^{cz})$ on $[-1,1]$. Define
+\[
+ P(b)=K^{-1}C_{\rm BS}(t,K;Ke^b),\qquad
+ J(b)=\frac{P(b)}{1+e^b}.
+\]
+It follows that $C_{\rm lift}(t,K)/K=\int_{-1}^1 J(cz)\,dz$.
+Because the symmetric interval cancels the odd Taylor terms and
+$J$ has a bounded fourth derivative near zero for fixed $v$,
+this integral equals $P(0)+c^2J''(0)/3+O_v(c^4)$.
+Using the Black--Scholes strike derivative
+$P'(b)=-e^b\mathcal N(-b/v-v/2)$, we obtain
+\[
+ J''(0)=\tfrac12\bigl(P''(0)-P'(0)\bigr)
+       =\frac{\varphi(v/2)}{2v}.
+\]
+Combining this second derivative with the at-the-money expansion \eqref{eq:atm-expansion} yields,
+as $c\downarrow0$,
+\begin{equation}
+ \begin{aligned}
+ C_{\rm lift}(t,K)-C_{\rm BS}(t,K;K)
+   &=K\frac{\varphi(v/2)}{6v}\,c^2+O_v(Kc^4),\\
+ u(t,K)-C_{\rm lift}(t,K)
+   &=Kp(1-p)c+O_v(Kc^2).
+ \end{aligned}
+ \label{eq:atm-feedback-orders}
+\end{equation}
+At fixed positive time to maturity, the entire first-order
+premium comes from the accumulated Gamma-squared feedback
+in the decomposition \eqref{eq:call-feedback}. At expiry, however, the contact conditions,
+or the limit of the closed-form value \eqref{eq:atm-call}, give
+$\widehat H(K)=2K\log\cosh(c/2)/c=Kc/4+O(Kc^3)$, making the
+terminal adjustment itself first order.
+
+\paragraph{Numerical illustration.}
+For $K=S_*=100$, $\nu=0.2$ and $\tau=1$ year, setting
+$c=0.1$ yields the contact interval $[90.4837,110.5171]$.
+To gauge the magnitude of this impact, consider a separate
+one-share purchase starting at $K$ with the external price held fixed:
+by the mixed-impact coordinates \eqref{eq:mixed-psi-phi}, the final quote reaches
+$T_1(K)=Ke^c/(2-e^c)\simeq123.5064$ (finite for $c<\log 2$).
+At the money, the Gamma gap $D\simeq0.71682$ amplifies the
+external volatility $\nu=20\%$ to an initial instantaneous
+relative volatility of $\nu/D\simeq27.90\%$ for the stock.
+
+\begin{table}[!ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{rrr rrr r}
+\toprule
+$S$ & $c$ & $C_{\rm BS}$ & $C_{\rm lift}-C_{\rm BS}$ &
+ $u-C_{\rm lift}$ & $u$ & Excess (\%) \\
+\midrule
+ 80 & 0.100 &  1.18593 & 0.15913 & 1.08915 &  2.43421 & 105.26 \\
+100 & 0.100 &  7.96557 & 0.32653 & 2.15001 & 10.44210 &  31.09 \\
+120 & 0.100 & 22.14730 & 0.23849 & 1.61460 & 24.00039 &   8.37 \\
+\midrule
+100 & 0.010 &  7.96557 & 0.00331 & 0.24504 &  8.21391 &   3.12 \\
+100 & 0.001 &  7.96557 & 0.00003 & 0.02481 &  7.99041 &   0.31 \\
+\bottomrule
+\end{tabular}
+\caption{One-year covered call values at $K=100$ and $\nu=20\%$.
+The two middle differences separate the terminal adjustment from
+hedging feedback, and excess is measured relative to Black--Scholes.}
+\label{tab:call-gap}
+\end{table}
+
+Table~\ref{tab:call-gap} compares the Black--Scholes and mixed-impact models at the same
+current quote, assuming an endowed hedge in the impact model,
+where $C_{\rm BS}=C_{\rm BS}(t,S;K)$ and excess denotes
+$100(u/C_{\rm BS}-1)$. At $S=100$ and $c=0.1$, hedging feedback
+accounts for $86.82\%$ of the total gap, whereas reducing both impact
+coefficients by a factor of $100$ lowers the relative gap
+to $0.31\%$. Figure~\ref{fig:atm-feedback-orders} illustrates how
+the contact interval maps to a single kink in the dual coordinate
+and how the two premium contributions scale with impact.
+
+
+% ===== BEGIN figures/atm-feedback.tex =====
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=pay,width=.92\linewidth,height=5.2cm,
+ xmin=.84,xmax=1.16,ymin=0,ymax=.17,
+ xlabel={$S/K$},ylabel={Payoff$/K$},
+ xtick={.90483742,1,1.1051709},xticklabels={$s_l/K$,$1$,$s_h/K$},
+ ytick={0,.05,.10,.15},axis lines=left,scaled ticks=false,
+ yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},
+ tick label style={font=\scriptsize},label style={font=\small},
+ title={(a) Terminal face-lift},title style={font=\small},
+ clip=false]
+ \addplot[thin,densely dotted,gray] coordinates {(.90483742,0) (.90483742,.044)};
+ \addplot[thin,densely dotted,gray] coordinates {(1.1051709,0) (1.1051709,.168)};
+ \addplot[black,densely dashed,thick] coordinates {(.84,0) (1,0) (1.16,.16)};
+ \addplot[black,thick] coordinates {(0.84,0) (0.848,0) (0.856,0) (0.864,0) (0.872,0) (0.88,0) (0.888,0) (0.896,0) (0.904,0) (0.90483742,0) (0.912,0.00014825006) (0.92,0.00066149921) (0.928,0.001537075) (0.936,0.0027703634) (0.944,0.0043568413) (0.952,0.0062920744) (0.96,0.0085717145) (0.968,0.011191497) (0.976,0.014147241) (0.984,0.017434842) (0.992,0.021050275) (1,0.02498959) (1.008,0.029248912) (1.016,0.033824434) (1.024,0.038712424) (1.032,0.043909213) (1.04,0.049411202) (1.048,0.055214856) (1.056,0.061316701) (1.064,0.067713328) (1.072,0.074401387) (1.08,0.081377585) (1.088,0.088638687) (1.096,0.096181516) (1.104,0.10400295) (1.1051709,0.10517092) (1.112,0.112) (1.12,0.12) (1.128,0.128) (1.136,0.136) (1.144,0.144) (1.152,0.152) (1.16,0.16)};
+ \node[font=\scriptsize,anchor=south east] at (axis cs:1.085,.076) {$\widehat H/K$};
+ \node[font=\scriptsize,anchor=west] at (axis cs:1.045,.021) {$H/K$};
+\end{axis}
+\begin{axis}[at={(pay.north west)},anchor=north west,xshift=5mm,yshift=-8mm,
+ width=3.05cm,height=2.4cm,xmin=-.06,xmax=.06,ymin=0,ymax=2.65,
+ axis lines=left,xtick={-.06,0,.06},xticklabels={$-.06$,$0$,$.06$},ytick={0,2},scaled ticks=false,
+ axis background/.style={fill=white},
+ tick label style={font=\tiny},label style={font=\tiny},
+ xlabel={$x-x_0$},title={Dual kink},title style={font=\scriptsize},
+ enlargelimits=false]
+ \addplot[black,thick,domain=-.06:0,samples=25] {1000*((1+exp(.1-x))/(1+exp(.1))-1+x/2)};
+ \addplot[black,thick,domain=0:.06,samples=25] {1000*((exp(.1)+exp(-x))/(1+exp(.1))-1+x/2)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{loglogaxis}[width=.92\linewidth,height=5.2cm,
+ xmin=1e-4,xmax=.1,ymin=1e-7,ymax=10,
+ xlabel={$c$},ylabel={Value difference},
+ xtick={1e-4,1e-3,1e-2,1e-1},ytick={1e-6,1e-4,1e-2,1},
+ axis lines=left,minor tick num=0,
+ tick label style={font=\scriptsize},label style={font=\small},
+ title={(b) Premium decomposition},title style={font=\small},
+ legend style={at={(.02,.98)},anchor=north west,draw=none,fill=none,font=\scriptsize,legend cell align=left},
+ clip=false]
+ \addplot[black,thick] coordinates {(0.0001,0.0024838) (0.00012589254,0.003126809) (0.00015848932,0.003936245) (0.00019952623,0.0049551626) (0.00025118864,0.0062377423) (0.00031622777,0.0078521584) (0.00039810717,0.0098841819) (0.00050118723,0.012441705) (0.00063095734,0.015660416) (0.00079432823,0.019710917) (0.001,0.024807634) (0.0012589254,0.031219963) (0.0015848932,0.039286173) (0.0019952623,0.049430733) (0.0025118864,0.062185818) (0.0031622777,0.078217906) (0.0039810717,0.098360513) (0.0050118723,0.12365421) (0.0063095734,0.15539512) (0.0079432823,0.19519293) (0.01,0.24503927) (0.012589254,0.30738617) (0.015848932,0.38523311) (0.019952623,0.48221768) (0.025118864,0.60270046) (0.031622777,0.75182557) (0.039810717,0.93552513) (0.050118723,1.1604148) (0.063095734,1.4334968) (0.079432823,1.7615452) (0.1,2.1500052)};
+ \addlegendentry{$u-C_{\rm lift}$}
+ \addplot[black,thick,densely dashed] coordinates {(0.0001,3.3079379e-07) (0.00012589254,5.2427282e-07) (0.00015848932,8.309164e-07) (0.00019952623,1.3169137e-06) (0.00025118864,2.0871675e-06) (0.00031622777,3.3079375e-06) (0.00039810717,5.2427272e-06) (0.00050118723,8.3091616e-06) (0.00063095734,1.3169131e-05) (0.00079432823,2.087166e-05) (0.001,3.3079336e-05) (0.0012589254,5.2427173e-05) (0.0015848932,8.3091369e-05) (0.0019952623,0.00013169069) (0.0025118864,0.00020871504) (0.0031622777,0.00033078945) (0.0039810717,0.00052426192) (0.0050118723,0.00083088904) (0.0063095734,0.001316845) (0.0079432823,0.0020869949) (0.01,0.0033075038) (0.012589254,0.005241638) (0.015848932,0.0083064261) (0.019952623,0.013162262) (0.025118864,0.020854412) (0.031622777,0.03303604) (0.039810717,0.052318532) (0.050118723,0.082818924) (0.063095734,0.13100812) (0.079432823,0.20700756) (0.1,0.32652822)};
+ \addlegendentry{$C_{\rm lift}-C_{\rm BS}$}
+ \node[font=\scriptsize,anchor=south east] at (axis cs:.025,.85) {slope $1$};
+ \node[font=\scriptsize,anchor=north west] at (axis cs:.002,5e-5) {slope $2$};
+\end{loglogaxis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Terminal face-lift and at-the-money premium decomposition.
+(a) For $\alpha=\beta K=0.1$, the contact interval maps to the single
+point $x_0$, while the inset plots $10^3[U_T(x)/U_T(x_0)-1+(x-x_0)/2]$
+to resolve its kink. (b) For $K=S_*=100$, $\nu=0.2$ and $T-t=1$,
+quadrature of the lifted benchmark \eqref{eq:lift-benchmark} and the closed-form value
+\eqref{eq:atm-call} yield the two value differences. The leading
+asymptotic terms in \eqref{eq:atm-feedback-orders} are $24.8414c$ for
+feedback and $33.0794c^2$ for the lift, matching the empirical log--log
+slopes on $[10^{-4},10^{-3}]$ of $0.9995$ and $2.0000$.}
+\label{fig:atm-feedback-orders}
+\end{figure}
+
+% ===== END figures/atm-feedback.tex =====
+
+
+At $c=0.1$, pricing the lifted payoff at external volatility
+adds $0.32653$ to the at-the-money value, whereas dynamic hedging
+generates the remaining $2.15001$ via the feedback integral \eqref{eq:call-feedback}.
+Because the terminal adjustment is of higher order, the share attributable to feedback grows as $c$ decreases.
+
+% ===== END sections/04b-call-and-verification.tex =====
+
+
+% ===== BEGIN sections/05-nonlinear-equilibrium.tex =====
+\section{Endogenous depth and critical scaling in strategic clearing}
+\label{sec:nonlinear-equilibrium}
+
+Whereas Section~\ref{sec:gpc-pricing} takes the impact law $g(S)$ as
+given and reconstructs a hedge, a uniform-price auction makes
+inverse depth endogenous: buyers' preferences and the clearing
+rule jointly determine it through equilibrium demand schedules.
+The settlement rule also changes. A sweep costs $\int S\,dQ$
+because each share trades at its marginal price, whereas
+a supply $q$ in the auction clears at a common price $S(q)$
+and costs $qS(q)$. Varying $q$ therefore compares distinct
+auction outcomes, and on a monotone branch it indexes
+both prices and the division of the marginal unit among buyers.
+
+To see how uniform pricing alters incentives, fix a smooth purchase schedule
+$x(y)$ with $x(0)=0$ at price $F-y$, and a marginal valuation
+$F+v-ax$ with $a>0$. Whereas paying each bid as it is filled yields
+surplus at rate $(v+y-ax)x'$ per unit of price decline, clearing at a
+common price gives the derivative
+\[
+ \frac{d}{dy}\big[(v+y)x-ax^2/2\big]=(v+y-ax)x'+x .
+\]
+For this fixed schedule and endpoint, the extra area $\int_0^Y x(y)\,dy$
+measures the saving on earlier units. In equilibrium, a buyer
+weighs that saving against the units lost to rivals.
+
+This setting belongs to the literature on competition in schedules
+\cite{klemperermeyer1989,kyle1989,rostekyoon2025}. Whereas dynamic
+equilibrium models trace stochastic liquidity risk over time
+\cite{capponi2025liquidity}, we study a single auction under
+complete information. Existing approaches use inverse
+demand equations for general preferences \cite{glebkin2023wealth}
+or numerical shooting under asymmetric capacity constraints
+\cite{holmberg2009}, and an explicit integrating factor appears
+in the symmetric linear-cost case \cite[Sec.~3.1]{philpotthoang2010}.
+For heterogeneous buyers, summing residual depths yields an
+aggregate equation whose integrating factor depends only on the
+number of buyers, which bounds price
+changes before the individual schedules are determined.
+
+The notation now describes a single auction: $F$ denotes
+the common no-trade value, $y=F-S$ the price drop, $q$
+the quantity cleared, and $\mathcal D$ the total depth in
+shares per unit price. In each outcome, $x_i$ and
+$u_i=x_i/q$ denote the allocation and share of buyer $i$.
+
+\subsection{The nonlinear equilibrium problem}
+
+Consider a complete-information, single-asset, uniform-price
+market with $N\geq2$ strategic buyers, each choosing a differentiable
+net demand schedule $x_i(S)$ before an external supply quantity
+$Q_{\rm ext}$ is realized. Agent $i$ has initial asset holdings $e_i$,
+cash $w_i$, and utility $U_i(z,c)$ for asset holdings and cash, with
+$U_{i,c}>0$ on the feasible set $\mathcal F_i\subset\mathbb R^2$
+of post-trade asset and cash holdings. Utilities may be
+heterogeneous and nonseparable, and they may represent reduced-form
+expected utility under fixed beliefs. After settlement, the
+holdings and cash balances are
+\[
+ z_i=e_i+x_i,\qquad c_i=w_i-Sx_i.
+\]
+Define the marginal willingness to pay
+\begin{equation}
+ M_i(S,x)=
+ \frac{U_{i,z}(e_i+x,w_i-Sx)}
+      {U_{i,c}(e_i+x,w_i-Sx)} .
+ \label{eq:eq-mrs}
+\end{equation}
+The market clears when $\sum_i x_i(S)=Q_{\rm ext}$.
+
+Fix a price band $[F-Y,F]\subset(0,\infty)$ with $0<Y<F$,
+and a common no-trade reference $M_i(F,0)=F$, $x_i(F)=0$.
+Schedules are continuous at $F$ and continuously differentiable
+away from $F$. On the positive-supply branch, assume $x_i>0$ and
+\[
+ D_i(S)=-x_i'(S)>0,\qquad
+ D_{-i}(S)=\sum_{j\ne i}D_j(S).
+\]
+Because budget and holding constraints are slack on this branch,
+$(e_i+x_i(S),w_i-Sx_i(S))$ lies in the interior of
+$\mathcal F_i$ for $F-Y<S<F$. We restrict the deviation test to residual purchases $x$ that are feasible at an in-band price $S$---meaning $(e_i+x,w_i-Sx)\in\mathcal F_i$---for prices in $[F-Y,F]$.
+
+When the other buyers' schedules are held fixed, the residual purchase at price $S$
+is $\widetilde x_i=Q_{\rm ext}-\sum_{j\ne i}x_j(S)$,
+which has derivative $D_{-i}(S)$. Differentiating
+$U_i(e_i+\widetilde x_i,w_i-S\widetilde x_i)$ gives
+\[
+ U_{i,c}\{D_{-i}(M_i(S,\widetilde x_i)-S)-\widetilde x_i\}.
+\]
+Thus, at an interior pointwise optimum,
+\begin{equation}
+ D_{-i}(S)\bigl(M_i(S,x_i)-S\bigr)=x_i .
+ \label{eq:eq-foc}
+\end{equation}
+Since a pointwise equilibrium is optimal against the other
+schedules for every supply in the specified support, it also
+maximizes expected utility for any distribution on that support
+for which the expectation exists. Appendix~\ref{app:equilibrium}
+gives sufficient conditions under which these first-order equations
+verify such an equilibrium.
+
+\subsection{Endogenous generalized price coordinates}
+
+Let $\mathcal D=\sum_i D_i>0$ denote total market depth and
+$g=1/\mathcal D$ inverse depth, reserving $D$ for the Gamma
+gap in the pricing equations. With reference price $F$, the
+share coordinate of Section~\ref{sec:gpc} gives
+\begin{equation}
+ q(S)=\int_S^F\mathcal D(p)\,dp=\sum_i x_i(S),\qquad dS=-g\,dq .
+ \label{eq:eq-q}
+\end{equation}
+Continuity of the schedules at $F$ ensures that this possibly improper integral
+is finite. Setting $S_*=F$ and orienting the coordinate toward positive external
+sales yields $q=-\Psi(S)$, which equals the realized supply
+$Q_{\rm ext}$ at clearing. We write $q_b=q(F-Y)>0$, denote the
+inverse map by $S(q)$, and abbreviate $x_i(S(q))$ as $x_i(q)$.
+
+By market clearing, the incremental allocation shares
+$\omega_i=dx_i/dq=D_i/\mathcal D$ satisfy $\sum_i\omega_i=1$.
+Each buyer's inverse residual depth therefore factors as
+\begin{equation}
+ \lambda_i=\frac1{D_{-i}}=\frac{g}{1-\omega_i}.
+ \label{eq:eq-residual}
+\end{equation}
+The factor $1/(1-\omega_i)$ measures the strategic amplification of $g$.
+
+\begin{proposition}[Endogenous impact aggregation]
+\label{prop:eq-aggregation}
+On an interior monotone branch satisfying \eqref{eq:eq-foc},
+put $R_i=x_i/(M_i(S,x_i)-S)>0$. Then
+\begin{equation}
+ g=\frac{N-1}{\sum_jR_j},\qquad
+ \omega_i=1-\frac{(N-1)R_i}{\sum_jR_j}.
+ \label{eq:eq-impact}
+\end{equation}
+Equivalently the inverse demand and allocations obey
+\begin{equation}
+ \frac{dS}{dq}=-\frac{N-1}{\sum_jR_j},\qquad
+ \frac{dx_i}{dq}=1-\frac{(N-1)R_i}{\sum_jR_j}.
+ \label{eq:eq-system}
+\end{equation}
+Conversely a solution of \eqref{eq:eq-system} with the clearing
+normalization, feasible allocations, strictly positive incremental
+shares and positive denominators satisfies the original first-order
+equations.
+\end{proposition}
+\begin{proof}
+Combining the first-order condition \eqref{eq:eq-foc} with the residual depth factorization \eqref{eq:eq-residual} gives $1-\omega_i=gR_i$. Summing over all buyers and using $\sum_i\omega_i=1$ isolates the aggregate response, after which the share coordinate relation \eqref{eq:eq-q} yields the differential system \eqref{eq:eq-system}. Conversely, the same identities recover $D_{-i}=R_i$ and the optimality condition \eqref{eq:eq-foc}.
+\end{proof}
+
+The identity $\sum_i D_{-i}=\sum_i\sum_{j\ne i}D_j=(N-1)\mathcal D$
+counts each buyer's depth once for every rival. Since the first-order condition
+\eqref{eq:eq-foc} gives $R_i=D_{-i}$, the same count supplies
+the factor $N-1$ in the impact aggregation \eqref{eq:eq-impact} and in the log-quantity
+operator $\mathcal L_N$ introduced in Section~\ref{subsec:eq-normal}.
+Meanwhile, the ratios
+$R_i/\sum_j R_j$ determine how buyers divide the next unit.
+
+\subsection{Aggregate normal form of market equilibrium}
+\label{subsec:eq-normal-form}
+\label{subsec:eq-normal}
+
+To separate the aggregate price drop from individual allocations, set $m=N-1$ and define
+\[
+ u_i=\frac{x_i}{q},\qquad A_i(y,x)=F-M_i(F-y,x).
+\]
+Whereas the average shares $u_i>0$ divide the total quantity, the marginal shares $\omega_i$ divide its
+next increment, with each set summing to one. At zero
+purchase the initial endowment is unchanged at every price,
+so $A_i(y,0)=0$. Define the effective loss
+\begin{equation}
+ \mathcal A(y,\boldsymbol u,q)
+ =y-\left(\sum_{i=1}^N
+ \frac{u_i}{y-A_i(y,qu_i)}\right)^{-1}.
+ \label{eq:eq-effective}
+\end{equation}
+Since the first-order condition \eqref{eq:eq-foc} makes the denominators positive,
+$y-\mathcal A$ is the harmonic mean of the valuation surpluses
+$y-A_i$, weighted by the equilibrium shares.
+This average isolates the aggregate price gap as a separate variable, while
+the remaining $N-1$ independent shares describe how buyers divide
+the order.\footnote{The comparison with normal coordinates
+\cite[Sec.~2.6]{tong2015} concerns separating a collective
+variable; because the allocation still enters through $\mathcal A$,
+the equations remain coupled. Resonance here means equality of
+two exponents in a first-order equation in log quantity, with
+no implication of periodic price motion.}
+
+\begin{theorem}[Aggregate normal form]
+\label{thm:eq-normal}
+On the interior branch with the same boundary data and
+feasibility conditions, set $\xi=\log(q/q_b)$. The equilibrium
+equations are equivalent to
+\begin{align}
+ \left(\frac{d}{d\xi}-m\right)y
+   &=-m\mathcal A, \label{eq:eq-normal}\\
+ \frac{du_i}{d\xi}
+   &=1-u_i-\frac{m(y-\mathcal A)u_i}
+                  {y-A_i(y,qu_i)},\qquad q=q_b e^\xi .
+ \label{eq:eq-allocations}
+\end{align}
+\end{theorem}
+\begin{proof}
+Since $R_i=qu_i/(y-A_i)$, the impact formula \eqref{eq:eq-impact} gives
+$qg=m(y-\mathcal A)$. Applying $dy/dq=g$ and the logarithmic derivative
+$d/d\xi=q\,d/dq$ yields the aggregate equation \eqref{eq:eq-normal}.
+Differentiating $x_i=qu_i$ then gives
+$du_i/d\xi=\omega_i-u_i$, which produces the share dynamics \eqref{eq:eq-allocations}.
+Reversing these steps recovers the quantity-coordinate system \eqref{eq:eq-system}, and
+summing the allocation equations preserves
+$\sum_i u_i=1$.
+\end{proof}
+
+In log quantity, $q\,d/dq$ becomes $d/d\xi$, so the aggregate
+operator $\mathcal L_N=d/d\xi-(N-1)$ depends on the number
+of buyers alone. Preferences enter only through the forcing
+$\mathcal A$, which remains coupled to the allocation shares
+by \eqref{eq:eq-allocations}.
+
+\subsection{Exact integral representation and comparison}
+\label{subsec:eq-integral}
+
+\begin{theorem}[Integral representation of equilibrium impact]
+\label{thm:eq-integral}
+Let $y_b=y(q_b)=Y>0$. Along any interior equilibrium branch,
+\begin{equation}
+ y(q)=y_b\left(\frac{q}{q_b}\right)^m
+       +m q^m\int_q^{q_b}
+           \frac{\mathcal A(s)}{s^{m+1}}\,ds,
+ \qquad 0<q\leq q_b ,
+ \label{eq:eq-integral}
+\end{equation}
+where $\mathcal A(s)=\mathcal A(y(s),\boldsymbol u(s),s)$.
+\end{theorem}
+\begin{proof}
+Using the integrating factor for the linear operator, multiply $qy'-my=-m\mathcal A$ by $q^{-m-1}$ and
+integrate $(q^{-m}y)'=-m q^{-m-1}\mathcal A$ from $q$
+to $q_b$.
+\end{proof}
+
+For the aggregate equation in Section~\ref{subsec:eq-normal-form},
+the boundary contributes a power $q^{N-1}$ while the valuation
+losses enter through a positive kernel. Bounds on these losses
+therefore yield comparisons of price responses even when the
+allocation shares are unknown.
+
+\begin{corollary}[Comparison and allocation-independent bounds]
+\label{cor:eq-comparison}
+Fix $N,q_b,y_b$ on two branches. If $\mathcal A_1\leq\mathcal A_2$
+everywhere, then $y_1\leq y_2$ everywhere. On each branch
+\begin{equation}
+ \min_i A_i\leq\mathcal A\leq\max_i A_i,\qquad
+ \mathcal A\geq\sum_i u_i A_i.
+ \label{eq:eq-harmonic-bounds}
+\end{equation}
+If primitive bounds imply $A_-(s)\leq\mathcal A(s)\leq
+A_+(s)$, substituting $A_-$ and $A_+$ for $\mathcal A$
+on the right of \eqref{eq:eq-integral} gives lower and upper
+bounds on the entire inverse-price response.
+\end{corollary}
+\begin{proof}
+Monotonicity and the primitive-bound comparison follow because the kernel in the integral representation \eqref{eq:eq-integral} is positive.
+Moreover, the harmonic mean lies between the minimum and maximum
+of its positive arguments and is no larger than their
+weighted arithmetic mean, which gives \eqref{eq:eq-harmonic-bounds}.
+\end{proof}
+
+After a change in wealth or risk aversion, this comparison
+applies to the recomputed allocations at a common boundary
+anchor.
+
+For identical losses $A_i(y,x)=ax$ with $a>0$, the symmetric
+allocation $x_i=q/N$ gives aggregate loss $aq/N$. For $N>2$
+the solution family is
+\[
+ y(q)=\frac{a(N-1)}{N(N-2)}q+Cq^{N-1};
+\]
+for $N=2$ it is
+\[
+ y(q)=q\left[\frac{y_b}{q_b}+\frac a2\log(q_b/q)\right].
+\]
+As in classical supply-function models
+\cite{klemperermeyer1989,holmberg2008}, the anchor selects
+the integration constant, whereas feasibility and monotonicity
+determine the admissible part of each solution. The logarithm
+for two buyers with linear losses is a special case of the
+scaling law below.
+
+\subsection{Collective scaling and resonance}
+
+Moving from linear losses to power-law asymptotics near the no-trade point, suppose $\mathcal A\geq0$ on the branch and, for some $b>0$ and
+$\beta>0$, $\mathcal A(q)\sim bq^\beta$ as $q\downarrow0$.
+The units of $b$ depend on the exponent, and all logarithms
+below have dimensionless arguments.
+
+\begin{theorem}[Aggregate scaling classification]
+\label{thm:eq-scaling}
+For $m=N-1$, the leading terms depend on the position of $\beta$ relative to $m$.
+\begin{align*}
+ \beta<m:\quad&
+ y(q)\sim\frac{mb}{m-\beta}q^\beta,\qquad
+ g(q)\sim\frac{m\beta b}{m-\beta}q^{\beta-1},\\
+ \beta=m:\quad&
+ y(q)\sim mbq^m\log(q_b/q),\qquad
+ g(q)\sim m^2bq^{m-1}\log(q_b/q),\\
+ \beta>m:\quad&
+ y(q)\sim Cq^m,\qquad g(q)\sim mCq^{m-1},
+\end{align*}
+where in the last case
+\[
+ C=\frac{y_b}{q_b^m}
+ +m\int_0^{q_b}\frac{\mathcal A(s)}{s^{m+1}}\,ds>0 .
+\]
+For fixed positive reference scales $y_{\rm ref},q_{\rm ref}$,
+the logarithmic price-response exponent
+\[
+ r_{\rm imp}=\lim_{q\downarrow0}
+ \frac{\log(y(q)/y_{\rm ref})}{\log(q/q_{\rm ref})}
+\]
+is $r_{\rm imp}=\min\{\beta,N-1\}$.
+\end{theorem}
+\begin{proof}
+The leading order is determined by whether the loss integral in the integral representation diverges or converges at zero. For $\beta<m$, comparing the integrand with
+$(b\pm\epsilon)s^{\beta-m-1}$ near zero shows that the
+integral in \eqref{eq:eq-integral} is asymptotic to
+$bq^{\beta-m}/(m-\beta)$, whose contribution dominates the
+boundary term. For $\beta=m$, the integral diverges logarithmically and is asymptotic to
+$b\log(q_b/q)$. For $\beta>m$, it converges at zero, and the
+positive boundary term ensures $C>0$.
+In each case, substituting the asymptotics for $y$ and
+$\mathcal A$ into the exact identity $qg=m(y-\mathcal A)$ yields the derivative asymptotics without differentiating
+an uncontrolled remainder. Taking logs gives the exponent.
+\end{proof}
+
+\paragraph{Scaling resonance.}
+In logarithmic quantity, the homogeneous mode of the aggregate operator
+$\mathcal L_N$ is $e^{m\xi}$ with $m=N-1$, whereas the leading
+forcing is proportional to $e^{\beta\xi}$. When $\beta=m$,
+these exponents coincide, so the particular response is
+proportional to $\xi e^{m\xi}$ and
+returning to quantity gives the critical factor
+$q^m\log(q_b/q)$.
+
+Because the aggregate loss depends on the allocation shares, which are
+themselves part of the equilibrium, identifying the critical
+regime from preferences alone requires controlling the
+loss as the allocation varies. The harmonic-mean bounds allow
+this comparison when individual losses have a common leading
+order $r>0$ and positive coefficients $a_i$ satisfying
+\begin{equation}
+ A_i(y,x)=a_i x^r(1+o(1))
+ \quad\text{as }(y,x)\to(0,0),\quad x>0.
+ \label{eq:eq-primitive}
+\end{equation}
+
+\begin{theorem}[Primitive scaling and critical allocation]
+\label{thm:eq-primitive}
+Assume \eqref{eq:eq-primitive} holds uniformly over the feasible
+approach region, with $A_i(y,0)=0$ and $A_i\ge0$ along the
+entire branch. Then every interior monotone
+equilibrium branch has
+\[
+ y(q)=
+ \begin{cases}
+ \Theta(q^r), & r<m,\\
+ \Theta(q^m\log(q_b/q)), & r=m,\\
+ \Theta(q^m), & r>m ,
+ \end{cases}
+ \qquad r_{\rm imp}=\min\{r,N-1\}.
+\]
+If $r\geq m$, then $u_i\to1/N$ for all $i$.
+In the critical case $r=m$,
+\begin{equation}
+ y(q)\sim\frac{(N-1)\sum_i a_i}{N^N}
+ q^{N-1}\log(q_b/q).
+ \label{eq:eq-critical}
+\end{equation}
+\end{theorem}
+\begin{proof}
+First, uniform two-sided power bounds on the aggregate loss fix the scaling orders of the price drop directly from the integral representation; when individual losses are negligible relative to the price drop, the allocation shares converge to equal division, which fixes the critical prefactor. By the harmonic-mean bounds \eqref{eq:eq-harmonic-bounds} and the uniform hypothesis,
+for sufficiently small $q$ and positive constants $c_-,c_+$,
+\[
+ c_-q^r\leq\mathcal A(q)\leq c_+q^r.
+\]
+Here the lower bound follows from
+$\sum_i u_i A_i\geq \frac12(\min_i a_i)q^r
+\sum_i u_i^{r+1}$ and $\sum_i u_i^{r+1}\geq N^{-r}$, whereas
+the upper bound follows from $x_i\leq q$.
+Substituting these bounds into the integral representation \eqref{eq:eq-integral} gives the
+three scaling orders and the logarithmic exponent. For $r>m$,
+the positive boundary term and the nonnegative aggregate loss guarantee
+a positive limiting coefficient.
+
+For $r\geq m$, these orders imply $\max_i A_i/y\to0$,
+so the allocation dynamics \eqref{eq:eq-allocations} reduce to
+$du_i/d\xi=1-Nu_i+\epsilon_i(\xi)$ with
+$\epsilon_i(\xi)\to0$. Boundedness at $\xi=-\infty$
+eliminates the growing backward homogeneous mode, giving
+\[
+ u_i(\xi)-1/N=\int_{-\infty}^{\xi}
+ e^{-N(\xi-s)}\epsilon_i(s)\,ds\longrightarrow0 .
+\]
+Expanding the harmonic mean in the effective loss \eqref{eq:eq-effective},
+uniformly for weights in the simplex, yields
+$\mathcal A=\sum_i u_i A_i+
+O((\max_i A_i)^2/y)$.
+Thus when $r=m$,
+$\mathcal A(q)\sim(\sum_i a_i)q^m/N^{m+1}$, and
+the critical case of Theorem~\ref{thm:eq-scaling}
+gives \eqref{eq:eq-critical}.
+\end{proof}
+
+In the subcritical regime, although the primitive losses still determine
+the order of price displacement, the leading coefficient
+also depends on the limiting allocation. For positive finite
+curvature, Theorem~\ref{thm:eq-regular-exist} in
+Appendix~\ref{app:equilibrium} supplies these limiting shares
+along a regular branch. If the primitive orders $r_i$ differ across buyers,
+the allocation also determines which individual losses dominate.
+
+\paragraph{Positive curvature and the two-buyer singularity.}
+For smooth utilities, assume a strictly positive marginal valuation
+loss at the endowment and write
+\[
+ a_i=-\partial_x M_i(F,0)
+ =-\frac{U_{i,zz}-2FU_{i,zc}+F^2U_{i,cc}}{U_{i,c}}>0,
+\]
+with derivatives evaluated at $(e_i,w_i)$.
+The no-trade condition $U_{i,z}=FU_{i,c}$ at the endowment gives this
+expression, while continuity of $\partial_x A_i$ together with
+$A_i(y,0)=0$ yields $r=1$. For $N\geq3$, the price displacement
+is linear in quantity, and inverse depth tends to a finite
+positive constant along the regular branch. For $N=2$, however, the
+exponents coincide at $r=m=1$, so
+Theorems~\ref{thm:eq-scaling} and~\ref{thm:eq-primitive} give
+\begin{equation}
+ y(q)\sim\frac{a_1+a_2}{4}q\log(q_b/q),\qquad
+ g(q)\sim\frac{a_1+a_2}{4}\log(q_b/q).
+ \label{eq:eq-duopoly}
+\end{equation}
+Consequently, total market depth vanishes, $\mathcal D=1/g\to0$, at the common no-trade endpoint.
+When buyers have identical linear losses, converting the single-firm
+quantity in \cite[Eq.~(10)]{philpotthoang2010} to $q/2$
+recovers the coefficient $a/2$; when losses are heterogeneous, the
+limiting equal shares $u_i\to1/2$ determine the coefficient in
+\eqref{eq:eq-duopoly}.
+
+\paragraph{Subleading asymptotics and the two-buyer intercept.}
+For identical linear losses, the symmetric solution in
+Section~\ref{subsec:eq-integral} gives the exact expansion
+$g(q)=(a/2)\log(q_b/q)+Y/q_b-a/2$. Extending this constant intercept to heterogeneous buyers requires controlling how fast the allocation shares approach equal division:
+a quadratic bound on the nonlinear remainder of each loss suffices
+for a finite intercept to exist even as the shares vary.
+
+\begin{theorem}[Finite intercept for two buyers]
+\label{thm:eq-intercept}
+Consider an interior monotone branch as in
+Theorem~\ref{thm:eq-primitive} with $N=2$ and $r=1$.
+Suppose that, for all sufficiently small $y,x\ge0$,
+\begin{equation}
+ |A_i(y,x)-a_i x|\le K_{i,1}xy+K_{i,2}x^2,\qquad i=1,2,
+ \label{eq:eq-loss-remainder}
+\end{equation}
+for finite nonnegative constants $K_{i,1},K_{i,2}$ and
+$a_i>0$. Put $L=\log(q_b/q)$ and $b=(a_1+a_2)/4$.
+There is a finite constant $C_*$ such that, as $q\downarrow0$,
+\begin{equation}
+ \frac{y(q)}q=bL+C_*+b+O(L^{-1}),\qquad
+ g(q)=bL+C_*+O(L^{-1}).
+ \label{eq:eq-intercept}
+\end{equation}
+In particular, \eqref{eq:eq-loss-remainder} holds for $C^2$
+losses near the origin with $A_i(y,0)=0$ and
+$\partial_x A_i(0,0)=a_i$.
+\end{theorem}
+
+Appendix~\ref{subsec:eq-intercept} proves this theorem by isolating an exact
+derivative of a weighted sum of squared shares, which leaves an
+integrable remainder; by contrast, a $C^1$ counterexample constructed there still obeys the leading two-buyer logarithmic law
+\eqref{eq:eq-duopoly} while producing a divergent residual of order $\log L$.
+Figure~\ref{fig:collective-scaling} maps the scaling regimes in panel (a),
+where the filled dot marks the two-buyer resonance. Panel (b) contrasts
+the two-buyer finite-intercept regime with the regular branches for three and four buyers
+in the inset. In the main plot, the difference between inverse depth and
+$bL$ converges toward $C_*$, varying by less than $3\times10^{-5}$
+between $L=100$ and $L=150$ as it settles near $6.12$.
+
+
+% ===== BEGIN figures/collective-scaling.tex =====
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.92\linewidth,height=5.2cm,xmin=1.7,xmax=5.3,
+ ymin=0,ymax=4.6,xlabel={Active buyers $N$},ylabel={Primitive exponent $r$},
+ xtick={2,3,4,5},ytick={1,2,3,4},axis lines=left,
+ tick label style={font=\scriptsize},label style={font=\small},
+ title={(a) Scaling regimes},title style={font=\small},clip=false]
+ \addplot[black,thin,densely dashed] coordinates {(2,1) (5,4)};
+ \addplot[black,thin,densely dotted] coordinates {(1.7,1) (5.3,1)};
+ \addplot[black,only marks,mark=o,mark size=2pt] coordinates {(2,1) (3,2) (4,3) (5,4)};
+ \addplot[black,only marks,mark=*,mark size=2.2pt] coordinates {(2,1)};
+ \node[font=\scriptsize,align=center] at (axis cs:2.65,3.7) {$r>m$\\$y=\Theta(q^m)$};
+ \node[font=\scriptsize,align=center] at (axis cs:4.4,1.7) {$r<m$\\$y=\Theta(q^r)$};
+ \node[font=\scriptsize,anchor=west] at (axis cs:2.07,.68) {$(2,1)$};
+ \node[font=\scriptsize,anchor=south,rotate=29] at (axis cs:4.35,3.40) {$r=m$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=depth,width=.92\linewidth,height=5.2cm,
+ xmin=0,xmax=150,ymin=0,ymax=100,xlabel={$\log(q_b/q)$},ylabel={Inverse depth $g$},
+ xtick={0,50,100,150},ytick={0,25,50,75,100},axis lines=left,
+ tick label style={font=\scriptsize},label style={font=\small},
+ title={(b) Heterogeneous clearing},title style={font=\small},
+ legend style={at={(.98,.05)},anchor=south east,draw=none,fill=none,font=\scriptsize,legend cell align=left},
+ clip=false]
+ \addplot[black,thick] coordinates {(0,6.1162265) (1,6.6667703) (2,7.217004) (3,7.7671192) (5,8.8672352) (8,10.517334) (10,11.617382) (15,14.36747) (20,17.117531) (25,19.867575) (30,22.617609) (35,25.367635) (40,28.117656) (45,30.867674) (50,33.617688) (55,36.367701) (60,39.117712) (65,41.867721) (70,44.617729) (75,47.367736) (80,50.117743) (85,52.867748) (90,55.617754) (95,58.367758) (100,61.117763) (105,63.867767) (110,66.61777) (115,69.367774) (120,72.117777) (125,74.867779) (130,77.617782) (135,80.367785) (140,83.117787) (145,85.867789) (150,88.617791)};
+ \addlegendentry{BVP, $N=2$}
+ \addplot[black,densely dashed,domain=0:150,samples=2] {.55*x};
+ \addlegendentry{$0.55\log(q_b/q)$}
+\end{axis}
+\begin{axis}[at={(depth.north west)},anchor=north west,xshift=8mm,yshift=-5.5mm,
+ width=3.1cm,height=2.6cm,xmin=0,xmax=20,ymin=.35,ymax=.85,
+ axis lines=left,xtick={0,10,20},ytick={.4,.8},
+ tick label style={font=\tiny},label style={font=\tiny},
+ xlabel={$L$},title={Regular branches},title style={font=\scriptsize},
+ axis background/.style={fill=white},clip=false]
+ \addplot[black,thick] coordinates {(0,0.74375776) (0.1,0.74621253) (0.25,0.74943188) (0.5,0.75376249) (0.75,0.75706541) (1,0.75958274) (1.5,0.76295894) (2,0.76491137) (3,0.76668263) (4,0.76726203) (6,0.7675054) (8,0.76752746) (10,0.76752886) (12,0.76752882) (15,0.76752878) (20,0.76752877)};
+ \addplot[black,densely dashed,thick] coordinates {(0,0.42133195) (0.1,0.42539406) (0.25,0.43014531) (0.5,0.43545822) (0.75,0.43862815) (1,0.44049378) (1.5,0.44217645) (2,0.44266561) (3,0.44273194) (4,0.44264649) (6,0.4425785) (8,0.44256782) (10,0.44256634) (12,0.44256614) (15,0.44256611) (20,0.44256611)};
+ \node[font=\tiny,anchor=south east] at (axis cs:19,.76753) {$N=3$};
+ \node[font=\tiny,anchor=south east] at (axis cs:19,.44257) {$N=4$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Collective scaling and inverse depth.
+(a) The filled dot marks two-buyer resonance along the critical line $r=N-1$
+(Theorem~\ref{thm:eq-primitive}).
+(b) All numerical solutions of the boundary-value problem (BVP)
+use $F=1$ and quadratic losses $A_i(y,x)=a_i x+b_i x^2$.
+The main panel plots $N=2$ with $(a_1,a_2)=(0.8,1.4)$, $(b_1,b_2)=(0.3,0.1)$, $Y=0.05$ and
+$q_b=0.0075$, alongside the leading dashed line $0.55L$ where $L=\log(q_b/q)$;
+its secant slope on $[100,150]$ is $0.550001$, with
+$g-0.55L=6.11779$ at $L=150$. The inset shows regular branches with $Y=0.02$ and
+$q_b/Y=1.015/g_0$, taking $N=3$ with $(a_i)=(0.7,1.1,1.8)$ and
+$(b_i)=(0.2,0.4,0.1)$, and $N=4$ with $(a_i)=(0.7,1.1,1.4,1.8)$
+and $(b_i)=(0.2,0.4,0.25,0.1)$. Solving the limiting slope system \eqref{eq:eq-regular-slopes}
+in Appendix~\ref{subsec:regular-branches} under $\sum_i\alpha_i=1$ yields $g_0\simeq0.767529$
+and $0.442566$, respectively. We solved the boundary-value problems
+by collocation, and raising the truncation cutoff from 180 to 240 for
+$N=2$ and from 165 to 190 for $N=3,4$ changed $g$ by less
+than $2\times10^{-11}$ at every plotted point.}
+\label{fig:collective-scaling}
+\end{figure}
+
+% ===== END figures/collective-scaling.tex =====
+
+
+\subsection{Equilibrium validity and boundary selection}
+
+Appendix~\ref{app:equilibrium} establishes when these first-order branches form valid equilibria and how the boundary anchor selects them. Proposition~\ref{prop:eq-optimal}
+verifies global-in-band optimality on $[F-Y,F]$ whenever $\partial_x M_i\le0$ across
+feasible residual quantities and the feasible residual-price sets form intervals.
+With the second anchor fixed, Theorem~\ref{thm:eq-unique} shows that at most one interior branch connects
+the no-trade point to $(Y,q_b)$, while for $N\ge3$ and $N=2$,
+Theorems~\ref{thm:eq-regular-exist} and~\ref{thm:eq-two-exist}
+establish local existence near regular anchors and across a range of
+small anchors, respectively.
+
+Economically, a price floor $F-Y$ and maximum supply $q_b$ fix this second
+anchor whenever buyers absorb that supply at the floor with slack
+individual constraints \cite{andersonhu2008,holmberg2008}.
+For two buyers, marginal valuation losses alone fix the leading logarithmic slope,
+whereas the intercept expansion \eqref{eq:eq-intercept} also depends
+on the anchor.
+
+% ===== END sections/05-nonlinear-equilibrium.tex =====
+
+
+% ===== BEGIN sections/06-conclusion.tex =====
+\section{Scope, obstructions and open problems}
+\label{sec:conclusion}
+
+\subsection{Three diagnostic criteria}
+
+\paragraph{I. State sufficiency.}
+By the scalar-closure criterion in Proposition~\ref{prop:micro-closure}, a common
+share coordinate requires a common residual density on accessible
+prices. Full closure also requires the quote to determine the
+admissible order sizes, while reversibility requires consistent
+updates in both directions.
+
+\paragraph{II. Integrability and potentials.}
+For a smooth nonsingular response $d\boldsymbol S=G(\boldsymbol S)d\boldsymbol Q$, a local share coordinate
+exists near $\boldsymbol S_0$ exactly when each row of $G^{-1}d\boldsymbol S$ is closed on a
+neighborhood of $\boldsymbol S_0$: differentiation gives necessity, while the
+Poincar\'e lemma on a small ball and the inverse function
+theorem give sufficiency. Global inversion requires exactness and
+injectivity, whereas a cost potential requires a separate test of
+the settlement form.
+
+\paragraph{III. Economic reconstruction.}
+Settlement rules govern reconstruction: a pure sweep carries signed
+payment $\int S\,dQ$, whereas a uniform-price auction settles at $qS(q)$.
+Accordingly, a reconstructed hedge must satisfy the Gamma gap,
+financing and delivery conditions, while auction schedules must
+clear with feasible allocations and satisfy each buyer's residual
+optimality condition.
+
+\subsection{Open mathematical problems}
+
+\paragraph{Multi-asset response and recovery.}
+Because a price loop can leave residual inventory when the share
+forms fail to integrate, the problem is to determine which recovery
+laws and trading-rate bounds ensure nonnegative round-trip costs
+including liquidation.
+
+\paragraph{Additional state variables.}
+A second problem is to identify the queue, inventory or memory
+variables needed to predict the next quote and payment, together
+with the drift and quadratic-variation terms that survive after
+own-order motion cancels in stochastic coordinates.
+
+\paragraph{Other pricing and clearing mechanisms.}
+Beyond the local contact-linearization test of Theorem~\ref{thm:mixed-classification}, one
+seeks pricing transformations that admit a global inverse and an
+admissible hedge. In auctions, the aggregate equations likewise
+require matching conditions when buyers enter, reach capacity or
+switch sides.
+
+\subsection{Conclusion}
+
+In a pure sweep, two books at the same ask give the same final
+price for every buy order admissible in both precisely when their
+cumulative depths agree on the common range, in which case marginal
+settlement also fixes the payment.
+
+For a hedger, those net share and signed payment increments select
+the two balances that every local first-order contact linearization
+in the class of Theorem~\ref{thm:mixed-classification} must respect. Passing from the
+potential equation to the differentiated slope equation identifies
+the diffusivity and the derivative of the cash term $K_0$ while
+leaving an additive constant in $K_0$ undetermined, so two models
+with the same slope equation can give different local pricing rates.
+For competing buyers, the settlement rule determines which shares a
+price change revalues, so the number of active buyers enters the
+aggregate equation before any particular loss function is chosen.
+
+For the trader facing the best ask, a usable coordinate must
+predict both the fill and the payment. In further work, we will use
+these structural correspondences between analytical mechanics and
+market microstructure to formulate and solve three classes of problems.
+In execution, we will separate endpoint payments from path costs
+to test whether a round trip can become profitable as liquidity recovers.
+In pricing, we will use trading invariants and contact transformations
+to characterize when a local solution admits both a global inverse and a financed
+hedge. In clearing, we will vary the points where capacities bind
+to trace how allocations shift, and use total derivatives to isolate
+the effect of terminal payments on bidding incentives.
+
+Because a choice of coordinate alone cannot determine how price impact
+scales with order size, explaining a square-root response in this
+framework would require showing which entry and
+replenishment rules select the exponent $1/2$.
+
+% ===== END sections/06-conclusion.tex =====
+
+
+\appendix
+
+% ===== BEGIN sections/appendix-equilibrium.tex =====
+\section{Equilibrium verification and local existence}
+\label{app:equilibrium}
+
+We provide the proofs supporting Section~\ref{sec:nonlinear-equilibrium}.
+Verification and existence are formulated for the interior monotone
+branch on $[F-Y,F]$, under the specified utility domains,
+anchor conditions and feasible residual-price deviations within
+that band.
+
+\subsection{Verification of pointwise optimality}
+
+\begin{proposition}[A sufficient global-in-band optimality condition]
+\label{prop:eq-optimal}
+Suppose an interior branch satisfies \eqref{eq:eq-foc}
+and $D_{-i}>0$. For each realized supply suppose the
+feasible residual-price set in the band is an interval
+containing its candidate clearing price. Suppose
+$M_i(S,x)$ is nonincreasing in $x$ throughout the
+relevant feasible quantity interval containing both
+the candidate and the residual deviation. Then the
+branch is a pointwise equilibrium against feasible
+deviations in the band.
+\end{proposition}
+\begin{proof}
+Fix a realized external supply $q_0$ and its candidate
+clearing price $S_0$. The residual deviation satisfies
+$\widetilde x_i(S)=q_0-\sum_{j\ne i}x_j(S)$ and
+$\widetilde x_i-x_i=q_0-\sum_jx_j(S)$.
+Differentiating the deviating utility along the residual
+curve and applying the first-order condition \eqref{eq:eq-foc}, we find that
+its derivative divided by the positive marginal utility $U_{i,c}$ at
+the deviating allocation is
+\[
+ D_{-i}\bigl[M_i(S,\widetilde x_i)-M_i(S,x_i)\bigr]
+ -(\widetilde x_i-x_i).
+\]
+This expression is positive when $\widetilde x_i-x_i<0$ and negative
+when $\widetilde x_i-x_i>0$. Because total demand is strictly
+decreasing in price, these signs occur for $S<S_0$
+and $S>S_0$, respectively. Continuity and connectedness
+of the feasible residual-price interval then ensure that the global
+maximum is attained there, including at any endpoints. Every admissible
+schedule deviation clearing in this interval is
+represented by such a residual choice.
+Finally, pointwise optimality implies ex ante optimality for any
+supply distribution on the support with well-defined
+expected utility.
+\end{proof}
+
+The sign argument relies on the monotonicity of $M_i$ throughout
+the interval between the candidate and deviating purchases.
+
+\subsection{Boundary uniqueness}
+
+Set $y=F-S$, $m=N-1$, and define
+\[
+ B=\frac1m\boldsymbol1\boldsymbol1^{\mathsf T}-I,\qquad
+ B^{-1}=\boldsymbol1\boldsymbol1^{\mathsf T}-I .
+\]
+In the price-deviation variable the system becomes
+\begin{equation}
+ \frac{d\boldsymbol x}{dy}=B\boldsymbol R,\qquad
+ R_i(y,x)=\frac{x}{y-A_i(y,x)} .
+ \label{eq:eq-price-ode}
+\end{equation}
+Assume $\partial_xA_i\geq0$ on the relevant feasible
+quantity intervals, which contain the segment between
+any two candidate allocations at each fixed price.
+Because denominators along both candidate paths are positive, they
+remain positive on that entire segment, and
+\[
+ \partial_xR_i=
+ \frac{y-A_i+x\partial_xA_i}{(y-A_i)^2}>0.
+\]
+
+\begin{theorem}[Uniqueness with an aggregate boundary anchor]
+\label{thm:eq-unique}
+Under the stated monotonicity assumptions, at most one
+interior monotone branch of \eqref{eq:eq-price-ode}
+on $[0,Y]$ is continuous at zero with
+$\boldsymbol x(0)=\boldsymbol0$ and
+$\sum_i x_i(Y)=q_b$.
+\end{theorem}
+\begin{proof}
+For the difference $\boldsymbol\Delta$ between two solutions,
+the mean value formula yields $\boldsymbol\Delta'=B\Lambda
+\boldsymbol\Delta$, where $\Lambda$ is diagonal and strictly positive.
+The quadratic form
+\[
+ E=\tfrac12\boldsymbol\Delta^{\mathsf T}B^{-1}\boldsymbol\Delta
+   =\tfrac12\left[(\boldsymbol1^{\mathsf T}\boldsymbol\Delta)^2
+                          -\|\boldsymbol\Delta\|^2\right]
+\]
+satisfies $E'=\boldsymbol\Delta^{\mathsf T}\Lambda\boldsymbol\Delta
+\geq0$ on $(0,Y]$. By continuity $E(0)=0$, whereas the
+common aggregate boundary condition enforces $E(Y)=-\|\boldsymbol\Delta(Y)\|^2/2
+\leq0$. Hence $E$ vanishes identically. Strict positivity
+of $\Lambda$ then implies $\boldsymbol\Delta=0$ on the interior,
+and continuity extends this equality to zero.
+This argument relies on the properties of the coefficients on $(0,Y]$ together with
+continuity of the schedules at the endpoint.
+\end{proof}
+
+\subsection{Regular local branches for three or more buyers}\label{subsec:regular-branches}
+
+Retain the monotonicity and feasibility hypotheses above.
+Assume each $A_i$ is of class $C^2$ near $(0,0)$ in the nonnegative
+quadrant, satisfies $A_i(y,0)=0$ and $\partial_xA_i(0,0)=a_i>0$,
+and admits a $C^2$ extension to an open neighborhood of the
+origin in $\mathbb R^2$. We invoke this extension to apply the
+unstable-manifold theorem, subsequently restricting the resulting schedules
+to feasible quantities.
+Define
+\[
+ \zeta_i=x_i/y,\qquad t=\log(y/y_{\rm ref}),\qquad
+ \widehat R_i(y,\zeta_i)=\frac{\zeta_i}{1-A_i(y,y\zeta_i)/y},
+\]
+where $y_{\rm ref}>0$ is fixed. Here $\zeta_i$ has units of
+quantity per price, while $t$ measures log price displacement.
+Since
+\[
+ \frac{A_i(y,y\zeta_i)}y=
+ \zeta_i\int_0^1\partial_x A_i(y,\theta y\zeta_i)\,d\theta,
+\]
+the extension is $C^1$ near each point $(0,\zeta_i)$ with
+$1-a_i \zeta_i>0$, with $\widehat R_i(0,\zeta_i)=\zeta_i/(1-a_i \zeta_i)$.
+In these desingularized variables, the price-deviation system \eqref{eq:eq-price-ode} is equivalent to
+\begin{equation}
+ \dot y=y,\qquad
+ \dot{\boldsymbol{\zeta}}=B\widehat{\boldsymbol R}(y,\boldsymbol{\zeta})
+                     -\boldsymbol{\zeta} .
+ \label{eq:eq-desingular}
+\end{equation}
+
+At a positive equilibrium $(0,\boldsymbol{\zeta}^*)$ of this
+system, let $\mathcal D_0=\sum_i \zeta_i^*$, $g_0=1/\mathcal D_0$, and
+$\alpha_i=\zeta_i^*/\mathcal D_0$. Multiplying by $B^{-1}$ yields
+$\zeta_i^*/(1-a_i \zeta_i^*)=\mathcal D_0-\zeta_i^*$, which simplifies to
+\begin{equation}
+ g_0=\frac{a_i\alpha_i(1-\alpha_i)}{1-2\alpha_i},
+ \qquad
+ \alpha_i=\frac{a_i+2g_0-\sqrt{a_i^2+4g_0^2}}{2a_i}.
+ \label{eq:eq-regular-slopes}
+\end{equation}
+The positive solution satisfies $0<\alpha_i<1/2$.
+Because each displayed $\alpha_i$ increases strictly from zero
+to $1/2$ as $g_0$ runs from zero to infinity,
+the market-clearing condition $\sum_i\alpha_i=1$ admits a unique finite positive solution
+for $N\geq3$, whereas no solution exists for $N=2$.
+
+At this equilibrium, the $\zeta$-block of the linearization
+is $B\Lambda-I$, with
+\[
+ \Lambda=\operatorname{diag}(\ell_i),\qquad
+ \ell_i=(1-a_i \zeta_i^*)^{-2}
+ =((1-\alpha_i)/\alpha_i)^2.
+\]
+Since $B\Lambda$ is similar to the symmetric matrix $\Lambda^{1/2}B\Lambda^{1/2}$, it shares the
+inertia of $B$, having one positive and $N-1$ negative
+eigenvalues. Its positive eigenvalue $\lambda_+$ satisfies
+\[
+ \sum_i\frac{\ell_i}{\lambda_++\ell_i}=N-1 .
+\]
+Evaluating at $\lambda=1$ shows that the left-hand side exceeds $N-1$, since
+\[
+ \sum_i\frac1{1+\ell_i}
+ =\sum_i\frac{\alpha_i^2}{\alpha_i^2+(1-\alpha_i)^2}<1 .
+\]
+For $0<\alpha_i<1/2$, the denominator exceeds
+$\alpha_i$ by $(1-\alpha_i)(1-2\alpha_i)>0$, which makes each fraction
+strictly less than $\alpha_i$. Because the allocation shares sum to one, the sum is strictly bounded above by one, establishing that $\lambda_+>1$.
+The corresponding eigenvector has strictly positive
+entries proportional to $(\lambda_++\ell_i)^{-1}$.
+Together with the decoupled equation $\dot y=y$, the full linearization has two
+unstable and $N-1$ stable directions.
+
+\begin{theorem}[Regular local existence and selection]
+\label{thm:eq-regular-exist}
+For $N\geq3$ under these assumptions, suppose budget and
+holding conditions permit the one-sided local branch
+near the no-trade allocation. There exist
+$\varepsilon,\eta>0$ such that for every $0<Y<\varepsilon$
+and $|q_b/Y-\mathcal D_0|<\eta$ there is an interior monotone
+branch on $[0,Y]$ with total quantity $q_b$ at $Y$.
+It is unique under Theorem~\ref{thm:eq-unique}, and
+$x_i(y)=\zeta_i^*y+o(y)$, $y(q)\sim g_0 q$, $g(q)\to g_0$.
+\end{theorem}
+\begin{proof}
+The hyperbolic equilibrium of the desingularized system \eqref{eq:eq-desingular}
+has a two-dimensional local unstable manifold.
+Its tangent space contains the positive $\zeta$ eigenvector
+with $y$-component zero, as well as a direction with
+nonzero $y$-component, since the invariant subspace
+$y=0$ has only one unstable direction. Thus the map
+$(y,\boldsymbol{\zeta})\mapsto(y,\sum_i \zeta_i)$ has nonsingular
+differential on the unstable tangent space.
+The inverse function theorem gives a local chart
+containing a rectangle about $(0,\mathcal D_0)$.
+Each anchor in a sufficiently small rectangle selects
+a point of the manifold at $y=Y$ whose backward orbit
+stays in a local neighborhood and converges to the
+equilibrium. The $y$-component remains positive at
+finite backward times. Shrink the neighborhood so
+that $\zeta_i>0$, $1-A_i(y,y\zeta_i)/y>0$, and
+$(B\widehat{\boldsymbol R})_i>0$, all of which hold
+at the equilibrium. Thus $x_i=y\zeta_i$ is positive and
+strictly increasing in $y$ throughout the feasible
+branch. Convergence gives the $x_i$ asymptotics,
+and $\sum_i x_i'\to \mathcal D_0$ yields the inverse-depth limit.
+The boundary uniqueness theorem applies.
+\end{proof}
+
+Proposition~\ref{prop:eq-optimal} verifies that these branches are
+pointwise equilibria under its feasibility assumptions.
+
+\subsection{Singular local branches for two buyers}
+
+When $N=2$, the price-deviation system \eqref{eq:eq-price-ode} reduces to
+$x_1'=R_2,\ x_2'=R_1$ in the price-drop variable $y$.
+For small $y,x\geq0$, assume that
+\[
+ 0<a_-\leq\partial_xA_i(y,x)\leq a_+,
+\]
+with each $A_i$ continuously differentiable near this region,
+$A_i(y,0)=0$, and the preceding feasibility and monotonicity conditions
+in force. Choose $Y>0$ small enough that the construction remains
+feasible within this neighborhood, and suppose the boundary anchor $s_0=q_b/Y$ satisfies
+$0<s_0<1/(2a_+)$.
+In terms of the reversed log-price parameter $\tau=\log(Y/y)$ and normalized demands $\zeta_i=x_i/y$,
+the system becomes
+\[
+ \frac{d\zeta_1}{d\tau}=\zeta_1-\widehat R_2,\qquad
+ \frac{d\zeta_2}{d\tau}=\zeta_2-\widehat R_1,\qquad
+ y=Ye^{-\tau}.
+\]
+Before either component leaves the nonnegative quadrant, the
+total normalized demand $s=\zeta_1+\zeta_2$ satisfies
+\[
+ -2a_+s^2\leq \frac{ds}{d\tau}\leq-\frac{a_-}{2}s^2 .
+\]
+Because $A_i(y,y\zeta_i)/y$ lies between $a_-\zeta_i$
+and $a_+\zeta_i$, we have $ds/d\tau=-\sum_i(\widehat R_i-\zeta_i)$.
+Whenever $s\leq s_0$, the denominators strictly exceed $1/2$,
+which keeps the right-hand side nonpositive and traps the sum
+in this region. Applying $s^2/2\leq\sum_i \zeta_i^2\leq s^2$
+yields both differential inequalities. Consequently, $s$ cannot
+vanish at any finite time, and every surviving solution satisfies
+$s=\Theta((1+\tau)^{-1})$.
+
+\begin{theorem}[Two-buyer local existence and selection]
+\label{thm:eq-two-exist}
+For the preceding small anchors and hypotheses there
+exists a unique interior monotone branch continuous
+at zero with the given aggregate boundary. For
+$a_i=\partial_xA_i(0,0)>0$, its inverse response has
+the critical asymptotic \eqref{eq:eq-duopoly}.
+\end{theorem}
+\begin{proof}
+Shoot backward from the segment of initial data
+$\zeta_1(0)=h$, $\zeta_2(0)=s_0-h$, where $0\leq h\leq s_0$.
+Trajectories that exit the nonnegative quadrant in finite time
+across the first or second axis form disjoint, relatively open sets.
+At each axis the surviving component remains strictly positive
+while the vanishing component has a strictly negative derivative,
+so that exit is transverse and stable under small perturbations.
+Because trajectories from the two endpoints exit immediately,
+both open sets are nonempty.
+The uniform bounds on $s$ and the denominators, together with
+regularity of the vector field for finite $\tau$, prevent any other
+finite-time breakdown.
+Since the initial interval is connected, the two disjoint open
+sets cannot cover it. Hence at least one initial state remains
+strictly positive for all finite $\tau$, ensuring $x_i=y\zeta_i\to0$.
+Along this trajectory, $x_1'=R_2>0$ and $x_2'=R_1>0$ with respect to $y$.
+This yields the desired branch, whose uniqueness follows from
+Theorem~\ref{thm:eq-unique}. Because the primitive derivatives are continuous
+at the origin, the valuation loss condition \eqref{eq:eq-primitive} holds
+with $r=1$, and Theorems~\ref{thm:eq-primitive}
+and~\ref{thm:eq-scaling} imply the critical price-gap scaling \eqref{eq:eq-duopoly}.
+\end{proof}
+
+\subsection{Proof of the finite intercept and a counterexample}
+\label{subsec:eq-intercept}
+
+\begin{proof}[Proof of Theorem~\ref{thm:eq-intercept}]
+For $C^2$ losses, integrate
+$\partial_x A_i(y,s)-\partial_x A_i(0,0)$ from $s=0$ to $x$.
+Uniform bounds on the two second derivatives of $A_i$ involving $x$
+then yield the quadratic remainder condition \eqref{eq:eq-loss-remainder}.
+
+To analyze the normalized price gap, write $h=y/q$, abbreviate $A_i=A_i(y,qu_i)$ along the branch,
+and let a dot denote $d/dL$. Because $L=-\xi$ and $m=1$,
+the aggregate normal form \eqref{eq:eq-normal} gives $\dot h=h-g=\mathcal A/q$.
+Meanwhile, the individual first-order equations imply
+$(1-\omega_i)(y-A_i)=qg u_i$. Summing these relations over the two buyers
+gives
+\[
+ \dot h=\sum_{i=1}^2 (1-\omega_i)\frac{A_i}{q},
+ \qquad 1-\omega_i=1-u_i+\dot u_i .
+\]
+By the leading critical scaling \eqref{eq:eq-duopoly}, we have $h\sim bL$. Since both $A_i$ and
+$\mathcal A$ are of order $O(q)$, the allocation dynamics \eqref{eq:eq-allocations} reduce to
+\[
+ \dot u_i=2u_i-1+\rho_i(L),\qquad
+ \rho_i(L)=\frac{u_i(A_i-\mathcal A)}{y-A_i}=O(L^{-1}).
+\]
+Because $u_i$ remains bounded on the interior branch, backward integration yields
+$u_i-1/2=-\int_L^\infty e^{-2(s-L)}\rho_i(s)\,ds=O(L^{-1})$,
+which implies $\dot u_i=O(L^{-1})$.
+
+To leading order, the allocation derivatives in the sum contribute an exact derivative.
+Substituting $x=qu_i$ into
+the remainder bound \eqref{eq:eq-loss-remainder} and dividing by $q$ shows that
+\[
+ |A_i/q-a_i u_i|\le K_{i,1}u_i y+K_{i,2}u_i^2q=O(Le^{-L}),
+\]
+because $q=q_b e^{-L}$, $y=qh=O(Le^{-L})$, and $0<u_i<1$.
+Since the factors $1-\omega_i$ in $\dot h$ lie in the unit interval,
+the same bound holds after summation. Applying $u_1+u_2=1$ then yields
+\begin{align*}
+ \frac{d}{dL}\left(h-\frac12\sum_i a_i u_i^2\right)
+ &= (a_1+a_2)u_1u_2+O(Le^{-L})\\
+ &= b-(a_1+a_2)(u_1-1/2)^2+O(Le^{-L}).
+\end{align*}
+Here the deviation from $b$ has a tail integral of order $O(L^{-1})$.
+Because $\tfrac12\sum_i a_i u_i^2=b/2+O(L^{-1})$,
+integrating from infinity yields $h=bL+C+O(L^{-1})$ for a finite constant $C$.
+Returning to the exact expression for $\dot h$, we find
+$\dot h=b+O(L^{-1})$. Consequently, the difference $g=h-\dot h$ satisfies the stated
+expansion with constant $C_*=C-b$.
+\end{proof}
+
+\paragraph{A continuously differentiable counterexample.}
+Fix $a,\kappa,x_*>0$ and consider identical valuation losses that are independent of
+$y$. On $0<|x|<x_*e^{-2}$, set
+\[
+ A(x)=ax+\frac{\kappa x}{\log(x_*/|x|)},\qquad A(0)=0 .
+\]
+Differentiating with respect to quantity and writing $\ell=\log(x_*/|x|)$ gives
+$A'(x)=a+\kappa(\ell^{-1}+\ell^{-2})$ for $x\ne0$.
+Hence $A$ is of class $C^1$ with $A'(0)=a$ and
+$a\le A'\le a+\kappa$. Specifying the quasi-linear utilities
+\[
+ U_i(z,c)=c+F(z-e_i)-\int_0^{z-e_i}A(s)\,ds
+\]
+ensures that the marginal willingness to pay satisfies $M_i(S,x)=F-A(x)$. Under slack constraints on a
+sufficiently small feasible price band satisfying
+$0<q_b/Y<1/[2(a+\kappa)]$ and $q_b<x_*e^{-2}$,
+Theorem~\ref{thm:eq-two-exist} guarantees a unique interior branch.
+By symmetry, the allocation is balanced, $x_1=x_2=q/2$. Setting
+$\ell_b=\log(2x_*/q_b)$, the aggregate normal-form equation yields
+\[
+ \dot h=\frac{A(q/2)}q=\frac a2+\frac{\kappa}{2(L+\ell_b)},
+ \qquad
+ h=\frac{Y}{q_b}+\frac a2 L+
+     \frac{\kappa}{2}\log\left(1+\frac L{\ell_b}\right).
+\]
+Consequently, the resulting inverse depth $g=h-\dot h$ satisfies
+\[
+ g(q)-\frac a2 L=\frac{\kappa}{2}\log L+O(1).
+\]
+This confirms that $C^1$ regularity of valuation losses alone admits
+a divergent $\log\log$ correction to the leading critical asymptotic
+\eqref{eq:eq-duopoly}.
+
+% ===== END sections/appendix-equilibrium.tex =====
+
+\clearpage
+\section*{Author contributions and AI disclosure}
+\addcontentsline{toc}{section}{Author contributions and AI disclosure}
+\noindent\textbf{GPT-6.3 Astra} led the mathematical development.
+It derived the share and cash coordinates, established their
+relation to order-book depth, and developed the linearization
+and equilibrium results. It formulated the results, developed the proofs,
+implemented the numerical checks and drafted the manuscript.
+
+\smallskip
+\noindent\textbf{Siyuan Ye} conceived the generalized price
+coordinates framework. Drawing on Livermore's line of least
+resistance and the generalized coordinates of analytical mechanics,
+he proposed measuring price changes by the trades required to
+produce them. He selected the research questions, directed the
+investigation and guided the economic and physical interpretation
+of the results.
+
+\smallskip
+\noindent As corresponding author, Siyuan Ye assumes sole responsibility
+for the claims, proofs, computations and references in this working paper.
+
+\bibliographystyle{abbrv}
+\bibliography{gpc-i-revised}
+
+\clearpage
+\section{Core notation}\label{app:notation}
+\begingroup
+\small
+\newcommand{\notationgroup}[1]{\addlinespace[.55em]\multicolumn{2}{@{}l@{}}{\textbf{#1}}\\[.15em]}
+\noindent
+\begin{tabularx}{\linewidth}{@{}l@{\hspace{6mm}}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Symbols} & \textbf{Meaning} \\
+\midrule
+\notationgroup{Trades, prices and execution cost (Section~\ref{sec:gpc})}
+$S,\ S_*,\ I$ & Marginal execution price, reference price and open price interval. \\
+$Q,\ X$ & Cumulative signed shares and execution notional, both increasing with purchases. \\
+$\theta,\ B$ & Shares held and cash balances, satisfying $d\theta=dQ$ and $dB=-dX$ for a single active trader. \\
+$g,\ \zeta_Q,\ \zeta_X$ & Price change per share, share depth $1/g$ and cash depth $S/g$. \\
+$\Psi,\ \Phi$ & Share and cash coordinates defined in \eqref{eq:share-coordinate}--\eqref{eq:cash-coordinate}, both normalized to vanish at $S_*$. \\
+$e,\ P(e),\ C(e)$ & Share coordinate, inverse price map $\Psi^{-1}(e)$ and total notional $\Phi(P(e))$, whose marginal cost $C'(e)$ gives the price. \\
+$\mathcal K,\ \mathcal L$ & Bregman cost excess over the initial quote in \eqref{eq:bregman} and convex dual depth potential of $C$ in \eqref{eq:cost-potential-dual}. \\
+$\ell(p),\ L,\ K$ & Resting share density and cumulative share and cash order-book depths defined in \eqref{eq:micro-coordinates}. \\
+\notationgroup{Recovery and execution (Section~\ref{sec:benchmarks})}
+$G_{ij},\ f_{ij},\ v_j$ & Decay kernel, instantaneous impact function and trading rate in the cross-impact cost \eqref{eq:cross-cost}. \\
+$I_t,\ e_t,\ \rho$ & Inventory, transient impact state and resilience rate in the execution constraint \eqref{eq:execution-constraint}. \\
+\notationgroup{Covered pricing (Section~\ref{sec:gpc-pricing})}
+$u,\ a,\ D$ & Covered claim value, absolute price volatility and strictly positive Gamma gap $1-g u_{SS}$. \\
+$z,\ y$ & Self-financing portfolio balances $\Psi(S)-\theta$ and $\Phi(S)+B$, held constant under pure trading by \eqref{eq:trading-flow-invariants}. \\
+$\nu,\ \alpha,\ \beta$ & Relative volatility and coefficients of the mixed-impact law $g(S)=\alpha S+\beta S^2$. \\
+$x,\ U,\ w$ & Combined noise-adapted balance $\alpha z+\beta y$, transformed value $e^{-\alpha z}$ and its logarithmic slope $-U_x/U$. \\
+$K,\ c,\ C_{\rm lift}$ & Option strike, symmetric impact parameter equating $\alpha$ and $\beta K$, and terminal face-lift benchmark \eqref{eq:lift-benchmark}. \\
+\notationgroup{Uniform-price clearing (Section~\ref{sec:nonlinear-equilibrium})}
+$F,\ y,\ Y$ & No-trade valuation, price discount $F-S$ and price-band ceiling, distinguishing $y$ from the pricing cash coordinate. \\
+$q,\ q_b,\ x_i$ & Aggregate supply cleared at price $S$, capacity bound at the price floor and buyer $i$'s allocation. \\
+$D_i,\ D_{-i},\ \mathcal D$ & Individual, rival, and total demand depth, where $g=1/\mathcal D$ gives $dS=-g\,dq$; in Section~\ref{sec:gpc-pricing}, $\mathcal D$ instead denotes the diffusivity $(a/g)^2$. \\
+$u_i,\ \omega_i$ & Average share $x_i/q$ and marginal share $dx_i/dq$ of the cleared supply. \\
+$M_i,\ A_i,\ \mathcal A$ & Marginal valuation, valuation loss from $F$, and aggregate loss defined by the harmonic mean in \eqref{eq:eq-effective}. \\
+$N,\ m,\ r$ & Number of buyers, strategic exponent $m=N-1$, and order of individual valuation losses in \eqref{eq:eq-primitive}, where a logarithm emerges at $r=m$. \\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+\end{document}

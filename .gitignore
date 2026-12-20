@@ -1,10 +1,9 @@
-.venv/
+build/
+.DS_Store
 results/
+.venv/
 __pycache__/
-*.aux
-*.bbl
-*.blg
-*.log
-*.out
-*.fls
-*.fdb_latexmk
+*.pyc
+Data.csv
+formal/.lake/
+lean-audit.txt

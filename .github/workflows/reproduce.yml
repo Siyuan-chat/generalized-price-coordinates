@@ -1,0 +1,42 @@
+name: GPC numerical checks
+on:
+  push:
+    branches-ignore: ['gh-pages']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        paper: [I, II, III, IV, V]
+    name: GPC ${{ matrix.paper }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: checks/requirements.txt
+      - name: Check snapshot integrity
+        run: sha256sum -c SHA256SUMS
+      - name: Install numerical dependencies
+        run: |
+          python -m pip install --only-binary=:all: -r checks/requirements.txt
+          python -m pip check
+      - name: Reproduce paper
+        run: python checks/run.py --paper "${{ matrix.paper }}"
+      - name: Retain private evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gpc-${{ matrix.paper }}-${{ github.run_attempt }}
+          path: results/gpc-*/
+          retention-days: 7
+          if-no-files-found: warn
