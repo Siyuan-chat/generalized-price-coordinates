@@ -1,0 +1,163 @@
+WEBVTT
+
+1
+00:00:02.680 --> 00:00:06.725
+Section four asks how those two
+balances help us price an option.
+
+2
+00:00:06.967 --> 00:00:10.471
+An option hedge changes
+as the stock price moves.
+
+3
+00:00:10.775 --> 00:00:13.583
+Trading to adjust that hedge
+moves the price again.
+
+4
+00:00:13.820 --> 00:00:17.485
+The denominator here measures how
+much room that feedback leaves.
+
+5
+00:00:17.774 --> 00:00:21.531
+The analysis requires a positive gap.
+At zero, this division breaks down.
+
+6
+00:00:21.798 --> 00:00:26.097
+Can we change variables and turn this
+nonlinear equation into a linear one?
+
+7
+00:00:26.562 --> 00:00:31.474
+For the local transformations studied here,
+two derivative tests give the answer.
+
+8
+00:00:31.847 --> 00:00:36.334
+The impact divided by absolute
+volatility must be affine in price.
+
+9
+00:00:36.618 --> 00:00:39.457
+And absolute volatility
+can be at most quadratic.
+
+10
+00:00:39.755 --> 00:00:44.908
+For instance, take constant relative
+volatility and linear plus quadratic impact.
+
+11
+00:00:45.215 --> 00:00:50.547
+Both tests pass. The paper builds a
+physically settled call in this model.
+
+12
+00:00:50.863 --> 00:00:55.435
+In one example, feedback lifts instantaneous
+relative volatility from twenty percent
+
+13
+00:00:55.506 --> 00:00:57.969
+to nearly twenty-eight percent.
+
+14
+00:00:58.834 --> 00:01:02.786
+The derivative tests answer a local question.
+Let's see how restrictive they are.
+
+15
+00:01:03.088 --> 00:01:07.374
+Hold relative volatility constant. Absolute
+volatility is then proportional to price.
+
+16
+00:01:07.670 --> 00:01:12.372
+Divide the mixed response by that volatility.
+One factor of price cancels.
+
+17
+00:01:12.707 --> 00:01:15.131
+The ratio is a straight line.
+Its second derivative vanishes.
+
+18
+00:01:15.413 --> 00:01:20.754
+A cubic term in impact would bend
+that line and fail the test.
+
+19
+00:01:21.619 --> 00:01:25.496
+Now take the call example. The stock
+and the strike both equal a hundred.
+
+20
+00:01:25.800 --> 00:01:30.861
+At twenty percent volatility and one year to expiry,
+the benchmark is about seven dollars and ninety-seven cents.
+
+21
+00:01:31.149 --> 00:01:34.605
+Set the common impact parameter to one tenth.
+
+22
+00:01:34.892 --> 00:01:38.963
+Changing the terminal payoff adds about
+thirty-three cents to the benchmark.
+
+23
+00:01:39.232 --> 00:01:43.112
+The remaining feedback adds about
+two dollars and fifteen cents.
+
+24
+00:01:43.977 --> 00:01:47.232
+The full covered value is about
+ten dollars and forty-four cents.
+
+25
+00:01:47.533 --> 00:01:50.749
+Reduce the impact parameter
+by a factor of ten.
+
+26
+00:01:50.983 --> 00:01:54.029
+The terminal premium falls to
+roughly three tenths of a cent.
+
+27
+00:01:54.325 --> 00:01:57.353
+Feedback still contributes
+nearly a quarter of a dollar.
+
+28
+00:01:57.610 --> 00:02:00.454
+This separation has a precise
+small-impact explanation.
+
+29
+00:02:01.319 --> 00:02:05.396
+Keep positive time to expiry fixed. Look at
+the first nonzero powers of the parameter.
+
+30
+00:02:05.690 --> 00:02:09.552
+Feedback starts with the first power.
+The terminal premium starts with the second.
+
+31
+00:02:09.786 --> 00:02:14.900
+Taking expiry first changes the comparison. At the
+strike, the maturity adjustment can be first order.
+
+32
+00:02:15.114 --> 00:02:17.717
+That's why the order of the limits matters.
+
+33
+00:02:17.964 --> 00:02:23.048
+And a local transformation still needs an invertible
+price map and a hedge that delivers the stock.

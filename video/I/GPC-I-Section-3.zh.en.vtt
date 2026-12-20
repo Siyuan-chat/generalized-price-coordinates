@@ -1,0 +1,151 @@
+WEBVTT
+
+1
+00:00:02.680 --> 00:00:06.131
+Section three takes these ideas
+through three classic problems.
+
+2
+00:00:06.405 --> 00:00:11.110
+First, trade two assets in a short loop.
+Then reverse the order of the trades.
+
+3
+00:00:11.457 --> 00:00:16.534
+The leading costs add to zero.
+If neither can be negative, both must vanish.
+
+4
+00:00:16.825 --> 00:00:21.118
+Under the paper's assumptions,
+this forces a symmetric linear response.
+
+5
+00:00:21.498 --> 00:00:25.335
+Second, suppose that the price
+impact of a trade fades over time.
+
+6
+00:00:25.573 --> 00:00:28.820
+After a purchase, hold the inventory
+still. Watch the impact decay.
+
+7
+00:00:29.106 --> 00:00:32.759
+Track what remains at the end,
+and add back what decayed.
+
+8
+00:00:33.030 --> 00:00:36.051
+That sum must equal the signed quantity traded.
+
+9
+00:00:36.299 --> 00:00:39.761
+Third, consider a hedge.
+Every share bought also changes the quote.
+
+10
+00:00:40.062 --> 00:00:43.279
+For a pure trade, the share coordinate
+rises by exactly the increase in inventory.
+
+11
+00:00:43.513 --> 00:00:47.390
+The cash coordinate rises by exactly
+what leaves the cash account.
+
+12
+00:00:48.255 --> 00:00:51.701
+Let's solve the execution benchmark in
+the simplest case. Set the drift to zero.
+
+13
+00:00:51.960 --> 00:00:55.392
+We need to buy three units
+in one unit of time.
+
+14
+00:00:55.652 --> 00:00:59.554
+Choose a recovery rate of one. The impact
+decays as fast as its current level.
+
+15
+00:00:59.849 --> 00:01:03.279
+The trader must replace that
+decay to hold impact constant.
+
+16
+00:01:03.513 --> 00:01:06.568
+Initial and terminal block trades
+are allowed in this example.
+
+17
+00:01:07.432 --> 00:01:10.451
+Fix the integral of the impact
+over the trading period.
+
+18
+00:01:10.699 --> 00:01:14.767
+Among paths with that integral, a constant
+interior level minimizes squared cost.
+
+19
+00:01:15.038 --> 00:01:19.337
+This follows by subtracting the mean
+and integrating the squared difference.
+
+20
+00:01:19.688 --> 00:01:23.976
+Call that constant level h. The remaining
+terminal impact must be three minus h.
+
+21
+00:01:24.266 --> 00:01:27.524
+The liquidation constraint has
+reduced the problem to one number.
+
+22
+00:01:28.389 --> 00:01:33.291
+The running cost is h squared. The final
+cost is half the squared terminal impact.
+
+23
+00:01:33.582 --> 00:01:35.790
+Take the derivative. It vanishes at one.
+
+24
+00:01:36.073 --> 00:01:39.111
+The second derivative is three,
+so this is the unique minimum.
+
+25
+00:01:39.384 --> 00:01:41.984
+The interior level is one.
+The terminal level is two.
+
+26
+00:01:42.230 --> 00:01:44.086
+The minimum impact cost is three.
+
+27
+00:01:44.951 --> 00:01:48.584
+Translate the state back into trades.
+Buy one unit immediately.
+
+28
+00:01:48.819 --> 00:01:51.659
+Buy another unit steadily to offset decay.
+
+29
+00:01:51.953 --> 00:01:54.560
+At the end, buy the final unit in one block.
+
+30
+00:01:54.821 --> 00:01:57.462
+Inventory has gone from minus
+three to zero, just as required.
+
+31
+00:01:57.719 --> 00:02:01.808
+A single block of three would have
+cost four and a half in impact alone.

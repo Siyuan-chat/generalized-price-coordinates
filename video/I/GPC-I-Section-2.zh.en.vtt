@@ -1,0 +1,197 @@
+WEBVTT
+
+1
+00:00:02.680 --> 00:00:04.956
+What if depth varies with price?
+
+2
+00:00:05.421 --> 00:00:10.323
+Call the price response per share,
+g. Its reciprocal is depth.
+
+3
+00:00:10.624 --> 00:00:14.242
+Multiply depth by a tiny price
+change to get the shares traded.
+
+4
+00:00:14.457 --> 00:00:17.294
+Multiply those shares by the
+price to get the cash paid.
+
+5
+00:00:17.581 --> 00:00:21.868
+Add up the strips from a reference price.
+That gives us two coordinates.
+
+6
+00:00:22.156 --> 00:00:25.832
+One counts shares. The other counts
+dollars. Both start at zero.
+
+7
+00:00:26.587 --> 00:00:32.135
+When the response depends only on price,
+the endpoints give us both totals.
+
+8
+00:00:32.427 --> 00:00:36.805
+Now pause trading. Let new orders
+refill the book at the same quote.
+
+9
+00:00:37.150 --> 00:00:40.834
+Before the pause, thirty shares
+would lift the price by a dollar.
+
+10
+00:00:41.109 --> 00:00:44.544
+After the refill, the same order
+moves it only fifty cents.
+
+11
+00:00:44.789 --> 00:00:47.632
+Now we need to know the depth, too.
+
+12
+00:00:48.387 --> 00:00:52.617
+There's a precise way to test whether a
+single coordinate works across books.
+
+13
+00:00:52.903 --> 00:00:57.815
+Pick a price both books can reach.
+Compare their remaining depth there.
+
+14
+00:00:58.176 --> 00:01:02.234
+A common share coordinate can have
+only one slope at that price.
+
+15
+00:01:02.497 --> 00:01:05.724
+If one book needs twice the shares,
+the slopes disagree.
+
+16
+00:01:05.980 --> 00:01:09.800
+Even within one book,
+why are these coordinates unique?
+
+17
+00:01:10.265 --> 00:01:13.507
+A short trade fixes the slope at each price.
+
+18
+00:01:14.262 --> 00:01:16.903
+That still lets us slide the
+entire curve up or down.
+
+19
+00:01:17.658 --> 00:01:20.058
+Set the coordinate to zero
+at the reference price.
+
+20
+00:01:20.310 --> 00:01:22.877
+Now even that freedom disappears.
+
+21
+00:01:23.742 --> 00:01:27.806
+Let's construct an entire coordinate
+system for a book with changing depth.
+
+22
+00:01:28.095 --> 00:01:30.857
+Measure the price rise from a
+hundred dollars, and call it u.
+
+23
+00:01:31.094 --> 00:01:35.593
+Start with thirty shares per dollar.
+Add three tenths of the squared rise.
+
+24
+00:01:35.972 --> 00:01:40.837
+At the top, the depth reaches sixty.
+But most trades occur at lower depths.
+
+25
+00:01:41.051 --> 00:01:44.101
+So multiplying the final depth by
+ten would overcount the shares.
+
+26
+00:01:44.966 --> 00:01:48.060
+Integrate depth from the reference
+price to the current quote.
+
+27
+00:01:48.338 --> 00:01:50.473
+The constant part contributes
+three hundred shares.
+
+28
+00:01:50.716 --> 00:01:54.386
+The quadratic part integrates to a
+cubic. That adds another hundred.
+
+29
+00:01:54.689 --> 00:01:56.465
+Together, the two pieces
+give four hundred shares.
+
+30
+00:01:56.701 --> 00:01:59.750
+That's less than the six hundred
+predicted by the final depth alone.
+
+31
+00:02:00.615 --> 00:02:04.537
+For the cash coordinate, split each
+price into a hundred plus the rise.
+
+32
+00:02:04.803 --> 00:02:08.650
+The hundred pays for the base rectangle.
+That's forty thousand dollars.
+
+33
+00:02:08.903 --> 00:02:12.154
+The extra payment integrates
+the rise times the local depth.
+
+34
+00:02:12.453 --> 00:02:16.499
+The two terms add fifteen hundred
+and seven hundred fifty dollars.
+
+35
+00:02:16.733 --> 00:02:19.992
+The final bill is forty-two
+thousand two hundred fifty dollars.
+
+36
+00:02:20.857 --> 00:02:24.906
+Now invert the share coordinate.
+The inverse gives price as a function of shares.
+
+37
+00:02:25.160 --> 00:02:29.018
+Feed that price into the cash
+coordinate to obtain the cost curve.
+
+38
+00:02:29.283 --> 00:02:32.978
+Apply the chain rule. The depth
+and the price response cancel.
+
+39
+00:02:33.268 --> 00:02:35.874
+The slope of total cost is
+exactly the current price.
+
+40
+00:02:36.109 --> 00:02:39.786
+Its second derivative is positive.
+This is the convex potential in section two.
