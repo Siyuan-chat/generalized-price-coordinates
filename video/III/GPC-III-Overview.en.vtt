@@ -1,0 +1,117 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:06.208
+Five buyers compete for one fixed supply. Everyone who buys pays the same clearing price.
+
+2
+00:00:06.748 --> 00:00:13.565
+Buyer three reaches its limit just as buyer four enters. Buyer four fills just as buyer five enters.
+
+3
+00:00:14.105 --> 00:00:18.747
+Now cut only the fourth buyer's limit by one percent. Who might fail to fill?
+
+4
+00:00:19.287 --> 00:00:27.448
+It is buyer three. Its own limit never changed. In this example the auction loses its equilibrium at the original supply.
+
+5
+00:00:27.988 --> 00:00:33.931
+To see why, start with what a buyer can change. Imagine winning ten shares at a uniform price.
+
+6
+00:00:34.201 --> 00:00:38.906
+If you can bring the price down by one dollar and keep all ten, you save ten dollars.
+
+7
+00:00:39.446 --> 00:00:46.306
+But the lower price attracts rival demand. At fixed supply every extra share they buy leaves one less for you.
+
+8
+00:00:46.846 --> 00:00:51.229
+So we measure a price move by how many shares the other buyers take along the way.
+
+9
+00:00:51.499 --> 00:00:58.039
+That is the generalized price coordinate in this auction. The quantity comes directly from the buyer's choice.
+
+10
+00:00:58.579 --> 00:01:06.314
+At a single price several buyers can add large orders. We keep every partial fill, because it changes the shares left for you.
+
+11
+00:01:06.854 --> 00:01:14.119
+A buyer submits a whole demand schedule. We require that no unilateral change pays off at any realized supply.
+
+12
+00:01:14.389 --> 00:01:22.273
+That is ex post equilibrium. Under the paper's clearing and rationing rules, a given total at the price floor permits at most one.
+
+13
+00:01:22.813 --> 00:01:29.055
+At most one still leaves the possibility of none. Which combinations of buying limits support the target?
+
+14
+00:01:29.595 --> 00:01:35.388
+Begin at the highest price. The first buyer already takes a block before the others start to compete.
+
+15
+00:01:35.928 --> 00:01:42.916
+As the price falls, some buyers enter and others hit their limits. These events divide the schedule into stages.
+
+16
+00:01:43.456 --> 00:01:49.783
+During each stage we compare how fast total demand grows with what each buyer needs its rivals to buy.
+
+17
+00:01:50.323 --> 00:01:57.332
+If that difference turns negative, a buyer would have to withdraw demand as the price falls. The schedule is invalid.
+
+18
+00:01:57.872 --> 00:02:03.132
+Capacity limits can help. A buyer who has filled no longer needs an increasing schedule.
+
+19
+00:02:03.672 --> 00:02:11.044
+With distinct entry prices and smooth declining values, consider a sufficiently small target and at least four buyers.
+
+20
+00:02:11.314 --> 00:02:18.064
+We can leave the top buyer unconstrained and design limits so at most the number of buyers minus three have to fill.
+
+21
+00:02:18.334 --> 00:02:22.144
+With five buyers that means two. Some markets really need both.
+
+22
+00:02:22.684 --> 00:02:30.332
+If limits are given in advance, we face a different problem. Take each proposed limit and find where demand first reaches it.
+
+23
+00:02:30.872 --> 00:02:38.031
+In the ordered case, each middle buyer must fill by the next entry. These deadlines trace a region of feasible limits.
+
+24
+00:02:38.571 --> 00:02:45.538
+Return to the one percent cut. If we hold the opening fixed, a later change cannot rewrite the earlier purchases.
+
+25
+00:02:46.078 --> 00:02:52.170
+But the total at the price floor is fixed. To hit that same total we have to solve for the opening again.
+
+26
+00:02:52.710 --> 00:02:58.866
+The new opening leaves buyer three short at the next entry. That tiny gap is enough to cross the boundary.
+
+27
+00:02:59.406 --> 00:03:06.714
+Under the paper's bounds, varying one middle limit at a time gives an interval whenever the ordered section is nonempty.
+
+28
+00:03:06.984 --> 00:03:13.310
+A limit can be too high, and it can also be too low. Which side matters depends on whose deadline binds.
+
+29
+00:03:13.850 --> 00:03:20.604
+The connection across buyers comes from a single shared requirement. The auction must still absorb the same supply.

@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:06.682
+The designer chose limits in the previous lesson. Now the limits arrive first, and the entry prices need not be widely separated.
+
+2
+00:00:06.952 --> 00:00:15.781
+For a quick check, compare capacity shares with the available entry windows. A sufficient test can certify a region without tracing every boundary.
+
+3
+00:00:16.051 --> 00:00:22.200
+Failing a sufficient test leaves the question open. We need a more precise calculation near the edge.
+
+4
+00:00:22.740 --> 00:00:29.159
+First vary just the last middle buyer's limit. Keep the earlier limits fixed and require ordered fills.
+
+5
+00:00:29.429 --> 00:00:37.865
+Instead of guessing a capacity, propose a contact location. Adjust the opening until the target clears, then read off the purchases at that location.
+
+6
+00:00:38.135 --> 00:00:46.015
+Under the stated small supply conditions that quantity increases with the contact location. The acceptable contacts give an interval, possibly a single point.
+
+7
+00:00:46.555 --> 00:00:54.869
+For the general continuous branch, a trial opening can produce bad slopes before reaching the floor. How can we even compare terminal totals?
+
+8
+00:00:55.139 --> 00:01:02.762
+The paper constructs an auxiliary path for every opening. It protects the surplus denominator and keeps the numerical candidate defined.
+
+9
+00:01:03.302 --> 00:01:09.537
+Under the one inversion theorem's bound, locate the first opening whose auxiliary total reaches the target.
+
+10
+00:01:09.807 --> 00:01:16.443
+Check that this opening is positive and below the first limit, and that its terminal total matches exactly.
+
+11
+00:01:16.983 --> 00:01:23.834
+Next check the accumulated violation. It records missing rival growth and failures of the slope or capacity inequalities.
+
+12
+00:01:24.104 --> 00:01:30.113
+The integral must vanish. We must also verify that the denominator safeguard never changes the required economics.
+
+13
+00:01:30.653 --> 00:01:38.895
+At arbitrary supply, surplus can become singular at the terminal price. The paper tests progressively longer prefixes before that endpoint.
+
+14
+00:01:39.435 --> 00:01:46.976
+These inversion tests characterize schedules continuous after the opening. A later block needs the broader graph test.

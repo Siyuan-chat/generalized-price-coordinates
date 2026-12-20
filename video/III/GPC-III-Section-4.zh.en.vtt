@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:06.615
+We have compared feasible quantities on a graph. Can a buyer actually obtain them by changing a submitted schedule?
+
+2
+00:00:06.885 --> 00:00:13.672
+For a realized supply, take the first price drop where total demand covers the supply. This selects the highest clearing price.
+
+3
+00:00:14.212 --> 00:00:20.260
+When demand jumps across the target, fill the same fraction of each increment at that price.
+
+4
+00:00:20.800 --> 00:00:26.977
+Any unilateral change leaves the other schedules in place. The buyer gets what remains after their fills.
+
+5
+00:00:27.517 --> 00:00:35.678
+For the converse, suppose total demand stays flat at a positive quantity. A buyer with shares can move its bid into the flat segment.
+
+6
+00:00:35.948 --> 00:00:42.660
+The same shares would then cost less. A positive plateau of this kind cannot survive in equilibrium.
+
+7
+00:00:43.200 --> 00:00:50.665
+A buyer can approach an interior target by stepping up just before it, then ensuring coverage of all supplies afterward.
+
+8
+00:00:51.205 --> 00:00:58.173
+The paper also treats the endpoints. With these rules, the graph test and ex post optimality against schedule changes agree.
+
+9
+00:00:58.713 --> 00:01:03.859
+Return to the four buyer example. Start at price two and allow a total drop of just over three hundredths.
+
+10
+00:01:04.399 --> 00:01:12.537
+With linear marginal losses, the paper proves an exact third capacity interval for every positive supply up to one thousandth.
+
+11
+00:01:13.077 --> 00:01:19.802
+Take an opening of five ten thousandths. Choose the third limit so it binds at a drop of zero point zero two nine nine.
+
+12
+00:01:20.072 --> 00:01:27.238
+That is just before the fourth buyer enters. At the same opening, compare the first buyer's normalized slope just after entry.
+
+13
+00:01:27.778 --> 00:01:34.165
+With loose limits the slope is about negative zero point twelve. With the tighter limit it becomes positive zero point zero eight six.
+
+14
+00:01:34.435 --> 00:01:40.226
+The table illustrates the switch. The proof covers a whole interval of terminal quantities around this example.

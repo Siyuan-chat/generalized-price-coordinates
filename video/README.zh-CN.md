@@ -1,4 +1,4 @@
-# GPC I · II · IV · 视频课程
+# GPC I · II · III · IV · 视频课程
 
 [English](README.md) · 简体中文
 
@@ -15,6 +15,22 @@
 | 固定区域的回路检验 | § 4 | [02:02](II/GPC-II-Section-4.mp4) | [01:52](II/GPC-II-Section-4.zh.mp4) | [EN](II/GPC-II-Section-4.en.vtt) · [中](II/GPC-II-Section-4.zh.vtt) | [EN](II/GPC-II-Section-4.zh.en.vtt) · [中](II/GPC-II-Section-4.zh.zh.vtt) |
 | 隐藏状态与储能检验 | § 5 | [02:11](II/GPC-II-Section-5.mp4) | [02:01](II/GPC-II-Section-5.zh.mp4) | [EN](II/GPC-II-Section-5.en.vtt) · [中](II/GPC-II-Section-5.zh.vtt) | [EN](II/GPC-II-Section-5.zh.en.vtt) · [中](II/GPC-II-Section-5.zh.zh.vtt) |
 | 固定期限与混合衰减 | § 6–7 | [02:34](II/GPC-II-Section-6.mp4) | [02:23](II/GPC-II-Section-6.zh.mp4) | [EN](II/GPC-II-Section-6.en.vtt) · [中](II/GPC-II-Section-6.zh.vtt) | [EN](II/GPC-II-Section-6.zh.en.vtt) · [中](II/GPC-II-Section-6.zh.zh.vtt) |
+
+## GPC III · 统一价格拍卖中的容量区域
+
+[播放器](../site/index.zh.html#films-iii) · [论文](../site/read-III.zh.html) · [教学算例](III/notes.md)
+
+| 课程 | 论文章节 | 英文版 | 中文版 | 英文版字幕 | 中文版字幕 |
+|---|---|---|---|---|---|
+| 收紧上限，谁会买不满？ | III | [03:23](III/GPC-III-Overview.mp4) | [03:22](III/GPC-III-Overview.zh.mp4) | [EN](III/GPC-III-Overview.en.vtt) · [中](III/GPC-III-Overview.zh.vtt) | [EN](III/GPC-III-Overview.zh.en.vtt) · [中](III/GPC-III-Overview.zh.zh.vtt) |
+| 统一出清与对手坐标 | § 1–2 | [01:52](III/GPC-III-Section-1.mp4) | [01:49](III/GPC-III-Section-1.zh.mp4) | [EN](III/GPC-III-Section-1.en.vtt) · [中](III/GPC-III-Section-1.zh.vtt) | [EN](III/GPC-III-Section-1.zh.en.vtt) · [中](III/GPC-III-Section-1.zh.zh.vtt) |
+| 开场、进场与买满 | § 3–4 | [02:01](III/GPC-III-Section-2.mp4) | [01:51](III/GPC-III-Section-2.zh.mp4) | [EN](III/GPC-III-Section-2.en.vtt) · [中](III/GPC-III-Section-2.zh.vtt) | [EN](III/GPC-III-Section-2.zh.en.vtt) · [中](III/GPC-III-Section-2.zh.zh.vtt) |
+| 第四位买家带来的变化 | § 5–6 | [01:57](III/GPC-III-Section-3.mp4) | [01:52](III/GPC-III-Section-3.zh.mp4) | [EN](III/GPC-III-Section-3.en.vtt) · [中](III/GPC-III-Section-3.zh.vtt) | [EN](III/GPC-III-Section-3.zh.en.vtt) · [中](III/GPC-III-Section-3.zh.zh.vtt) |
+| 改报规则与有限供给算例 | § 7–8 | [01:50](III/GPC-III-Section-4.mp4) | [01:42](III/GPC-III-Section-4.zh.mp4) | [EN](III/GPC-III-Section-4.en.vtt) · [中](III/GPC-III-Section-4.zh.vtt) | [EN](III/GPC-III-Section-4.zh.en.vtt) · [中](III/GPC-III-Section-4.zh.zh.vtt) |
+| 多买家的标量检验 | § 9 | [01:42](III/GPC-III-Section-5.mp4) | [01:32](III/GPC-III-Section-5.zh.mp4) | [EN](III/GPC-III-Section-5.en.vtt) · [中](III/GPC-III-Section-5.zh.vtt) | [EN](III/GPC-III-Section-5.zh.en.vtt) · [中](III/GPC-III-Section-5.zh.zh.vtt) |
+| 容量设计与约束人数 | § 10 | [01:47](III/GPC-III-Section-6.mp4) | [01:38](III/GPC-III-Section-6.zh.mp4) | [EN](III/GPC-III-Section-6.en.vtt) · [中](III/GPC-III-Section-6.zh.vtt) | [EN](III/GPC-III-Section-6.zh.en.vtt) · [中](III/GPC-III-Section-6.zh.zh.vtt) |
+| 从已知上限反演开场量 | § 11 | [01:58](III/GPC-III-Section-7.mp4) | [01:49](III/GPC-III-Section-7.zh.mp4) | [EN](III/GPC-III-Section-7.en.vtt) · [中](III/GPC-III-Section-7.zh.vtt) | [EN](III/GPC-III-Section-7.zh.en.vtt) · [中](III/GPC-III-Section-7.zh.zh.vtt) |
+| 容量边界与百分之一的削减 | § 12–13 | [02:23](III/GPC-III-Section-8.mp4) | [02:15](III/GPC-III-Section-8.zh.mp4) | [EN](III/GPC-III-Section-8.en.vtt) · [中](III/GPC-III-Section-8.zh.vtt) | [EN](III/GPC-III-Section-8.zh.en.vtt) · [中](III/GPC-III-Section-8.zh.zh.vtt) |
 
 ## GPC IV · 趋于零的订单与不消失的强制抛售
 

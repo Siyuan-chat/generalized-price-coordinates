@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.728
+A buyer submits quantities at many possible prices before knowing how many shares will be offered.
+
+2
+00:00:06.268 --> 00:00:13.306
+We measure the drop from the top price. Moving right on this axis means paying less. Demand may rise or stay flat.
+
+3
+00:00:13.846 --> 00:00:20.821
+Freeze the realized supply at ten shares. If rivals take four, we can have six. If they take five, we can have five.
+
+4
+00:00:21.091 --> 00:00:29.044
+We compare only residual quantities between zero and our capacity. Each comes with a uniform price for all the shares we keep.
+
+5
+00:00:29.584 --> 00:00:35.258
+Consider a small price reduction. Multiply it by the shares retained to measure our saving.
+
+6
+00:00:35.798 --> 00:00:42.987
+Giving up one share costs its marginal value less the price we no longer pay. Call this difference marginal surplus.
+
+7
+00:00:43.527 --> 00:00:52.517
+Between zero and capacity, savings must balance lost surplus. Divide by marginal surplus to get the required growth of rival purchases.
+
+8
+00:00:52.787 --> 00:00:58.780
+This is where the coordinate comes from. It records the trades that change our opportunity when the quote moves.
+
+9
+00:00:59.320 --> 00:01:05.987
+At a block, the price stands still while quantities move. A derivative with respect to price would miss this part of the auction.
+
+10
+00:01:06.257 --> 00:01:15.269
+Suppose two increments are six and four. Halfway through the block the extra fills are three and two at the very same price.
+
+11
+00:01:15.809 --> 00:01:23.691
+Complete every jump this way. On the resulting graph the balance becomes an inequality at zero and reverses at capacity.
+
+12
+00:01:24.231 --> 00:01:31.328
+Now compare two proposed equilibria on the same graph. Include the same fraction of each jump in the comparison.
+
+13
+00:01:31.598 --> 00:01:40.220
+When terminal supply is larger, no buyer gets less anywhere. The largest total absolute difference equals the difference in terminal supplies.
+
+14
+00:01:40.760 --> 00:01:46.983
+Set the terminal totals equal. The difference vanishes everywhere. This proves uniqueness whenever an equilibrium exists.

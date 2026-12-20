@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:09.259
+With many buyers, checking every slope separately looks expensive. We can use one scalar function on each interval without an entry or a fill.
+
+2
+00:00:09.799 --> 00:00:17.320
+Work in the small supply limit with slack capacities. Each buyer's surplus is now the known distance from its entry price.
+
+3
+00:00:17.860 --> 00:00:24.720
+Integrate total depth twice from the start of the interval. Its first integral measures extra aggregate demand.
+
+4
+00:00:25.260 --> 00:00:34.052
+Multiply each rival equation by the corresponding price distance. The individual terms can now be written using the same double integral.
+
+5
+00:00:34.322 --> 00:00:41.609
+Adding the equations gives a first order linear equation. Its coefficients depend on entry gaps and starting quantities.
+
+6
+00:00:42.149 --> 00:00:50.182
+One integrating factor and one integral recover the common function. Substitution then recovers every individual schedule.
+
+7
+00:00:50.722 --> 00:00:58.137
+Which slope is most likely to fail? The paper proves that the first buyer's ratio is the largest along the formal branch.
+
+8
+00:00:58.677 --> 00:01:04.809
+Since every buyer subtracts its own ratio from the same depth, the first buyer has the smallest slope.
+
+9
+00:01:05.349 --> 00:01:12.763
+Can we just check the two ends? Take the four buyer example with the last entry at a price drop of one point zero five.
+
+10
+00:01:13.033 --> 00:01:18.656
+Just after that entry the first slope is positive. At the far end it is positive again.
+
+11
+00:01:19.196 --> 00:01:25.715
+But at five thirds, the entire verified range lies below zero. Even its upper bound is negative.
+
+12
+00:01:25.985 --> 00:01:31.970
+That single interior failure rules out the schedule. Sampling only at switches would have accepted it.
+
+13
+00:01:32.510 --> 00:01:40.031
+The scalar reduction lets us check signs between events as well. Strict violations survive when supply is small enough.

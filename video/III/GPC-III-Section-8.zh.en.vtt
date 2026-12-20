@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:07.029
+We now draw the boundary for five buyers. The two axes are the limits of buyers three and four, each divided by total supply.
+
+2
+00:00:07.569 --> 00:00:14.339
+At the highlighted corner, each middle buyer fills just as the next buyer arrives. Both deadlines bind.
+
+3
+00:00:14.879 --> 00:00:24.072
+To measure which side we are on, start a provisional path. Stop each middle buyer at its limit or at the next entry, whichever comes first.
+
+4
+00:00:24.612 --> 00:00:31.440
+Adjust the opening so this path still absorbs the prescribed total. That one number links all the deadlines.
+
+5
+00:00:31.980 --> 00:00:38.745
+Even after the reported purchase stops growing, keep integrating the required growth of rival demand.
+
+6
+00:00:39.015 --> 00:00:46.025
+Subtract that continued rival coordinate from total demand. We obtain the quantity implied by continuing the interior equality.
+
+7
+00:00:46.565 --> 00:00:54.448
+Compare that quantity with the limit at the next entry. A positive normalized gap means the buyer fell short. Zero means an exact contact.
+
+8
+00:00:54.718 --> 00:01:02.328
+Take the largest gap. A negative maximum is inside the ordered region. Zero marks the boundary. A positive value is outside.
+
+9
+00:01:02.868 --> 00:01:10.915
+Now fix all limits except one. Under the paper's supply and slope restrictions, increasing that limit moves earlier contacts forward in the auction.
+
+10
+00:01:11.185 --> 00:01:17.972
+Its own contact and the later ones move the other way. This is why both a lower and an upper bound can matter.
+
+11
+00:01:18.512 --> 00:01:25.723
+Each nonempty section is an interval. A positive lower endpoint comes from an earlier buyer. An upper endpoint comes from that buyer or a later one.
+
+12
+00:01:26.263 --> 00:01:31.652
+Return to the corner. Reduce buyer four's capacity by one percent and keep the target unchanged.
+
+13
+00:01:32.192 --> 00:01:39.666
+Measure buyer three's limit in millionths of total supply. The original share is about four thousand one hundred five point three four in these units.
+
+14
+00:01:39.936 --> 00:01:46.368
+Along the boundary after the cut, that number would have to fall to about four thousand one hundred four point five seven.
+
+15
+00:01:46.908 --> 00:01:54.157
+We kept the third limit unchanged. Even a gap smaller than one millionth of supply takes us outside the region.
+
+16
+00:01:54.697 --> 00:02:03.538
+Here the spacing conditions make the ordered region exhaustive. The exclusion uses the exact corner, so rounding before the comparison can hide it.
+
+17
+00:02:04.078 --> 00:02:13.200
+A later restriction reaches an earlier buyer through the opening needed to clear the same supply. That is the link behind the puzzle.

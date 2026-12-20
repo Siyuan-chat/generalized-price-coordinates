@@ -41,7 +41,7 @@ pre,details,.claim{padding:20px;background:#eef2ea;white-space:normal;overflow-w
 .playlist span,.playlist time{font:13px monospace;opacity:.82}
 .filmtools{display:flex;gap:22px;align-items:center;margin-top:14px;flex-wrap:wrap}
 .filmtools label{font-size:14px}
-#translationText,#translationText-iv,#translationText-ii{min-height:2em;margin-top:8px}
+#translationText,#translationText-iv,#translationText-ii,#translationText-iii{min-height:2em;margin-top:8px}
 @media(max-width:830px){.screening{grid-template-columns:1fr}.playlist button{padding:13px 8px}}
 .equations{font-size:clamp(17px,2vw,24px);line-height:3.5;margin:20px 0;padding-left:22px;border-left:2px solid #bb5826}
 .abstract .katex{font-size:1.02em}
@@ -55,6 +55,6 @@ article .pdf a{text-decoration:underline;text-underline-offset:4px}
 html[lang=zh-CN] p{line-height:1.85}
 html[lang=zh-CN] .hero h1{font-size:clamp(52px,6vw,86px)}
 .filmtools select{font:inherit;background:transparent;color:inherit;padding:4px;border:1px solid var(--rule)}
-#translationText,#translationText-iv,#translationText-ii{white-space:pre-line}
+#translationText,#translationText-iv,#translationText-ii,#translationText-iii{white-space:pre-line}
 .screening video{height:auto;aspect-ratio:auto 16/9}
 @media(max-width:1110px){header .bar{flex-wrap:wrap;padding:12px 0}nav{order:3;flex-wrap:wrap;width:100%;gap:8px 17px;margin-top:12px}}

@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:07.317
+Suppose we can design capacities. How many buyers actually have to reach a limit to support a small target?
+
+2
+00:00:07.857 --> 00:00:14.461
+Keep the first two buyers and the last buyer unconstrained by giving each a limit above the entire target.
+
+3
+00:00:14.731 --> 00:00:21.548
+The remaining buyers run from number three to the one just before the last. Count them. There are three fewer than the total.
+
+4
+00:00:22.088 --> 00:00:28.073
+For each middle buyer, measure the distance to the next entry. A shorter window leaves less room to buy.
+
+5
+00:00:28.343 --> 00:00:36.313
+The formula gives a sufficient ceiling on capacity as a share of supply. A narrower window reduces that ceiling proportionally.
+
+6
+00:00:36.853 --> 00:00:44.562
+Under the theorem's assumptions, for sufficiently small positive supply every middle buyer fills strictly inside its own window.
+
+7
+00:00:44.832 --> 00:00:52.524
+Everyone still receives a positive allocation. A small capacity restricts participation without removing the buyer.
+
+8
+00:00:53.064 --> 00:01:00.372
+Could we always get away with fewer binding limits? Look closely at a new entry while the first buyer is still unconstrained.
+
+9
+00:01:00.642 --> 00:01:08.247
+When the specified entry gaps and valuation losses are small enough, at most two old buyers can remain interior at that entry.
+
+10
+00:01:08.787 --> 00:01:16.029
+At the fifth entry there are four old buyers. At least two must already have filled, counting anyone who fills at that instant.
+
+11
+00:01:16.299 --> 00:01:24.133
+The construction and the obstruction meet. With the top buyer slack, the worst case requires exactly the number of buyers minus three.
+
+12
+00:01:24.673 --> 00:01:33.666
+Now replace each chosen limit by the location where that buyer first fills. These contact locations give another way to describe the region.
+
+13
+00:01:34.206 --> 00:01:45.077
+For sufficiently small supply, the contact map has a continuous inverse on its image. With the additional spacing conditions, the ordered region is the entire feasible region.
