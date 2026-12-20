@@ -3,14 +3,19 @@ const transcripts = [[[0.4166666666666667, 4.3020000000000005, "Two markets. One
  const $=s=>document.querySelector(s), player=$('#films video'), list=document.querySelectorAll('.playlist button');
  const voice=$('#voice'), translation=$('#translation'), output=$('#translationText'), pageZh=document.documentElement.lang==='zh-CN';
  let active=0;
- output.lang=pageZh?'en':'zh';
+ function setCaptions(){
+  const zhFilm=voice.value==='zh';
+  output.lang=zhFilm?'en':'zh';
+  $('#otherCaptions').textContent=pageZh?(zhFilm?'英文对照':'中文对照'):(zhFilm?'English captions':'Chinese captions');
+ }
+ setCaptions();
  function caption(){
   const t=player.currentTime;
   const row=transcripts[active].find(([a,b])=>a<=t&&t<b);
-  output.textContent=translation.checked&&row ? row[pageZh?2:3] : '';
+  output.textContent=translation.checked&&row ? row[voice.value==='zh'?2:3] : '';
  }
  function change(i,position,play){
-  active=i;
+  active=i;setCaptions();
   list.forEach((item,j)=>item.setAttribute('aria-pressed',String(i===j)));
   player.removeAttribute('poster');
   const file=list[i].dataset.src.replace('.mp4',voice.value==='zh'?'.zh.mp4':'.mp4');

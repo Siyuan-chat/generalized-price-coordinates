@@ -69,7 +69,7 @@ for film in films:
     assert path.parent == Path('video/I').resolve() and path.stat().st_size > 0
     for lang in ['en', 'zh']:
         assert path.with_suffix('.' + lang + '.vtt').read_text().startswith('WEBVTT')
-assert Path('video/I/cover.png').is_file()
+assert all(Path('video/I/'+n).is_file() for n in ['cover.png','cover.zh.png'])
 print('GPC I films and caption pairs checked', len(films))
 
 import base64, gzip, json

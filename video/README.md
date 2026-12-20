@@ -4,7 +4,7 @@ English · [简体中文](README.zh-CN.md)
 
 [Open the paper](../papers/I/paper.pdf) · [Numerical examples and derivations](I/notes.en.md) · [Verification](../REPRODUCE.md)
 
-Download the repository and open [the research homepage](../site/index.html#films) locally for the interactive playlist. On GitHub, open an MP4 below and use Download raw file. Choose English or Mandarin audio in the player. The Mandarin editions include both English and Chinese captions. The VTT files also serve as timed transcripts.
+Download the repository and open [the research homepage](../site/index.html#films) locally for the interactive playlist. On GitHub, open an MP4 below and use Download raw file. Select English or Mandarin in the player to switch the narration, chart labels, chapter titles and captions together. Enable the other language below the video for a parallel transcript. The VTT files also serve as timed transcripts.
 
 | Section | Film | Time | Captions |
 |---|---|---|---|
