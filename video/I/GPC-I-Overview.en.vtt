@@ -1,0 +1,328 @@
+WEBVTT
+
+1
+00:00:00.417 --> 00:00:04.302
+Two markets. One stock.
+The same price on both screens.
+
+2
+00:00:04.833 --> 00:00:09.444
+Can forty thousand dollars move the price
+from a hundred to a hundred and ten?
+
+3
+00:00:10.000 --> 00:00:14.120
+In one book, each dollar takes
+thirty shares. In the other, sixty.
+
+4
+00:00:14.667 --> 00:00:19.555
+Buy continuously, with no refill.
+The average price is a hundred and five.
+
+5
+00:00:20.083 --> 00:00:25.057
+The first bill is thirty-one thousand five
+hundred dollars. The second is twice that.
+
+6
+00:00:25.583 --> 00:00:28.061
+Only the first purchase fits our budget.
+
+7
+00:00:28.583 --> 00:00:32.447
+Both screens show a ten dollar move.
+What does that number leave out?
+
+8
+00:00:33.000 --> 00:00:37.056
+It tells us how far the quote moved,
+but how much trading did it take?
+
+9
+00:00:37.583 --> 00:00:41.789
+To build that information into the
+price scale, we drew on two ideas.
+
+10
+00:00:42.333 --> 00:00:47.776
+One came from Jesse Livermore. Prices tend
+to follow the line of least resistance.
+
+11
+00:00:48.333 --> 00:00:51.109
+But how would you measure
+resistance in an order book?
+
+12
+00:00:51.667 --> 00:00:56.491
+Fix the distance first. Ask how many shares
+it takes to move the quote one dollar.
+
+13
+00:00:57.042 --> 00:01:01.994
+In our two books, the distance is identical.
+The second takes twice the trading.
+
+14
+00:01:02.542 --> 00:01:07.430
+The other idea came from generalized
+coordinates in analytical mechanics.
+
+15
+00:01:07.958 --> 00:01:12.057
+Think of a pendulum with a rigid
+rod. Its tip traces an arc.
+
+16
+00:01:12.583 --> 00:01:16.319
+You could track two distances and
+keep checking the length of the rod.
+
+17
+00:01:16.875 --> 00:01:20.931
+Or use one angle. Every value
+already respects the constraint.
+
+18
+00:01:21.458 --> 00:01:26.240
+Could we choose a price coordinate that builds
+the trading rules into the scale itself?
+
+19
+00:01:26.792 --> 00:01:32.512
+Here, one price still describes the position.
+What changes is how we measure the distance.
+
+20
+00:01:33.042 --> 00:01:37.439
+Let one scale advance by the shares
+traded, and another by the cash paid.
+
+21
+00:01:37.958 --> 00:01:41.972
+Two readings of the same move.
+Still just one degree of freedom.
+
+22
+00:01:42.500 --> 00:01:46.044
+That's why we call the framework
+generalized price coordinates.
+
+23
+00:01:46.583 --> 00:01:50.511
+We've already used these coordinates
+in our paper on market crashes.
+
+24
+00:01:51.042 --> 00:01:54.778
+Here is how to construct the two
+scales for a continuous sweep.
+
+25
+00:01:55.333 --> 00:01:59.731
+Count the shares at each step.
+Then weight them by their execution prices.
+
+26
+00:02:00.250 --> 00:02:05.010
+The two totals are the share and cash coordinates,
+measured from a reference price.
+
+27
+00:02:05.542 --> 00:02:10.643
+So, is this just a change of variables?
+What makes these particular scales special?
+
+28
+00:02:11.167 --> 00:02:16.503
+The answer comes from market microstructure.
+Let's watch how an order actually fills.
+
+29
+00:02:17.042 --> 00:02:22.698
+Consider two new books. Both start at a hundred dollars,
+with thirty shares per dollar at the quote.
+
+30
+00:02:23.250 --> 00:02:28.714
+In one, depth stays flat. In the other,
+it rises steadily to sixty at the next dollar.
+
+31
+00:02:29.250 --> 00:02:34.543
+Under price priority, we must take the
+cheaper offers first. No new orders arrive.
+
+32
+00:02:35.083 --> 00:02:41.123
+To reach a hundred and one, we buy the area under
+each curve. Thirty shares here, forty-five there.
+
+33
+00:02:41.667 --> 00:02:46.341
+Settlement matters too. We pay for
+each share at its own execution price.
+
+34
+00:02:46.875 --> 00:02:51.934
+That gives us two different bills, even though
+both the starting and ending quotes agree.
+
+35
+00:02:52.458 --> 00:02:58.520
+A log price would give the same change in both books.
+It cannot tell those bills apart on its own.
+
+36
+00:02:59.042 --> 00:03:04.271
+We require each step on our scales to match
+the actual shares and cash exchanged.
+
+37
+00:03:04.792 --> 00:03:11.600
+That requirement fixes the slopes. If the book can change
+behind the same quote, we may need more state information.
+
+38
+00:03:12.125 --> 00:03:14.560
+When can a single quote determine both?
+
+39
+00:03:15.083 --> 00:03:20.867
+Suppose the price response per share is positive,
+continuous, and depends only on price.
+
+40
+00:03:21.417 --> 00:03:26.347
+On a reversible continuous sweep,
+the endpoints then determine both net totals.
+
+41
+00:03:26.875 --> 00:03:30.376
+Once we fix the zero point,
+these coordinates are unique.
+
+42
+00:03:30.917 --> 00:03:36.082
+Different books can share the same share
+coordinate only where their residual depths agree.
+
+43
+00:03:36.625 --> 00:03:40.788
+The paper uses this framework to
+recover three classic results.
+
+44
+00:03:41.333 --> 00:03:45.667
+They concern cross impact,
+optimal execution, and option hedging.
+
+45
+00:03:46.208 --> 00:03:50.670
+Then it goes further. Three results
+explain what the coordinates can tell us.
+
+46
+00:03:51.208 --> 00:03:55.840
+First, buying shares changes the price
+used to calculate an option hedge.
+
+47
+00:03:56.375 --> 00:03:59.962
+During a self-financing trade,
+two balances stay fixed.
+
+48
+00:04:00.500 --> 00:04:06.561
+One offsets inventory against the share coordinate.
+The other adds cash to the payment coordinate.
+
+49
+00:04:07.083 --> 00:04:11.609
+Are these balances just convenient?
+The paper shows they're necessary.
+
+50
+00:04:12.167 --> 00:04:18.719
+Every local first-order contact transformation that
+linearizes this equation must use them and time.
+
+51
+00:04:19.250 --> 00:04:23.157
+With a positive gap, two tests
+tell us exactly when this works.
+
+52
+00:04:23.708 --> 00:04:31.092
+Impact divided by absolute volatility must be affine.
+Absolute volatility must be at most quadratic.
+
+53
+00:04:31.625 --> 00:04:37.686
+Second, the paper constructs a physically settled
+call with both linear and quadratic impact.
+
+54
+00:04:38.208 --> 00:04:41.027
+It separates two sources of the extra price.
+
+55
+00:04:41.583 --> 00:04:46.429
+One comes from adjusting the terminal payoff.
+The other comes from trading the hedge.
+
+56
+00:04:46.958 --> 00:04:51.697
+At the money, with time left fixed,
+feedback is first order in small impact.
+
+57
+00:04:52.250 --> 00:04:57.202
+The terminal adjustment is second order.
+Feedback dominates as impact shrinks.
+
+58
+00:04:57.750 --> 00:05:02.147
+Third, in a uniform price auction,
+buyers themselves create the depth.
+
+59
+00:05:02.667 --> 00:05:06.211
+How fast does the price fall when
+a little more supply arrives?
+
+60
+00:05:06.750 --> 00:05:10.614
+For buyers starting at a common
+valuation, two powers compete.
+
+61
+00:05:11.167 --> 00:05:17.100
+One describes how marginal valuations fall.
+The other is the number of buyers minus one.
+
+62
+00:05:17.625 --> 00:05:22.684
+On the interior branches studied here,
+the smaller power sets the impact exponent.
+
+63
+00:05:23.208 --> 00:05:26.368
+With three buyers,
+the exponent cannot exceed two.
+
+64
+00:05:26.917 --> 00:05:30.482
+At a tie, a logarithmic
+correction changes the scale.
+
+65
+00:05:31.042 --> 00:05:35.503
+Back at our two screens, the price was
+the same. The resources were different.
+
+66
+00:05:36.042 --> 00:05:40.652
+The coordinates measure those resources.
+The model tells us when they suffice.

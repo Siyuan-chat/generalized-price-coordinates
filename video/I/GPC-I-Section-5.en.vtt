@@ -1,0 +1,151 @@
+WEBVTT
+
+1
+00:00:03.292 --> 00:00:07.128
+Section five changes the question.
+Who creates the depth?
+
+2
+00:00:08.000 --> 00:00:12.711
+In a uniform price auction,
+buyers choose how much to demand at each price.
+
+3
+00:00:14.000 --> 00:00:18.732
+Add those quantities. At the clearing
+price, the total must match supply.
+
+4
+00:00:20.000 --> 00:00:24.604
+This time, we count sales as positive.
+The share coordinate flips sign.
+
+5
+00:00:26.000 --> 00:00:31.415
+Near a common initial valuation,
+how fast does the price fall as supply rises?
+
+6
+00:00:32.000 --> 00:00:36.668
+Two powers compete. One comes from
+how buyers lose marginal value.
+
+7
+00:00:38.000 --> 00:00:40.769
+The other is the number of buyers minus one.
+
+8
+00:00:42.500 --> 00:00:47.104
+On the interior branches studied here,
+the smaller power sets the exponent.
+
+9
+00:00:48.000 --> 00:00:51.068
+With three buyers,
+that caps the exponent at two.
+
+10
+00:00:52.583 --> 00:00:56.142
+When the powers tie,
+a logarithmic factor survives.
+
+11
+00:00:57.000 --> 00:01:00.537
+So the exponent alone misses
+part of the price response.
+
+12
+00:01:04.500 --> 00:01:08.321
+Where does the logarithm come from?
+Let's isolate the mechanism.
+
+13
+00:01:08.875 --> 00:01:12.035
+Fix three buyers. The collective power is two.
+
+14
+00:01:12.625 --> 00:01:16.062
+Measure quantity in units of
+the upper reference quantity.
+
+15
+00:01:16.625 --> 00:01:20.660
+To see the scaling, take a pure
+power for the aggregate loss term.
+
+16
+00:01:21.250 --> 00:01:23.941
+We'll keep the boundary contribution separate.
+
+17
+00:01:25.167 --> 00:01:29.265
+The response contains a factor of
+quantity squared times an integral.
+
+18
+00:01:29.833 --> 00:01:33.377
+When the loss power is one,
+the integrand is inverse square.
+
+19
+00:01:33.958 --> 00:01:37.694
+Integration gives the reciprocal
+of quantity minus one.
+
+20
+00:01:38.250 --> 00:01:42.199
+Multiply back by quantity squared.
+The leading order is linear.
+
+21
+00:01:42.750 --> 00:01:45.291
+So in this case preferences set the power.
+
+22
+00:01:46.500 --> 00:01:50.769
+Now raise the loss power to three.
+The integrand becomes constant.
+
+23
+00:01:51.333 --> 00:01:54.749
+The integral stays finite as
+quantity approaches zero.
+
+24
+00:01:55.333 --> 00:01:58.173
+The outside square now determines the order.
+
+25
+00:01:58.750 --> 00:02:03.190
+At the boundary between these cases,
+the integrand is one over quantity.
+
+26
+00:02:03.750 --> 00:02:07.038
+Each halving of the lower
+endpoint adds the same area.
+
+27
+00:02:08.250 --> 00:02:12.327
+That's a logarithm. Multiplying
+by the square cannot erase it.
+
+28
+00:02:12.917 --> 00:02:17.847
+Divide the critical contribution by
+quantity squared. The ratio keeps growing.
+
+29
+00:02:18.417 --> 00:02:24.350
+The paper goes beyond this example because
+aggregate losses depend on who actually buys.
+
+30
+00:02:24.917 --> 00:02:31.618
+Under the uniform assumptions, at and above the critical
+power, allocation shares approach equal division.
+
+31
+00:02:32.208 --> 00:02:35.262
+For three buyers that means
+a third each, in the limit.

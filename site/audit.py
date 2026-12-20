@@ -61,3 +61,13 @@ verification = Path('site/verification.html').read_text()
 assert verification.count(' PASS ') == 29
 assert len(set(re.findall(r'GPC\.[IV]+\.\w+', verification))) == 39
 print('Local links checked', sum(len(p.links) for p in pages.values()))
+
+films = re.findall(r'data-src="([^"]+\.mp4)"', Path('site/index.html').read_text())
+assert len(set(films)) == len(films) == 7
+for film in films:
+    path = (Path('site') / film).resolve()
+    assert path.parent == Path('video/I').resolve() and path.stat().st_size > 0
+    for lang in ['en', 'zh']:
+        assert path.with_suffix('.' + lang + '.vtt').read_text().startswith('WEBVTT')
+assert Path('video/I/cover.png').is_file()
+print('GPC I films and caption pairs checked', len(films))

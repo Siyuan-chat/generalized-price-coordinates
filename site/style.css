@@ -33,3 +33,13 @@ footer{padding:32px 0;flex-wrap:wrap}footer span{margin-right:auto}
 pre,details,.claim{padding:20px;background:#eef2ea;white-space:normal;overflow-wrap:anywhere;margin:16px 0}pre{white-space:pre-wrap}code,pre{font-size:14px}summary{cursor:pointer}.claim p{font-size:16px}.reading section:first-child{padding-top:0}
 @media(max-width:950px){header .bar{flex-wrap:wrap;padding:14px 0}nav{order:3;width:100%;margin-top:14px;flex-wrap:wrap;gap:8px 22px}.hero{grid-template-columns:1fr}.hero h1{font-size:9vw}figure{max-width:510px;width:100%;margin:24px auto}.stats a{flex-direction:column;gap:6px;font-size:13px}.split{display:block}.split>div+div{margin-top:28px}article>a:first-child{display:block;padding-right:20px}article b{position:absolute;right:0;top:20px}.pdf{bottom:auto;left:auto;right:0;top:66px}article h3{margin:10px 30px 0 0}.bar h2{margin:0 0 14px}.hero{gap:0}}
 @media(max-width:560px){nav{font-size:13px;gap:8px 15px}.hero{padding:32px 0}.hero h1{font-size:11.6vw}.actions{gap:8px}.btn{padding:11px 13px}small{font-size:10px}.stats a{text-align:center;font-size:11px}.stats{padding:18px 0}em{font-size:32px}figcaption{width:100%}section{padding:36px 0}.bar h2{font-size:30px}.text{font-size:13px}.credit{font-size:12px}.reading{padding:32px 0}.reading h1{overflow-wrap:anywhere}.reading .abstract{font-size:19px}}
+.screening{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(330px,1fr);gap:3vw}
+.screening video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.playlist button{display:grid;width:100%;grid-template-columns:24px 1fr auto;align-items:center;gap:10px;line-height:1.4;font-family:inherit;font-size:15px;color:var(--ink);border:0;border-top:1px solid var(--rule);padding:17px 12px;background:transparent;text-align:left;cursor:pointer}
+.playlist button:hover{background:#e3ede5}
+.playlist button[aria-pressed=true]{background:var(--ink);color:white}
+.playlist span,.playlist time{font:13px monospace;opacity:.82}
+.filmtools{display:flex;gap:22px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.filmtools label{font-size:14px}
+#translationText{min-height:2em;margin-top:8px}
+@media(max-width:830px){.screening{grid-template-columns:1fr}.playlist button{padding:13px 8px}}
