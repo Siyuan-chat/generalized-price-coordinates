@@ -1,3 +1,7 @@
+# RC3 - Private manuscript revision
+
+Updated the five manuscripts and the Lean correspondence table. The numerical checks and Lean proofs are unchanged. All 30 local numerical checks, including the optional panel, and the audit of 39 Lean declarations passed.
+
 # Private Lean companion · 16 December 2026
 
 Added a Lean 4.19 library with 39 named theorems, an audited manuscript map and a separate read-only CI workflow. The five RC1 papers and the numerical cases are unchanged.

@@ -165,125 +165,133 @@
 \begin{abstract}
 How many additional shares must a leveraged borrower sell after
 an outside order moves the bid? Each fill repays debt at its own
-price, but the last bid revalues all remaining collateral. We use
+price, whereas the last bid revalues all remaining collateral. We use
 generalized price coordinates to track shares sold and cash
 received. Under continuous margin enforcement, subtracting
 compulsory sales from cumulative bids gives the volume available
-to outside sellers. A regular execution exists and is unique
+to outside sellers, and a regular execution exists and is unique
 precisely when this volume increases strictly with the price loss.
-If the lender allows a temporary breach, even a vanishingly small
-outside order can trigger a sale of positive limiting size.
+If the lender allows a temporary breach until compliance is first
+restored, even a vanishingly small outside sell order can trigger
+a forced sale of positive limiting size.
 On a linear book with leverage limit \(L>2\), two exposure
-thresholds separate this outcome from a vanishing sale and from
-failure to restore compliance. For fixed positive sales by several
-borrowers, ranking them by required cash per share determines
+thresholds separate three regimes as the outside order vanishes:
+a vanishing forced sale, a forced sale with a positive limit, and
+failure to restore compliance. When several borrowers execute fixed
+positive sales, ranking them by required cash per share determines
 the minimum cash injection.
-Finally, buyers choose pay-as-bid schedules in anticipation of
-continuous enforcement. For an outside sell order of exponentially
+Finally, when buyers choose pay-as-bid schedules in anticipation of
+continuous enforcement and face an outside sell order of exponentially
 distributed size, we derive the exact loss from a unilateral
 deviation. On the regular equilibrium branch, each buyer's rivals
 bid for more shares net of compulsory sales as the price falls.
-With \(N\) buyers, the sale of one additional share by outside
+With \(N\) buyers, one additional share sold by outside
 sellers then forces borrowers to sell at most \(N-1\) more shares.
 The bound is sharp.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 A borrower who sells two shares against a bid that falls linearly
-from ten to eight receives eighteen. Valuing both shares at the
-last bid would credit only sixteen. The borrower has repaid
+from ten to eight receives eighteen, whereas valuing both shares at the
+last bid would credit only sixteen. The borrower has thus repaid
 two more units of debt than the last bid alone would suggest.
-The difference can determine whether the borrower must sell again.
+That difference can determine whether the borrower must sell again.
 
-Under continuous execution each seller receives the price of each
-fill. Even on a fixed book, two accounts with the same final mark
-can repay different amounts of debt because they trade at different
+Because each seller receives the price of each fill under continuous
+execution, even on a fixed book two accounts with the same final mark
+can repay different amounts of debt if they trade at different
 points in the decline. We determine the price range over which
 lenders can enforce margin compliance after every fill and the
 conditions under which further sales restore compliance after a
 temporary breach.
 
 Generalized price coordinates (GPC) measure the same price decline
-in shares and in cash. Starting
-from the best bid \(p\), the share coordinate \(\Psi\) integrates
-bid depth and the notional coordinate \(\Phi\) integrates depth
-weighted by price. We use the terminology of \cite{yeGPC}
-and derive both coordinates below from the prices of the fills. For a decline of \(y\), the book absorbs
-\(Q(y)=-\Psi(p-y)\) shares and pays \(-\Phi(p-y)\) in total.
-Subtracting compulsory sales \(R(y)\) leaves the outside volume
-\(H(y)=Q(y)-R(y)\) compatible with continuous compliance.
-If lenders allow a breach, actual outside sales \(h(y)\) can
-depart from \(H(y)\). The cash coordinate then records the
-consequences of this difference over the entire decline.
+in shares and in cash. Starting from the best bid \(p\), the share
+coordinate \(\Psi\) integrates bid depth, while the notional coordinate
+\(\Phi\) integrates depth weighted by price. Following the terminology
+of \cite{yeGPC}, we derive both coordinates below from the prices of the
+fills. For a decline of \(y\), the book absorbs \(Q(y)=-\Psi(p-y)\) shares and
+pays \(-\Phi(p-y)\) in total. Subtracting compulsory sales \(R(y)\) leaves the
+outside volume \(H(y)=Q(y)-R(y)\) compatible with continuous compliance. If lenders
+allow a breach, actual outside sales \(h(y)\) can depart from \(H(y)\),
+and the cash coordinate then records the consequences of this difference
+over the entire decline.
 
 \paragraph{Related work.}
-Integrated execution costs on a shaped book are standard in Alfonsi, Fruth and Schied \cite[Sections 2--3]{afs}. Braouezec and Wagalath \cite{bw} account for average sale proceeds and the final mark under linear impact. Feinstein \cite{fein} studies continuous liquidation at the capital
-boundary. In the one-asset case, equations (8)--(9) of the cited
+Integrated execution costs on a shaped book are standard in Alfonsi,
+Fruth and Schied \cite[Sections 2--3]{afs}, and Braouezec and Wagalath \cite{bw} account
+for average sale proceeds and the final mark under linear impact.
+Feinstein \cite{fein} studies continuous liquidation at the capital
+boundary, where in the one-asset case equations (8)--(9) of the cited
 preprint give the proceeds equation and local feedback denominator.
-Setting the required equity fraction to \(1/L\) gives the local
-liquidation law below. We integrate that law over a price band to
-test regular execution, calculate outside proceeds and quantify the
-settlement correction on the same book.
-Banerjee and Feinstein \cite{bf} distinguish volume-weighted sale prices from terminal marks. Bichuch and Feinstein \cite{bichuch} compare allocation mechanisms for sale proceeds. The inverse hazard rate in the bidding problem is familiar from Holmberg \cite{holm}.
+Setting the required equity fraction to \(1/L\) yields the local
+liquidation law below, which we integrate over a price band to test
+regular execution, calculate outside proceeds and quantify the
+settlement correction on the same book. Banerjee and Feinstein \cite{bf}
+distinguish volume-weighted sale prices from terminal marks, while
+Bichuch and Feinstein \cite{bichuch} compare allocation mechanisms for sale
+proceeds. The inverse hazard rate in the bidding problem is familiar
+from Holmberg \cite{holm}.
 
 \paragraph{Main contributions.}
-Theorem~\ref{thm:strict} solves for each binding position as a
-function of price and characterizes regular execution by strict
-increase of \(H\). Proposition~\ref{prop:correction} identifies
-the additional sales required when every fill is settled at the
-terminal quote. For a single account starting at its leverage
-limit, Lemma~\ref{lem:area} expresses the margin balance in terms
-of the endpoint and signed area of \(H-h\). Theorem~\ref{thm:pulse}
-uses the first strictly positive margin on a hypothetical sweep
-by the borrower alone to determine the limiting sale after a small
-outside order. On a linear book, Corollary~\ref{cor:linear} gives two exposure
-thresholds when the leverage limit \(L\) exceeds two. For
-\(1<L\le2\), the forced sale tends to zero with the outside order
-on the stated positive-price domain.
+Theorem~\ref{thm:strict} solves for each binding position as a function of price
+and characterizes regular execution by strict increase of \(H\), while
+Proposition~\ref{prop:correction} identifies the additional sales required when every
+fill is settled at the terminal quote. For a single account starting at
+its leverage limit, Lemma~\ref{lem:area} expresses the margin balance in terms
+of the endpoint and signed area of \(H-h\). Theorem~\ref{thm:pulse} shows that, when a cure is possible,
+the forced sale converges as the outside order vanishes to the infimum
+of sale sizes that yield strictly positive margin when the borrower sells
+alone. On a linear book, Corollary~\ref{cor:linear} identifies two
+exposure thresholds when the leverage limit \(L\) exceeds two,
+separating the regimes of a vanishing forced sale, a positive limiting
+sale and failure to restore compliance. For
+\(1<L\le2\), by contrast, the forced sale tends to zero with the outside
+order on the stated positive-price domain.
 
-How much additional cash do borrowers need if the earliest fills
-can be divided among them? For fixed positive sales,
-Theorem~\ref{thm:allocation} gives the minimum injection by
-ranking accounts according to required cash per share. We then
-identify the accounts left short when the allocation minimizes
-a weighted sum of squared shortfalls. Changing the positive
-weights can redistribute the deficit within this group but
-leaves its membership unchanged.
+Moving to multiple borrowers, how much additional cash do they need
+if the earliest fills can be divided among them? For fixed positive
+sales, Theorem~\ref{thm:allocation} gives the minimum cash injection by ranking
+accounts according to required cash per share. We then identify the
+group of accounts left short when the allocation minimizes a weighted
+sum of squared shortfalls. Although changing the positive weights can
+redistribute the deficit within this group, it leaves its membership
+unchanged.
 
-Buyers in Section~\ref{sec:bids} choose pay-as-bid schedules
-before learning the size of an outside sell order. For an
-exponentially distributed order size, Theorem~\ref{thm:nash}
-separates the loss from a unilateral deviation into a terminal
-quantity effect and a cost along the bid schedule. Suppose that,
-for each of the \(N\) buyers, rivals' cumulative bids less
-compulsory sales increase as the price falls. On this regular
-equilibrium branch, Corollary~\ref{cor:nash} bounds the increase
-in total sales by \(N\) times the increase in executed outside
-sales. Proposition~\ref{prop:linear-bids} establishes sharpness.
-Section~\ref{sec:history} returns to a margin call arriving after
-buyers have committed their bids.
-Appendix~\ref{app:notation} lists the symbols for sales, account balances and bids.
+In Section~\ref{sec:bids}, rather than taking the book as given, buyers choose
+pay-as-bid schedules before learning the size of an outside sell order.
+For an exponentially distributed order size, Theorem~\ref{thm:nash} separates
+the loss from a unilateral deviation into a terminal quantity effect
+and a cost along the bid schedule. Suppose that, for each of the
+\(N\) buyers, rivals' cumulative bids less compulsory sales increase
+as the price falls. On this regular equilibrium branch,
+Corollary~\ref{cor:nash} bounds the increase in total sales by \(N\) times
+the increase in executed outside sales, and Proposition~\ref{prop:linear-bids} shows
+that this bound is sharp. Section~\ref{sec:history} returns to a margin call
+arriving after buyers have committed their bids. The first two appendices cover
+aggregation over finite intervals and the numerical checks. Appendix~\ref{app:notation} lists
+the symbols for sales, account balances and bids.
 
 \section{Execution and balance sheets}\label{sec:account}
 \subsection{The two resource coordinates}
-Let \(p>0\) be the initial best bid and \(s(y)=p-y\) the bid at price loss \(y\in[0,Y]\), where \(Y<p\). The cumulative bid quantity \(Q\) is absolutely continuous, \(Q(0)=0\), and \(D=Q'>0\) almost everywhere. The book stays in place during a sweep. We allow unbounded integrable depth at the last price. Write \(q=Q(y)\) and \(\pi(q)=p-Q^{-1}(q)\). Normalize both increasing price coordinates to zero at \(p\). With \(\ell(s)=D(p-s)\),
+Let \(p>0\) be the initial best bid and \(s(y)=p-y\) the bid at price loss \(y\in[0,Y]\), where \(Y<p\). The cumulative bid quantity \(Q\) is absolutely continuous with \(Q(0)=0\) and \(D=Q'>0\) almost everywhere. Because the book stays in place during a sweep, we can write \(q=Q(y)\) and \(\pi(q)=p-Q^{-1}(q)\), allowing unbounded integrable depth at the last price. Normalize both increasing price coordinates to zero at \(p\). With \(\ell(s)=D(p-s)\),
 \begin{equation}
  \Psi(s)=\int_p^s\ell(u)\,\dd u,\quad
  \Phi(s)=\int_p^s u\ell(u)\,\dd u,\quad
  q=-\Psi(s),\quad \cash(q)=-\Phi(s)=\int_0^q\pi(v)\,\dd v .
  \label{eq:book}
 \end{equation}
-We use \(Q\) and \(\cash\) to count sales and receipts as positive
-amounts. The signed coordinates \(\Psi,\Phi\) will let us cancel
+While \(Q\) and \(\cash\) count sales and receipts as positive
+amounts, the signed coordinates \(\Psi,\Phi\) let us cancel
 each account's own trades in its balance sheet.
 A seller who fills from \(q_a\) to \(q_b\) receives more than the
-terminal mark on those shares whenever the bid falls. The difference is
+terminal mark on those shares whenever the bid falls, by the difference
 \begin{equation}
  \cash(q_b)-\cash(q_a)-\pi(q_b)(q_b-q_a)
  =\int_{q_a}^{q_b}[\pi(v)-\pi(q_b)]\,\dd v\ge0 .
  \label{eq:breg}
 \end{equation}
-For a sale from the top, integration by parts gives
+For a sale from the top of the book, integration by parts gives
 \[
  \cash(q)-sq=\int_p^s\Psi(u)\,\dd u=\int_0^y Q(v)\,\dd v .
 \]
@@ -297,7 +305,7 @@ values early fills relative to the last bid
 this amount.}
 
 \subsection{Balance-sheet accounting and proceeds allocation}\label{sec:balances}
-External sellers execute \(h\) shares. Constrained accounts \(i=1,\ldots,J\) execute \(\G_i\) shares from initial positions \(\Th_i>0\) and initial net cash \(b_i<0\). All cumulative sales start at zero and are continuous and nondecreasing. There are no fees, deposits, interest payments, cancellations of fills or price recovery during execution. Net cash includes borrowing with a negative sign. The balances satisfy
+External sellers execute \(h\) shares, while constrained accounts \(i=1,\ldots,J\) execute \(\G_i\) shares from initial positions \(\Th_i>0\) and initial net cash \(b_i<0\), where borrowing enters with a negative sign. All cumulative sales start at zero and are continuous and nondecreasing, with no fees, deposits, interest payments, cancellations of fills or price recovery during execution. The balances satisfy
 \begin{align}
  q&=h+\sum_i\G_i,\qquad \theta_i=\Th_i-\G_i\ge0,
  &\dd B_i&=s\,\dd\G_i,\quad B_i(0)=b_i,\label{eq:cash}\\
@@ -305,26 +313,26 @@ External sellers execute \(h\) shares. Constrained accounts \(i=1,\ldots,J\) exe
 \end{align}
 Since each fill exchanges stock for cash at the current bid,
 only repricing the remaining position changes marked equity.
-An exclusive block credits its seller with the integral in
-\eqref{eq:book}. For split fills, measurable fractions of each
-increment determine the individual credits.
+Whereas an exclusive block credits its seller with the proceeds integral in
+\eqref{eq:book}, split fills assign measurable fractions of each
+increment to determine the individual credits.
 
-An accounting check follows by cancelling the account's own
-sales against the change in the signed coordinates. Let \(Z_i=\Psi(s)-\theta_i\) and \(W_i=\Phi(s)+B_i\). Then
+Cancelling an account's own
+sales against the change in the signed coordinates gives an accounting check. Let \(Z_i=\Psi(s)-\theta_i\) and \(W_i=\Phi(s)+B_i\). Then
 \begin{equation}
  \dd Z_i=-\dd(q-\G_i),\qquad \dd W_i=-s\,\dd(q-\G_i).
  \label{eq:invariants}
 \end{equation}
 Both quantities remain constant during an exclusive sweep by
-account \(i\), and both change with sales by other accounts.
+account \(i\), changing only with sales by other accounts.
 Applying a single copy of each price coordinate to the entire
 constrained sector leaves increments \(-\dd h\) and \(-s\,\dd h\),
-respectively. In particular,
+respectively. Integrating the cash balance yields
 \begin{equation}
  \cash(q)=\int s\,\dd h+\sum_i(B_i-b_i).
  \label{eq:ledger}
 \end{equation}
-The book determines total proceeds even when it does not determine their allocation.
+Thus the book determines total proceeds even when it does not determine their allocation.
 
 Fix leverage limits \(L_i>1\) and put \(\ka_i=L_i-1\). Margin slack in currency units is
 \begin{equation}
@@ -332,11 +340,11 @@ Fix leverage limits \(L_i>1\) and put \(\ka_i=L_i-1\). Margin slack in currency 
  \dd M_i=s\,\dd\G_i-\ka_i\theta_i\,\dd y .
  \label{eq:margin}
 \end{equation}
-Positive equity and \(M_i\ge0\) implement \(s\theta_i/E_i\le L_i\). A fully liquidated account with zero net cash is treated as closed. We assume initial compliance and write \(p_i=-L_ib_i/(\ka_i\Th_i)\in(0,p]\) for the trigger price and \(u_i=p-p_i\) for the trigger loss. At its trigger the account has positive equity.
+Together with positive equity, \(M_i\ge0\) implements the leverage bound \(s\theta_i/E_i\le L_i\), and a fully liquidated account with zero net cash is treated as closed. Assuming initial compliance, we write \(p_i=-L_ib_i/(\ka_i\Th_i)\in(0,p]\) for the trigger price and \(u_i=p-p_i\) for the trigger loss, at which point the account still has positive equity.
 
 \section{Continuous compliance}\label{sec:strict}
 \subsection{Compulsory sales and external depth}
-The lender requires \(M_i\ge0\) at all times. A borrower sells only while the constraint binds, in the sense that \(\int M_i\,\dd\G_i=0\). The external flow is given. A \emph{regular execution through the band} is a continuous increasing price-loss path parametrized by external sales, starting at zero and reaching each loss up to \(Y\) exactly once. No additional volume may be executed while the external quantity is held fixed under this convention.
+Under continuous enforcement, the lender requires \(M_i\ge0\) at all times, while a borrower sells only while the constraint binds in the sense that \(\int M_i\,\dd\G_i=0\). Taking the external flow as given, we define a \emph{regular execution through the band} as a continuous increasing price-loss path parametrized by external sales that starts at zero and reaches each loss up to \(Y\) exactly once. Under this convention, no additional volume may be executed while the external quantity is held fixed.
 
 \begin{theorem}[Continuous execution]\label{thm:strict}
 The sales along the path and their derivatives almost everywhere are
@@ -362,52 +370,52 @@ In that case \(y=H^{-1}(h)\) for \(0\le h\le H(Y)\). The exact external cash req
 \end{equation}
 \end{theorem}
 \begin{proof}
-All orders factor through \(y\), since \(q=Q(y)\) and every increment is nonnegative. Each seller's increment is bounded by that of \(Q\), so the orders are absolutely continuous in \(y\). On any interval of positive slack, \(\G_i\) is constant and \(M_i'=-\ka_i\theta_i\le0\). Such an interval cannot begin at zero slack. The account therefore stays inactive until \(u_i\) and remains at equality thereafter. Equation~\eqref{eq:margin} gives \(\dd\theta_i/\theta_i=\ka_i\,\dd s/s\) on the binding interval. Integration gives \eqref{eq:forced}, with positive remaining inventory at every positive price. Cash there equals \(-\ka_i s\theta_i/L_i\) and equity equals \(s\theta_i/L_i\).
+To solve for compulsory sales as a function of price loss and test invertibility of the remaining external volume, note first that all orders factor through \(y\) because \(q=Q(y)\) and every increment is nonnegative. Since each seller's increment is bounded by that of \(Q\), the orders are absolutely continuous in \(y\). On any interval of positive slack, \(\G_i\) is constant and \(M_i'=-\ka_i\theta_i\le0\), so such an interval cannot begin at zero slack; the account therefore stays inactive until \(u_i\) and remains at equality thereafter. On the binding interval, the margin-slack differential in Equation~\eqref{eq:margin} gives \(\dd\theta_i/\theta_i=\ka_i\,\dd s/s\). Integrating this relation yields \eqref{eq:forced}, with positive remaining inventory at every positive price, cash equal to \(-\ka_i s\theta_i/L_i\), and equity equal to \(s\theta_i/L_i\).
 
-Conservation forces \(h=H(y)\). A continuous strictly increasing \(H\) gives the stated inverse and the constructed accounts verify all conditions. A regular traversal implies strict increase, which is exactly the interval test. Integration by parts and \eqref{eq:ledger} give \eqref{eq:ext}.
+Share conservation then forces \(h=H(y)\). When \(H\) is continuous and strictly increasing, it yields the stated inverse and the constructed accounts verify all conditions; conversely, a regular traversal implies strict increase, which is equivalent to the interval test. Finally, integration by parts and the aggregate proceeds identity \eqref{eq:ledger} give \eqref{eq:ext}.
 \end{proof}
 
 \paragraph{Proceeds available to outside sellers.}
-Let \(\mathcal H(y)=\int_0^y H(v)\,\dd v\) on the band, extended by \(+\infty\)
-outside it. Strict increase in \eqref{eq:H} is equivalent to strict
-convexity of \(\mathcal H\) on the band. For \(h\in[0,H(Y)]\) the maximizer
+To express outside proceeds in terms of external volume, let \(\mathcal H(y)=\int_0^y H(v)\,\dd v\) on the band, extended by \(+\infty\)
+outside it, so that strict increase in \eqref{eq:H} is equivalent to strict
+convexity of \(\mathcal H\) on the band. For \(h\in[0,H(Y)]\), the maximizer
 in \(\mathcal H^*(h)=\sup_{0\le v\le Y}\{hv-\mathcal H(v)\}\) is \(y=H^{-1}(h)\).
-By \eqref{eq:ext} the outside proceeds, now indexed by volume, are
+By the external cash formula \eqref{eq:ext}, the outside proceeds indexed by volume are
 \[
  X_{\rm ext}(H^{-1}(h))=ph-\mathcal H^*(h).
 \]
 Their marginal value is \(p-y\), with one-sided derivatives at the
-ends. Wherever \(0<H'(y)<\infty\) at an interior point the second
-derivative is \(-1/H'(y)\). A loss of net depth makes the next
-outside share more costly to execute. Beyond strict increase the
+ends, and wherever \(0<H'(y)<\infty\) at an interior point the second
+derivative is \(-1/H'(y)\). A loss of net depth therefore makes the next
+outside share more costly to execute, though beyond strict increase the
 conjugate alone supplies no rule for crossing a breach.
 
 On a flat interval of \(H\), traversal would require price
 movement at constant external volume, which regular execution
 excludes. A decreasing interval would require a reversal in
-external flow, whereas an isolated zero derivative is compatible
+external flow, whereas an isolated zero derivative remains compatible
 with strict increase. The endpoint totals \(H(Y)\) and
 \(X_{\rm ext}(Y)\) therefore measure the resources needed to
 reach the floor only after the interval test has been satisfied.
 At points with \(D>0\) and \(H'>0\), constrained sellers supply
-a fraction \(\eta=r/D\) of a marginal fill. Hence
+a fraction \(\eta=r/D\) of a marginal fill, so
 \begin{equation}
  \frac{\dd q}{\dd h}=\frac{1}{1-\eta},\qquad
  \frac{\dd y}{\dd h}=\frac{1}{D-r},\qquad
  \frac{\dd\G_i}{\dd h}=\frac{r_i}{D-r}.
  \label{eq:amp}
 \end{equation}
-At a trigger use the appropriate one-sided slopes. If \(D-r\) is bounded below by a positive constant and \(h(t)\) is absolutely continuous, the inverse is Lipschitz and the account speed limits \(\dot\G_i\le v_i\) are met exactly when \(r_i\dot h\le v_i(D-r)\) almost everywhere along the path. At a pause set the rates to zero. A static inverse by itself supplies no bound on execution time.
+At a trigger, use the appropriate one-sided slopes. If \(D-r\) is bounded below by a positive constant and \(h(t)\) is absolutely continuous, the inverse is Lipschitz and the account speed limits \(\dot\G_i\le v_i\) are met exactly when \(r_i\dot h\le v_i(D-r)\) almost everywhere along the path. Setting the rates to zero at a pause shows that a static inverse by itself supplies no bound on execution time.
 
 With \(Q(y)=Dy\) and \(L_i=2\), the test on a band with finitely many triggers reduces to
 \begin{equation}
  D>\sum_{i:\,u_i<Y}\frac{\Th_i}{p_i}.
  \label{eq:linear-test}
 \end{equation}
-Each activated account absorbs a constant amount of depth per unit price decline. The strict inequality follows by testing the last open interval. A trigger exactly at \(Y\) contributes no volume on this band.
+Because each activated account absorbs a constant amount of depth per unit price decline, the strict inequality follows from testing the last open interval, while a trigger at \(Y\) contributes no volume on this band.
 
 \subsection{Changing settlement on the same book}
-At a uniform price \(s(y)\), all proceeds are credited at that price. As long as marked equity before the sale is positive, the minimum sale is
+Unlike continuous execution, where each fill repays debt at its own price, uniform settlement at \(s(y)\) credits all proceeds and revalues remaining collateral at that terminal quote. As long as marked equity before the sale is positive, the minimum required sale is
 \begin{equation}
  U_i(y)=\ka_i\Th_i\left(\frac{p_i}{s(y)}-1\right)_+ .
  \label{eq:uni}
@@ -429,10 +437,10 @@ under uniform settlement, it also satisfies \(Q'\le NH'\) under
 continuous execution.
 \end{proposition}
 \begin{proof}
-The binding uniform-price slack is \(L_i b_i+\ka_i s\Th_i+s U_i=0\). Subtract it from the binding slack at the actual proceeds. The excess cash earns the factor \(L_i\). Differentiating \eqref{eq:forced} and \eqref{eq:uni} yields the ratio and the two comparisons.
+Subtracting the binding uniform-price slack \(L_i b_i+\ka_i s\Th_i+s U_i=0\) from the binding slack at actual proceeds gives the sale gap, because the excess cash from earlier fills earns the leverage factor \(L_i\). Differentiating the continuous sale schedule \eqref{eq:forced} and the uniform-price requirement \eqref{eq:uni} then yields the slope ratio and the two depth comparisons.
 \end{proof}
 
-Let \(p=10,\ \Th=9,\ b=-40.5,\ L=2,\ Y=2,\ Q(y)=1.1y\). The trigger is \(y=1\). For \(y\ge1\),
+For example, let \(p=10,\ \Th=9,\ b=-40.5,\ L=2,\ Y=2,\ Q(y)=1.1y\), which places the trigger at \(y=1\). For \(y\ge1\),
 \[
  R(y)=y-1,\qquad U(y)=\frac{9(y-1)}{10-y}.
 \]
@@ -440,8 +448,8 @@ Under uniform settlement the external quantity reaches its maximum
 at \(10-9/\sqrt{1.1}\), whereas continuous settlement leaves
 \(H'=0.1\) throughout the active region. At \(y=2\) the borrower has
 sold one share for \(8.5\) and holds eight shares with net cash
-\(-32\), equity \(32\) and leverage two. At the same price, uniform
-settlement requires a sale of \(1.125\) shares
+\(-32\), equity \(32\) and leverage two, whereas uniform
+settlement at the same price requires \(1.125\) shares, or an additional one-eighth of a share
 (Figure~\ref{fig:fixed}).
 
 \begin{figure}[htbp]
@@ -466,34 +474,31 @@ xmin=1,xmax=2.03,ymin=0,ymax=1.24,xtick={1,1.5,2},ytick={0,.5,1}]
 \node[font=\scriptsize,anchor=east] at (axis cs:1.925,1.115) {\(U(2)-R(2)=1/8\)};
 \end{axis}
 \end{tikzpicture}
-\caption{A fixed bid book and two settlement rules. Solid lines use actual proceeds. Dashed lines apply the final quote to all shares. The dot is the uniform-price turning point. Panel (b) begins at the trigger.}\label{fig:fixed}
+\caption{A fixed bid book under two settlement rules. Solid lines credit each fill at its execution price; dashed lines settle all shares at the terminal quote, with the dot marking the uniform-price turning point. Panel (b) begins at the trigger.}\label{fig:fixed}
 \end{figure}
 
-The settlement gap persists when accounts start selling at
-different prices. Take \(p=64,\ L=2\) and let \(\nu\) measure initial shares by trigger loss \(u\). The same calculation gives \(R(y)=\int (y-u)_+/(64-u)\,\nu(\dd u)\). Eight shares at \(u=0\) give \(R(y)=y/8\). Eight shares uniformly distributed on \([0,1]\) give, for \(0\le y\le1\),
+The settlement gap persists when accounts have dispersed trigger prices rather than a single trigger. Take \(p=64,\ L=2\) and let \(\nu\) measure initial shares by trigger loss \(u\), so the continuous-compliance calculation gives \(R(y)=\int (y-u)_+/(64-u)\,\nu(\dd u)\). Whereas eight shares concentrated at \(u=0\) give \(R(y)=y/8\), eight shares distributed uniformly on \([0,1]\) give, for \(0\le y\le1\),
 \begin{equation}
  R(y)=8\left[y-(64-y)\log\frac{64}{64-y}\right],\qquad
  r(y)=8\log\frac{64}{64-y}.
  \label{eq:uniform-density}
 \end{equation}
-By \eqref{eq:uni}, uniform settlement instead requires
+By the uniform-price sale formula \eqref{eq:uni}, settling at the terminal quote instead requires
 \(8y/(64-y)\) shares for the single trigger and \(4y^2/(64-y)\)
-for the distributed triggers. For each distribution the two
-settlement rules agree to first order at zero loss and give
-different sales at every positive loss in this interval.
+for the distributed triggers. Although the two settlement rules agree to first order at zero loss under each distribution, they require different sales at every positive loss in this interval.
 
 \section{A temporary breach and the first return to compliance}\label{sec:grace}
 \subsection{The balance left by a finite sale}
-Now a lender permits a margin shortfall until an execution procedure finishes. Reset the origin at a binding account with \(\Th>0\) shares, \(L=1+\ka\), price \(p\) and \(b=-\ka p\Th/L\). The same calculation covers accounts with the same leverage limit and binding price that split every subsequent fill in proportion to their initial positions. Their individual margins are fixed fractions of the aggregate margin.
+Unlike Section 3, where lenders enforce margin compliance after every fill, a lender now permits a temporary margin shortfall until an execution procedure finishes. Reset the origin at a binding account with \(\Th>0\) shares, leverage limit \(L=1+\ka\), price \(p\) and initial net cash \(b=-\ka p\Th/L\). Because individual margins are fixed fractions of the aggregate margin when accounts share the same leverage limit and binding price and split every subsequent fill in proportion to their initial positions, the same calculation covers such a group.
 
-An external seller first executes \(\eps>0\) shares. The account then sells alone until \(M\) first reaches zero or until inventory is exhausted. The book is fixed. For this section assume that \(\pi\) is strictly decreasing, continuous and positive on \([0,\Th+\eps_0]\) with \(0<\eps\le\eps_0\). This ensures enough depth for the full experiment. A nearer floor stops the procedure earlier. The terminal margin after \(x\in[0,\Th]\) forced shares is
+On a fixed book, an external seller first executes \(\eps>0\) shares, after which the account sells alone until margin slack \(M\) first reaches zero or inventory is exhausted. For this section assume that the marginal bid \(\pi\) is strictly decreasing, continuous and positive on \([0,\Th+\eps_0]\) with \(0<\eps\le\eps_0\), ensuring enough depth for the full experiment unless a nearer floor stops the procedure earlier. After \(x\in[0,\Th]\) forced shares, the terminal margin is
 \begin{equation}
  \M_\eps(x)=L\left[b+\cash(\eps+x)-\cash(\eps)\right]
                   +\ka(\Th-x)\pi(\eps+x).
  \label{eq:Meps}
 \end{equation}
-At the start, \(\M_\eps(0)=\ka\Th[\pi(\eps)-p]<0\). Set
-\(x_\eps=\inf\{x\in[0,\Th]:\M_\eps(x)\ge0\}\) with the infimum of the empty set equal to \(+\infty\). An infinite value denotes absence of a cure. The actual sale then stops at \(\Th\). Marked equity is nonincreasing by \eqref{eq:equity}, so a successful cure with shares remaining implies positive equity throughout. On an unsuccessful path the terminal cash deficit measures a shortfall after liquidation. A separate insolvency rule could stop trading earlier.
+At the start of the forced sale, \(\M_\eps(0)=\ka\Th[\pi(\eps)-p]<0\). Set
+\(x_\eps=\inf\{x\in[0,\Th]:\M_\eps(x)\ge0\}\), taking the infimum of the empty set to be \(+\infty\). An infinite value denotes the absence of a cure, in which case the actual sale stops at \(\Th\). Since marked equity is nonincreasing by the equity law \eqref{eq:equity}, a successful cure with shares remaining implies positive equity throughout. On an unsuccessful path, the terminal cash deficit measures the shortfall after full liquidation, though a separate insolvency rule could stop trading earlier.
 
 \begin{lemma}[Signed area in the external quantity coordinate]\label{lem:area}
 For any continuous sell path, parametrize by \(y\) and let \(A(y)=\G(y)-R(y)=H(y)-h(y)\), where \(R\) is the continuously compliant sale from the binding state. Then
@@ -508,10 +513,10 @@ In particular the hypothetical forced-only sweep from the binding state has
 \end{equation}
 \end{lemma}
 \begin{proof}
-Subtract the continuously compliant account at the same price, which has zero slack. The difference in cash is \(\int_0^y s\,\dd A=s(y)A(y)+\int_0^y A(v)\,\dd v\), and the difference in inventory is \(-A(y)\). Substitution into \eqref{eq:margin} gives \eqref{eq:area}. For the forced-only path \(h=0\).
+Comparing the actual path at a given price against the continuously compliant benchmark, which has zero slack, isolates the effect of trading order. Subtracting the benchmark account leaves a cash difference of \(\int_0^y s\,\dd A=s(y)A(y)+\int_0^y A(v)\,\dd v\) and an inventory difference of \(-A(y)\). Substituting these differences into the margin definition \eqref{eq:margin} gives \eqref{eq:area}, and setting \(h=0\) yields the forced-only path.
 \end{proof}
 
-Suppose \(H<0\) on \(0<y<y_b\) and \(H(y_b)=0\). At \(y_b\) total demand equals the benchmark sale, yet \(\M_0(Q(y_b))<0\). Equality of the two share counts misses the cash lost by selling later in the decline. The integral in \eqref{eq:zero} measures that loss. A finite outside pulse leaves the same test with \(A=H-\min\{\eps,Q\}\).
+Suppose \(H<0\) on \(0<y<y_b\) and \(H(y_b)=0\). At \(y_b\), total book demand equals the continuously compliant benchmark sale, yet \(\M_0(Q(y_b))<0\) because matching share counts misses the cash lost by selling later in the decline. The integral in \eqref{eq:zero} measures that loss, and a finite outside pulse leaves the same test with \(A=H-\min\{\eps,Q\}\).
 
 \begin{theorem}[Small outside sales]\label{thm:pulse}
 Put \(\mathcal P=\{x\in[0,\Th]:\M_0(x)>0\}\).
@@ -529,32 +534,32 @@ The zero-pulse protocol executes no sale. Thus a positive \(x_*\) produces a dis
 \end{equation}
 \end{theorem}
 \begin{proof}
-Strict decrease of \(\pi\) gives \(\M_\eps(x)<\M_0(x)\) at every \(x\), including both endpoints. The convergence to \(\M_0\) is uniform by continuity on a compact interval. Every cure therefore lies in \(\mathcal P\). Each fixed point of \(\mathcal P\) has strictly positive margin for small enough \(\eps\) and bounds the first cure from above. This proves \eqref{eq:pulselim} and explains the strict sign in the definition of \(\mathcal P\). In the last case \(x_*=0\). Differentiating \eqref{eq:Meps} gives
+Because \(\pi\) decreases strictly, \(\M_\eps(x)<\M_0(x)\) holds at every \(x\), including both endpoints, while continuity on a compact interval makes convergence to \(\M_0\) uniform. Consequently, every cure lies in \(\mathcal P\), and each fixed point of \(\mathcal P\) retains strictly positive margin for small enough \(\eps\) and bounds the first cure from above. This sandwich argument proves \eqref{eq:pulselim} and explains the strict inequality in the definition of \(\mathcal P\). For the asymptotic rate when \(x_*=0\), differentiating the terminal margin \eqref{eq:Meps} gives
 \[
  \partial_\eps\M_\eps(x)
  =L[\pi(\eps+x)-\pi(\eps)]+\ka(\Th-x)\pi'(\eps+x).
 \]
-By continuity of \(\pi'\) near zero, this tends to \(-\ka\Th g_0\)
-as \(x,\eps\to0\). The mean value theorem in \(\eps\) therefore
-gives \(\M_\eps(x)-\M_0(x)=-\ka\Th g_0\eps+o(\eps)\). Set \(x=x_\eps\) and use continuity at the first cure.
+By continuity of \(\pi'\) near zero, this derivative tends to \(-\ka\Th g_0\)
+as \(x,\eps\to0\), so the mean value theorem in \(\eps\)
+gives \(\M_\eps(x)-\M_0(x)=-\ka\Th g_0\eps+o(\eps)\). Setting \(x=x_\eps\) and using continuity at the first cure yields the stated asymptotic rate.
 \end{proof}
 
 \begin{remark}[Local versus global recovery thresholds]\label{rem:recovery}
 If \(\pi\) is differentiable at zero with \(g_0=-\pi'(0)>0\),
 the initial margin slope is \(\M_0'(0)=p-\ka\Th g_0\).
-A positive slope implies \(x_*=0\). A negative slope rules out
+A positive slope implies \(x_*=0\). Although a negative slope rules out
 a return to compliance after arbitrarily small liquidations,
-but a larger sale succeeds for small outside orders exactly when
+a larger sale succeeds for small outside orders precisely when
 \(\M_0\) is strictly positive somewhere on \([0,\Th]\).
 At zero slope, higher-order terms can decide the outcome.
 Independently of differentiability, \(H(y)>0\) for all sufficiently
-small \(y>0\) gives \(x_*=0\) by \eqref{eq:zero}. In particular,
+small \(y>0\) implies \(x_*=0\) by the forced-only margin identity \eqref{eq:zero}. In particular,
 regular continuous execution from the same trigger precludes a
 positive limiting sale.
 \end{remark}
 
 \subsection{Two critical ratios on a linear book}
-Let \(\pi(q)=p-\gamma q\) with \(\gamma>0\) and \(\gamma(\Th+\eps_0)<p\). Define the dimensionless exposure \(\rho=\gamma\Th/p\). It measures the price loss from selling the whole position as a fraction of the initial price. The balance in \eqref{eq:Meps} is exactly
+Specialize now to a linear bid book \(\pi(q)=p-\gamma q\) with \(\gamma>0\) and \(\gamma(\Th+\eps_0)<p\). Define the dimensionless exposure \(\rho=\gamma\Th/p\), which measures the price loss from selling the whole position as a fraction of the initial price. The terminal margin balance \eqref{eq:Meps} becomes the quadratic
 \begin{equation}
  \M_\eps(x)=-\ka\gamma\Th\eps+
     (p-\gamma\eps-\ka\gamma\Th)x+\frac{(L-2)\gamma}{2}x^2.
@@ -580,20 +585,20 @@ For \(1<L\le2\) only the first asymptotic is possible on the stated positive-pri
 \end{equation}
 \end{corollary}
 \begin{proof}
-When \(L>2\) the quadratic is strictly convex and starts below zero. When \(1<L\le2\) the derivative is bounded below by the derivative at \(\Th\), namely \(p-\gamma(\eps+\Th)>0\). In both cases the test is the sign at full liquidation,
+Whether compliance can be restored depends on the sign of the margin at full liquidation. When \(L>2\) the quadratic is strictly convex and starts below zero, whereas when \(1<L\le2\) its derivative is bounded below by the derivative at \(\Th\), namely \(p-\gamma(\eps+\Th)>0\). In both cases a cure exists if and only if full liquidation reaches nonnegative slack,
 \[
  \M_\eps(\Th)=L\Th\left(p/L-\gamma\eps-\gamma\Th/2\right).
 \]
-At equality all inventory is sold and cash is zero. At \(\rho=\rho_2\) every positive pulse violates this test. The linear and quadratic leading terms of \(\M_0\) give the first two lines of \eqref{eq:regimes} by \eqref{eq:opening}. A negative initial slope followed by a positive value at \(\Th\) gives the nonzero root in the third line.
+At equality all inventory is sold and net cash is zero, while at \(\rho=\rho_2\) every positive pulse violates this condition. For small curable pulses, the linear and quadratic leading terms of \(\M_0\) yield the first two lines of the classification \eqref{eq:regimes} via the asymptotic rate \eqref{eq:opening}. Finally, a negative initial slope paired with a positive value at \(\Th\) yields the nonzero limiting root in the third line.
 \end{proof}
 
 To illustrate the positive limiting response, take
-\(p=10,\gamma=1,L=3,\Th=6,b=-40\). For \(0<\eps\le1/3\),
+\(p=10,\gamma=1,L=3,\Th=6,b=-40\). For an outside order \(0<\eps\le1/3\), the required forced sale is
 \begin{equation}
  x_\eps=2+\eps+\sqrt{(2+\eps)^2+24\eps}.
  \label{eq:root}
 \end{equation}
-The limiting forced sale is four shares. Its proceeds are \(32\), leaving net cash \(-8\), two shares at six, equity four and leverage three. Uniform settlement of the four shares at six would credit only \(24\). With \(\Th=7\) and a correspondingly binding initial loan, even the limiting full sale leaves net cash \(-7/6\). Figure~\ref{fig:return} displays both cases.
+As the outside order vanishes, the limiting forced sale is four shares. Because each fill repays debt at its execution price, these four shares raise \(32\), leaving net cash \(-8\), two shares marked at six, equity four and leverage three. Valuing all four shares at the terminal quote of six would credit only \(24\). By contrast, with \(\Th=7\) and a correspondingly binding initial loan, even a limiting full liquidation fails to restore compliance and leaves net cash \(-7/6\). Figure~\ref{fig:return} shows these two cases in panel (a). Panel (b) compares the positive limiting sale for an initial position of six shares with the vanishing sale for five shares.
 
 \begin{figure}[htbp]
 \centering
@@ -619,18 +624,19 @@ xmin=0,xmax=.354,ymin=0,ymax=6.45,xtick={0,.1,.2,.3},ytick={0,2,4,6}]
 \node[font=\scriptsize,anchor=south] at (axis cs:.21,2.73) {\(\Theta=5\)};
 \end{axis}
 \end{tikzpicture}
-\caption{Linear book with \(p=10,\gamma=1,L=3\). Each loan starts at its leverage limit. In (a) the forced-only margin must become strictly positive somewhere to permit a cure after a small shock. In (b) the open circle is a one-sided limit. The zero-pulse outcome is the origin for both positions.}\label{fig:return}
+\caption{Linear book with \(p=10,\gamma=1,L=3\). Each loan starts at its leverage limit. In (a) the forced-only margin must become strictly positive somewhere to permit a cure after a small outside order. In (b) the open circle is the right-hand limit as the outside order vanishes, whereas at zero outside volume no forced sale occurs for either position.}\label{fig:return}
 \end{figure}
 
 \subsection{Execution time and the order of fills}
+So far the outside order finishes before the borrower trades, and execution is tracked purely in share volume. Introducing liquidation speeds and overlapping fills shows how execution time interacts with the first-cure threshold.
 With a constant liquidation speed \(v_{\rm L}>0\), the time from
-the end of the pulse to a first cure is \(x_\eps/v_{\rm L}\).
+the end of the outside order to a first cure is \(x_\eps/v_{\rm L}\).
 A deadline \(T\) and a total volume limit \(q_{\max}\) impose
 the additional requirement
 \[
  x_\eps\le\min\{v_{\rm L}T,q_{\max}-\eps\}.
 \]
-In \eqref{eq:root} the limiting execution time is \(4/v_{\rm L}\),
+In the four-share example \eqref{eq:root}, the limiting execution time is \(4/v_{\rm L}\),
 so the discontinuity in the terminal response arises along
 continuous price paths.
 
@@ -638,74 +644,78 @@ continuous price paths.
 Let \(\mathcal P\ne\varnothing\) and \(x_*>0\) in Theorem~\ref{thm:pulse}. The same limiting cure size holds when the outside order and forced sales overlap, provided that some outside volume precedes every positive forced volume, sales continue to the first cure or exhaustion, and forced sales by the end of the pulse tend to zero. In particular these conditions hold for a pulse at a fixed positive rate and a constant positive liquidation speed initiated on breach.
 \end{proposition}
 \begin{proof}
-At cumulative forced sale \(x\), let \(h_x\in[0,\eps]\) be the outside volume already executed. Each of the first \(x\) forced shares earns between \(\pi(u+\eps)\) and \(\pi(u)\) at its own volume index \(u\). The current mark is \(\pi(x+h_x)\). Thus the margin lies between \(\M_\eps(x)\) and \(\M_0(x)\), strictly below the latter for \(0<x<\Th\) if \(h_x>0\). No cure can occur before \(x_*\). By hypothesis, the quantity sold under compulsion by the end
-of the pulse tends to zero. Since \(x_*>0\), for small enough
-\(\eps\) the outside seller therefore finishes before any cure
-is possible. No further outside sales can cause a second breach.
-For each fixed \(x\in\mathcal P\), the lower bound \(\M_\eps(x)\)
-is positive for sufficiently small \(\eps\). Hence the first cure
-occurs by \(x\). Taking the infimum proves the claim.
+Bracketing the borrower's margin between the sequential-execution benchmark and the forced-only sweep shows that overlap neither speeds a cure past the threshold nor delays it asymptotically. At cumulative forced sale \(x\), let \(h_x\in[0,\eps]\) be the outside volume already executed. Because each of the first \(x\) forced shares earns between \(\pi(u+\eps)\) and \(\pi(u)\) at its own volume index \(u\) while the current mark is \(\pi(x+h_x)\), the margin lies between \(\M_\eps(x)\) and \(\M_0(x)\), and strictly below the latter for \(0<x<\Th\) whenever \(h_x>0\). Consequently, no cure can occur before \(x_*\). By hypothesis, the compulsory volume sold by the end
+of the outside order tends to zero. Since \(x_*>0\), for small enough
+\(\eps\) the outside seller finishes before any cure
+is possible, leaving no further outside sales to cause a second breach.
+Conversely, for each fixed \(x\in\mathcal P\), the lower bound \(\M_\eps(x)\)
+is positive for sufficiently small \(\eps\), so the first cure
+occurs by \(x\). Taking the infimum over such quantities proves the claim.
 \end{proof}
 
-If the liquidation speed is proportional to the deficit,
+If the liquidation speed is instead proportional to the deficit,
 \(\dot x=\lambda[-\M_\eps(x)]_+\) with \(\lambda>0\), uniqueness
 of the scalar flow precludes reaching a first zero of a locally
-Lipschitz margin in finite time. In the third regime of
-\eqref{eq:regimes}, put \(d=\ka\gamma\Th-p>0\).
-For any fixed \(0<a<x_*\), the time to \(a\) satisfies
+Lipschitz margin in finite time. In the positive-limit regime (the third line of the linear-book classification
+\eqref{eq:regimes}), put \(d=\ka\gamma\Th-p>0\).
+For any fixed \(0<a<x_*\), the time to reach \(a\) satisfies
 \begin{equation}
  T_\eps(a)=\int_0^a\frac{\dd x}{\lambda[-\M_\eps(x)]}
  =\frac{1}{\lambda d}\log\frac{\Th}{\eps}+O(1).
  \label{eq:time}
 \end{equation}
-Indeed the denominator without \(\lambda\) is \(\ka\gamma\Th\eps+dx+O(\eps x+x^2)\). On a sufficiently short initial interval its reciprocal differs from that of the linear part by a bounded function. The integral over the remaining interval stays bounded. Thus the small-pulse limit at a fixed horizon is zero even when the eventual sale has a positive limit. For the third regime the iterated limits therefore satisfy
+To see this, note that the denominator without \(\lambda\) expands as \(\ka\gamma\Th\eps+dx+O(\eps x+x^2)\). On a sufficiently short initial interval its reciprocal differs from that of its linear part by a bounded function, while the integral over the remaining interval stays bounded. Thus as the outside order vanishes, cumulative forced sales at any fixed time horizon tend to zero even though the eventual sale approaches a positive limit. In this regime the iterated limits therefore do not commute:
 \[
  \lim_{\eps\downarrow0}\lim_{t\to\infty}x_\eps(t)=x_*>0,
  \qquad
  \lim_{t\to\infty}\lim_{\eps\downarrow0}x_\eps(t)=0,
 \]
-where \(x_\eps(t)\) is the post-pulse cumulative sale starting at zero.
+where \(x_\eps(t)\) is the post-pulse cumulative forced sale starting at zero.
 
 \section{Allocating proceeds across accounts}\label{sec:allocation}
-For one borrower the order of fills can decide whether a breach
-is cured. With several borrowers it decides who receives the
-higher early bids. The cash identity \eqref{eq:ledger} in Section~\ref{sec:balances}
+For one borrower, the order of fills can decide whether a breach
+is cured. With several borrowers, it decides who receives the
+higher early bids. Although the cash identity \eqref{eq:ledger} in Section~\ref{sec:balances}
 fixes the total proceeds of the constrained accounts once the
-outside fills are specified. It leaves their division among
+outside fills are specified, it leaves their division among
 borrowers undetermined. We now test whether the increments of
-\(\Phi\) can be assigned to individual sellers in the quantities
-they must sell while satisfying each leverage constraint.
+\(\Phi\) can be divided among multiple sellers, in the quantities
+they must sell, while satisfying each leverage constraint.
 
-Fix an interval with no further outside fills. Lenders test
-compliance at completion and permit temporary breaches, with no
+Rather than tracking a single account to its first cure, fix an
+interval with no further outside fills in which lenders permit
+temporary breaches and test compliance at completion, with no
 separate interim solvency test. A coordinator may split each
 fill among accounts, including those with positive slack, but
 cannot transfer cash between accounts. Write \(\Th_i,b_i\)
-for balances at the start of this interval. If \(q_0\) shares
-have already traded, the remaining marginal bid is
-\(\pi_0(u)=\pi(q_0+u)\). The most that any group selling \(t\)
-shares can receive is the cash from the first \(t\) shares,
+for the balances at the start of this interval. Once \(q_0\) shares
+have already traded, the remaining marginal bid is \(\pi_0(u)=\pi(q_0+u)\), so
+the most that any group selling \(t\) shares can receive is
+the cash from the first \(t\) shares,
 \[
  \cash_0(t)=\int_0^t \pi_0(u)\,\dd u
  =\Phi(\pi(q_0))-\Phi(\pi(q_0+t)).
 \]
-For prescribed sales \(0\le\xi_i\le\Th_i\), set \(X=\sum_i\xi_i\)
-and \(s_f=\pi_0(X)>0\). Account \(i\) requires proceeds of at least
+For prescribed sales \(0\le\xi_i\le\Th_i\), set total volume \(X=\sum_i\xi_i\)
+and terminal bid \(s_f=\pi_0(X)>0\). Account \(i\) requires proceeds of at least
 \begin{equation}
  c_i=-b_i-\frac{\ka_i}{L_i}s_f(\Th_i-\xi_i).
  \label{eq:needs}
 \end{equation}
-Indeed a credit \(\chi_i\) leaves slack \(L_i(\chi_i-c_i)\). A feasible allocation of fills is measurable, \(\alpha_i(u)\ge0\), \(\sum_i\alpha_i(u)=1\) almost everywhere on \([0,X]\), with
+A credit \(\chi_i\) leaves slack \(L_i(\chi_i-c_i)\), so compliance at completion
+requires at least this amount. A feasible allocation of fills
+consists of measurable fractions \(\alpha_i(u)\ge0\) satisfying \(\sum_i\alpha_i(u)=1\)
+almost everywhere on \([0,X]\), with
 \[
  \int_0^X\alpha_i(u)\,\dd u=\xi_i,\qquad
  \chi_i=\int_0^X\pi_0(u)\alpha_i(u)\,\dd u .
 \]
-For a subset \(I\) of accounts write \(\xi_I=\sum_{i\in I}\xi_i\), with the same convention for other vectors.
+For a subset \(I\) of accounts, write \(\xi_I=\sum_{i\in I}\xi_i\), with the same convention for other vectors.
 
 Let \(E=\{1,\ldots,J\}\) and \(f(I)=\cash_0(\xi_I)-c_I\).
-This set function is normalized and submodular. Indeed, concavity
+This set function is normalized and submodular because concavity
 of \(\cash_0\) makes the extra proceeds from adding an account
-decrease weakly as the group grows, while its requirement is fixed.
+decrease weakly as the group grows, whereas its requirement is fixed.
 The feasible vectors \(\zeta=\chi-c\) form the base polytope
 \[
  B(f)=\{\zeta:\zeta_I\le f(I)\ \text{for every }I\subseteq E,\ \zeta_E=f(E)\}.
@@ -714,9 +724,9 @@ The inequalities follow from price priority. Conversely, for any
 linear objective on \(B(f)\), selling whole blocks in decreasing
 order of their coefficients attains every prefix bound in that
 order. Summation by parts, using the fixed total for the last
-coefficient, proves optimality even for signed coefficients.
-The convex hull of these feasible block orders thus exhausts
-\(B(f)\) after translation, since each fill can be split.
+coefficient, then proves optimality even for signed coefficients.
+Because each fill can be split, the convex hull of these feasible
+block orders exhausts \(B(f)\) after translation.
 The injection formula below is Edmonds' submodular min--max
 theorem \cite{edmonds1970} applied to \(f\)
 \cite[Theorem~3.1]{fujishigeisotani}. We give a direct proof that
@@ -732,70 +742,68 @@ At fixed sales the minimum total cash injection, distributed across accounts at 
 The empty set contributes zero. Thus the sale can restore compliance without outside cash exactly when every subset can cover its requirement from the best \(\xi_I\) shares. For positive \(\xi_i\) it suffices to check the prefixes after sorting \(c_i/\xi_i\) in decreasing order. Accounts with \(\xi_i=0\) contribute \((c_i)_+\) separately.
 \end{theorem}
 \begin{proof}
-Any group \(I\) receives at most \(\cash_0(\xi_I)\), so the
-right side is a lower bound for every allocation. To attain it,
-consider the compact convex hull \(\mathcal C\) of the cash vectors
-from the finitely many orders in which whole account blocks can
-trade. A convex combination is feasible by splitting each fill in
+Because any group \(I\) receives at most \(\cash_0(\xi_I)\), the
+right-hand side is a lower bound for every allocation. To attain it, we minimize an auxiliary weighted quadratic penalty so that all accounts remaining short receive the earliest fills together. Let \(\mathcal C\) be the compact convex hull of the cash vectors
+generated by the finitely many orders in which whole account blocks can
+trade; any convex combination is feasible by splitting each fill in
 the same proportions. For arbitrary \(w_i>0\) choose
 \[
  \chi^*\in\arg\min_{\chi\in\mathcal C}
              \frac12\sum_i w_i(c_i-\chi_i)_+^2,\qquad
  \omega_i=w_i(c_i-\chi_i^*)_+ .
 \]
-The derivative toward any \(\chi\in\mathcal C\) gives
-\(\omega^\mathsf{T}(\chi-\chi^*)\le0\).\footnote{The first variation of a
+Taking the directional derivative toward any \(\chi\in\mathcal C\) gives
+\(\omega^\mathsf{T}(\chi-\chi^*)\le0\).\footnote{While the first variation of this
 one-sided quadratic penalty assigns value only to cash that covers
-a deficit. The squared penalty is an auxiliary convex objective.
-The group argument below is what connects its minimizer to the
+a deficit, the squared penalty serves only as an auxiliary convex objective;
+the group argument below connects its minimizer to the
 linear cost of funding.}
-Sort the accounts by decreasing \(\omega_i\). Write \(I_k\) for the first
-\(k\) and take \(\omega_{J+1}=0\) in this order. Then
+Sort the accounts by decreasing \(\omega_i\), writing \(I_k\) for the first
+\(k\) accounts and setting \(\omega_{J+1}=0\) in this order. Summation by parts yields
 \[
  \omega^\mathsf{T}\chi=\sum_{k=1}^J(\omega_k-\omega_{k+1})\chi_{I_k}
  \le\sum_{k=1}^J(\omega_k-\omega_{k+1})\cash_0(\xi_{I_k}).
 \]
-Trading the sorted blocks attains every bound. So \(\chi^*\), a
-maximizer of this linear functional, attains each one with positive
-coefficient. In particular \(I=\{i:\omega_i>0\}\) receives
-\(\cash_0(\xi_I)\), also true if \(I\) is empty. Its deficit equals
-the entire injection \(\sum_i(c_i-\chi_i^*)_+\), proving equality.
+Because trading the blocks in this sorted order attains every prefix bound, \(\chi^*\)---which maximizes this linear functional over the feasible set---must attain every bound that carries a positive
+coefficient. In particular, the deficit group \(I=\{i:\omega_i>0\}\) receives
+\(\cash_0(\xi_I)\), which holds trivially if \(I\) is empty. Its group deficit therefore equals
+the entire injection \(\sum_i(c_i-\chi_i^*)_+\), establishing equality.
 
-For the reduction to prefixes, interpolate the cumulative sums of \(c_i\) linearly against cumulative \(\xi_i\) in the indicated order. At any total quantity this curve dominates all subset requirements, since filling the largest ratios first maximizes the fractional sum. Subtracting concave \(\cash_0\) gives a convex function on each linear segment. Its maximum on that segment occurs at an endpoint.
+To reduce the maximization to prefixes, linearly interpolate the cumulative sums of \(c_i\) against cumulative \(\xi_i\) in decreasing ratio order. Because filling the largest ratios first maximizes the fractional sum at any total quantity, this curve dominates all subset requirements. Subtracting the concave proceeds function \(\cash_0\) leaves a function that is convex on each linear segment, so its maximum on each segment occurs at an endpoint.
 \end{proof}
 
 \paragraph{Which accounts remain short.}
-Let \(I^*=\{i:c_i>\chi_i^*\}\) for any weighted minimizer above.
-For every maximizing group \(I\) in \eqref{eq:allocation},
+Let \(I^*=\{i:c_i>\chi_i^*\}\) denote the deficit set for any weighted minimizer above.
+For every maximizing group \(I\) in the min--max formula \eqref{eq:allocation},
 \[
  \SH(\xi)=\sum_i(c_i-\chi_i^*)_+\ \ge\
  c_I-\chi_I^*\ \ge\ c_I-\cash_0(\xi_I)=\SH(\xi).
 \]
-Equality forces \(I^*\subseteq I\). Omitting a member of \(I^*\)
-would lose a strictly positive deficit, and adding accounts outside
-\(I^*\) could contribute at most zero. Since \(I^*\) itself maximizes
-the deficit, it is the intersection of all maximizing groups and
-is independent of the positive weights. For the related characterization
-via a minimum-norm base see \cite[Theorem~3.2]{fujishigeisotani}.
+Equality throughout forces \(I^*\subseteq I\): omitting a member of \(I^*\)
+would drop a strictly positive deficit, whereas adding accounts outside
+\(I^*\) contributes at most zero. Because \(I^*\) itself maximizes
+the group deficit, it is the intersection of all maximizing groups and
+does not depend on the positive weights. For the related characterization
+via a minimum-norm base, see \cite[Theorem~3.2]{fujishigeisotani}.
 
-Weights can still change the size of each shortfall.
+Changing the weights can still redistribute the shortfall within this group.
 For example, take \(\pi_0(u)=10-u\), two sales of one
 share and \(c_1=c_2=10\). Splitting the two block orders allows
 \(\chi_1\in[8.5,9.5]\) with \(\chi_2=18-\chi_1\). Equal weights
-give deficits \((1,1)\). Weights \((2,1)\) give \((2/3,4/3)\).
-Both require two units of outside cash. This comparison depends on
-divisible fills and testing compliance at completion.
+give deficits \((1,1)\), whereas weights \((2,1)\) give \((2/3,4/3)\);
+both require two units of outside cash. This comparison relies on
+divisible fills and on testing compliance only at completion.
 
-Fixing total sales \(X\) fixes \(s_f\), making \(c_i\) affine
-in \(\xi_i\) and \(\SH\) convex on the compact set
-\(0\le \xi_i\le\Th_i,\ \sum_i \xi_i=X\). Its minimum tests
-feasibility at that total. On a closed bounded book with
-continuous prices, the set of sale vectors with zero deficit is
-compact and therefore admits a least total sale whenever
-nonempty. A larger total changes the final mark and requires
+When individual sale sizes vary at a fixed total \(X\), the terminal price \(s_f\) stays fixed, so \(c_i\) is affine
+in \(\xi_i\) and the minimum injection \(\SH\) is convex on the compact set
+\(0\le \xi_i\le\Th_i,\ \sum_i \xi_i=X\). Minimizing that deficit tests
+feasibility at the chosen total. On a closed bounded book with
+continuous prices, the zero-deficit sale vectors form a
+compact set and therefore admit a least total sale whenever
+one exists. Changing the total alters the final mark and requires
 a new feasibility test.
 
-Both accounts bind at \(p=12\) with \(L_i=2\), positions \(3,2\) and cash \(-18,-12\). An outside sale of two shares on \(\pi(q)=12-q\) leaves \(\pi_0(u)=10-u\). Let \(X=2\), so \(s_f=8\) and \(\cash_0(2)=18\). Table~\ref{tab:credits} shows why the total proceeds alone cannot decide the outcome.
+For a numerical example where individual sale sizes determine compliance at the same total, take two accounts that bind at \(p=12\) with \(L_i=2\), positions \(3,2\) and cash \(-18,-12\). After an outside sale of two shares on \(\pi(q)=12-q\), the remaining marginal bid is \(\pi_0(u)=10-u\). Fixing \(X=2\) gives \(s_f=8\) and total proceeds \(\cash_0(2)=18\). Table~\ref{tab:credits} shows why total proceeds alone cannot decide whether the accounts return to compliance.
 
 \begin{table}[htbp]
 \centering
@@ -809,29 +817,29 @@ Proportional \((6/5,4/5)\)& \(54/5\)&\(36/5\)&18&0\\
 \bottomrule
 \end{tabular}
 \end{table}
-Even if the first account sells first, its single share earns
+Under equal share sales, even if the first account trades first, its single share earns
 only \(9.5\) against a requirement of ten, leaving the half-unit
-deficit in Table~\ref{tab:credits}. A proportional split credits
-\(54/5\) and \(36/5\), exactly covering both requirements.
-With unrestricted cash transfers, either allocation would suffice.
+deficit in Table~\ref{tab:credits}. By contrast, a proportional split credits
+\(54/5\) and \(36/5\), covering both requirements without outside cash.
+If unrestricted cash transfers between accounts were allowed, either allocation would suffice.
 
 \section{Equilibrium pay-as-bid schedules}\label{sec:bids}
 \subsection{Settlement and the buyer's objective}
-Sections~\ref{sec:account}--\ref{sec:allocation} take the book as
-given. We now derive the share coordinate from bids posted by
+Whereas Sections~\ref{sec:account}--\ref{sec:allocation} take the book as
+given, we now derive the share coordinate from pay-as-bid schedules posted by
 \(N\) buyers who anticipate continuous margin enforcement.
-Their schedules determine \(Q(y)=-\Psi(p-y)=\sum_j x_j(y)\),
-and the notional coordinate assigns the cost of each fill at
-its own bid. The resulting outside volume \(H=Q-R\) determines
-the probability that a bid executes. On the regular equilibrium
-branch it also bounds forced sales, excluding the positive
-limiting response of Section~\ref{sec:grace} at the same trigger.
+Their schedules determine cumulative depth \(Q(y)=-\Psi(p-y)=\sum_j x_j(y)\),
+while the notional coordinate assigns the cost of each fill at
+its own bid. The resulting outside volume \(H=Q-R\) governs
+the probability that a bid executes and, on the regular equilibrium
+branch, bounds forced sales, excluding the positive
+limiting response under a temporary breach in Section~\ref{sec:grace} at the same trigger.
 
 Let buyer \(j\) have marginal value \(p+v_j-a_j z\) at inventory
-\(z\), with \(a_j>0\). Its cumulative bid \(x_j(y)\) incurs a
-payment \(s(y)\,\dd x_j(y)\) per increment. Summing these payments
-over buyers gives \(-\dd\Phi(p-y)\). At terminal loss \(y_f\),
-integration by parts gives the buyer's realized surplus
+\(z\), with \(a_j>0\). Because its cumulative bid \(x_j(y)\) incurs a
+payment \(s(y)\,\dd x_j(y)\) per increment, summing these payments
+across buyers gives the notional increment \(-\dd\Phi(p-y)\). At terminal loss \(y_f\),
+integration by parts yields the buyer's realized surplus
 \begin{equation}
  \int_0^{y_f}(v_j+y-a_j x_j(y))\,\dd x_j(y)
  =(v_j+y_f)x_j(y_f)-\frac{a_j}{2}x_j(y_f)^2-\int_0^{y_f} x_j(y)\,\dd y.
@@ -841,45 +849,44 @@ Suppose the bid and the net book have derivatives bounded
 below by a positive constant on a closed subinterval of
 \((0,y_f)\). Subtracting a sufficiently small nonnegative
 smooth bump supported there preserves monotonicity, the
-clearing price and the terminal allocation. The last integral
-falls, raising realized surplus for this outside sale.
-A regular interior bid therefore cannot maximize realized
-payoff at every supply. The distribution of outside sales
+clearing price and the terminal allocation while lowering the last integral
+and raising realized surplus for this outside sale.
+Because a regular interior bid cannot maximize realized
+payoff at every supply, the distribution of outside sales
 enters the buyer's objective.
 
-After deriving the bids we return to the linear book of
+After deriving the equilibrium bids, we return to the linear book of
 Figure~\ref{fig:return}. Section~\ref{sec:history} shows why a
 book that clears regularly before a borrower arrives can still
 produce a discontinuous liquidation if the bids are already fixed.
 
 \subsection{A book posted before outside volume is known}
 The \(N\ge2\) buyers submit nondecreasing absolutely continuous
-bids from \(x_j(0)=0\) with \(x_j(Y)\le K_j\in(0,\infty]\).
+bids starting at \(x_j(0)=0\) and subject to capacity limits \(x_j(Y)\le K_j\in(0,\infty]\).
 On this fixed price band, the attempted outside order
-\(H_{\rm req}\) has survival function
+\(H_{\rm req}\) has exponential survival function
 \[
  \bar F(h)=\Pr(H_{\rm req}\ge h)=\exp(-h/\mu),\qquad h\ge0,\quad \mu>0.
 \]
 The outside seller executes until the order clears or the bottom
 of the book is reached, at which point any unfilled remainder is
 canceled. Bids remain fixed during execution, and buyers maximize
-expected trading surplus anticipating the compulsory sales
-\(R\) of Theorem~\ref{thm:strict}.
+expected trading surplus while anticipating the compulsory sales
+\(R\) under continuous compliance in Theorem~\ref{thm:strict}.
 
-For any profile with strictly increasing \(H=\sum_jx_j-R\), the fill at \(y\) occurs with probability \(\bar F(H(y))\). For unilateral deviations below we require a regular residual
+For any profile with strictly increasing outside volume \(H=\sum_jx_j-R\), the fill at price loss \(y\) occurs with probability \(\bar F(H(y))\). To evaluate unilateral deviations below, we require a regular residual
 \[
  H_{-j}(y)=\sum_{k\ne j}x_k(y)-R(y),\qquad H_{-j}'>0\quad\text{a.e.}
 \]
-The mechanism rejects a joint submission if \(H\) fails to
-increase strictly and makes no fills in that case. A regular
-residual ensures execution against every admissible unilateral
-deviation. This restriction is stronger than acceptance of the
-joint submission. A book can have increasing \(H\) even when
-one buyer's \(H_{-j}\) decreases locally. We do not classify
-equilibria of that kind. The bound in Remark~\ref{rem:amplification}
+The mechanism rejects a joint submission and makes no fills if \(H\) fails to
+increase strictly. Requiring a regular residual ensures execution against every admissible unilateral
+deviation, which is stronger than acceptance of the
+joint submission: a book can have increasing \(H\) even when
+one buyer's residual \(H_{-j}\) decreases locally. We do not classify
+equilibria of that kind, and the forced-sale bound in Remark~\ref{rem:amplification}
 uses monotonicity of the individual residuals.
 
-The expected payoff from bid \(z\) against \(H_{-j}\) is
+The expected payoff from bid \(z\) against the residual \(H_{-j}\) is
 \begin{equation}
  \Pi_j(z)=\int_0^Y \bar F(H_{-j}(y)+z(y))\,[v_j+y-a_jz(y)]\,z'(y)\,\dd y .
  \label{eq:paybid}
@@ -907,92 +914,92 @@ For finite \(K\) put \(p_*=\bar F(C_-(Y)+K)>0\). Then
 \]
 \end{theorem}
 \begin{proof}
-The schedule enters \eqref{eq:paybid} through both its height and
-its derivative. We first put all dependence on the latter into the
-endpoint account.\footnote{The integrand is affine in the slope of
-the schedule. Subtracting a total derivative \cite[\S2]{landau}
-removes that slope. The buyer is free to change terminal quantity,
-so the resulting boundary term affects the optimum. The inverse
+Because the schedule enters the expected payoff \eqref{eq:paybid} through both its height and
+its derivative, we first move all dependence on the derivative into an
+endpoint term.\footnote{Because the integrand is affine in the slope of
+the schedule, subtracting a total derivative \cite[\S2]{landau}
+removes that slope. Since the buyer is free to change terminal quantity,
+the resulting boundary term affects the optimum. The inverse
 hazard rate in the interior calculation also appears in
 \cite{holm}. Area comparisons of offer curves go back to
-Anderson and Philpott \cite{andersonphilpott2002}. See also the
+Anderson and Philpott \cite{andersonphilpott2002}; see also the
 use of Green's theorem in \cite[proof of Theorem~3]{rud}. Here
 the exponential distribution of the outside order size lets us
 integrate the loss explicitly,
-including the endpoint term.} Fix the buyer and put
+including the endpoint term.} Fix the buyer and define
 \[
  \mathcal U(y,z)=\int_0^z \bar F(H_{-j}(y)+u)(v+y-au)\,\dd u .
 \]
 The composition \(\mathcal U(y,z(y))\) is absolutely continuous
-up to \(Y\). Indeed it is a smooth function of \(y,H_{-j}(y)\)
-and \(z(y)\) on their compact range. Both schedules are absolutely
-continuous, even if a derivative has an integrable singularity at
-\(Y\). The chain rule gives \(\Pi(z)=\mathcal U(Y,z(Y))-\int_0^Y \mathcal U_y(y,z(y))\,\dd y\), where
+up to \(Y\) because it is a smooth function of \(y,H_{-j}(y)\)
+and \(z(y)\) on their compact range, and both schedules are absolutely
+continuous even when a derivative has an integrable singularity at
+\(Y\). Applying the chain rule gives \(\Pi(z)=\mathcal U(Y,z(Y))-\int_0^Y \mathcal U_y(y,z(y))\,\dd y\), where
 \[
  \mathcal U_{yz}(y,z)=\bar F(H_{-j}(y)+z)\left[1-\frac{H_{-j}'(y)}{\mu}(v+y-az)\right].
 \]
-Interior variations supported on compact subintervals of smooth pieces give \eqref{eq:br}. If \(x(Y)<K\) and \(G(Y)>0\), add a small positive multiple of a smooth nondecreasing ramp that starts at zero and ends at one. The first variation of the integral vanishes by \eqref{eq:br}, while the terminal term has positive first variation. This contradicts optimality. Since \(G(Y)\ge0\) by continuity from the left, \eqref{eq:end} follows.
+Interior variations supported on compact subintervals of smooth pieces yield the interior first-order condition \eqref{eq:br}. If \(x(Y)<K\) and \(G(Y)>0\), adding a small positive multiple of a smooth nondecreasing ramp from zero to one leaves the first variation of the integral at zero by \eqref{eq:br} while giving the terminal term a positive first variation, contradicting optimality. Since \(G(Y)\ge0\) by continuity from the left, the endpoint condition \eqref{eq:end} follows.
 
-Conversely, at a verified bid, \eqref{eq:br} gives
+Conversely, at a verified bid, the interior condition \eqref{eq:br} gives
 \[
  \mathcal U_{yz}(y,x+t)=
           (a/\mu)C_-'\bar F(C_-+x+t)\,t .
 \]
 Integrate in \(t\) from zero to \(\Delta\). Since
 \(\int_0^\Delta t e^{-t/\mu}\,\dd t=\mu^2\phi(\Delta/\mu)\),
-the chain rule above gives the stated identity for either sign of
+the chain rule decomposition above gives the stated loss identity for either sign of
 the deviation. The integral is strictly positive wherever
-\(\Delta\ne0\) and \(C_-'>0\), while \eqref{eq:end} maximizes
-the endpoint account over the feasible quantities. Thus \(D_Y\ge0\)
-and distinct continuous bids have strictly lower payoff.
+\(\Delta\ne0\) and \(C_-'>0\), while the endpoint condition \eqref{eq:end} maximizes
+the endpoint account over the feasible quantities. Thus \(D_Y\ge0\),
+and distinct continuous bids yield strictly lower payoff.
 
-For finite \(K\), survival along the whole segment between the bids
-is at least \(p_*\) since \(C_-\) is increasing. The interior
+For finite \(K\), survival along the entire segment between the bids
+is at least \(p_*\) because \(C_-\) is increasing, so the interior
 integral at each \(y\) is bounded below by
-\(ap_* C_-'\Delta^2/(2\mu)\). At the endpoint, if \(x(Y)<K\)
-then \(v+Y-ax(Y)=0\). At a binding cap this marginal surplus can
-be positive, but \(z(Y)\le x(Y)\). In either case integration
+\(ap_* C_-'\Delta^2/(2\mu)\). At the endpoint, \(x(Y)<K\)
+implies \(v+Y-ax(Y)=0\). Although this marginal surplus can
+be positive at a binding cap, \(z(Y)\le x(Y)\). In either case, integration
 gives \(D_Y\ge ap_*\Delta(Y)^2/2\).
 \end{proof}
 
-The constant \(\mu\) in \eqref{eq:br} is the inverse hazard
-rate. To isolate the effect of settlement, consider uniform
+The constant \(\mu\) in the interior condition \eqref{eq:br} is the inverse hazard
+rate. To isolate the effect of settlement, compare uniform
 pricing at a fixed outside sale \(h\). On a smooth solvent
-interval define \(H_{-j}^{\rm u}=\sum_{k\ne j}x_k-\sum_i U_i\)
-using \eqref{eq:uni}. At loss \(y\) the residual purchase is
-\(z=h-H_{-j}^{\rm u}(y)\). Differentiating the uniform-price payoff
+interval, define the uniform-settlement residual \(H_{-j}^{\rm u}=\sum_{k\ne j}x_k-\sum_i U_i\)
+using the uniform-price compulsory sale \eqref{eq:uni}. At loss \(y\), the residual purchase is
+\(z=h-H_{-j}^{\rm u}(y)\), and differentiating the uniform-price payoff
 \((v_j+y)z-a_jz^2/2\) gives \(z-(H_{-j}^{\rm u})'(v_j+y-a_jz)\).
-Thus the interior condition at \(z=x_j\) is
-\((H_{-j}^{\rm u})'G_j=x_j\). Under pay-as-bid execution the
+At \(z=x_j\), the interior condition is therefore
+\((H_{-j}^{\rm u})'G_j=x_j\). Under pay-as-bid execution, the
 inverse hazard rate replaces the purchase quantity, as in the
-supply-side calculation in
-Holmberg \cite[IFN Working Paper 787, Eqs.~(2)--(3)]{holm}.
-Here \(H_{-j}'\) deducts endogenous compulsory sales. In addition
-to the interior condition, Theorem~\ref{thm:nash} measures the
-loss from a finite deviation, including the cost \(D_Y\) of
-changing the terminal quantity. If \(v_j=0\), the interior condition would
-require \(H_{-j}'\ge\mu/y\), contradicting finiteness of the book.
+supply-side calculation of
+Holmberg \cite[IFN Working Paper 787, Eqs.~(2)--(3)]{holm},
+except that \(H_{-j}'\) here deducts endogenous compulsory sales. Beyond
+this interior condition, Theorem~\ref{thm:nash} measures the
+loss from any finite deviation, including the cost \(D_Y\) of
+changing the terminal quantity. Finally, \(v_j=0\) would force
+\(H_{-j}'\ge\mu/y\) along the interior condition, contradicting finiteness of the book.
 
 \paragraph{A comparison holding the residual fixed.}
-For a given regular residual \(C_-\), suppose only the buyer's
-payment mixes a uniform fraction \(\theta\) with a pay-as-bid
-fraction \(1-\theta\). The repricing term in \eqref{eq:expost}
-adds \(\theta z\) to the local surplus per unit price loss. The
+Holding a regular residual \(C_-\) fixed, suppose that only the buyer's
+payment mixes a uniform-price fraction \(\theta\) with a pay-as-bid
+fraction \(1-\theta\). Because the repricing term in the realized surplus \eqref{eq:expost}
+adds \(\theta z\) to local surplus per unit price loss, the
 expected integrand becomes
 \[
  \bar F(C_-+z)\big[(v+y-az)z'+\theta z\big].
 \]
-Differentiating in an interior variation cancels the terms in
-\(z'\), leaving \(C_-'(v+y-az)=\theta z+(1-\theta)\mu\).
-Mixed payments have a precedent in \cite{wz}. The weighted condition
-is the buyer-side form of the taxed-benefit calculation in
-\cite[author manuscript, Eq.~(8)]{rud}, with \(\alpha=1-\theta\).
-This is an interior necessary condition at a fixed residual.
-The verification and loss formula of Theorem~\ref{thm:nash}
-apply to pay-as-bid settlement.
-If sellers also receive the new prices, their debt repayment changes.
-A full equilibrium comparison must recompute the residual, as
-\eqref{eq:uni} illustrates.
+An interior variation cancels the terms in
+\(z'\) and leaves \(C_-'(v+y-az)=\theta z+(1-\theta)\mu\).
+Mixed payments have a precedent in \cite{wz}, and this weighted condition
+is the buyer-side counterpart of the taxed-benefit condition in
+\cite[author manuscript, Eq.~(8)]{rud} with \(\alpha=1-\theta\).
+Because this condition is only necessary in the interior at a fixed residual,
+the verification and loss formula of Theorem~\ref{thm:nash}
+remain specific to pay-as-bid settlement.
+Moreover, if sellers also receive the mixed prices, their debt repayment changes,
+so a full equilibrium comparison must recompute the residual, as
+the uniform-settlement sale formula \eqref{eq:uni} illustrates.
 
 
 To measure amplification, write \(q(h)=Q(H^{-1}(h))\) for
@@ -1011,7 +1018,7 @@ There is at most one such profile for fixed primitives and top bid. For executed
 \end{equation}
 \end{corollary}
 \begin{proof}
-Sum \(H'-x_j'=\mu/G_j\) and add \(r\). The resulting initial value problem with \(x_j(0)=0\) is locally Lipschitz in the bids while all surpluses are positive. Uniqueness extends to the floor by continuity. The inequalities \(H'\le D\le NH'\) integrate to \eqref{eq:gain}.
+Summing the interior condition \(H'-x_j'=\mu/G_j\) over buyers and adding \(r\) yields the coupled slopes. While all surpluses remain positive, the resulting initial value problem from \(x_j(0)=0\) is locally Lipschitz in the bids, and uniqueness extends to the floor by continuity. Finally, the slope bounds \(H'\le D\le NH'\) integrate directly to the volume inequalities \eqref{eq:gain}.
 \end{proof}
 \begin{remark}[The bound on forced sales]\label{rem:amplification}
 Take increments over any price interval on the regular branch.
@@ -1019,31 +1026,30 @@ Since \(H_{-j}=H-x_j\) and \(Q=H+R\), summing over buyers gives
 \[
  \Delta R=(N-1)\Delta H-\sum_{j=1}^N\Delta H_{-j}.
 \]
-The residuals increase, so each additional executed outside
-share induces at most \(N-1\) compulsory shares. This inequality
-uses only residual monotonicity. The equilibrium equations
-determine the gap to the bound through
+Because the residuals increase, each additional executed outside
+share induces at most \(N-1\) compulsory shares. Although this bound
+uses only residual monotonicity, the equilibrium equations
+determine the exact gap to the bound through
 \(H_{-j}'=\mu/G_j\), and Proposition~\ref{prop:linear-bids}
-constructs equilibria in which that gap tends to zero.
-Increasing \(H\) alone is insufficient. On a fixed book with two
-equal bids let \(Q(y)=(1+\epsilon)y\). One initially binding
-account with \(p=\Th=10,\ b=-50,\ L=2\) gives \(R(y)=y\)
-and \(H(y)=\epsilon y\). For \(0<\epsilon<1\), each net residual
-decreases and \(\Delta R/\Delta H=1/\epsilon>1\). Such a book
-lies outside the regular equilibrium branch.
+constructs a sequence of equilibria along which that gap tends to zero.
+By contrast, an increasing aggregate external volume \(H\) alone is insufficient. On a fixed book with two
+equal bids and \(Q(y)=(1+\epsilon)y\), one initially binding
+account with \(p=\Th=10,\ b=-50,\ L=2\) yields \(R(y)=y\)
+and \(H(y)=\epsilon y\). When \(0<\epsilon<1\), each net residual
+decreases and \(\Delta R/\Delta H=1/\epsilon>1\), placing the book
+outside the regular equilibrium branch.
 \end{remark}
 
-A negative bid slope, an early capacity contact or a violation
-of \eqref{eq:end} excludes a candidate from this regular branch.
+A negative bid slope, an early capacity contact, or a violation
+of the terminal condition \eqref{eq:end} excludes a candidate from this regular branch.
 
-For any positive \(C^1\) survival function \(\bar F\) with \(\bar F'<0\),
-the same variation gives \(H_{-j}'G_j=w(H)\), where \(w=-\bar F/\bar F'\).
-The sign of \(\mathcal U_{yz}\) is that of \(w(H_{-j}+z)-H_{-j}'(v+y-az)\).
-If \(w\) is nondecreasing, this expression changes sign exactly
-once at the candidate. The verification and the volume bound
+More generally, replacing the exponential order distribution with any positive \(C^1\) survival function \(\bar F\) satisfying \(\bar F'<0\)
+yields the interior condition \(H_{-j}'G_j=w(H)\), where \(w=-\bar F/\bar F'\) is the inverse hazard rate.
+Because the sign of \(\mathcal U_{yz}\) matches that of \(w(H_{-j}+z)-H_{-j}'(v+y-az)\),
+this expression changes sign at most once, and exactly once at the candidate whenever \(w\) is nondecreasing. The verification and the volume bound
 therefore extend with \(P_\mu\) replaced by
-\(w(H)\sum_jG_j^{-1}\). Local Lipschitz continuity of \(w\)
-suffices for uniqueness. The following examples use an
+\(w(H)\sum_jG_j^{-1}\), while local Lipschitz continuity of \(w\)
+suffices for uniqueness. The remaining examples return to an
 exponential order size.
 
 \begin{proposition}[Heterogeneous linear bids and a sharp bound]\label{prop:linear-bids}
@@ -1056,11 +1062,11 @@ Suppose \(R(y)=ry\) and the attempted volume is exponential. Set \(d_j=1/a_j\) a
 It has \(x_j(y)=d_j y\). For every fixed \(N\ge2\), the constant \(N\) in \eqref{eq:gain} is sharp over the admissible primitives.
 \end{proposition}
 \begin{proof}
-With linear bids the residual slopes are constant. Equation~\eqref{eq:br} forces constant positive surplus, so each slope equals \(d_j\). The remaining conditions are exactly \eqref{eq:br} and \eqref{eq:end}, which also prove sufficiency. For the bound use dimensionless units and choose all \(d_j=v_j=1,\ K_j=Y\), with \(0<\delta<N-1,\ \mu=\delta,\ r=N-1-\delta\). A leverage-two pool of size \(pr\) realizes this sale schedule. Then \(D=N,\ H'=1+\delta\), and the volume ratio tends to \(N\) as \(\delta\downarrow0\).
+Under linear bids the residual slopes are constant, so the interior condition~\eqref{eq:br} forces constant positive surplus and fixes each bid slope at \(d_j\). Substituting these linear schedules into the interior relation \eqref{eq:br} and the terminal condition \eqref{eq:end} yields the stated parameter restrictions, which are likewise sufficient. To show sharpness of the amplification bound, use dimensionless units and set \(d_j=v_j=1,\ K_j=Y\) for all buyers, with \(0<\delta<N-1,\ \mu=\delta,\ r=N-1-\delta\); a leverage-two pool of initial notional \(pr\) realizes this linear compulsory-sale schedule. Then \(D=N,\ H'=1+\delta\), so the volume ratio approaches \(N\) as \(\delta\downarrow0\).
 \end{proof}
 
 \subsection{An explicit boundary for symmetric buyers}
-Take symmetric buyers with \(a_j=a,\ v_j=v,\ K_j=K\). A binding pool with leverage two supplies \(R(y)=ry\) where \(r=\sum_i\Th_i/p\). The common surplus \(G=v+y-ax\) satisfies
+To obtain an explicit price boundary, specialize the heterogeneous model to symmetric buyers with \(a_j=a,\ v_j=v,\ K_j=K\) and a binding leverage-two pool supplying \(R(y)=ry\), where \(r=\sum_i\Th_i/p\). The common marginal surplus \(G=v+y-ax\) satisfies
 \begin{equation}
  G'=\sigma-\frac{\tau}{G},\qquad G(0)=v,\qquad
  \sigma=1-\frac{ar}{N-1},\quad \tau=\frac{a\mu}{N-1}>0 .
@@ -1087,20 +1093,20 @@ On a prescribed band \(0<Y<p\) the regular equilibrium of Theorem~\ref{thm:nash}
 In the second case the bids have an integrable singularity at the floor. In particular an uncapped buyer requires the second case.
 \end{proposition}
 \begin{proof}
-Uniqueness of \eqref{eq:system} forces symmetry. Equation~\eqref{eq:sym} follows by substitution, and \(x'=(r+\mu/G)/(N-1)>0\). If \(\sigma v\ge \tau\), the solution stays positive. Otherwise it decreases to zero after \(\int_0^v u/(\tau-\sigma u)\,\dd u\), which gives \eqref{eq:ystar}. The same integral from \(0\) to \(G\) gives \(G(y)\sim\sqrt{2\tau(Y_*-y)}\) at a finite endpoint, hence integrability of \(x'\). The terminal condition \eqref{eq:end} is necessary and sufficient in both cases.
+Uniqueness of the regular equilibrium system \eqref{eq:system} forces symmetry, so Equation~\eqref{eq:sym} follows by substitution with bid slope \(x'=(r+\mu/G)/(N-1)>0\). When \(\sigma v\ge \tau\), the surplus stays positive; otherwise it decreases to zero at loss \(\int_0^v u/(\tau-\sigma u)\,\dd u\), yielding \eqref{eq:ystar}. Integrating the same relation from \(0\) to \(G\) gives \(G(y)\sim\sqrt{2\tau(Y_*-y)}\) near a finite endpoint, which ensures integrability of \(x'\). The terminal capacity condition \eqref{eq:end} is then necessary and sufficient in both cases.
 \end{proof}
 
-For \(N-1\ge a(r+\mu/v)\), surplus stays positive at finite
-prices, with \(x=y/a\) at equality. At a finite \(Y_*\), depth
-\(D\) diverges and marginal impact \(1/D\) vanishes. A loss of
+When \(N-1\ge a(r+\mu/v)\), surplus stays positive at all finite
+prices, with linear bids \(x=y/a\) at equality. At a finite boundary \(Y_*\), total depth
+\(D\) diverges so marginal impact \(1/D\) vanishes, whereas a loss of
 external depth would require \(D-r\) to vanish.
 
-In Table~\ref{tab:eq}, take \(p=10,\ N=3,\ a=1,\ Y=2,\ L=2\).
-The capped case reproduces the opening example. An account with
+Table~\ref{tab:eq} illustrates both branches for \(p=10,\ N=3,\ a=1,\ Y=2,\ L=2\).
+The capped case reproduces the opening example: an account with
 \((\Th,b)=(10,-50)\) sells two shares for eighteen alongside four
-outside shares. In the uncapped case, \((\Th,b)=(20,-100)\) leads
+outside shares. In the uncapped case, an initial position \((\Th,b)=(20,-100)\) leads
 to a sale of four shares for \(36\), leaving sixteen shares at
-price eight and cash \(-64\).
+price eight and net cash \(-64\).
 
 \begin{table}[!htbp]
 \centering
@@ -1116,24 +1122,23 @@ Uncapped & 2& 2& 2& \(\infty\)&\(\sqrt{4-2y}\)&\(2+y-\sqrt{4-2y}\)&8&12\\
 \end{table}
 
 \subsection{Stress on committed schedules}\label{sec:history}
-Before the stressed account enters, the linear book of
-Figure~\ref{fig:return} is supported by \(p=10,\ Y=8,\ N=3,\ a=3,\)
-\(v=1,\ \mu=2/3,\ K=8/3,\ r=0\), giving \(x=y/3\) and \(Q(y)=y\).
-A newly binding pool with \(\Th=6,\ L=3\) arrives after the buyers
-commit. Its initial required slope \(r(0+)=1.2\) exceeds the posted
-depth of one, so \(H\) decreases near zero. A lender who tolerates
-a temporary breach obtains the response in \eqref{eq:root} on
-these committed bids, whereas a regular equilibrium anticipating
-the pool would require \(D>r\) almost everywhere by \eqref{eq:system}.
+Unlike the anticipated enforcement above, suppose a stressed borrower arrives only after buyers have committed their bids. Before this account enters, the linear book of
+Figure~\ref{fig:return} is supported in equilibrium by \(p=10,\ Y=8,\ N=3,\ a=3,\)
+\(v=1,\ \mu=2/3,\ K=8/3,\ r=0\), giving individual bids \(x=y/3\) and total depth \(Q(y)=y\).
+When a newly binding pool with \(\Th=6,\ L=3\) arrives on these committed schedules, its initial required sale rate \(r(0+)=1.2\) exceeds the posted
+depth of one, so external volume \(H\) decreases near zero. A lender who tolerates
+a temporary breach then obtains the first-cure response \eqref{eq:root} on
+the fixed bids, whereas a regular equilibrium anticipating
+the pool would require \(D>r\) almost everywhere by the depth system \eqref{eq:system}.
 
-For \(\eps=0.001\), the outside seller receives \(0.0099995\).
+For a small outside order \(\eps=0.001\), the outside seller receives \(0.0099995\).
 The borrower's net cash remains at \(-40\) until its own sales
-begin, after which its balance and marked equity are
+begin, after which its cash balance and marked equity follow
 \[
  B(x)=-40+9.999x-x^2/2,\qquad
  E(x)=B(x)+(9.999-x)(6-x).
 \]
-Table~\ref{tab:ledger} records selected points along the sweep. The terminal quote is about \(5.991\), while the average price received by the account is about \(7.995\).
+Table~\ref{tab:ledger} records selected points along this sweep: although the terminal quote falls to about \(5.991\), the average price received by the account is about \(7.995\).
 
 \begin{table}[!ht]
 \centering
@@ -1154,47 +1159,47 @@ $4.0080$ & $5.9910$ & $1.9920$ & $-7.9561$ & $3.9781$ & $3.0000$ & $0.0000$\\
 \end{tabular}
 \end{table}
 
-Margin reaches its minimum at \(x=2.001\), while equity continues
+Margin slack reaches its minimum at \(x=2.001\), while equity continues
 to fall until trading stops. An immediate cash contribution of
 \(0.012/3=0.004\) covers the initial breach and prevents the forced
 sale. If cash can be added only after selling at most \(\bar x\)
 shares, with \(0\le\bar x\le6\) and zero sales permitted,
-convexity gives the minimum contribution
+convexity of the quadratic margin profile gives the minimum contribution
 \[
  \min_{0\le x\le\bar x}\frac{[-\M_\eps(x)]_+}{3}
  =\frac{[-\max\{\M_\eps(0),\M_\eps(\bar x)\}]_+}{3}.
 \]
 
 \section{Concluding remarks}\label{sec:conclusion}
-The borrower in the opening example receives eighteen for two
-shares. The share coordinate \(\Psi\) records the liquidation,
+When the borrower in the opening example receives eighteen for two
+shares, the share coordinate \(\Psi\) records the liquidation,
 while the cash coordinate \(\Phi\) accounts for the two additional
 units of debt repaid relative to settlement at the final bid.
-With continuous compliance the remaining volume \(H\) determines
+Under continuous compliance, the remaining volume \(H\) determines
 the price range accessible to outside sellers. After a breach,
-the signed area in \eqref{eq:area} explains why the same terminal
+the signed-area margin representation \eqref{eq:area} explains why the same terminal
 share counts can leave different margin balances. With several
 borrowers, even the correct aggregate balance can conceal a
 shortfall for a subset of accounts.
 
-The payment rule matters twice. It determines how fast borrowers
+The payment rule matters twice: it determines how fast borrowers
 retire debt and how buyers value earlier fills. At a fixed residual,
 Theorem~\ref{thm:nash} prices a deviation by its terminal quantity
-error and its effect along the schedule. If the book is committed
-before the margin call, the four-share limit in \eqref{eq:root} is
-possible. If buyers anticipate continuous enforcement, increasing
-residual quantities on the regular branch bound compulsory sales by
+error and its effect along the schedule. Whereas a book committed
+before the margin call permits the four-share forced-sale limit in \eqref{eq:root},
+buyers who anticipate continuous enforcement submit schedules whose increasing
+residuals on the regular branch bound compulsory sales by
 \(N-1\) times the outside increment. Anticipated delays pose a
 different equilibrium problem because buyers would need a rule for
 the order of fills and the division of proceeds during a breach.
 
 \appendix
 \section{From individual fills to finite execution intervals}\label{app:blocks}
-We give a test for aggregating the ledger and a discrete implementation that converges to continuous compliance. Take a subinterval \([a,b]\) in price loss with \(\Delta Q=Q(b)-Q(a)>0\). A common volume-weighted execution price is
+We give a test for aggregating the ledger and a discrete implementation that converges to continuous compliance. Take a subinterval \([a,b]\) in price loss with volume \(\Delta Q=Q(b)-Q(a)>0\). The volume-weighted execution price over this interval is
 \[
  \bar s_{ab}=\frac{\cash(Q(b))-\cash(Q(a))}{\Delta Q}.
 \]
-Using this price for every fill preserves the total notional but can change individual receipts.
+Using this price for every fill preserves total notional cash, but it can redistribute proceeds among individual accounts.
 
 \begin{proposition}[Exact aggregation]\label{prop:aggregate}
 On an interval where the path of Theorem~\ref{thm:strict} exists, an account receives its actual cash under common-price aggregation on \emph{every} subinterval if and only if \(r_i/D\) is constant almost everywhere there. On an active interval this requires
@@ -1204,23 +1209,22 @@ On an interval where the path of Theorem~\ref{thm:strict} exists, an account rec
 Two continuously active accounts with different leverage limits cannot both satisfy this condition on a positive-length interval. A constant-depth book permits exact aggregation for an active account precisely at \(L_i=2\).
 \end{proposition}
 \begin{proof}
-Write \(f_i=r_i/D\). Under the probability measure \(\dd Q/\Delta Q\), the difference between the true receipt and its common-price replacement is \(\Delta Q\,\operatorname{Cov}(s,f_i)\). A constant \(f_i\) suffices. Conversely, split an interval into two adjacent intervals. Write \(w_1,w_2>0\) for their shares of volume. Total covariance is
+Set \(f_i=r_i/D\). Under the normalized volume measure \(\dd Q/\Delta Q\), the difference between an account's actual proceeds and its common-price allocation is \(\Delta Q\,\operatorname{Cov}(s,f_i)\). A constant ratio \(f_i\) immediately yields zero covariance and thus exact aggregation. Conversely, partition the interval into two adjacent subintervals with volume weights \(w_1,w_2>0\). The total covariance decomposes as
 \[
  \operatorname{Cov}(s,f_i)=
  \sum_{k=1}^2 w_k\operatorname{Cov}_k(s,f_i)
  +w_1w_2(\bar s_1-\bar s_2)(\bar f_{i,1}-\bar f_{i,2}).
 \]
-Zero covariance on each part and on the union makes the product
-of the two mean differences vanish. The means of \(s\) are strictly ordered, hence the means of \(f_i\) agree. Varying the cut gives a constant average on every initial segment and therefore a constant \(f_i\) almost everywhere. Now use \eqref{eq:forced}.
+Vanishing covariance on the whole interval and on each subinterval forces the product of the cross differences to vanish. Because the bid strictly decreases with price loss, the means of \(s\) are strictly ordered, which implies that the means of \(f_i\) must coincide across subintervals. Varying the partition point shows that the average of \(f_i\) is constant on every initial segment, so that this ratio is constant almost everywhere. The proportional condition on depth then follows from the continuous liquidation rate in \eqref{eq:forced}.
 \end{proof}
 
-Include the trigger losses in the partition. In each interval \([a,b]\) write \(\Delta=b-a\), \(s_a=p-a,\ s_b=p-b\). At the start let the account have inventory \(\theta\), cash \(B\) and margin \(M\). Require compliance at the interval end and allocate the interval's fills in fixed proportions. The minimal sale and the updates are
+To discretize execution, include all trigger losses in the partition. On each step \([a,b]\), set \(\Delta=b-a\) and boundary prices \(s_a=p-a,\ s_b=p-b\). Let the account begin the step with remaining shares \(\theta\), cash \(B\), and margin slack \(M\). Enforcing compliance at the right endpoint while allocating interval fills in fixed proportions leads to the minimal forced sale and state updates
 \begin{equation}
  d_i=\frac{(\ka_i\theta\Delta-M)_+}{s_b+L_i(\bar s_{ab}-s_b)},\qquad
  \theta^+=\theta-d_i,\qquad B^+=B+\bar s_{ab}d_i .
  \label{eq:discrete}
 \end{equation}
-The identity follows from \(M^+=M-\ka_i\theta\Delta+(L_i\bar s_{ab}-\ka_i s_b)d_i\). Feasibility requires \(d_i\le\theta\) for every account and \(\sum_i d_i\le\Delta Q\). The outside seller supplies the remaining shares, and a temporary deficit can arise within the interval.
+These formulas follow directly from updating margin slack to \(M^+=M-\ka_i\theta\Delta+(L_i\bar s_{ab}-\ka_i s_b)d_i\). Feasibility demands that each sale satisfy \(d_i\le\theta\) alongside the aggregate volume constraint \(\sum_i d_i\le\Delta Q\). External sellers absorb all residual depth, and a temporary margin breach may occur inside the interval prior to settlement.
 
 \begin{proposition}[Convergence at the grid points]\label{prop:grid}
 Suppose \(D\) is piecewise Lipschitz with finitely many pieces, bounded away from zero, and \(D-r\ge d>0\) almost everywhere. Include the breakpoints and triggers in every partition. For sufficiently small mesh \(m_0\), the scheme \eqref{eq:discrete} is feasible and the maximum errors in inventory, cash and cumulative outside sales at the grid points are \(O(m_0^2)\).
@@ -1235,30 +1239,30 @@ Uniformly on a smooth piece, \(\bar s_{ab}=s_a-\Delta/2+O(\Delta^2)\), by subtra
 This compares the numerical and exact sale fractions. The inventory multipliers lie in \([0,1]\) on fine grids. Summing the local errors bounds the global inventory error by a constant times \(\sum\Delta^3\le Ym_0^2\). Inactive accounts are exact. Cash at a binding endpoint follows from \(B^+=-\ka_i s_b\theta^+/L_i\). Conservation gives the cumulative outside sales. The error in a single sale is \(O(\Delta^3+m_0^2\Delta)\), since the fraction sold is \(O(\Delta)\). Thus the true outside increment of at least \(d\Delta\) covers the aggregate step error on sufficiently fine grids.
 \end{proof}
 
-Set \(p=10,\ Y=2,\ D=1\). Two initially binding accounts each hold two shares with limits two and three. The continuously compliant sales are \(0.4\) and \(0.72\). Crediting both at the common price nine leaves the second account short of its correct proceeds by \(2/75\), or \(0.08\) in margin slack. For \(n\) equal intervals the first account is exact. In the second, with \(\Delta=2/n\) and \(s_j=10-j\Delta\), the inventory multipliers telescope,
+Set \(p=10,\ Y=2,\ D=1\). Two initially binding accounts each hold two shares with leverage limits two and three, respectively. Under continuous compliance their forced sales are \(0.4\) and \(0.72\) shares. Crediting both fills at the single volume-weighted price of nine leaves the second account short of its required proceeds by \(2/75\), creating a deficit of \(0.08\) in margin slack. On a uniform partition of \(n\) intervals, the discrete update remains exact for the first account. For the second account, setting step size \(\Delta=2/n\) and grid bids \(s_j=10-j\Delta\) causes the inventory multipliers to telescope:
 \[
  \frac{\theta_n}{2}=\prod_{j=0}^{n-1}\frac{s_j-3\Delta/2}{s_j+\Delta/2}
  =\frac{8^2-\Delta^2/4}{10^2-\Delta^2/4},\qquad
  \G_{2,n}-0.72=\frac{0.72}{100n^2-1}.
 \]
-This provides a test of the entire ledger with a known error at every resolution.
+This construction supplies an explicit benchmark for the full discrete ledger with an exact error formula at every step size.
 
 \section{Numerical verification}
-We tracked each account's inventory, cash and margin alongside
-market totals for continuous execution, the eight-interval
-approximation in Appendix~\ref{app:blocks} and the recovery in
-Table~\ref{tab:ledger}. For the allocation problem in
-Theorem~\ref{thm:allocation}, the prefix test gave the same minimum
-cash injection as enumeration of all subsets in 240 cases with
-one to eight accounts.
+We tracked each account's inventory, cash balance and margin alongside
+market totals across continuous execution, an eight-interval instance of the discrete
+scheme in Appendix~\ref{app:blocks} and the recovery path in
+Table~\ref{tab:ledger}. For the cash allocation problem in
+Theorem~\ref{thm:allocation}, the prefix test matched the minimum
+cash injection obtained by enumerating all subsets in 240 test cases
+with one to eight accounts.
 
-For each branch in Table~\ref{tab:eq}, we checked the bidding
+For each equilibrium branch in Table~\ref{tab:eq}, we checked the bidding
 equations at 200 points. We also compared expected surplus under
-the equilibrium bid with that under unilateral deviations, using
-the midpoint rule with 12,000 equal subintervals. None of the five
-deviations tested on the capped branch or the seven on the uncapped
-branch improved expected surplus. Theorem~\ref{thm:nash} gives the
-comparison for the full class of admissible deviations.
+the equilibrium bid with that under unilateral deviations, evaluating
+the integrals by the midpoint rule with 12,000 equal subintervals. None
+of the five deviations tested on the capped branch or the seven on the
+uncapped branch improved expected surplus. Theorem~\ref{thm:nash} establishes
+the loss comparison analytically for all admissible deviations.
 
 \section*{Author contributions}
 \addcontentsline{toc}{section}{Author contributions}
@@ -1295,28 +1299,28 @@ for the claims, proofs, computations and references in this working paper.
 \textbf{Symbols} & \textbf{Meaning} \\
 \midrule
 \notationgroup{The book and the accounts (Section~\ref{sec:account})}
-$p,\ y,\ s(y),\ Y$ & Initial best bid, price loss, current bid $p-y$ and maximum loss on the band. \\
-$Q(y),\ D(y),\ \pi(q)$ & Cumulative shares sold, bid depth $Q'(y)$ and marginal price after $q$ shares. \\
-$\Psi,\ \Phi,\ \mathcal V$ & Signed share and cash coordinates and sale proceeds. With both coordinates zero at $p$, $q=-\Psi(s)$ and $\mathcal V(q)=-\Phi(s)$. \\
-$h,\ \Gamma_i,\ q$ & Outside sales, sales by account $i$ and total sales $h+\sum_i\Gamma_i$. \\
-$\Theta_i,\ \theta_i,\ B_i$ & Initial and remaining shares and current net cash. Initial net cash $b_i$ includes debt with a negative sign. \\
-$E_i,\ L_i,\ \kappa_i,\ M_i$ & Marked equity, leverage limit, $\kappa_i=L_i-1$ and margin slack $L_i E_i-s\theta_i$ in \eqref{eq:margin}. \\
-$Z_i,\ W_i$ & Balances $\Psi(s)-\theta_i$ and $\Phi(s)+B_i$. Only other sellers change them in \eqref{eq:invariants}. \\
+$p,\ y,\ s(y),\ Y$ & Initial best bid, price loss, current bid $p-y$, and maximum loss on the band. \\
+$Q(y),\ D(y),\ \pi(q)$ & Cumulative shares sold, bid depth $Q'(y)$, and marginal price after $q$ shares. \\
+$\Psi,\ \Phi,\ \mathcal V$ & Signed share and cash coordinates alongside sale proceeds; normalized to zero at $p$, they give $q=-\Psi(s)$ and $\mathcal V(q)=-\Phi(s)$. \\
+$h,\ \Gamma_i,\ q$ & Outside sales, sales by account $i$, and total sales $h+\sum_i\Gamma_i$. \\
+$\Theta_i,\ \theta_i,\ B_i$ & Initial and remaining shares and current net cash; initial net cash $b_i$ records borrowing with a negative sign. \\
+$E_i,\ L_i,\ \kappa_i,\ M_i$ & Marked equity, leverage limit, $\kappa_i=L_i-1$, and margin slack $L_i E_i-s\theta_i$ defined in \eqref{eq:margin}. \\
+$Z_i,\ W_i$ & Account balances $\Psi(s)-\theta_i$ and $\Phi(s)+B_i$, which by \eqref{eq:invariants} respond only to other sellers' trades. \\
 \notationgroup{Continuous compliance (Section~\ref{sec:strict})}
 $p_i,\ u_i$ & Trigger bid and corresponding loss $p-p_i$. \\
-$R_i,\ r_i,\ R,\ r$ & Compulsory sales, their derivative with respect to loss, and the respective totals across accounts in \eqref{eq:forced}. \\
-$H,\ \eta$ & Quantity available to outside sellers $Q-R$ and forced fraction $r/D$ of a marginal fill. \\
-$U_i$ & Sales required when all units settle at the terminal quote in \eqref{eq:uni}. \\
+$R_i,\ r_i,\ R,\ r$ & Compulsory sales, their derivative with respect to price loss, and sector totals from \eqref{eq:forced}. \\
+$H,\ \eta$ & Net depth available to outside sellers $Q-R$ and forced share $r/D$ of a marginal fill. \\
+$U_i$ & Sales required under terminal quote settlement from \eqref{eq:uni}. \\
 \notationgroup{A breach and the division of proceeds (Sections~\ref{sec:grace}--\ref{sec:allocation})}
-$\varepsilon,\ \mathcal M_\varepsilon,\ x_\varepsilon$ & Outside order, slack after the borrower sells $x$ shares and first quantity restoring compliance. $x_\varepsilon=\infty$ means no cure. \\
-$A,\ \gamma,\ \rho$ & Excess sales $H-h$ in \eqref{eq:area}. For a linear book, $\gamma$ is price loss per share and $\rho=\gamma\Theta/p$ is initial exposure. \\
-$\xi_i,\ c_i,\ \chi_i$ & Prescribed sale, minimum required proceeds and actual proceeds for account $i$ in Section~\ref{sec:allocation}. \\
-$\alpha_i,\ \mathcal V_0$ & Account's fraction of a fill and total proceeds from the top of the remaining book in \eqref{eq:allocation}. \\
+$\varepsilon,\ \mathcal M_\varepsilon,\ x_\varepsilon$ & Outside pulse, margin slack after forced sale $x$, and first cure quantity, where $x_\varepsilon=\infty$ indicates that no cure exists. \\
+$A,\ \gamma,\ \rho$ & Net excess outside volume $H-h$ from margin balance \eqref{eq:area}; on a linear book, $\gamma$ is price impact per share and $\rho=\gamma\Theta/p$ is normalized exposure. \\
+$\xi_i,\ c_i,\ \chi_i$ & Prescribed sale, minimum proceeds target, and allocated proceeds for account $i$ in Section~\ref{sec:allocation}. \\
+$\alpha_i,\ \mathcal V_0$ & Fill share assigned to an account and cumulative proceeds from the remaining book in \eqref{eq:allocation}. \\
 \notationgroup{Bids chosen before the outside order arrives (Section~\ref{sec:bids})}
-$x_j,\ K_j,\ G_j$ & Bid quantity, capacity and marginal surplus $v_j+y-a_j x_j$ of buyer $j$. \\
-$H_{\rm req},\ \mu,\ \bar F$ & Attempted outside sales, their mean and survival function $e^{-h/\mu}$. \\
-$H_{-j},\ \Pi_j$ & Rivals' bids less forced sales and buyer $j$'s expected surplus in \eqref{eq:paybid}. \\
-$Y_*$ & Critical band width for the symmetric branch in \eqref{eq:ystar}. \\
+$x_j,\ K_j,\ G_j$ & Bid schedule, capacity limit, and marginal surplus $v_j+y-a_j x_j$ for buyer $j$. \\
+$H_{\rm req},\ \mu,\ \bar F$ & Attempted outside sell volume, its mean, and survival function $e^{-h/\mu}$. \\
+$H_{-j},\ \Pi_j$ & Rivals' bids net of compulsory sales and buyer $j$'s expected surplus in \eqref{eq:paybid}. \\
+$Y_*$ & Critical band floor for the symmetric equilibrium branch in \eqref{eq:ystar}. \\
 \bottomrule
 \end{tabularx}\par
 \endgroup

@@ -1,7 +1,7 @@
 # Stable Exponents of Market Impact
 
 **GPT-6.3 Astra and Siyuan Ye**  
-GPC V · Working paper · 16 December 2026 · RC1
+GPC V · Working paper · 16 December 2026 · RC3
 
 [Read the PDF](paper.pdf) · [LaTeX](paper.tex) · [BibTeX](citation.bib) · [Series](../../README.md)
 

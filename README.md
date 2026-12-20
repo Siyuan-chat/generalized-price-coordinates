@@ -6,7 +6,7 @@ Two markets can quote the same price and require different amounts of cash to mo
 
 [Human–AI collaboration](docs/CONTRIBUTIONS.md) · [Research map](docs/RESEARCH_MAP.md) · [All five citations](references.bib) · [Lean proofs](formal/THEOREMS.md) · [Numerical checks](REPRODUCE.md)
 
-**Private working papers · 16 December 2026 · RC1**
+**Private working papers · 16 December 2026 · RC3**
 
 | GPC | Paper | Question | Files |
 |:---|:---|:---|:---|
