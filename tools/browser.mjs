@@ -18,17 +18,18 @@ const chrome=spawn(browser,['--headless','--remote-debugging-pipe','--disable-ba
   {stdio:['ignore','ignore','inherit','pipe','pipe']});
 const result={pages:[],homes:[],sections:[],readers:[],errors:[]};
 const pending=new Map();
-let next=0, sessionId, buffer='', file;
+let next=0, sessionId, buffer='', file, loads=0;
 chrome.stdio[4].setEncoding('utf8').on('data',chunk=>{
   const messages=(buffer+chunk).split('\0');
   buffer=messages.pop();
   for(const text of messages){
-    const {id,method,params,result:value,error}=JSON.parse(text);
+    const {id,method,params,result:value,error,sessionId:source}=JSON.parse(text);
+    if(source===sessionId && method==='Page.loadEventFired')loads++;
     if(pending.has(id)){
       const request=pending.get(id);
       pending.delete(id);
       clearTimeout(request.timer);
-      if(error)request.reject(Error(error.message));
+      if(error)request.reject(Error(request.method+' on '+file+': '+error.message));
       else request.resolve(value);
     }else if(method==='Runtime.exceptionThrown'||(method==='Log.entryAdded'&&params.entry.level==='error')){
       result.errors.push([file,params.exceptionDetails?.exception?.description || params.entry?.text]);
@@ -39,7 +40,7 @@ function call(method,params={}){
   return new Promise((resolve,reject)=>{
     const id=++next;
     const timer=setTimeout(()=>reject(Error('Chrome timed out: '+method)),15000);
-    pending.set(id,{resolve,reject,timer});
+    pending.set(id,{resolve,reject,timer,method});
     chrome.stdio[3].write(JSON.stringify({id,method,params,sessionId})+'\0');
   });
 }
@@ -61,8 +62,27 @@ async function loaded(name){
   await js('document.fonts.ready.then(()=>true)');
   await wait(50);
 }
+// Do not evaluate JS in a document Chrome is replacing. Count events before
+// starting navigation so a fast local load cannot beat the command response.
+async function navigate(action,name){
+  const previous=loads;
+  const response=await action();
+  if(response?.errorText)throw Error(name+' '+response.errorText);
+  // A fragment change in the same document has no load event.
+  if(response?.frameId && !response.loaderId)return;
+  for(let i=0;i<375;i++){
+    if(loads>previous)return;
+    await wait(40);
+  }
+  throw Error('No load event for '+name);
+}
 async function go(name){
-  await call('Page.navigate',{url:base+name});
+  await navigate(()=>call('Page.navigate',{url:base+name}),name);
+  await loaded(name);
+}
+async function switchLanguage(name){
+  // Finish the evaluation before the actual click replaces its JS context.
+  await navigate(()=>js("void setTimeout(()=>document.querySelector('.lang').click(),0)"),name);
   await loaded(name);
 }
 const size=width=>call('Emulation.setDeviceMetricsOverride',
@@ -112,8 +132,7 @@ try{
     for(const i of ['I','II','III','IV','V']){
       const hash='#p'+i;
       await go('verification'+lang+'.html'+hash);
-      await click('.lang');
-      await loaded('verification'+other+'.html'+hash);
+      await switchLanguage('verification'+other+'.html'+hash);
       const y=await js('document.querySelector(location.hash).getBoundingClientRect().top');
       assert(y>=-1&&y<180,'section not visible '+file+' '+y);
       result.sections.push({file,y});
@@ -123,7 +142,7 @@ try{
       await js("document.querySelector('main').scrollTop=document.getElementById('page-16').offsetTop+15");
       await pageIs(16);
       const before=await js('performance.timeOrigin');
-      await call('Page.reload',{ignoreCache:true});
+      await navigate(()=>call('Page.reload',{ignoreCache:true}),file);
       await until('performance.timeOrigin!=='+before+" && document.readyState==='complete'");
       await pageIs(16);
       const from=await js("pages.findIndex((p,i)=>i>0&&p[3].some(l=>l[4]!==i+1&&l[4]!==pages.length))+1");
@@ -148,8 +167,7 @@ try{
       await js("document.querySelector('main').scrollTop=document.querySelector('main').scrollHeight");
       await pageIs(last);
       if(i==='III'&&lang)await shot('III-end');
-      await click('.lang');
-      await loaded('read-'+i+other+'.html#page-'+last);
+      await switchLanguage('read-'+i+other+'.html#page-'+last);
       await pageIs(last);
       if(i==='III'&&lang)await shot('III-switched');
       result.readers.push({name,from,target,returned:from,restored:16,last,switched:file});
