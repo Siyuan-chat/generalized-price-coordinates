@@ -1,6 +1,20 @@
-# GPC I & IV · Research films
+# GPC I · II · IV · Research films
 
 English · [简体中文](README.zh-CN.md)
+
+## GPC II · Critical Recovery Rates under Cross-Impact
+
+[Player](../site/index.html#films-ii) · [Paper](../site/read-II.html) · [Worked examples](II/notes.en.md)
+
+| Lesson | Paper | English | Mandarin | English film captions | Mandarin film captions |
+|---|---|---|---|---|---|
+| When is a round trip safe? | II | [03:19](II/GPC-II-Overview.mp4) | [03:12](II/GPC-II-Overview.zh.mp4) | [EN](II/GPC-II-Overview.en.vtt) · [中](II/GPC-II-Overview.zh.vtt) | [EN](II/GPC-II-Overview.zh.en.vtt) · [中](II/GPC-II-Overview.zh.zh.vtt) |
+| Shares and relative cost | § 1–2 | [02:17](II/GPC-II-Section-1.mp4) | [02:02](II/GPC-II-Section-1.zh.mp4) | [EN](II/GPC-II-Section-1.en.vtt) · [中](II/GPC-II-Section-1.zh.vtt) | [EN](II/GPC-II-Section-1.zh.en.vtt) · [中](II/GPC-II-Section-1.zh.zh.vtt) |
+| The local critical rate | § 3.1 | [02:10](II/GPC-II-Section-2.mp4) | [01:59](II/GPC-II-Section-2.zh.mp4) | [EN](II/GPC-II-Section-2.en.vtt) · [中](II/GPC-II-Section-2.zh.vtt) | [EN](II/GPC-II-Section-2.zh.en.vtt) · [中](II/GPC-II-Section-2.zh.zh.vtt) |
+| At the critical rate | § 3.2–3.3 | [02:07](II/GPC-II-Section-3.mp4) | [01:53](II/GPC-II-Section-3.zh.mp4) | [EN](II/GPC-II-Section-3.en.vtt) · [中](II/GPC-II-Section-3.zh.vtt) | [EN](II/GPC-II-Section-3.zh.en.vtt) · [中](II/GPC-II-Section-3.zh.zh.vtt) |
+| Testing a fixed domain | § 4 | [02:02](II/GPC-II-Section-4.mp4) | [01:52](II/GPC-II-Section-4.zh.mp4) | [EN](II/GPC-II-Section-4.en.vtt) · [中](II/GPC-II-Section-4.zh.vtt) | [EN](II/GPC-II-Section-4.zh.en.vtt) · [中](II/GPC-II-Section-4.zh.zh.vtt) |
+| Storage and hidden states | § 5 | [02:11](II/GPC-II-Section-5.mp4) | [02:01](II/GPC-II-Section-5.zh.mp4) | [EN](II/GPC-II-Section-5.en.vtt) · [中](II/GPC-II-Section-5.zh.vtt) | [EN](II/GPC-II-Section-5.zh.en.vtt) · [中](II/GPC-II-Section-5.zh.zh.vtt) |
+| Memory under a deadline | § 6–7 | [02:34](II/GPC-II-Section-6.mp4) | [02:23](II/GPC-II-Section-6.zh.mp4) | [EN](II/GPC-II-Section-6.en.vtt) · [中](II/GPC-II-Section-6.zh.vtt) | [EN](II/GPC-II-Section-6.zh.en.vtt) · [中](II/GPC-II-Section-6.zh.zh.vtt) |
 
 ## GPC IV · Nonvanishing Forced Sales from Vanishing Orders
 

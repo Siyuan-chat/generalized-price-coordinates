@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:06.443
+A fixed deadline removes the option of waiting as long as we like. We now model memory directly.
+
+2
+00:00:06.983 --> 00:00:14.205
+Imagine a fast component and a slow one. Each records the same incoming trades but forgets them at a different rate.
+
+3
+00:00:14.475 --> 00:00:21.933
+The paper allows a whole mixture of decay rates. Each mode carries a positive semidefinite matrix linking assets.
+
+4
+00:00:22.473 --> 00:00:29.973
+Add their contributions to get the linear part of the quote. Weight them by decay rate as well to find the state driving recovery.
+
+5
+00:00:30.243 --> 00:00:38.294
+The two summaries can differ. A nonlinear cross term reads the recovery state, so the visible linear quote alone can miss its effect.
+
+6
+00:00:38.834 --> 00:00:47.550
+For each mode, measure stored energy with its own quadratic form. Faster modes contribute more to dissipation for the same stored energy.
+
+7
+00:00:47.820 --> 00:00:56.195
+Subtract the weighted average state inside each quadratic form. Adding the nonnegative differences gives the lower bound shown here.
+
+8
+00:00:56.735 --> 00:01:04.235
+Assume the nonlinear term is bounded in size by a constant times that quadratic benchmark. Call the constant kappa.
+
+9
+00:01:04.505 --> 00:01:10.021
+At the speed cap the adverse cost rate is at most kappa times the cap times the benchmark.
+
+10
+00:01:10.561 --> 00:01:18.976
+If recovery reaches that product of kappa and the cap, dissipation covers the entire adverse term. Equality is safe in this model.
+
+11
+00:01:19.516 --> 00:01:26.696
+To make the bound sharp, the nonlinear response must also approach the specified quarter turn on a plane near zero.
+
+12
+00:01:26.966 --> 00:01:34.637
+Small rapid rotations exploit that direction. Short connecting trades close inventory without extending the deadline.
+
+13
+00:01:35.177 --> 00:01:44.362
+In the isotropic case the first moment of decay equals the magnitude of the kernel's initial slope. It enters the denominator of the threshold.
+
+14
+00:01:44.902 --> 00:01:51.421
+For a numerical check, use two decay rates and two matrices whose products depend on multiplication order.
+
+15
+00:01:51.691 --> 00:01:58.508
+Set the time horizon, speed cap and nonlinear coefficient to one. Run one hundred twenty eight rotations.
+
+16
+00:01:59.048 --> 00:02:06.911
+At recovery rates of zero point eight, one and one point two, the scaled costs are negative, nearly zero and positive.
+
+17
+00:02:07.181 --> 00:02:16.323
+The middle value is slightly positive at finite size. Its predicted limit is zero. The theorem supplies the guarantee for every round trip.
+
+18
+00:02:16.863 --> 00:02:24.551
+We can now separate three questions. Do the shares close? Which states retain memory? Can the correction fit before the deadline?
+
+19
+00:02:24.821 --> 00:02:32.086
+Once those are specified, a critical recovery rate has a precise meaning, including whether the boundary itself is safe.

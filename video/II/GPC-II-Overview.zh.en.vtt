@@ -1,0 +1,117 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:06.236
+A dealer trades two stocks. At the close, both quotes are exactly where they started.
+
+2
+00:00:06.506 --> 00:00:11.305
+Can we close the books? Only if we also know how many shares the dealer still owes.
+
+3
+00:00:11.845 --> 00:00:16.153
+Imagine buying one share, waiting for the price to recover, then selling one share.
+
+4
+00:00:16.423 --> 00:00:21.370
+Our inventory is back to zero. The last sale can leave the price below its starting point.
+
+5
+00:00:21.910 --> 00:00:28.376
+We call this a round trip because the shares balance. Now add up the cash paid and subtract the cash received.
+
+6
+00:00:28.646 --> 00:00:35.419
+A negative cost means we finish with extra cash and no extra shares. Can a model rule this out for every round trip?
+
+7
+00:00:35.959 --> 00:00:41.571
+That is our definition of safety. The question is how fast quotes must recover to guarantee it.
+
+8
+00:00:42.111 --> 00:00:50.086
+With cross impact, trading the first stock also moves the second quote. The size of that response can change along the way.
+
+9
+00:00:50.356 --> 00:00:54.876
+So the same quote change may require different trades at different points in the market.
+
+10
+00:00:55.416 --> 00:01:00.663
+We use generalized price coordinates to read a small quote change in units of shares.
+
+11
+00:01:00.933 --> 00:01:06.320
+Part of the trade moves the quotes. The rest works against their tendency to return to the center.
+
+12
+00:01:06.860 --> 00:01:12.131
+Since the shares balance, we can subtract the opening price from every fill without changing total cost.
+
+13
+00:01:12.401 --> 00:01:17.866
+That splits the bill into a path cost and a charge for trading against recovery.
+
+14
+00:01:18.406 --> 00:01:25.021
+Trace the same quote loop backward. The path cost changes sign. The recovery charge stays nonnegative under our assumptions.
+
+15
+00:01:25.561 --> 00:01:33.168
+Without a common speed limit, a trader can rush through a loop and leave little time for recovery.
+
+16
+00:01:33.438 --> 00:01:39.715
+We prove that safety then requires zero circulation around every loop on the convex price domain. This condition also suffices.
+
+17
+00:01:40.255 --> 00:01:46.880
+Now cap the combined trading speed. Time spent away from the center becomes unavoidable.
+
+18
+00:01:47.420 --> 00:01:54.843
+For two assets, normalize the response at the center to the identity. Measure how rapidly circulation per unit area changes nearby.
+
+19
+00:01:55.383 --> 00:02:01.364
+Multiply the size of that gradient by the speed limit and divide by four. This gives the local critical rate.
+
+20
+00:02:01.904 --> 00:02:06.195
+Take a speed limit of one and a gradient of size four. The dividing line is one.
+
+21
+00:02:06.465 --> 00:02:12.344
+Above one, a small neighborhood is safe. Below one, negative cost trades fit inside arbitrarily small neighborhoods.
+
+22
+00:02:12.884 --> 00:02:19.996
+What happens exactly at one? Even symmetric responses that agree through second order can give different answers.
+
+23
+00:02:20.536 --> 00:02:28.323
+The key is timing. Spend slightly longer trading in some directions and less in others, while still closing the shares.
+
+24
+00:02:28.863 --> 00:02:35.481
+In the paper's example, changing this clock turns a positive cost into a negative one at the critical rate.
+
+25
+00:02:36.021 --> 00:02:42.116
+For an entire price region, we test each feasible oriented loop at its fastest admissible speed.
+
+26
+00:02:42.656 --> 00:02:49.728
+If the quotes conceal past trades, the same visible point can represent different states. We also need to track that memory.
+
+27
+00:02:50.268 --> 00:02:57.550
+For a specified family of decay modes, we obtain a sharp recovery bound even when the deadline is fixed.
+
+28
+00:02:58.090 --> 00:03:04.268
+So we need three pieces of information. What must return to zero? How fast can we trade? How much time do we have?
+
+29
+00:03:04.538 --> 00:03:10.100
+The answer starts with inventory. A price chart alone cannot tell us whether the round trip is complete.

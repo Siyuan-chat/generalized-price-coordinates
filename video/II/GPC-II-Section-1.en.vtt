@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:06.315
+Follow two ledgers. One records the quotes. The other records the shares we have bought and sold.
+
+2
+00:00:06.855 --> 00:00:12.499
+Buy at a constant rate, then wait. Recovery moves the quote while our inventory stands still.
+
+3
+00:00:12.769 --> 00:00:18.705
+Sell the same number of shares. Inventory closes even if the quote ends below its opening level.
+
+4
+00:00:19.245 --> 00:00:26.010
+For a share round trip the integrated trading rate is zero in every asset. Purchases count positively.
+
+5
+00:00:26.550 --> 00:00:33.794
+Multiply those zero balances by the opening quotes. Subtracting the result from cash cost changes nothing.
+
+6
+00:00:34.334 --> 00:00:42.645
+Write the price displacement as the current quote minus the center. Trading pushes it through a response matrix, while recovery pulls it back.
+
+7
+00:00:43.185 --> 00:00:50.813
+Invert that matrix. A small displacement now tells us the shares required, including the trade needed to offset recovery.
+
+8
+00:00:51.353 --> 00:00:57.552
+Value those shares at the displacement. One term follows the path, and the other accumulates with time.
+
+9
+00:00:58.092 --> 00:01:05.250
+Assume the symmetric part of the inverse response is positive definite. Then the time charge cannot be negative.
+
+10
+00:01:05.790 --> 00:01:13.354
+Suppose the path term integrates to zero around every loop. On a convex domain we can assign a value to each endpoint.
+
+11
+00:01:13.894 --> 00:01:22.802
+Integrate along a straight ray from the center. Positive definiteness makes this endpoint value nonnegative, even if the quote never returns.
+
+12
+00:01:23.342 --> 00:01:31.824
+Conversely, orient a loop with nonzero circulation to make its path cost negative. Without a common speed cap, traverse it rapidly.
+
+13
+00:01:32.364 --> 00:01:40.269
+A quote loop can leave inventory. The proof uses small loops and a compensating trade near the center to close those shares cheaply.
+
+14
+00:01:40.539 --> 00:01:49.639
+The negative contribution survives that correction, even on a prescribed positive horizon. That is why the circulation test is necessary.
+
+15
+00:01:50.179 --> 00:01:57.423
+Now change the center but keep the response and domain fixed. Subtract two tests and the common price term cancels.
+
+16
+00:01:57.693 --> 00:02:06.132
+In two dimensions, three centers off a single line supply two independent differences. Each row of the inverse must then be integrable.
+
+17
+00:02:06.402 --> 00:02:14.819
+Together with symmetry from the original test, this makes the inverse the Hessian of a strictly convex function. Every center then passes.

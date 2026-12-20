@@ -63,9 +63,9 @@ assert len(set(re.findall(r'GPC\.[IV]+\.\w+', verification))) == 39
 print('Local links checked', sum(len(p.links) for p in pages.values()))
 
 films = re.findall(r'data-src="([^"]+\.mp4)"', Path('site/index.html').read_text())
-assert len(set(films)) == len(films) == 14
+assert len(set(films)) == len(films) == 21
 assert films == re.findall(r'data-src="([^"]+\.mp4)"', Path('site/index.zh.html').read_text())
-for series in ('I', 'IV'):
+for series in ('I', 'II', 'IV'):
     folder = Path('video') / series
     expected = ['Overview'] + [f'Section-{n}' for n in range(1, 7)]
     for name in expected:
@@ -81,7 +81,7 @@ for series in ('I', 'IV'):
             counts.add(text.count('-->'))
         assert len(counts) == 1 and 0 not in counts
     assert all((folder / cover).is_file() for cover in ('cover.png', 'cover.zh.png'))
-print('GPC I and IV films and captions checked', len(films))
+print('GPC I, II and IV films and captions checked', len(films))
 
 import base64, gzip, json
 from xml.etree import ElementTree

@@ -1,6 +1,20 @@
-# GPC I & IV · 视频课程
+# GPC I · II · IV · 视频课程
 
 [English](README.md) · 简体中文
+
+## GPC II · 交叉冲击下的临界恢复速率
+
+[播放器](../site/index.zh.html#films-ii) · [论文](../site/read-II.zh.html) · [教学算例](II/notes.md)
+
+| 课程 | 论文章节 | 英文版 | 中文版 | 英文版字幕 | 中文版字幕 |
+|---|---|---|---|---|---|
+| 什么样的往返交易才安全？ | II | [03:19](II/GPC-II-Overview.mp4) | [03:12](II/GPC-II-Overview.zh.mp4) | [EN](II/GPC-II-Overview.en.vtt) · [中](II/GPC-II-Overview.zh.vtt) | [EN](II/GPC-II-Overview.zh.en.vtt) · [中](II/GPC-II-Overview.zh.zh.vtt) |
+| 持仓闭合与相对成本 | § 1–2 | [02:17](II/GPC-II-Section-1.mp4) | [02:02](II/GPC-II-Section-1.zh.mp4) | [EN](II/GPC-II-Section-1.en.vtt) · [中](II/GPC-II-Section-1.zh.vtt) | [EN](II/GPC-II-Section-1.zh.en.vtt) · [中](II/GPC-II-Section-1.zh.zh.vtt) |
+| 局部临界恢复率 | § 3.1 | [02:10](II/GPC-II-Section-2.mp4) | [01:59](II/GPC-II-Section-2.zh.mp4) | [EN](II/GPC-II-Section-2.en.vtt) · [中](II/GPC-II-Section-2.zh.vtt) | [EN](II/GPC-II-Section-2.zh.en.vtt) · [中](II/GPC-II-Section-2.zh.zh.vtt) |
+| 临界点与时间分配 | § 3.2–3.3 | [02:07](II/GPC-II-Section-3.mp4) | [01:53](II/GPC-II-Section-3.zh.mp4) | [EN](II/GPC-II-Section-3.en.vtt) · [中](II/GPC-II-Section-3.zh.vtt) | [EN](II/GPC-II-Section-3.zh.en.vtt) · [中](II/GPC-II-Section-3.zh.zh.vtt) |
+| 固定区域的回路检验 | § 4 | [02:02](II/GPC-II-Section-4.mp4) | [01:52](II/GPC-II-Section-4.zh.mp4) | [EN](II/GPC-II-Section-4.en.vtt) · [中](II/GPC-II-Section-4.zh.vtt) | [EN](II/GPC-II-Section-4.zh.en.vtt) · [中](II/GPC-II-Section-4.zh.zh.vtt) |
+| 隐藏状态与储能检验 | § 5 | [02:11](II/GPC-II-Section-5.mp4) | [02:01](II/GPC-II-Section-5.zh.mp4) | [EN](II/GPC-II-Section-5.en.vtt) · [中](II/GPC-II-Section-5.zh.vtt) | [EN](II/GPC-II-Section-5.zh.en.vtt) · [中](II/GPC-II-Section-5.zh.zh.vtt) |
+| 固定期限与混合衰减 | § 6–7 | [02:34](II/GPC-II-Section-6.mp4) | [02:23](II/GPC-II-Section-6.zh.mp4) | [EN](II/GPC-II-Section-6.en.vtt) · [中](II/GPC-II-Section-6.zh.vtt) | [EN](II/GPC-II-Section-6.zh.en.vtt) · [中](II/GPC-II-Section-6.zh.zh.vtt) |
 
 ## GPC IV · 趋于零的订单与不消失的强制抛售
 
