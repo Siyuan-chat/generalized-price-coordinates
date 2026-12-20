@@ -7,10 +7,10 @@ Based on the [paper](../../papers/V/paper.tex) at main commit 9125945. Mandarin 
 | Film | Paper | Question |
 |---|---|---|
 | [Stable exponents of market impact](GPC-V-Overview.mp4) | V | What happens when size quadruples? |
-| [From inventories to prices](GPC-V-Section-1.mp4) | § 1 | Why measure above the first ask? |
+| [From inventories to prices](GPC-V-Section-1.mp4) | § 1 · § 3 | Why measure above the first ask? |
 | [Preparing the auction](GPC-V-Section-2.mp4) | § 2 | How do ideal sales differ from fills? |
 | [Who gets to trade?](GPC-V-Section-3.mp4) | § 3–4 | How can the queue create an atom at zero? |
-| [Stability and other powers](GPC-V-Section-4.mp4) | § 5.1–5.2 | What changes are admissible? |
+| [Stability and other powers](GPC-V-Section-4.mp4) | § 5, Prop. 4 · §§ 5.1–5.2 | What changes are admissible? |
 | [Finite markets and transitions](GPC-V-Section-5.mp4) | § 5.3 | Can a finite sample resolve the transition? |
 | [Signed returns in a noisy window](GPC-V-Section-6.mp4) | § 6 | When does a square root look linear? |
 | [Testing powers against trading rules](GPC-V-Section-7.mp4) | § 7–8 | Can a power be excluded across all scenarios? |
@@ -28,7 +28,7 @@ Evaluate the two leading terms at 0.0001 and 0.0004. The square root gives 0.01 
 
 ## What can change?
 
-For independent residuals and tasks with local powers $\nu,\alpha$, inventory and financing marginal powers $\lambda,\sigma$ yield $\delta=\lambda/(1+\nu+\alpha\min(1,\lambda/\sigma))$. The dynamics must separately justify the residual law. Uniqueness of the stable positive power is relative to the weighted primitive space of §5.1.
+Proposition 4 at the start of § 5 concerns the population model. Residuals and new tasks are independent, local access is protected and measurement uses the same inventory cost. Under the stated monotonicity and asymptotic assumptions, for residuals and tasks with local powers $\nu,\alpha$, inventory and financing marginal powers $\lambda,\sigma$ yield $\delta=\lambda/(1+\nu+\alpha\min(1,\lambda/\sigma))$. The dynamics must separately justify the residual law. Uniqueness of the stable positive power is relative to the weighted primitive space of §5.1.
 
 For divisible shares the protected limit requires $N\sqrt q\to\infty$. In the three independent-pair experiments of §5.3 the corresponding transition counts scale as $Ne^2$, $Ne$ and $N\sqrt e$.
 
@@ -43,3 +43,13 @@ Compare omitted-bin RMSE within rows only. The US ranking changes at the narrowe
 | Tokyo | 41 | 0.0330 | 0.0827 | 0.3378 |
 | US | 90 | 0.0522 | 0.0570 | 0.0647 |
 | US up to 1% | 75 | 0.0556 | 0.0527 | 0.0572 |
+
+**Lesson 01 · threshold example.** For shortages 0.1 and 0.3, $H(0.3)=1$ includes both sellers. Only the first supplies a positive quantity at that premium. Average supply is $(0.2+0)/2=0.1$, the area under $H$. The right slope of $D$ is 1.
+
+### From a fill to a price measurement
+
+Lesson 2 follows an illustrative account after a full reset. Equal cost curvatures turn a cash need worth 0.4 shares into a desired sale of 0.2. A fill of 0.1 leaves a shortage of 0.1. In lesson 3, removing the pro rata reserve and keeping ranks fixed under persistent rationing can leave sellers at target. The stability claim in the overview applies within the specified weighted class with protected access.
+
+At the transition, the expected active counts in the three experiments scale as Ne², Ne and N√e respectively. The relevant count must diverge. In lesson 6, hold W fixed for the two prices and then average the half difference.
+
+Lesson 8 uses a fixed-priority benchmark of about 49.33% at target. The round-60 simulation has 32,163 of 65,536 sellers at target, about 49.08%. For the published charts, compare held-out errors only within a row. They do not identify the priority rule.

@@ -13,61 +13,61 @@ We need the resting bids between those prices. Hold them fixed throughout a cont
 Measure the price loss from the top bid. Depth tells us how many shares trade per dollar of loss.
 
 4
-00:00:17.679 --> 00:00:23.494
+00:00:17.679 --> 00:00:23.994
 Integrate depth over the decline. We get total shares sold, counting sales as positive.
 
 5
-00:00:24.034 --> 00:00:28.440
+00:00:24.534 --> 00:00:29.440
 In the signed coordinate the same move points downward, so its sign reverses.
 
 6
-00:00:28.710 --> 00:00:33.629
+00:00:29.710 --> 00:00:35.129
 For the second coordinate, weight each small quantity by its own bid before adding it up.
 
 7
-00:00:34.169 --> 00:00:39.408
+00:00:35.669 --> 00:00:41.408
 On the linear book, the rectangle under eight contributes sixteen. The triangle adds two.
 
 8
-00:00:39.678 --> 00:00:44.724
+00:00:41.678 --> 00:00:46.724
 Only the seller who actually receives those early fills can use that extra cash.
 
 9
-00:00:45.264 --> 00:00:51.996
+00:00:47.264 --> 00:00:53.996
 Now separate outside volume from sales by constrained accounts. Together they exhaust the traded quantity.
 
 10
-00:00:52.266 --> 00:00:58.290
-An account earns the current bid times its own sale. Its share balance falls by the same quantity.
+00:00:54.266 --> 00:01:02.449
+Each fill earns the bid at that instant times the shares in that fill. Add up the proceeds and subtract the shares sold from inventory.
 
 11
-00:00:58.830 --> 00:01:03.440
-Add net cash to the market value of the shares left. This gives marked equity.
+00:01:02.989 --> 00:01:08.765
+Net cash is minus forty. Add sixty dollars of stock. Equity is twenty dollars.
 
 12
-00:01:03.710 --> 00:01:08.863
+00:01:09.035 --> 00:01:14.688
 At the instant of a fill, the cash received exactly offsets the shares handed over.
 
 13
-00:01:09.133 --> 00:01:13.454
+00:01:14.958 --> 00:01:19.779
 What changes equity is the new price applied to the remaining inventory.
 
 14
-00:01:13.994 --> 00:01:18.273
+00:01:20.319 --> 00:01:25.098
 Here is a check. Subtract our inventory from the signed share coordinate.
 
 15
-00:01:18.543 --> 00:01:22.992
-When we sell alone, both quantities fall equally. Their difference stays fixed.
+00:01:25.368 --> 00:01:31.901
+Sell one share. The signed coordinate and our holdings both fall by one. Their difference stays fixed.
 
 16
-00:01:23.262 --> 00:01:29.632
+00:01:32.171 --> 00:01:39.791
 The signed cash coordinate plus net cash works the same way. Only other sellers move these balances.
 
 17
-00:01:30.172 --> 00:01:35.486
+00:01:40.331 --> 00:01:45.645
 Now multiply equity by the leverage limit and subtract the remaining position value.
 
 18
-00:01:35.756 --> 00:01:41.997
+00:01:45.915 --> 00:01:52.156
 This margin balance tells us when the lender must intervene. Next we enforce it after every fill.

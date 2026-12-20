@@ -21,37 +21,37 @@ Now let a model parameter shrink too. In our first experiment a full reset becom
 Depth has a quadratic contribution from resets and a cubic contribution from the other accounts. Set the two terms equal.
 
 6
-00:00:32.981 --> 00:00:39.811
-The transition quantity shrinks roughly as the cube of the reset probability. Halving that probability leaves about one eighth of the scale.
+00:00:32.981 --> 00:00:41.269
+Read the first row. The crossover order is of cubic order in the recovery probability. Halving the probability brings the order scale down to about one eighth.
 
 7
-00:00:40.351 --> 00:00:45.602
+00:00:41.809 --> 00:00:47.560
 Our second experiment weakens the initial slope of marginal financing cost while retaining a quadratic term.
 
 8
-00:00:45.872 --> 00:00:52.359
-The transition quantity again has cubic order. But the number of sellers contributing there scales differently.
+00:00:47.830 --> 00:00:57.946
+The transition quantity is still cubic in the small parameter. But now the number of active sellers scales with that parameter, not its square.
 
 9
-00:00:52.899 --> 00:00:57.524
+00:00:58.486 --> 00:01:03.611
 In the third experiment we add a small positive floor to financing curvature across types.
 
 10
-00:00:57.794 --> 00:01:04.689
+00:01:03.881 --> 00:01:11.276
 Here the transition quantity scales with the floor to the power of three halves. A single sample size rule would miss this difference.
 
 11
-00:01:05.229 --> 00:01:12.178
+00:01:11.816 --> 00:01:19.265
 For independent pairs, count the expected active sellers at the transition. That count has to grow without bound to resolve the transition.
 
 12
-00:01:12.448 --> 00:01:17.110
-The three experiments require different combinations of market size and the shrinking parameter to diverge.
+00:01:19.535 --> 00:01:30.161
+Read the rows in order. Rare resets, a weaker financing slope, and a curvature floor each give a different count. The relevant count must grow without bound.
 
 13
-00:01:17.650 --> 00:01:24.062
+00:01:30.701 --> 00:01:37.613
 So we need an interval. Stay below the transition and above the scale where just a few accounts set the price.
 
 14
-00:01:24.332 --> 00:01:30.403
+00:01:37.883 --> 00:01:44.996
 If those bounds meet, the asymptotic square root may be correct and still be invisible in the sample.

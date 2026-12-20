@@ -45,3 +45,11 @@ These values from § 7 must be multiplied by the fifth power of scale to recover
 Sections 4 and 5 allow all finite horizons, leaving time for passive recovery followed by a slow unwind. Section 4 retains loops with positive maximum speed almost everywhere and finite travel time. Section 5 assumes passive convergence and local stability, and permits a lower semicontinuous storage function that may be infinite at some states.
 
 Section 6 fixes the deadline again. For the matrix mixture under the stated quadratic bound, regularity and quarter-turn asymptotics on a plane, safety is equivalent to $\rho\ge\kappa V$. Equality is safe here. At $T=V=\kappa=1$ with 128 turns, recovery rates 0.8, 1 and 1.2 give $\nu^2 C$ of −0.64633, 0.00194 and 0.65021. The middle value tends to zero.
+
+**Lesson 02.** With $a=-b=\lambda$, the residual is $\lambda R$, where $\|R(x)\|=\|x\|^2$. At unit distance with $\lambda=2$, the two lengths are 2 and 1 respectively. The critical infimum uses $\lambda V$.
+
+### What each test holds fixed
+
+Lesson 1 separates a return of quotes from a return of positions. The two differences between three noncollinear centers share one origin. In lesson 3 the first comparison changes timing. The second holds the weaker perturbation fixed and halves the scale. At the critical rate the model of lesson 6 is safe, while the perturbed model of lesson 3 can fail.
+
+Reversing a retained loop in lesson 4 changes the sign of circulation. Recompute feasible speed in the new direction. Recovery cost remains nonnegative. In lesson 5 the two-stock example gives 2 × 3 + 1 × (−2) = 4 per unit time. The storage criterion uses an infimum over candidates, which need not be attained.

@@ -5,113 +5,113 @@ WEBVTT
 Five buyers compete for one fixed supply. Everyone who buys pays the same clearing price.
 
 2
-00:00:07.111 --> 00:00:12.876
+00:00:07.111 --> 00:00:13.376
 Buyer three reaches its limit just as buyer four enters. Buyer four fills just as buyer five enters.
 
 3
-00:00:13.416 --> 00:00:18.452
+00:00:13.916 --> 00:00:19.452
 Now cut only the fourth buyer's limit by one percent. Who might fail to fill?
 
 4
-00:00:18.992 --> 00:00:25.855
-It is buyer three. Its own limit never changed. In this example the auction loses its equilibrium at the original supply.
+00:00:19.992 --> 00:00:30.275
+Try to sell the original total. Buyer three would miss the deadline to fill, even though its own cap never changed. Those limits no longer support that total.
 
 5
-00:00:26.395 --> 00:00:31.880
+00:00:30.815 --> 00:00:36.300
 To see why, start with what a buyer can change. Imagine winning ten shares at a uniform price.
 
 6
-00:00:32.150 --> 00:00:37.183
+00:00:36.570 --> 00:00:41.603
 If you can bring the price down by one dollar and keep all ten, you save ten dollars.
 
 7
-00:00:37.723 --> 00:00:43.860
+00:00:42.143 --> 00:00:48.280
 But the lower price attracts rival demand. At fixed supply every extra share they buy leaves one less for you.
 
 8
-00:00:44.400 --> 00:00:50.197
+00:00:48.820 --> 00:00:54.617
 So we measure a price move by how many shares the other buyers take along the way.
 
 9
-00:00:50.467 --> 00:00:56.678
+00:00:54.887 --> 00:01:01.098
 That is the generalized price coordinate in this auction. The quantity comes directly from the buyer's choice.
 
 10
-00:00:57.218 --> 00:01:04.665
+00:01:01.638 --> 00:01:09.085
 At a single price several buyers can add large orders. We keep every partial fill, because it changes the shares left for you.
 
 11
-00:01:05.204 --> 00:01:12.775
+00:01:09.624 --> 00:01:17.195
 A buyer submits a whole demand schedule. We require that no unilateral change pays off at any realized supply.
 
 12
-00:01:13.045 --> 00:01:20.631
+00:01:17.465 --> 00:01:25.051
 That is ex post equilibrium. Under the paper's clearing and rationing rules, a given total at the price floor permits at most one.
 
 13
-00:01:21.171 --> 00:01:26.545
+00:01:25.591 --> 00:01:30.965
 At most one still leaves the possibility of none. Which combinations of buying limits support the target?
 
 14
-00:01:27.085 --> 00:01:33.772
+00:01:31.505 --> 00:01:38.192
 Begin at the highest price. The first buyer already takes a block before the others start to compete.
 
 15
-00:01:34.312 --> 00:01:40.876
+00:01:38.732 --> 00:01:45.296
 As the price falls, some buyers enter and others hit their limits. These events divide the schedule into stages.
 
 16
-00:01:41.416 --> 00:01:47.453
+00:01:45.836 --> 00:01:51.873
 During each stage we compare how fast total demand grows with what each buyer needs its rivals to buy.
 
 17
-00:01:47.993 --> 00:01:54.915
+00:01:52.413 --> 00:01:59.335
 If that difference turns negative, a buyer would have to withdraw demand as the price falls. The schedule is invalid.
 
 18
-00:01:55.455 --> 00:02:00.642
+00:01:59.875 --> 00:02:05.062
 Capacity limits can help. A buyer who has filled no longer needs an increasing schedule.
 
 19
-00:02:01.182 --> 00:02:07.858
+00:02:05.602 --> 00:02:12.278
 With distinct entry prices and smooth declining values, consider a sufficiently small target and at least four buyers.
 
 20
-00:02:08.128 --> 00:02:15.282
+00:02:12.548 --> 00:02:19.702
 We can leave the top buyer unconstrained and design limits so at most the number of buyers minus three have to fill.
 
 21
-00:02:15.552 --> 00:02:20.227
+00:02:19.972 --> 00:02:24.647
 With five buyers that means two. Some markets really need both.
 
 22
-00:02:20.767 --> 00:02:27.766
+00:02:25.187 --> 00:02:32.186
 If limits are given in advance, we face a different problem. Take each proposed limit and find where demand first reaches it.
 
 23
-00:02:28.306 --> 00:02:36.832
+00:02:32.726 --> 00:02:41.252
 In the ordered case, each middle buyer must fill by the next entry. These deadlines trace a region of feasible limits.
 
 24
-00:02:37.372 --> 00:02:44.181
+00:02:41.792 --> 00:02:49.101
 Return to the one percent cut. If we hold the opening fixed, a later change cannot rewrite the earlier purchases.
 
 25
-00:02:44.721 --> 00:02:51.433
+00:02:49.641 --> 00:02:56.853
 But the total at the price floor is fixed. To hit that same total we have to solve for the opening again.
 
 26
-00:02:51.973 --> 00:02:59.202
-The new opening leaves buyer three short at the next entry. That tiny gap is enough to cross the boundary.
+00:02:57.393 --> 00:03:06.880
+After solving again, buyer three misses the deadline. This is a failed trial. It rules out the target total. It gives us no new allocation.
 
 27
-00:02:59.742 --> 00:03:06.728
+00:03:07.420 --> 00:03:14.406
 Under the paper's bounds, varying one middle limit at a time gives an interval whenever the ordered section is nonempty.
 
 28
-00:03:06.998 --> 00:03:13.415
+00:03:14.676 --> 00:03:21.093
 A limit can be too high, and it can also be too low. Which side matters depends on whose deadline binds.
 
 29
-00:03:13.955 --> 00:03:20.229
+00:03:21.633 --> 00:03:27.907
 The connection across buyers comes from a single shared requirement. The auction must still absorb the same supply.

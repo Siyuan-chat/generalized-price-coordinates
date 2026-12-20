@@ -29,49 +29,49 @@ For each mode, measure stored energy with its own quadratic form. Faster modes c
 Subtract the weighted average state inside each quadratic form. Adding the nonnegative differences gives the lower bound shown here.
 
 8
-00:00:52.074 --> 00:00:58.581
+00:00:52.074 --> 00:00:59.081
 Assume the nonlinear term is bounded in size by a constant times that quadratic benchmark. Call the constant kappa.
 
 9
-00:00:58.851 --> 00:01:05.945
-At the speed cap the adverse cost rate is at most kappa times the cap times the benchmark.
+00:00:59.351 --> 00:01:06.820
+Multiply kappa by the speed limit V. Multiply that result by the quadratic benchmark. This bounds the worst adverse cost rate.
 
 10
-00:01:06.485 --> 00:01:14.571
+00:01:07.360 --> 00:01:15.946
 If recovery reaches that product of kappa and the cap, dissipation covers the entire adverse term. Equality is safe in this model.
 
 11
-00:01:15.111 --> 00:01:22.326
-To make the bound sharp, the nonlinear response must also approach the specified quarter turn on a plane near zero.
+00:01:16.486 --> 00:01:25.909
+Look at one point. A quarter turn means the response direction turns ninety degrees. The theorem needs this local condition in a plane for the bound to be sharp.
 
 12
-00:01:22.596 --> 00:01:29.912
+00:01:26.179 --> 00:01:33.995
 Small rapid rotations exploit that direction. Short connecting trades close inventory without extending the deadline.
 
 13
-00:01:30.452 --> 00:01:38.190
+00:01:34.535 --> 00:01:42.773
 In the isotropic case the first moment of decay equals the magnitude of the kernel's initial slope. It enters the denominator of the threshold.
 
 14
-00:01:38.730 --> 00:01:46.296
+00:01:43.313 --> 00:01:51.379
 For a numerical check, use two decay rates and two matrices whose products depend on multiplication order.
 
 15
-00:01:46.566 --> 00:01:52.569
+00:01:51.649 --> 00:01:58.152
 Set the time horizon, speed cap and nonlinear coefficient to one. Run one hundred twenty eight rotations.
 
 16
-00:01:53.109 --> 00:01:58.903
+00:01:58.692 --> 00:02:04.986
 At recovery rates of zero point eight, one and one point two, the scaled costs are negative, nearly zero and positive.
 
 17
-00:01:59.173 --> 00:02:05.585
-The middle value is slightly positive at finite size. Its predicted limit is zero. The theorem supplies the guarantee for every round trip.
+00:02:05.256 --> 00:02:14.974
+At one hundred and twenty-eight turns the middle cost is slightly positive. Its limit is zero. The theorem covers every round trip.
 
 18
-00:02:06.125 --> 00:02:14.174
+00:02:15.514 --> 00:02:23.563
 We can now separate three questions. Do the shares close? Which states retain memory? Can the correction fit before the deadline?
 
 19
-00:02:14.444 --> 00:02:21.471
-Once those are specified, a critical recovery rate has a precise meaning, including whether the boundary itself is safe.
+00:02:23.833 --> 00:02:33.892
+Here the critical rate itself is safe. In lesson three a different model could fail at equality. The threshold alone does not decide that question.

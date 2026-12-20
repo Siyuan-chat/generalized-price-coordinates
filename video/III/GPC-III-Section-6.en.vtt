@@ -29,25 +29,25 @@ Under the theorem's assumptions, for sufficiently small positive supply every mi
 Everyone still receives a positive allocation. A small capacity restricts participation without removing the buyer.
 
 8
-00:00:53.064 --> 00:01:00.372
+00:00:53.064 --> 00:01:00.872
 Could we always get away with fewer binding limits? Look closely at a new entry while the first buyer is still unconstrained.
 
 9
-00:01:00.642 --> 00:01:08.247
-When the specified entry gaps and valuation losses are small enough, at most two old buyers can remain interior at that entry.
+00:01:01.142 --> 00:01:08.800
+Under the stated small-gap and valuation conditions, at most two earlier buyers can still be buying below their caps at entry.
 
 10
-00:01:08.787 --> 00:01:16.029
-At the fifth entry there are four old buyers. At least two must already have filled, counting anyone who fills at that instant.
+00:01:09.340 --> 00:01:19.042
+When the fifth buyer enters, four buyers are already in the auction. At least two must have filled by then, including anyone who fills at that instant.
 
 11
-00:01:16.299 --> 00:01:24.133
-The construction and the obstruction meet. With the top buyer slack, the worst case requires exactly the number of buyers minus three.
+00:01:19.312 --> 00:01:31.380
+In our five-buyer construction, buyers three and four suffice. With the first buyer unconstrained, some markets need at least two. In general the worst case is the number of buyers minus three.
 
 12
-00:01:24.673 --> 00:01:33.666
+00:01:31.920 --> 00:01:41.413
 Now replace each chosen limit by the location where that buyer first fills. These contact locations give another way to describe the region.
 
 13
-00:01:34.206 --> 00:01:45.077
-For sufficiently small supply, the contact map has a continuous inverse on its image. With the additional spacing conditions, the ordered region is the entire feasible region.
+00:01:41.953 --> 00:01:55.324
+At small enough supply, attainable contact locations let us recover the caps continuously. To cover every feasible combination by the ordered region, we also need the extra spacing condition.

@@ -1,57 +1,57 @@
 WEBVTT
 
 1
-00:00:00.500 --> 00:00:08.555
+00:00:00.500 --> 00:00:09.055
 The designer chose limits in the previous lesson. Now the limits arrive first, and the entry prices need not be widely separated.
 
 2
-00:00:08.825 --> 00:00:17.989
+00:00:09.325 --> 00:00:18.989
 For a quick check, compare capacity shares with the available entry windows. A sufficient test can certify a region without tracing every boundary.
 
 3
-00:00:18.259 --> 00:00:24.479
+00:00:19.259 --> 00:00:25.979
 Failing a sufficient test leaves the question open. We need a more precise calculation near the edge.
 
 4
-00:00:25.019 --> 00:00:31.324
+00:00:26.519 --> 00:00:32.824
 First vary just the last middle buyer's limit. Keep the earlier limits fixed and require ordered fills.
 
 5
-00:00:31.594 --> 00:00:40.822
+00:00:33.094 --> 00:00:42.322
 Instead of guessing a capacity, propose a contact location. Adjust the opening until the target clears, then read off the purchases at that location.
 
 6
-00:00:41.092 --> 00:00:51.024
+00:00:42.592 --> 00:00:52.524
 Under the stated small supply conditions that quantity increases with the contact location. The acceptable contacts give an interval, possibly a single point.
 
 7
-00:00:51.564 --> 00:01:00.216
+00:00:53.064 --> 00:01:02.216
 For the general continuous branch, a trial opening can produce bad slopes before reaching the floor. How can we even compare terminal totals?
 
 8
-00:01:00.486 --> 00:01:09.174
+00:01:02.486 --> 00:01:11.674
 The paper constructs an auxiliary path for every opening. It protects the surplus denominator and keeps the numerical candidate defined.
 
 9
-00:01:09.714 --> 00:01:16.148
-Under the one inversion theorem's bound, locate the first opening whose auxiliary total reaches the target.
+00:01:12.214 --> 00:01:22.815
+Under the single inversion theorem, find the first opening quantity that hits the target. If a slope is still negative, hitting the target alone cannot rescue the trial.
 
 10
-00:01:16.418 --> 00:01:22.787
+00:01:23.085 --> 00:01:29.954
 Check that this opening is positive and below the first limit, and that its terminal total matches exactly.
 
 11
-00:01:23.327 --> 00:01:31.318
-Next check the accumulated violation. It records missing rival growth and failures of the slope or capacity inequalities.
+00:01:30.494 --> 00:01:36.851
+Add up the shortfalls along the trial path. Check rival growth, slopes and capacity limits.
 
 12
-00:01:31.588 --> 00:01:39.088
+00:01:37.121 --> 00:01:45.954
 The integral must vanish. We must also verify that the denominator safeguard never changes the required economics.
 
 13
-00:01:39.628 --> 00:01:48.470
+00:01:46.494 --> 00:01:55.336
 At arbitrary supply, surplus can become singular at the terminal price. The paper tests progressively longer prefixes before that endpoint.
 
 14
-00:01:49.010 --> 00:01:56.275
+00:01:55.876 --> 00:02:03.141
 These inversion tests characterize schedules continuous after the opening. A later block needs the broader graph test.

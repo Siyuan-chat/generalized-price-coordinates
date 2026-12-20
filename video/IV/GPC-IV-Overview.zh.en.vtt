@@ -17,117 +17,117 @@ Three is the leverage limit. Now someone else sells just one thousandth of a sha
 How much must our investor sell to get back under the limit?
 
 5
-00:00:20.210 --> 00:00:24.730
-On this book the answer is just over four shares. Why so much?
+00:00:20.210 --> 00:00:25.328
+If the lender allows a temporary breach, it takes just over four shares. Why so many?
 
 6
-00:00:25.270 --> 00:00:29.629
+00:00:25.868 --> 00:00:30.227
 Start with the bids. Every share sold pushes the next bid down by one dollar.
 
 7
-00:00:29.899 --> 00:00:34.427
+00:00:30.497 --> 00:00:35.025
 Imagine selling two shares continuously, starting at ten and finishing at eight.
 
 8
-00:00:34.967 --> 00:00:39.203
+00:00:35.565 --> 00:00:39.801
 The average fill is nine dollars. Eighteen dollars go toward debt repayment.
 
 9
-00:00:39.473 --> 00:00:43.811
+00:00:40.071 --> 00:00:44.409
 Multiplying both shares by the final bid would miss two dollars.
 
 10
-00:00:44.351 --> 00:00:49.773
+00:00:44.949 --> 00:00:50.371
 We need two measurements of the same price move. How many shares traded? How much cash changed hands?
 
 11
-00:00:50.043 --> 00:00:54.423
+00:00:50.641 --> 00:00:55.021
 These are the generalized price coordinates. The bid book gives us both.
 
 12
-00:00:54.963 --> 00:01:00.552
+00:00:55.561 --> 00:01:01.150
 A sale pays down debt, but the lower bid also marks down every share still held.
 
 13
-00:01:00.822 --> 00:01:06.426
+00:01:01.420 --> 00:01:07.024
 We track the contest between those effects with a margin balance. Below zero, leverage is too high.
 
 14
-00:01:06.966 --> 00:01:11.683
-When the lender checks every fill, forced sales consume part of the available bids.
+00:01:07.564 --> 00:01:13.823
+Suppose the lender checks after each trade. Sales required by the lender use up some of the bids.
 
 15
-00:01:11.953 --> 00:01:16.092
+00:01:14.093 --> 00:01:18.732
 Subtract those sales. What remains is the volume available to outside sellers.
 
 16
-00:01:16.632 --> 00:01:22.916
-A unique regular path exists exactly when that remainder grows strictly as the price falls.
+00:01:19.272 --> 00:01:27.764
+Under the model assumptions, with continuous paths, a unique regular execution exists exactly when the remainder rises strictly with the price drop.
 
 17
-00:01:23.456 --> 00:01:28.973
-Now change the rule. Allow a temporary breach, and stop at the first return to compliance.
+00:01:28.304 --> 00:01:35.279
+Return to the six shares from the start. Now allow a temporary breach. Stop when leverage first returns to its limit.
 
 18
-00:01:29.243 --> 00:01:34.336
+00:01:35.549 --> 00:01:41.142
 The outside order goes first. It lowers the bid on all six shares without paying down our debt.
 
 19
-00:01:34.876 --> 00:01:39.831
+00:01:41.682 --> 00:01:46.637
 Watch the balance as we sell. At first the loss on the remaining shares dominates.
 
 20
-00:01:40.101 --> 00:01:43.536
+00:01:46.907 --> 00:01:50.992
 After roughly two shares, the account is even further from compliance.
 
 21
-00:01:44.076 --> 00:01:50.428
+00:01:51.532 --> 00:01:58.584
 With fewer shares exposed, debt repayment finally wins. The balance returns to zero near four shares.
 
 22
-00:01:50.968 --> 00:01:58.190
+00:01:59.124 --> 00:02:06.346
 Shrink the outside order toward zero. The sale approaches four shares. At exactly zero, nobody trades.
 
 23
-00:01:58.730 --> 00:02:04.793
+00:02:06.886 --> 00:02:12.949
 To see when this happens, measure how far selling the whole position would push the price down.
 
 24
-00:02:05.063 --> 00:02:11.135
+00:02:13.219 --> 00:02:19.291
 For linear bids and leverage three, the dividing lines are one half and two thirds.
 
 25
-00:02:11.675 --> 00:02:17.136
+00:02:19.831 --> 00:02:25.292
 At or below the first threshold the sale vanishes. Between the thresholds it has a positive limit.
 
 26
-00:02:17.406 --> 00:02:23.448
+00:02:25.562 --> 00:02:31.604
 From the second threshold onward, even selling everything fails to restore compliance after a small shock.
 
 27
-00:02:23.988 --> 00:02:28.648
+00:02:32.144 --> 00:02:37.304
 With several borrowers, another question matters. Who gets the better fills?
 
 28
-00:02:28.918 --> 00:02:33.693
-We rank accounts by cash needed per share to find the smallest possible cash injection.
+00:02:37.574 --> 00:02:47.058
+Suppose the first borrower needs ten dollars but gets only nine fifty. That leaves a fifty cent shortfall. Sorting by cash needed per share gives the minimum injection.
 
 29
-00:02:34.233 --> 00:02:38.841
-Finally, let buyers choose their bids before they know the size of the outside sale.
+00:02:47.598 --> 00:02:55.789
+Now switch questions. Buyers choose bids before they know the size of the outside sale. How much extra selling can it trigger?
 
 30
-00:02:39.111 --> 00:02:45.211
+00:02:56.059 --> 00:03:02.659
 With exponential outside volume and continuous checks, the regular equilibrium gives a sharp bound.
 
 31
-00:02:45.751 --> 00:02:50.665
+00:03:03.199 --> 00:03:08.613
 With three buyers, one extra outside share forces at most two more shares onto the book.
 
 32
-00:02:50.935 --> 00:02:57.372
+00:03:08.883 --> 00:03:16.320
 That bound belongs to continuous enforcement. Our four share jump required time to run a deficit.
 
 33
-00:02:57.912 --> 00:03:02.909
+00:03:16.860 --> 00:03:21.857
 So before asking how large the sale will be, ask when the lender checks the account.

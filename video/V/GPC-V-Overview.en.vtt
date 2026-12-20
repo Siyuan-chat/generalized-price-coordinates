@@ -65,49 +65,49 @@ When access is protected, a restored account with a small need can trade again. 
 Under the paper's assumptions, very small cash needs occur with positive density. This produces the rising count we needed.
 
 17
-00:01:49.994 --> 00:01:57.302
+00:01:49.994 --> 00:01:57.802
 Now keep cash needs, costs and replenishment opportunities unchanged. Give the same sellers priority every round.
 
 18
-00:01:57.572 --> 00:02:05.179
+00:01:58.072 --> 00:02:06.179
 With persistent rationing the quota runs out before the back of the queue trades. Restored accounts there can stay exactly at target.
 
 19
-00:02:05.719 --> 00:02:12.750
-After many rounds a positive fraction is ready at the very first price increment. That changes the arithmetic.
+00:02:06.719 --> 00:02:13.750
+After many rounds, some sellers are ready to sell as soon as the price starts to rise.
 
 20
-00:02:13.290 --> 00:02:20.040
-The leading number of active sellers is now nearly fixed. Four times the order needs about four times the premium.
+00:02:14.290 --> 00:02:22.040
+The number ready to sell barely changes at first. An order four times as large takes about four times the premium.
 
 21
-00:02:20.310 --> 00:02:27.845
+00:02:22.310 --> 00:02:30.345
 The response is locally linear. Both markets started with the same costs. Priority changed the inventory distribution.
 
 22
-00:02:28.385 --> 00:02:34.925
-We then ask which exponent survives small changes in the market's inputs. That is what stable means here.
+00:02:30.885 --> 00:02:39.046
+Now return to a market with protected access for small orders. Within this class, which power survives small changes in the inputs?
 
 23
-00:02:35.195 --> 00:02:42.908
+00:02:39.316 --> 00:02:47.479
 In the broad weighted allocation model, only the square root is stable among positive powers. This depends on what may change.
 
 24
-00:02:43.448 --> 00:02:48.852
+00:02:48.019 --> 00:02:53.923
 Restrict the contracts or the allowed costs, and one third or two thirds can also be stable.
 
 25
-00:02:49.392 --> 00:02:56.166
+00:02:54.463 --> 00:03:01.737
 There is a practical catch. A finite market may have too few accounts close to target to reveal the limiting power.
 
 26
-00:02:56.706 --> 00:03:03.161
-And averaging signed trades over a noisy window can make a square root response look linear at small sizes.
+00:03:02.277 --> 00:03:13.232
+Now change the measurement while keeping the trading rule fixed. Average over directions with background trades. Small orders can look linear even with square root impact.
 
 27
-00:03:03.701 --> 00:03:11.585
+00:03:13.772 --> 00:03:21.656
 So a fitted curve alone cannot tell us which trading rule produced it. We need the priority records and a common measurement protocol.
 
 28
-00:03:12.125 --> 00:03:17.321
+00:03:22.196 --> 00:03:27.392
 To understand how much the next order moves the price, first ask who filled the last one.

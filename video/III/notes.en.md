@@ -47,3 +47,11 @@ The actual cut holds buyer 3 at the original limit, about 0.768 parts per millio
 - For distinct entries and the paper's smooth declining valuations, the worst-case minimum count is $N-3$ for $N\ge4$ when the top buyer remains slack and capacities may be designed for a sufficiently small positive target.
 - For predetermined limits the inversion tests characterize equilibria continuous after the opening. If later jumps are possible, use the completed graph. [Entry blocks](../../checks/III/check_entry_blocks.py)
 - The ordered region requires every middle buyer to fill by the next entry. Section 12 assumes slack first, second and final limits and the stated supply and slope bounds for the interval result. Identifying the ordered region with the entire feasible region requires additional conditions such as forced successive contacts. [Capacity checks](../../checks/III/check_capacity.py)
+
+**Lessons 02 and 07.** The entry diagram illustrates a necessary condition for a later block. Only the unique previously active buyer still strictly below capacity and above zero just after entry can add to the block. If both of the first two caps cover the target $q_b$, no later block is possible. The two-buyer split in lesson 01 illustrates rationing.
+
+### Three checks before accepting a demand schedule
+
+A half fill is an example of rationing. The uniqueness result in lesson 1 is conditional on existence at the specified total. Lesson 4 fixes the opening quantity at 0.0005 and varies buyer 3’s cap. Lesson 5 checks a point between entries. At a price drop of 5/3, even the upper bound on the slope is negative.
+
+In lesson 6, count earlier buyers who fill exactly at entry. In the five-buyer construction buyers 3 and 4 suffice. Under the stated conditions with buyer 1 unconstrained, the worst-case count is N − 3. For the trial in the overview and lesson 8, keep the target total fixed and recompute the opening. In millionths of supply, buyer 3’s unchanged cap of about 4105.336 exceeds the new boundary of about 4104.568 by about 0.768. The proof uses the exact corner.

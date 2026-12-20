@@ -49,57 +49,57 @@ The exact loss splits into an endpoint term and a weighted integral. Both are no
 The curve shown here penalizes changes in either direction. Only zero deviation gives zero penalty everywhere.
 
 13
-00:01:23.322 --> 00:01:30.438
+00:01:23.322 --> 00:01:30.938
 Now add the residuals across buyers. Every buyer removes its own bid once, so the total book is subtracted once.
 
 14
-00:01:30.708 --> 00:01:37.928
+00:01:31.208 --> 00:01:38.928
 Rearrange. Extra forced sales equal the number of rivals times extra outside volume, less all residual increases.
 
 15
-00:01:38.468 --> 00:01:44.721
+00:01:39.468 --> 00:01:46.221
 Those increases are nonnegative. With three buyers, one extra outside share can force at most two extra shares.
 
 16
-00:01:45.261 --> 00:01:52.981
+00:01:46.761 --> 00:01:54.981
 Can the bound be improved? Give each buyer unit slope, and let the common residual slope approach zero from above.
 
 17
-00:01:53.251 --> 00:01:59.649
-In this family of equilibria, total volume per outside share approaches the number of buyers. The bound is sharp.
+00:01:55.251 --> 00:02:04.232
+Look at the combined volume. Per additional outside share, total volume approaches three shares in this example. That makes the bound tight.
 
 18
-00:02:00.189 --> 00:02:06.219
+00:02:04.772 --> 00:02:11.302
 The result covers executed orders within the price band. Beyond its capacity, bids can run out.
 
 19
-00:02:06.759 --> 00:02:14.176
+00:02:11.842 --> 00:02:19.759
 Consider three identical buyers. If each reaches a capacity of two shares at a price loss of two, the book holds six shares there.
 
 20
-00:02:14.716 --> 00:02:23.019
+00:02:20.299 --> 00:02:29.252
 In the capped example, two shares are compulsory. That leaves four for outside sellers. Capacity fixes where this branch ends.
 
 21
-00:02:23.289 --> 00:02:30.280
-Now change the timing. Suppose buyers have already committed one share of depth per dollar before the stressed borrower arrives.
+00:02:29.522 --> 00:02:37.198
+Now switch to a different book. Before the stressed borrower arrives, all buyers together have committed to buy one share per dollar of price decline.
 
 22
-00:02:30.820 --> 00:02:38.670
+00:02:37.738 --> 00:02:45.588
 At six shares and leverage three, the initial required sale rate is twelve divided by ten. That exceeds the posted depth of one.
 
 23
-00:02:39.210 --> 00:02:46.980
+00:02:46.128 --> 00:02:54.598
 External volume would decrease from the start. The old book cannot support a regular path with the new borrower.
 
 24
-00:02:47.520 --> 00:02:52.927
+00:02:55.138 --> 00:03:01.045
 We are back at the opening example. The initial margin deficit is twelve thousandths of a dollar.
 
 25
-00:02:53.467 --> 00:03:01.184
-One dollar of new cash raises this balance by three. An immediate deposit of just four thousandths of a dollar prevents the sale.
+00:03:01.585 --> 00:03:11.010
+Here we may add cash immediately. Divide the deficit by three, since one dollar adds three dollars of slack. Four thousandths of a dollar prevents the sale.
 
 26
-00:03:01.724 --> 00:03:09.508
+00:03:11.550 --> 00:03:20.042
 The four share jump came from a different contract. To compare outcomes, specify the book, the payment rule, and when compliance is tested.

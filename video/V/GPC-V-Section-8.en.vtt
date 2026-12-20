@@ -17,41 +17,41 @@ Set equal cost curvatures, restore fully half the time and give each pair one si
 Start at zero shortage. Run sixty rounds on more than sixty five thousand pairs, using the same shocks for both rules.
 
 5
-00:00:33.464 --> 00:00:41.327
+00:00:33.464 --> 00:00:41.827
 The unconstrained mean sale is about twice the quota per pair. Under fixed priority this predicts a mass near one half at zero.
 
 6
-00:00:41.597 --> 00:00:48.585
+00:00:42.097 --> 00:00:49.585
 The predicted linear slope is just over two. Under proportional access the predicted square root coefficient is one.
 
 7
-00:00:49.125 --> 00:00:57.435
-These are theoretical benchmarks for a controlled comparison. In published figures we usually see averages over many different states.
+00:00:50.125 --> 00:01:01.752
+Now check the simulation. After sixty rounds of fixed priority, about forty-nine point zero eight percent of sellers were at target. Next we turn to published market data.
 
 8
-00:00:57.975 --> 00:01:05.689
-We digitized grouped observations from Tokyo and the United States. We compare three curves by predicting omitted bins.
+00:01:02.292 --> 00:01:12.172
+Take grouped observations from published charts for Tokyo and the United States. Hide a few groups. Ask each model to predict them, then measure the errors.
 
 9
-00:01:05.959 --> 00:01:13.544
+00:01:12.442 --> 00:01:20.527
 Use equal weights for bins and compare errors only within each row. In Tokyo the flow average has the smallest error.
 
 10
-00:01:14.084 --> 00:01:20.005
+00:01:21.067 --> 00:01:27.488
 Across the wider American range the flow average also leads, though the three errors are closer.
 
 11
-00:01:20.545 --> 00:01:26.595
-Lower the upper size limit to one percent of daily volume. Mixed depth now has the smallest error.
+00:01:28.028 --> 00:01:40.988
+Limit size to one percent of daily volume. Mixed depth now leads. Its error is zero point zero five two seven, below the flow average at zero point zero five five six.
 
 12
-00:01:27.135 --> 00:01:35.317
-That reversal matters. Grouped times, daily normalization and correlated directions can all change what the comparison measures.
+00:01:41.528 --> 00:01:52.543
+The error ranking changed. The curves alone cannot tell us who traded first. Time bins, daily scaling and direction dependence all affect this comparison.
 
 13
-00:01:35.587 --> 00:01:45.647
+00:01:52.813 --> 00:02:02.873
 To identify the mechanism, track allocation priority, restoration and inventories alongside orders. Then measure the next price from a stated baseline.
 
 14
-00:01:46.187 --> 00:01:53.190
+00:02:03.413 --> 00:02:10.416
 The key observation comes before the test order. Who traded, and who is still ready to sell at almost no premium?

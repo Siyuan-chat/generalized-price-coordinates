@@ -21,37 +21,37 @@ Near zero that gap bounds how much rivals can buy. Feeding the bound into the se
 A positive auction therefore needs an opening block. Let its size be the unknown we have to determine.
 
 6
-00:00:39.540 --> 00:00:49.024
-Between events, divide each active buyer's quantity by its marginal surplus. That ratio is the required slope of all other purchases combined.
+00:00:39.540 --> 00:00:51.274
+Focus on three buyers who have bought some but are still below capacity. For each one, quantity divided by marginal surplus gives the slope required from all rivals combined.
 
 7
-00:00:49.294 --> 00:00:54.724
-Sum those ratios. Every additional share is counted once for each of its buyer's rivals.
+00:00:51.544 --> 00:00:58.599
+Give the first buyer one more share. The second counts it once as a rival purchase. The third counts it again.
 
 8
-00:00:55.264 --> 00:01:03.340
+00:00:59.139 --> 00:01:07.715
 With three interior buyers, divide by two to recover total depth. Subtract each ratio to recover the individual slope.
 
 9
-00:01:03.880 --> 00:01:11.764
+00:01:08.255 --> 00:01:16.639
 When a buyer fills, freeze its quantity and remove it from that sum. Keep testing whether total depth covers its required ratio.
 
 10
-00:01:12.304 --> 00:01:21.148
+00:01:17.179 --> 00:01:26.523
 A new entrant creates a different problem. Its quantity and marginal surplus both start at zero. Direct division gives zero over zero.
 
 11
-00:01:21.418 --> 00:01:29.409
+00:01:26.793 --> 00:01:35.409
 Factor out distance from the entry price. The remaining variable has a finite starting value selected by the incumbent equations.
 
 12
-00:01:29.949 --> 00:01:40.052
-With fixed limits, a later block can occur only at entry when exactly one incumbent remains interior just afterward. Only that incumbent can add the block.
+00:01:35.949 --> 00:01:47.683
+With fixed caps, a later block is possible only at entry. Just after entry, exactly one earlier buyer must still be buying below the cap. Only that buyer can add the block.
 
 13
-00:01:40.322 --> 00:01:48.696
+00:01:47.953 --> 00:01:56.327
 If the first two limits each cover the target, such later jumps are excluded. Otherwise continuity after opening needs separate attention.
 
 14
-00:01:49.236 --> 00:01:59.019
+00:01:56.867 --> 00:02:06.650
 On the continuous branch, try an opening, advance through each event, and check the terminal total. A numerical solution still has to pass every sign test.

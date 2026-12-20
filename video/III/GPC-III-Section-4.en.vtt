@@ -33,25 +33,25 @@ A buyer can approach an interior target by stepping up just before it, then ensu
 The paper also treats the endpoints. With these rules, the graph test and ex post optimality against schedule changes agree.
 
 9
-00:01:00.842 --> 00:01:07.361
+00:01:00.842 --> 00:01:07.861
 Return to the four buyer example. Start at price two and allow a total drop of just over three hundredths.
 
 10
-00:01:07.901 --> 00:01:15.870
+00:01:08.401 --> 00:01:16.870
 With linear marginal losses, the paper proves an exact third capacity interval for every positive supply up to one thousandth.
 
 11
-00:01:16.410 --> 00:01:24.017
-Take an opening of five ten thousandths. Choose the third limit so it binds at a drop of zero point zero two nine nine.
+00:01:17.410 --> 00:01:27.642
+Hold the opening quantity at zero point zero zero zero five. Choose a cap so buyer three fills at a drop of zero point zero two nine nine.
 
 12
-00:01:24.287 --> 00:01:32.288
-That is just before the fourth buyer enters. At the same opening, compare the first buyer's normalized slope just after entry.
+00:01:27.912 --> 00:01:40.496
+Buyer four enters at a drop of zero point zero three zero zero. The gap is just zero point zero zero zero one. Compare buyer one's normalized slopes just after entry.
 
 13
-00:01:32.828 --> 00:01:41.416
+00:01:41.036 --> 00:01:50.724
 With loose limits the slope is about negative zero point twelve. With the tighter limit it becomes positive zero point zero eight six.
 
 14
-00:01:41.686 --> 00:01:48.439
-The table illustrates the switch. The proof covers a whole interval of terminal quantities around this example.
+00:01:50.994 --> 00:02:02.036
+Both bars use the same opening quantity. Buyer one no longer needs to cut demand. The result for an interval of final supplies comes from the proof.

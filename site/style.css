@@ -58,3 +58,26 @@ html[lang=zh-CN] .hero h1{font-size:clamp(52px,6vw,86px)}
 #translationText,#translationText-iv,#translationText-ii,#translationText-iii,#translationText-v{white-space:pre-line}
 .screening video{height:auto;aspect-ratio:auto 16/9}
 @media(max-width:1110px){header .bar{flex-wrap:wrap;padding:12px 0}nav{order:3;flex-wrap:wrap;width:100%;gap:8px 17px;margin-top:12px}}
+
+.filmtools{column-gap:16px;row-gap:8px}
+.filmtools label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.filmtools input{accent-color:var(--green);width:16px;height:16px;margin:0}
+.film-line{margin:12px 0 0;font-size:clamp(17px,1.5vw,20px);line-height:1.55;min-height:3.1em;overflow-wrap:anywhere}
+.other-line{color:var(--green);font-size:17px}
+.film-script{margin:16px 0 6px;border-top:1px solid var(--rule);font-size:15px}
+.film-script summary{cursor:pointer;color:var(--green);padding:12px 0}
+.film-script>div{max-height:300px;overflow:auto;position:relative;overscroll-behavior:contain}
+.film-script button{width:100%;padding:11px 8px;border:0;border-left:3px solid transparent;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;display:grid;grid-template-columns:52px 1fr;gap:5px;line-height:1.5}
+.film-script button[aria-current=true]{border-color:var(--green);background:#e0eee7}
+.film-script button:hover{background:#eaf1eb}
+.film-script button:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.film-script time{font:13px/1.8 monospace;color:var(--green)}
+.film-script span{grid-column:2}
+.film-script span:last-child{color:var(--muted)}
+.screening>div{min-width:0}
+@media(max-width:550px){.film-line{min-height:3.1em}.filmtools{gap:9px 18px}.filmtools label:first-of-type{margin-left:auto}.filmtools label:nth-of-type(2){flex-basis:47%}.film-script>div{max-height:245px}}
+.filmtools input{min-width:16px;flex:none}
+.filmtools label{margin:0}
+.film-script{padding:0;background:transparent}
+.film-script summary{font:500 15px/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif;text-transform:none;letter-spacing:normal}
+@media(max-width:550px){.filmtools label:nth-of-type(2){flex-basis:auto}.filmtools{column-gap:16px;row-gap:13px}}

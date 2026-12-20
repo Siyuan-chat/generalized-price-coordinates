@@ -45,29 +45,29 @@ Beyond the first threshold the account initially moves deeper into deficit. The 
 For a cure after a small shock, that root must lie strictly before the last share. This gives the second threshold.
 
 12
-00:01:15.253 --> 00:01:21.601
-Equality leaves no cushion. A positive outside order makes even the final balance negative.
+00:01:15.253 --> 00:01:26.760
+At leverage three the second threshold is exactly two thirds. At equality there is no cushion. Any positive outside sale leaves a deficit even after liquidation.
 
 13
-00:01:22.141 --> 00:01:28.297
+00:01:27.300 --> 00:01:33.456
 At leverage three, compare four, five, six and seven shares against a ten dollar bid with unit slope.
 
 14
-00:01:28.567 --> 00:01:35.000
+00:01:33.726 --> 00:01:40.159
 Four gives linear decay. Five gives square root decay. Six gives a jump. Seven gives no cure.
 
 15
-00:01:35.540 --> 00:01:40.523
-For six shares and a shock of one thousandth, the worst deficit is about two dollars.
+00:01:40.699 --> 00:01:50.598
+Start with six shares. After an outside sale of one thousandth of a share, the worst deficit comes just past two shares sold. It is about two dollars.
 
 16
-00:01:41.063 --> 00:01:47.344
+00:01:51.138 --> 00:01:57.919
 The first cure arrives after about four point zero zero eight shares. Just under two shares remain.
 
 17
-00:01:47.884 --> 00:01:56.600
-Can orders overlap? The positive limit survives if outside selling starts first and ends before appreciable forced volume accumulates.
+00:01:58.459 --> 00:02:09.925
+What if the sales overlap in time? The outside sale must start first and finish before required sales build up. The positive limit then persists under the stated stopping rule.
 
 18
-00:01:56.870 --> 00:02:04.733
+00:02:10.195 --> 00:02:18.892
 Precisely, forced volume by the end of the pulse must tend to zero, with trading continuing to the first cure or exhaustion.

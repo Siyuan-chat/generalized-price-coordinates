@@ -107,7 +107,7 @@ def reading(full, root, paths):
                 dst.write_text(light_text(src.read_text()))
             else:
                 copy(src, dst)
-        elif name.startswith(('tools/', 'video/')) or name in {SUMS, 'AGENTS.md', '.gitignore', '.gitattributes'}:
+        elif name.startswith(('tools/', 'video/')) or name in {'重剪回看.html', SUMS, 'AGENTS.md', '.gitignore', '.gitattributes'}:
             continue
         elif name.startswith('papers/') and src.suffix == '.md':
             continue

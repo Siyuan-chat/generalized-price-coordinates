@@ -13,53 +13,53 @@ The visible quote does not identify the state. We keep the underlying memory var
 Trading changes that state through a response map. Between trades, an internal drift draws the state back toward zero.
 
 4
-00:00:22.347 --> 00:00:30.892
-The quote displacement is a readout of the state. Multiply that displacement by the trading rate to obtain relative cost per unit time.
+00:00:22.347 --> 00:00:32.494
+Read the quote displacement from the state. Take its dot product with the trading rate. Multiply stock by stock and add to get relative cost per unit time.
 
 5
-00:00:31.432 --> 00:00:40.383
+00:00:33.034 --> 00:00:41.985
 Assume positive recovery and convergence to zero without trading. Near zero, a stability function decreases along this passive motion.
 
 6
-00:00:40.653 --> 00:00:48.537
+00:00:42.255 --> 00:00:50.139
 Again we allow every finite horizon. Suppose a trade from zero has negative relative cost but leaves inventory.
 
 7
-00:00:49.077 --> 00:00:57.750
+00:00:50.679 --> 00:00:59.352
 Wait until the state is small. Then spread the opposite trade over a long enough interval. The extra cost cannot erase the entire gain.
 
 8
-00:00:58.290 --> 00:01:04.976
+00:00:59.892 --> 00:01:07.078
 This lets us test all paths starting from zero. How much cash could a trader still extract from any other state?
 
 9
-00:01:05.246 --> 00:01:13.548
-Take the supremum of negative future relative cost, including the option to do nothing. This gives a nonnegative storage value.
+00:01:07.348 --> 00:01:17.900
+Suppose future costs are three, minus two, or zero if we do nothing. Change the signs. The most we can withdraw here is two. In general take the supremum.
 
 10
-00:01:14.088 --> 00:01:19.918
+00:01:18.440 --> 00:01:24.770
 The amount stored after a trade cannot exceed the previous amount plus the cost paid along the way.
 
 11
-00:01:20.188 --> 00:01:25.469
+00:01:25.040 --> 00:01:30.821
 Starting from zero storage, this inequality keeps every total cost nonnegative.
 
 12
-00:01:26.009 --> 00:01:32.869
-Storage need not be smooth. Touch its graph from below with a smooth test function and use the slope at contact.
+00:01:31.361 --> 00:01:40.554
+The horizontal axis now shows state. Touch the storage curve from below with a smooth test function. Use its slope at the contact point.
 
 13
-00:01:33.139 --> 00:01:42.303
+00:01:40.824 --> 00:01:49.988
 Optimizing over allowed trading directions gives the inequality on screen. The left side measures the largest possible imbalance under the cap.
 
 14
-00:01:42.843 --> 00:01:49.895
+00:01:50.528 --> 00:01:57.580
 The right side measures how much recovery can absorb. We check every lower test at each point with finite storage.
 
 15
-00:01:50.165 --> 00:01:58.667
+00:01:57.850 --> 00:02:06.352
 The paper proves necessity and sufficiency, allowing infinite storage away from reachable states. No full rank assumption is needed.
 
 16
-00:01:59.207 --> 00:02:08.883
-Each candidate storage function gives a worst required ratio. Minimize over candidates and multiply by the speed cap to get the critical infimum.
+00:02:06.892 --> 00:02:17.655
+Each candidate storage function gives a worst-case ratio. Take the infimum over candidates, then multiply by the speed cap to get the critical infimum.

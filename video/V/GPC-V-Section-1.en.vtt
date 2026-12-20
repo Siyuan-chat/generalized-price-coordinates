@@ -5,53 +5,53 @@ WEBVTT
 A buyer asks how much the price will move. We first have to say which price we are measuring from.
 
 2
-00:00:06.616 --> 00:00:13.326
+00:00:06.616 --> 00:00:13.826
 The midpoint can sit below the first ask. Crossing that gap and moving beyond the ask are different parts of the bill.
 
 3
-00:00:13.596 --> 00:00:20.926
+00:00:14.096 --> 00:00:21.926
 Here we measure mechanical impact above the first ask. Divide the extra shares bought by the capacity of one side.
 
 4
-00:00:21.466 --> 00:00:30.683
+00:00:22.466 --> 00:00:31.683
 Each seller begins below a target by some quantity. With quadratic inventory cost, a larger shortage raises the price needed for another sale.
 
 5
-00:00:31.223 --> 00:00:39.213
+00:00:32.223 --> 00:00:40.713
 Measure the price premium in units of cost curvature. A seller supplies the excess of that premium over its shortage, if positive.
 
 6
-00:00:39.483 --> 00:00:46.109
-For example, at a normalized premium of three tenths, a shortage of one tenth leaves two tenths available.
+00:00:40.983 --> 00:00:54.692
+Take a premium of zero point three. One seller has a gap of zero point one and supplies zero point two. The other has a gap of zero point three and sells nothing. The average is zero point one.
 
 7
-00:00:46.649 --> 00:00:53.186
-Sort the accounts. At any premium, the fraction with shortages below it tells us how fast supply can grow.
+00:00:55.232 --> 00:01:04.181
+Raise the premium a little more. Both sellers now increase supply. Both count, including the one at the threshold. The right slope is one.
 
 8
-00:00:53.726 --> 00:01:00.458
-Integrate that fraction from zero to the current premium. The area is the total quantity available per account.
+00:01:04.721 --> 00:01:12.867
+Shade the area under that fraction, from zero to the current premium. Its area gives the supply per seller.
 
 9
-00:01:00.728 --> 00:01:08.399
+00:01:13.137 --> 00:01:20.808
 This is why a share coordinate is useful. We can read the same curve from price to quantity, or invert it from quantity to price.
 
 10
-00:01:08.939 --> 00:01:16.311
+00:01:21.348 --> 00:01:28.720
 If the active fraction grows linearly from zero, the area is a triangle. Doubling the base also doubles its height.
 
 11
-00:01:16.851 --> 00:01:21.428
+00:01:29.260 --> 00:01:33.837
 The area grows quadratically. Its inverse therefore grows as a square root.
 
 12
-00:01:21.968 --> 00:01:29.972
+00:01:34.377 --> 00:01:42.381
 If a positive fraction starts exactly at target, a rectangle dominates instead. Its area grows linearly in the premium.
 
 13
-00:01:30.512 --> 00:01:39.906
+00:01:42.921 --> 00:01:52.315
 With a zero lower endpoint, monotonicity also lets us reason backward. Square root impact forces a linear shortage tail in this quadratic model.
 
 14
-00:01:40.176 --> 00:01:46.076
+00:01:52.585 --> 00:01:58.485
 Assuming that tail would put the result into the inputs. We need to explain how the auction produces it.

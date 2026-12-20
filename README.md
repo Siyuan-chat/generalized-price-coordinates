@@ -2,7 +2,7 @@
 
 English · [简体中文](README.zh-CN.md)
 
-[Read the papers](#working-papers) · [Results and evidence](docs/RESULTS_AND_EVIDENCE.md) · [Status](docs/STATUS.md) · [Versions](docs/VERSIONS.md) · [Local site](site/README.md) · [Watch GPC I–V · Overviews and lectures](video/README.md)
+[Read the papers](#working-papers) · [Results and evidence](docs/RESULTS_AND_EVIDENCE.md) · [Status](docs/STATUS.md) · [Versions](docs/VERSIONS.md) · [Local site](site/README.md) · [GPC I–V · 39 revised lessons in English and Mandarin](video/README.md)
 
 Open the [home page](site/index.html) after extraction. The [site guide](site/README.md) also explains how to build a standalone reading edition.
 

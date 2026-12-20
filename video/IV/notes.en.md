@@ -42,3 +42,13 @@ Under continuous enforcement and exponential outside volume on the regular equil
 $$\Delta R=(N-1)\Delta H-\sum_j\Delta H_{-j}\le(N-1)\Delta H.$$
 
 This applies to executed volume within the price band. If buyers first commit one share per dollar of depth and the six-share borrower arrives later at leverage three, the initial required rate is $2\times6/10=1.2$, exceeding posted depth. The timing of bids and the enforcement protocol matter.
+
+**Lesson 03 · a different starting account.** Keep the bid $10-q$ and leverage cap 3. Starting at the cap with seven shares requires debt $140/3$. With an outside sale of 0.001, $M(x)=x^2/2-4.001x-0.014$, so $M(7)=-3.521$. Even without the outside order, $x(x-8)/2$ is never positive on $[0,7]$.
+
+**Lesson 06 · two books.** In the capped case at a price decline of 2, three buyers each take 2. Total demand is 6, forced sales are 2 and outside volume is 4. For the separate committed book $Q(y)=y$, the required $H(y)=-0.2y+0.06y^2$ falls near zero. That rules out regular execution under continuous enforcement.
+
+### Required sales and available bids
+
+For the illustration in lesson 2, a six-share account on the leverage boundary at L = 3 would keep 6 × (8/10)² = 3.84 shares. It needs to sell 2.16, but bids of 10 − q absorb just 2 shares over that price interval. Check depth on every interval.
+
+Lesson 4 allows a temporary breach. With an opening bid of 10 and a unit slope magnitude, exposure at six shares is 0.6. The second threshold is 2/3. At that boundary even liquidation leaves a deficit after a positive outside sale. In lesson 5, B sells 0.8 share and retains 1.2. The remaining debt limit is 1.2 × 8 / 2 = 4.8 dollars, leaving 12 − 4.8 = 7.2 dollars to repay.

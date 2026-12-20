@@ -34,36 +34,36 @@ Take the largest gap. A negative maximum is inside the ordered region. Zero mark
 
 9
 00:01:06.242 --> 00:01:15.449
-Now fix all limits except one. Under the paper's supply and slope restrictions, increasing that limit moves earlier contacts forward in the auction.
+Under the stated assumptions, raise just one cap. Earlier buyers reach their caps earlier.
 
 10
 00:01:15.719 --> 00:01:22.450
-Its own contact and the later ones move the other way. This is why both a lower and an upper bound can matter.
+That buyer and the buyers who enter later fill up later. So both a lower and an upper bound can matter.
 
 11
 00:01:22.990 --> 00:01:32.197
 Each nonempty section is an interval. A positive lower endpoint comes from an earlier buyer. An upper endpoint comes from that buyer or a later one.
 
 12
-00:01:32.737 --> 00:01:38.957
+00:01:32.737 --> 00:01:39.457
 Return to the corner. Reduce buyer four's capacity by one percent and keep the target unchanged.
 
 13
-00:01:39.497 --> 00:01:48.554
-Measure buyer three's limit in millionths of total supply. The original share is about four thousand one hundred five point three four in these units.
+00:01:39.997 --> 00:01:49.460
+Zoom in on buyer three by a factor of a thousand. Each unit now stands for one millionth of total supply.
 
 14
-00:01:48.824 --> 00:01:55.554
-Along the boundary after the cut, that number would have to fall to about four thousand one hundred four point five seven.
+00:01:49.730 --> 00:01:59.004
+Only buyer four's cap changed. That moved the boundary for buyer three down to the number shown here.
 
 15
-00:01:56.094 --> 00:02:02.975
-We kept the third limit unchanged. Even a gap smaller than one millionth of supply takes us outside the region.
+00:01:59.544 --> 00:02:09.848
+Buyer three's cap stayed fixed. It exceeds the new boundary by about zero point seven six eight millionths of supply. That is enough to lose feasibility.
 
 16
-00:02:03.515 --> 00:02:12.422
+00:02:10.388 --> 00:02:20.295
 Here the spacing conditions make the ordered region exhaustive. The exclusion uses the exact corner, so rounding before the comparison can hide it.
 
 17
-00:02:12.962 --> 00:02:20.903
+00:02:20.835 --> 00:02:28.776
 A later restriction reaches an earlier buyer through the opening needed to clear the same supply. That is the link behind the puzzle.

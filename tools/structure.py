@@ -35,7 +35,19 @@ def validate(root, paths, light=False):
     pages = {p: Page(root / p) for p in paths if p.endswith('.html')}
     docs = {p for p in paths if p.endswith('.md')}
     graph = defaultdict(set)
-    require(len(pages) == 24, 'expected 24 pages')
+    replay = '重剪回看.html'
+    require(len(pages) == (24 if light else 25), 'unexpected page count')
+    require((replay in pages) == (not light), 'replay belongs only in the full edition')
+    if not light:
+        links = pages[replay].links
+        for lang in ('', '.zh'):
+            home = 'site/index' + lang + '.html'
+            require('../' + replay in pages[home].links, 'missing replay link')
+            jumps = {v for v in links if v.startswith(home + '?series=')}
+            require(len(jumps) == 39, 'expected one replay per lesson and language')
+        posters = [v for v in links if v.startswith('data:image/jpeg;base64,')]
+        require(len(posters) == 39, 'missing replay previews')
+        pages[replay].links = [v for v in links if v not in posters]
     counts = {'html': 0, 'markdown': 0}
 
     def add(path, url):

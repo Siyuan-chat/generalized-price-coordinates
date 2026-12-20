@@ -29,37 +29,37 @@ Now multiply the linear perturbation by one plus a positive constant times squar
 The change starts at third order. The response stays symmetric, with the same first and second derivatives at the center.
 
 8
-00:00:52.974 --> 00:00:59.171
-To detect the difference, keep the trading speed at the cap. Change only how long we trade in each direction.
+00:00:52.974 --> 00:00:59.504
+Keep speed at the limit. Above zero we spend more time than before. Below zero we spend less.
 
 9
-00:00:59.441 --> 00:01:07.944
+00:00:59.774 --> 00:01:08.777
 The adjustment averages to zero over a turn. Total time stays fixed, but inventory after the first pass no longer closes.
 
 10
-00:01:08.484 --> 00:01:16.389
-Reflect the pass and reverse its parameter. With the same clock correction, the second leg cancels the leftover shares exactly.
+00:01:09.317 --> 00:01:18.597
+First reflect the direction pattern. Then traverse it backwards with the same timing adjustment. The second pass cancels the leftover shares.
 
 11
-00:01:16.659 --> 00:01:22.452
+00:01:18.867 --> 00:01:25.160
 This pair preserves the time budget and removes an error that could hide the negative contribution.
 
 12
-00:01:22.992 --> 00:01:30.236
+00:01:25.700 --> 00:01:32.944
 Set the perturbation coefficient to one. Compare costs divided by the fifth power of the scale at the same small size.
 
 13
-00:01:30.506 --> 00:01:39.073
+00:01:33.214 --> 00:01:42.381
 With equal time per angle, the scaled cost is about positive two hundred fifteen. Adjust the clock and it falls to negative seventy five.
 
 14
-00:01:39.613 --> 00:01:47.006
-For a much weaker perturbation, a first numerical test still gives positive cost. Halve the scale and the sign flips.
+00:01:42.921 --> 00:01:52.071
+Start a new experiment. Keep the weaker perturbation fixed and zoom in on the cost scale. Halve the trade scale. The sign turns negative.
 
 15
-00:01:47.276 --> 00:01:55.715
+00:01:52.341 --> 00:02:01.655
 One favorable test at a finite size cannot establish local safety. The proof controls the sign as the scale goes to zero.
 
 16
-00:01:56.255 --> 00:02:04.715
+00:02:02.195 --> 00:02:10.655
 Within this family, only the unperturbed response is locally safe at equality. The critical infimum alone misses that distinction.

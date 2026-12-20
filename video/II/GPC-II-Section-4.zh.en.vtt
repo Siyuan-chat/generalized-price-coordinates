@@ -33,33 +33,33 @@ The other cost grows with time away from the center. Even holding a displaced qu
 At maximum speed we pay the least recovery cost on this path. Add that charge to the signed circulation.
 
 9
-00:00:53.868 --> 00:01:00.433
-The theorem says safety is equivalent to a nonnegative result on every retained loop. Direction matters in both terms.
+00:00:53.868 --> 00:01:03.340
+Safety requires and is guaranteed by a nonnegative sum on every retained loop. Reversing direction flips the circulation. Recompute the speed limit. Recovery cost stays nonnegative.
 
 10
-00:01:00.973 --> 00:01:09.409
+00:01:03.880 --> 00:01:12.816
 But a cheap quote loop may leave shares. With enough time, we can unwind them slowly near the center at arbitrarily small relative cost.
 
 11
-00:01:09.679 --> 00:01:14.852
-In the opposite direction, stop trading to let a displaced quote drift back, then finish the tiny remaining gap.
+00:01:13.086 --> 00:01:21.260
+Now start with zero inventory instead. The quote is still off center. Wait for it to drift back, then close the last bit of the gap.
 
 12
-00:01:15.392 --> 00:01:20.963
+00:01:21.800 --> 00:01:27.870
 That argument uses the freedom to take more time. It cannot simply be applied when a deadline is fixed.
 
 13
-00:01:21.503 --> 00:01:28.658
+00:01:28.410 --> 00:01:35.566
 For the radial two asset family, ask whether we can even reach a candidate radius. Recovery can create a barrier.
 
 14
-00:01:28.928 --> 00:01:35.027
+00:01:35.836 --> 00:01:41.934
 At a radius where the greatest outward speed reaches zero, the trader cannot cross in finite time.
 
 15
-00:01:35.567 --> 00:01:42.042
+00:01:42.474 --> 00:01:49.450
 The exact threshold compares the strength of tangential cross impact with the weakest access speed along the way.
 
 16
-00:01:42.312 --> 00:01:50.074
-Take the smaller restriction at each radius, then the supremum across radii. A dangerous region matters only if it is accessible.
+00:01:49.720 --> 00:01:58.982
+Take the smaller number in each row. Then compare those numbers across radii. The supremum over all radii gives the threshold.
