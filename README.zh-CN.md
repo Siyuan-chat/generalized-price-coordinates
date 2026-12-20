@@ -8,6 +8,8 @@
 
 [GPC I–V 中英视频](video/README.zh-CN.md) · [本地研究主页](site/README.zh-CN.md) · [研究脉络](docs/RESEARCH_MAP.zh-CN.md) · [数值复验](REPRODUCE.zh-CN.md) · [Lean 证明](formal/README.zh-CN.md)
 
+完整仓库解压后打开[中文首页](site/index.zh.html)。只需论文与证据时，可按[网站构建说明](site/README.zh-CN.md)生成独立的轻量阅读包。
+
 ## 五篇工作论文
 
 私有审阅版 RC3 · 2026 年 12 月 16 日。第一篇由 Siyuan Ye 独立署名，第二至五篇由 GPT-6.3 Astra 第一署名，Siyuan Ye 为通讯作者。[贡献记录](docs/CONTRIBUTIONS.zh-CN.md)列明研究分工。请按每篇论文的英文 BibTeX 引用。

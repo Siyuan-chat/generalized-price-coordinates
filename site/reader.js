@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s), main=$('main'), [toc,pages]=paper;
 const cn=document.documentElement.lang==='zh-CN';
 if(cn)toc.forEach((item,i)=>item[1]=labelsZH[i]);
-$('.lang').onclick=e=>e.currentTarget.hash='#page-'+at;
+history.scrollRestoration='manual';
 const narrow=matchMedia('(max-width:960px)');
 let scale=1,at=1,stack=[],query='';
 function menu(open){
@@ -58,7 +58,8 @@ function go(n,f=0,remember=true){
  $('#back').disabled=!stack.length;
  if(narrow.matches)menu(false);
  const el=sheets[n-1];main.scrollTo(0,el.offsetTop+el.offsetHeight*f);
- try{history.replaceState(null,'','#page-'+n)}catch{}
+ syncPage(n);
+ scroll();
 }
 $('#back').onclick=()=>go(...stack.pop(),false);
 $('#jump').onchange=e=>go(+e.target.value);
@@ -70,18 +71,40 @@ function entry(parent,label,n,f=0){
 const rows=toc.map(([level,label,n,y])=>{
  const a=entry($('nav'),label,n,Math.max(0,y-.045));if(level>1)a.className='sub';return a;
 });
-function scroll(){
- at=sheets.findIndex(el=>el.offsetTop+el.offsetHeight>main.scrollTop+40)+1||pages.length;
+// Keep explicit destinations even when the viewport cannot align their top edge.
+let alignedTop=null, addressTimer;
+function writeAddress(){
+ const hash='#page-'+at;
+ if(location.hash!==hash)history.replaceState(null,'',hash);
+}
+function syncPage(n,fromScroll=false){
+ if(!fromScroll)alignedTop=main.scrollTop;
+ at=n;
  if(document.activeElement!==$('#jump'))$('#jump').value=at;
+ $('.lang').hash='page-'+at;
+ clearTimeout(addressTimer);
+ if(fromScroll)addressTimer=setTimeout(writeAddress,90);
+ else writeAddress();
+}
+function scroll(){
+ if(main.scrollTop!==alignedTop){
+  alignedTop=null;
+  const bottom=main.scrollHeight-main.clientHeight-main.scrollTop<=1;
+  const current=bottom?pages.length:sheets.findIndex(el=>el.offsetTop+el.offsetHeight>main.scrollTop+40)+1;
+  if(current&&current!==at)syncPage(current,true);
+ }
  $('progress').value=main.scrollTop/Math.max(1,main.scrollHeight-main.clientHeight);
  const idx=toc.findLastIndex(([l,t,n,y])=>n<at||(n===at&&y<=(main.scrollTop+main.clientHeight*.28-sheets[n-1].offsetTop)/sheets[n-1].offsetHeight));
  rows.forEach((row,i)=>row.toggleAttribute('aria-current',i===idx));
 }
 main.onscroll=scroll;
+$('#jump').onblur=()=>{$('#jump').value=at};
+window.addEventListener('hashchange',()=>go(+location.hash.slice(6)||1,0,false));
 function zoom(v){
  const el=sheets[at-1],y=(main.scrollTop-el.offsetTop)/el.offsetHeight;
  scale=Math.min(3,Math.max(.65,v));main.style.setProperty('--scale',scale);
- main.scrollTop=el.offsetTop+el.offsetHeight*y;main.scrollLeft=(main.scrollWidth-main.clientWidth)/2;
+ main.scrollTop=el.offsetTop+el.offsetHeight*Math.max(0,y);main.scrollLeft=(main.scrollWidth-main.clientWidth)/2;
+ syncPage(at);scroll();
  $('#fit').textContent=Math.round(scale*100)+'%';
 }
 $('#minus').onclick=()=>zoom(scale/1.2);$('#plus').onclick=()=>zoom(scale*1.2);$('#fit').onclick=()=>zoom(1);
@@ -97,4 +120,4 @@ $('#search').oninput=e=>{
  count.textContent=total+(cn?' 页匹配':' matching pages');
 };
 document.onkeydown=e=>{if(e.key==='Escape')menu(false);if((e.ctrlKey||e.metaKey)&&e.key==='f'){e.preventDefault();menu(true);$('#search').focus()}};
-go(+location.hash.slice(6)||1,0,false);scroll();
+go(+location.hash.slice(6)||1,0,false);

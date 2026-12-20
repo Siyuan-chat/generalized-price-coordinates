@@ -1,0 +1,1 @@
+<article><a href=@@id@@.html><small>GPC @@id@@</small><div><h3>@@title@@</h3><p>@@question@@</p></div><span class=muted>@@checks@@ checks · @@proofs@@ proofs</span><b>↗</b></a><div class=pdf><a href=read-@@id@@.html>Read online</a> · <a href=../papers/@@id@@/paper.pdf>PDF ↓</a></div></article>

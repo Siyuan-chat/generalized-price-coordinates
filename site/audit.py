@@ -108,9 +108,23 @@ for page in Path('site').glob('*.zh.html'):
     assert original.read_text().count('application/x-tex') == page.read_text().count('application/x-tex')
 for film in films:
     assert (Path('site') / film).with_suffix('.zh.mp4').stat().st_size > 0
-for lang in ['', '.zh-CN']:
-    table = Path('formal/THEOREMS'+lang+'.md').read_text()
-    assert set(re.findall(r'GPC\.[IV]+\.\w+', table)) == set(re.findall(r'GPC\.[IV]+\.\w+', verification))
+# Compare each group inside its own section, including source line and scope.
+import sys
+sys.path.insert(0, str(Path('tools').resolve()))
+from render import PAPERS, claims, table, verify_lock
+
+root = Path.cwd()
+verify_lock(root)
+english = table(root, '')
+for lang in ('', '.zh'):
+    entries = table(root, lang)
+    assert entries.keys() == english.keys()
+    page = Path(f'site/verification{lang}.html').read_text()
+    assert page.count('class="claim"') == 20
+    for paper in PAPERS:
+        section, = re.findall(r'<section id="?p' + paper + r'"?>(.*?)</section>', page, re.S)
+        assert claims(entries, paper, lang) in section, (lang, paper)
+print('Both tables and both verification pages: 20 groups and 39 declarations each')
 for paper in ('I','II','III','IV','V'):
     outline = json.loads(Path(f'site/toc-{paper}.js').read_text().removeprefix('const labelsZH=').rstrip().removesuffix(';'))
     raw = Path(f'site/pages-{paper}.js').read_text()

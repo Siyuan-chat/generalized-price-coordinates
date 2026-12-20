@@ -13,5 +13,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: sha256sum -c SHA256SUMS
-      - run: python -m pip install pypdf==5.9.0
-      - run: python site/audit.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install --only-binary=:all: -r tools/requirements.txt
+      - name: Reject stale editions, misplaced groups and manifest gaps
+        run: python tools/test_site.py
+      - name: Rebuild, audit, extract and navigate both editions
+        run: python tools/build_site.py --browser
+      - run: git diff --exit-code

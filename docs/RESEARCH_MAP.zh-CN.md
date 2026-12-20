@@ -1,6 +1,6 @@
 # 研究脉络
 
-[English](RESEARCH_MAP.md) · 简体中文
+[English](RESEARCH_MAP.md) · 简体中文 · [相关工作](RELATED_WORK.zh-CN.md)
 
 ## [I · 广义价格坐标](../papers/I/README.zh-CN.md)
 

@@ -1,0 +1,1 @@
+<article><a href="@@id@@.zh.html"><small>GPC @@id@@</small><div><h3>@@title@@</h3><p>@@question@@</p></div><span class="muted">@@checks@@ 项复验 · @@proofs@@ 项证明</span><b>↗</b></a><div class="pdf"><a href="read-@@id@@.zh.html">在线阅读</a> · <a href="../papers/@@id@@/paper.pdf">PDF ↓</a></div></article>

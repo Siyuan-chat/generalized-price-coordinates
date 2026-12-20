@@ -1,6 +1,6 @@
 # Research map
 
-English · [简体中文](RESEARCH_MAP.zh-CN.md)
+English · [简体中文](RESEARCH_MAP.zh-CN.md) · [Related work](RELATED_WORK.md)
 
 Each paper can be read independently. II–V cite I. V develops a separate matching model. The links below describe the economic questions connecting the papers.
 

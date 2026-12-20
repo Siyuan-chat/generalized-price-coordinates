@@ -1,0 +1,1 @@
+<footer class=wrap><span>GPC &nbsp; / &nbsp; Working papers · 16 December 2026</span><a href=../CHANGELOG.md>Version history</a><a href=../NOTICE.md>Use & distribution</a><a href=index.html#journal>Films & essays</a><a href=#>Back to top ↑</a></footer>

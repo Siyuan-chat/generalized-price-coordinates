@@ -1,0 +1,1 @@
+<footer class="wrap"><span>GPC　/　工作论文 · 2026 年 12 月 16 日</span><a href="../CHANGELOG.zh-CN.md">版本记录</a><a href="../NOTICE.zh-CN.md">使用与分发</a><a href="index.zh.html#journal">视频与文章</a><a href="#">返回顶部 ↑</a></footer>
