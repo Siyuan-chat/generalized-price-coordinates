@@ -45,13 +45,17 @@ Now let the third buyer fill before the fourth arrives. This changes which equat
 When the uncapped limiting slope is strictly negative, the feasible third limits run from just above zero through a maximum for small fixed supply.
 
 12
-00:01:28.334 --> 00:01:35.874
+00:01:28.334 --> 00:01:32.650
 At the maximum, buyer three fills up just as buyer four enters.
 
 13
-00:01:36.414 --> 00:01:45.776
-Is four a universal ceiling? No. With sufficiently separated entries, the required ratios can draw closer before the next buyer arrives.
+00:01:32.850 --> 00:01:36.420
+Is four a universal ceiling?
 
 14
-00:01:46.046 --> 00:01:55.436
+00:01:36.620 --> 00:01:44.100
+No. With sufficiently separated entries, the required ratios can draw closer before the next buyer arrives.
+
+15
+00:01:44.300 --> 00:01:53.690
 For any finite number of buyers, some markets admit them all without binding caps at small supply. Next, we check the four buyer example.
