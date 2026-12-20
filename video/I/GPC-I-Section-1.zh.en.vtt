@@ -1,211 +1,211 @@
 WEBVTT
 
 1
-00:00:02.680 --> 00:00:05.727
+00:00:02.680 --> 00:00:05.580
 Both screens show a hundred dollars.
 
 2
-00:00:06.026 --> 00:00:09.444
+00:00:05.879 --> 00:00:08.896
 You want to buy until the price
 reaches a hundred and ten.
 
 3
-00:00:09.678 --> 00:00:12.371
+00:00:09.130 --> 00:00:11.690
 Which market takes less cash to move?
 
 4
-00:00:12.836 --> 00:00:14.674
+00:00:12.155 --> 00:00:13.949
 The quote alone won't tell you.
 
 5
-00:00:15.429 --> 00:00:18.669
+00:00:14.704 --> 00:00:18.040
 Open the two order books.
 Look just above the current price.
 
 6
-00:00:18.934 --> 00:00:23.061
+00:00:18.306 --> 00:00:22.293
 In market A, it takes thirty shares
 to lift the price by one dollar.
 
 7
-00:00:23.419 --> 00:00:26.845
+00:00:22.651 --> 00:00:25.836
 In market B, it takes sixty.
 That's twice the depth.
 
 8
-00:00:27.080 --> 00:00:31.596
+00:00:26.072 --> 00:00:30.634
 Keep each depth constant. Trade continuously,
 with no recovery between fills.
 
 9
-00:00:31.975 --> 00:00:34.990
+00:00:31.013 --> 00:00:33.858
 Now move both prices together.
 
 10
-00:00:35.233 --> 00:00:38.306
+00:00:34.101 --> 00:00:36.979
 Halfway up, we've bought a
 hundred and fifty shares in A,
 
 11
-00:00:38.405 --> 00:00:40.175
+00:00:37.078 --> 00:00:38.778
 and three hundred in B.
 
 12
-00:00:40.454 --> 00:00:44.544
+00:00:39.057 --> 00:00:43.042
 At the target, the totals are three
 hundred and six hundred shares.
 
 13
-00:00:45.298 --> 00:00:48.323
+00:00:43.797 --> 00:00:46.770
 Same price change. Twice the trading.
 
 14
-00:00:48.537 --> 00:00:51.110
+00:00:46.984 --> 00:00:49.369
 How much cash did we spend in market B?
 
 15
-00:00:51.575 --> 00:00:54.418
+00:00:49.834 --> 00:00:52.402
 Six hundred shares at a
 hundred and ten dollars each.
 
 16
-00:00:54.707 --> 00:00:56.928
+00:00:52.691 --> 00:00:54.876
 That would be sixty-six thousand dollars.
 
 17
-00:00:57.195 --> 00:00:59.809
+00:00:55.143 --> 00:00:57.651
 But a hundred and ten is where we finished.
 
 18
-00:01:00.060 --> 00:01:03.110
+00:00:57.903 --> 00:01:00.744
 The first trades went through near a hundred.
 
 19
-00:01:03.410 --> 00:01:07.034
+00:01:01.044 --> 00:01:04.336
 Follow each fill. Its price sets
 the height of a thin strip.
 
 20
-00:01:07.268 --> 00:01:10.111
+00:01:04.569 --> 00:01:07.409
 The area under the line is the cash we paid.
 
 21
-00:01:10.408 --> 00:01:12.198
+00:01:07.707 --> 00:01:09.453
 The rectangle gives us sixty thousand dollars.
 
 22
-00:01:12.454 --> 00:01:14.635
+00:01:09.708 --> 00:01:11.917
 The triangle adds another three thousand.
 
 23
-00:01:14.898 --> 00:01:18.768
+00:01:12.180 --> 00:01:15.824
 That's sixty-three thousand dollars,
 at an average of a hundred and five.
 
 24
-00:01:19.060 --> 00:01:22.481
+00:01:16.116 --> 00:01:19.304
 In market A, the same average
 applies to half as many shares.
 
 25
-00:01:22.716 --> 00:01:24.744
+00:01:19.539 --> 00:01:21.516
 Thirty-one thousand, five hundred dollars.
 
 26
-00:01:25.609 --> 00:01:29.039
+00:01:22.381 --> 00:01:25.694
 Let's change the problem. Instead
 of naming a price, name a budget.
 
 27
-00:01:29.284 --> 00:01:32.751
+00:01:25.938 --> 00:01:29.224
 With forty thousand dollars,
 where does the buyer actually stop?
 
 28
-00:01:33.216 --> 00:01:37.719
+00:01:29.689 --> 00:01:33.803
 Start in the deeper book. Each dollar
 of price movement takes sixty shares.
 
 29
-00:01:38.064 --> 00:01:41.939
+00:01:34.148 --> 00:01:37.805
 Buy a quantity we call q. The last share
 costs a hundred, plus q divided by sixty.
 
 30
-00:01:42.231 --> 00:01:45.906
+00:01:38.096 --> 00:01:41.701
 The slope tells us how to convert
 quantity into a price change.
 
 31
-00:01:46.771 --> 00:01:49.391
+00:01:42.566 --> 00:01:45.144
 Now compute the bill as
 a function of quantity.
 
 32
-00:01:49.629 --> 00:01:51.837
+00:01:45.381 --> 00:01:47.404
 The rectangle has width q
 and height one hundred.
 
 33
-00:01:52.124 --> 00:01:54.748
+00:01:47.691 --> 00:01:50.367
 The triangle has the same width,
 but its height is q divided by sixty.
 
 34
-00:01:55.017 --> 00:01:59.258
+00:01:50.636 --> 00:01:54.510
 Taking half the product gives the
 extra cost above the initial quote.
 
 35
-00:01:59.472 --> 00:02:02.937
+00:01:54.724 --> 00:01:57.946
 So the total payment grows
 faster than the quantity.
 
 36
-00:02:03.802 --> 00:02:06.473
+00:01:58.811 --> 00:02:01.420
 Draw a horizontal line at
 forty thousand dollars.
 
 37
-00:02:06.707 --> 00:02:10.165
+00:02:01.654 --> 00:02:04.876
 Where it meets the cost curve,
 the entire budget is spent.
 
 38
-00:02:10.461 --> 00:02:12.244
+00:02:05.173 --> 00:02:06.840
 Only the positive root describes a purchase.
 
 39
-00:02:12.501 --> 00:02:15.018
+00:02:07.098 --> 00:02:09.418
 That's about three hundred and
 eighty-seven and a half shares.
 
 40
-00:02:15.278 --> 00:02:18.950
+00:02:09.679 --> 00:02:13.004
 The final quote is about a hundred
 and six dollars and forty-six cents.
 
 41
-00:02:19.815 --> 00:02:23.443
+00:02:13.869 --> 00:02:17.413
 Return to the shallower book and
 stop at the original target.
 
 42
-00:02:23.678 --> 00:02:25.906
+00:02:17.647 --> 00:02:19.789
 The purchase leaves eight thousand
 five hundred dollars unspent.
 
 43
-00:02:26.208 --> 00:02:30.291
+00:02:20.091 --> 00:02:23.849
 This example assumes continuous quantities,
 no fees and no outside trades.
 
 44
-00:02:30.589 --> 00:02:34.855
+00:02:24.147 --> 00:02:28.056
 It turns a statement about price
 into a test of available resources.
 
 45
-00:02:35.128 --> 00:02:39.015
+00:02:28.329 --> 00:02:32.180
 Next, we'll build both measuring scales
 without assuming constant depth.

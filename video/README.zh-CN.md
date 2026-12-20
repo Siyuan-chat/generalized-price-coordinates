@@ -6,14 +6,14 @@
 
 在播放器中选择视频语言，旁白、标题、图表标注和字幕会一起切换。中文版使用普通话女声，可勾选英文对照。两版沿用同一套 LaTeX 公式。GitHub 中可选择文件后下载原始视频。
 
-中英文旁白均使用 Kokoro 在本地合成。两版公式与算例依据同一篇论文。
 
+中英文旁白均使用 Kokoro 在本地合成。两版公式与算例依据同一篇论文。
 | 节 | 课程 | 中文版 | English | 中文版字幕 | 英文版字幕 |
 |---|---|---|---|---|---|
-| 0 | 推动价格需要多少钱？ | [05:28](I/GPC-I-Overview.zh.mp4) | [05:45](I/GPC-I-Overview.mp4) | [中](I/GPC-I-Overview.zh.vtt) · [EN](I/GPC-I-Overview.zh.en.vtt) | [EN](I/GPC-I-Overview.en.vtt) · [中](I/GPC-I-Overview.en.zh.vtt) |
-| 1 | 从预算反推价格 | [02:43](I/GPC-I-Section-1.zh.mp4) | [03:25](I/GPC-I-Section-1.mp4) | [中](I/GPC-I-Section-1.zh.vtt) · [EN](I/GPC-I-Section-1.zh.en.vtt) | [EN](I/GPC-I-Section-1.en.vtt) · [中](I/GPC-I-Section-1.en.zh.vtt) |
-| 2 | 订单簿深度与两种坐标 | [02:43](I/GPC-I-Section-2.zh.mp4) | [03:23](I/GPC-I-Section-2.mp4) | [中](I/GPC-I-Section-2.zh.vtt) · [EN](I/GPC-I-Section-2.zh.en.vtt) | [EN](I/GPC-I-Section-2.en.vtt) · [中](I/GPC-I-Section-2.en.zh.vtt) |
-| 3 | 最优执行 | [02:05](I/GPC-I-Section-3.zh.mp4) | [02:40](I/GPC-I-Section-3.mp4) | [中](I/GPC-I-Section-3.zh.vtt) · [EN](I/GPC-I-Section-3.zh.en.vtt) | [EN](I/GPC-I-Section-3.en.vtt) · [中](I/GPC-I-Section-3.en.zh.vtt) |
-| 4 | 期权对冲与反馈 | [02:27](I/GPC-I-Section-4.zh.mp4) | [03:02](I/GPC-I-Section-4.mp4) | [中](I/GPC-I-Section-4.zh.vtt) · [EN](I/GPC-I-Section-4.zh.en.vtt) | [EN](I/GPC-I-Section-4.en.vtt) · [中](I/GPC-I-Section-4.en.zh.vtt) |
-| 5 | 策略性出清 | [02:06](I/GPC-I-Section-5.zh.mp4) | [02:40](I/GPC-I-Section-5.mp4) | [中](I/GPC-I-Section-5.zh.vtt) · [EN](I/GPC-I-Section-5.zh.en.vtt) | [EN](I/GPC-I-Section-5.en.vtt) · [中](I/GPC-I-Section-5.en.zh.vtt) |
-| 6 | 理论的适用边界 | [02:13](I/GPC-I-Section-6.zh.mp4) | [02:38](I/GPC-I-Section-6.mp4) | [中](I/GPC-I-Section-6.zh.vtt) · [EN](I/GPC-I-Section-6.zh.en.vtt) | [EN](I/GPC-I-Section-6.en.vtt) · [中](I/GPC-I-Section-6.en.zh.vtt) |
+| 0 | 推动价格需要多少钱？ | [05:13](I/GPC-I-Overview.zh.mp4) | [05:45](I/GPC-I-Overview.mp4) | [中](I/GPC-I-Overview.zh.vtt) · [EN](I/GPC-I-Overview.zh.en.vtt) | [EN](I/GPC-I-Overview.en.vtt) · [中](I/GPC-I-Overview.en.zh.vtt) |
+| 1 | 从预算反推价格 | [02:36](I/GPC-I-Section-1.zh.mp4) | [03:25](I/GPC-I-Section-1.mp4) | [中](I/GPC-I-Section-1.zh.vtt) · [EN](I/GPC-I-Section-1.zh.en.vtt) | [EN](I/GPC-I-Section-1.en.vtt) · [中](I/GPC-I-Section-1.en.zh.vtt) |
+| 2 | 订单簿深度与两种坐标 | [02:36](I/GPC-I-Section-2.zh.mp4) | [03:23](I/GPC-I-Section-2.mp4) | [中](I/GPC-I-Section-2.zh.vtt) · [EN](I/GPC-I-Section-2.zh.en.vtt) | [EN](I/GPC-I-Section-2.en.vtt) · [中](I/GPC-I-Section-2.en.zh.vtt) |
+| 3 | 最优执行 | [02:00](I/GPC-I-Section-3.zh.mp4) | [02:40](I/GPC-I-Section-3.mp4) | [中](I/GPC-I-Section-3.zh.vtt) · [EN](I/GPC-I-Section-3.zh.en.vtt) | [EN](I/GPC-I-Section-3.en.vtt) · [中](I/GPC-I-Section-3.en.zh.vtt) |
+| 4 | 期权对冲与反馈 | [02:21](I/GPC-I-Section-4.zh.mp4) | [03:02](I/GPC-I-Section-4.mp4) | [中](I/GPC-I-Section-4.zh.vtt) · [EN](I/GPC-I-Section-4.zh.en.vtt) | [EN](I/GPC-I-Section-4.en.vtt) · [中](I/GPC-I-Section-4.en.zh.vtt) |
+| 5 | 策略性出清 | [02:02](I/GPC-I-Section-5.zh.mp4) | [02:40](I/GPC-I-Section-5.mp4) | [中](I/GPC-I-Section-5.zh.vtt) · [EN](I/GPC-I-Section-5.zh.en.vtt) | [EN](I/GPC-I-Section-5.en.vtt) · [中](I/GPC-I-Section-5.en.zh.vtt) |
+| 6 | 理论的适用边界 | [02:07](I/GPC-I-Section-6.zh.mp4) | [02:38](I/GPC-I-Section-6.mp4) | [中](I/GPC-I-Section-6.zh.vtt) · [EN](I/GPC-I-Section-6.zh.en.vtt) | [EN](I/GPC-I-Section-6.en.vtt) · [中](I/GPC-I-Section-6.en.zh.vtt) |
