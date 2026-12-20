@@ -43,3 +43,9 @@ pre,details,.claim{padding:20px;background:#eef2ea;white-space:normal;overflow-w
 .filmtools label{font-size:14px}
 #translationText{min-height:2em;margin-top:8px}
 @media(max-width:830px){.screening{grid-template-columns:1fr}.playlist button{padding:13px 8px}}
+.equations{font-size:clamp(17px,2vw,24px);line-height:3.5;margin:20px 0;padding-left:22px;border-left:2px solid #bb5826}
+.abstract .katex{font-size:1.02em}
+.abstract{overflow-wrap:anywhere}
+article .pdf{position:static;display:flex;gap:10px;justify-content:end;margin:-12px 0 16px;text-decoration:none}
+article .pdf a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:950px){article .pdf{justify-content:start;margin-top:-8px}}

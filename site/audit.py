@@ -24,7 +24,7 @@ class Page(HTMLParser):
             self.authors.append(a['content'])
 
 pages = {p.resolve(): Page(p) for p in Path('site').glob('*.html')}
-assert len(pages) == 7
+assert len(pages) == 12
 for path, page in pages.items():
     for link in page.links:
         name, _, fragment = link.partition('#')
@@ -71,3 +71,19 @@ for film in films:
         assert path.with_suffix('.' + lang + '.vtt').read_text().startswith('WEBVTT')
 assert Path('video/I/cover.png').is_file()
 print('GPC I films and caption pairs checked', len(films))
+
+import base64, gzip, json
+from xml.etree import ElementTree
+for i in ('I', 'II', 'III', 'IV', 'V'):
+    raw = Path(f'site/pages-{i}.js').read_text()
+    toc, sheets = json.loads(raw.removeprefix('const paper=').rstrip().removesuffix(';'))
+    assert len(sheets) == len(PdfReader(f'papers/{i}/paper.pdf').pages)
+    assert all(1 <= n <= len(sheets) and 0 <= y <= 1 for _, _, n, y in toc)
+    for ratio, data, lines, links in sheets:
+        svg = ElementTree.fromstring(gzip.decompress(base64.b64decode(data)))
+        assert svg.tag.endswith('}svg') and lines and ratio > 0
+        assert all(1 <= n <= len(sheets) and 0 <= y <= 1 for *_, n, y in links)
+    print(i, len(sheets), 'vector pages', len(toc), 'headings')
+for name in ('index', 'I', 'II', 'III', 'IV'):
+    markup = Path(f'site/{name}.html').read_text()
+    assert 'application/x-tex' in markup and 'katex-error' not in markup
