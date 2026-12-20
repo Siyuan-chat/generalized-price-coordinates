@@ -63,11 +63,11 @@ assert len(set(re.findall(r'GPC\.[IV]+\.\w+', verification))) == 39
 print('Local links checked', sum(len(p.links) for p in pages.values()))
 
 films = re.findall(r'data-src="([^"]+\.mp4)"', Path('site/index.html').read_text())
-assert len(set(films)) == len(films) == 30
+assert len(set(films)) == len(films) == 39
 assert films == re.findall(r'data-src="([^"]+\.mp4)"', Path('site/index.zh.html').read_text())
-for series in ('I', 'II', 'III', 'IV'):
+for series in ('I', 'II', 'III', 'IV', 'V'):
     folder = Path('video') / series
-    expected = ['Overview'] + [f'Section-{n}' for n in range(1, 9 if series == 'III' else 7)]
+    expected = ['Overview'] + [f'Section-{n}' for n in range(1, 9 if series in ('III','V') else 7)]
     for name in expected:
         stem = f'GPC-{series}-{name}'
         assert f'../video/{series}/{stem}.mp4' in films
@@ -81,7 +81,7 @@ for series in ('I', 'II', 'III', 'IV'):
             counts.add(text.count('-->'))
         assert len(counts) == 1 and 0 not in counts
     assert all((folder / cover).is_file() for cover in ('cover.png', 'cover.zh.png'))
-print('GPC I–IV films and captions checked', len(films))
+print('GPC I–V films and captions checked', len(films))
 
 import base64, gzip, json
 from xml.etree import ElementTree
@@ -95,7 +95,7 @@ for i in ('I', 'II', 'III', 'IV', 'V'):
         assert svg.tag.endswith('}svg') and lines and ratio > 0
         assert all(1 <= n <= len(sheets) and 0 <= y <= 1 for *_, n, y in links)
     print(i, len(sheets), 'vector pages', len(toc), 'headings')
-for name in ('index', 'I', 'II', 'III', 'IV'):
+for name in ('index', 'I', 'II', 'III', 'IV', 'V'):
     markup = Path(f'site/{name}.html').read_text()
     assert 'application/x-tex' in markup and 'katex-error' not in markup
 

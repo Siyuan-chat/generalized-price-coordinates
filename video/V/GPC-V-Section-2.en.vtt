@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.504
+Before measuring impact, we need a market that produces the sellers' starting positions.
+
+2
+00:00:05.774 --> 00:00:13.337
+Pair two accounts that hold one share between them. If the first is short of its target by a quarter, the second holds that quarter.
+
+3
+00:00:13.877 --> 00:00:22.252
+A replenishment contract returns some stock before the next auction. The retained fraction tells us how much of the previous shortage remains.
+
+4
+00:00:22.522 --> 00:00:27.654
+When that fraction is zero, the account is fully restored. Now a new payment comes due.
+
+5
+00:00:28.194 --> 00:00:36.483
+Subtract available cash from the amount due. For a positive shortfall, divide by the reference price to express the need in shares.
+
+6
+00:00:36.753 --> 00:00:42.802
+Selling covers the payment but increases inventory cost. Selling too little leaves more to finance.
+
+7
+00:00:43.342 --> 00:00:51.568
+With quadratic penalties, the ideal sale balances these costs. A previous shortage reduces the amount the seller wants to sell.
+
+8
+00:00:51.838 --> 00:00:57.972
+For equal curvatures and a full reset, the account wants to sell half of its cash need in share units.
+
+9
+00:00:58.512 --> 00:01:05.159
+The intermediary holds no inventory. Total matching cannot exceed bids, offers or the market quota.
+
+10
+00:01:05.429 --> 00:01:13.014
+A report is a request. What matters for incentives is the fill an account can obtain, given everyone else's reports.
+
+11
+00:01:13.554 --> 00:01:23.977
+Let the maximum obtainable fill be the amount secured by reporting full capacity. In equilibrium the account takes the smaller of that maximum and its ideal sale.
+
+12
+00:01:24.247 --> 00:01:30.659
+Different reports may deliver that same fill. We use the resulting inventory when measuring the next price.
+
+13
+00:01:31.199 --> 00:01:39.382
+The strategic choice here concerns the current assignment. Future replenishment and financing arrangements are specified by the model.
+
+14
+00:01:39.652 --> 00:01:47.856
+Once that assignment settles, we freeze inventory targets and switch to competitive clearing. This separates preparation from measurement.

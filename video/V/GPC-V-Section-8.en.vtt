@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:08.128
+We can now compare two kinds of evidence. First we control priority in a simulation. Then we look at published curves.
+
+2
+00:00:08.398 --> 00:00:16.687
+Draw cash and obligations independently and uniformly. Conditional on a shortage, small cash needs have positive density.
+
+3
+00:00:16.957 --> 00:00:24.927
+Set equal cost curvatures, restore fully half the time and give each pair one sixteenth of a share in aggregate quota on average.
+
+4
+00:00:25.467 --> 00:00:32.924
+Start at zero shortage. Run sixty rounds on more than sixty five thousand pairs, using the same shocks for both rules.
+
+5
+00:00:33.464 --> 00:00:41.327
+The unconstrained mean sale is about twice the quota per pair. Under fixed priority this predicts a mass near one half at zero.
+
+6
+00:00:41.597 --> 00:00:48.585
+The predicted linear slope is just over two. Under proportional access the predicted square root coefficient is one.
+
+7
+00:00:49.125 --> 00:00:57.435
+These are theoretical benchmarks for a controlled comparison. In published figures we usually see averages over many different states.
+
+8
+00:00:57.975 --> 00:01:05.689
+We digitized grouped observations from Tokyo and the United States. We compare three curves by predicting omitted bins.
+
+9
+00:01:05.959 --> 00:01:13.544
+Use equal weights for bins and compare errors only within each row. In Tokyo the flow average has the smallest error.
+
+10
+00:01:14.084 --> 00:01:20.005
+Across the wider American range the flow average also leads, though the three errors are closer.
+
+11
+00:01:20.545 --> 00:01:26.595
+Lower the upper size limit to one percent of daily volume. Mixed depth now has the smallest error.
+
+12
+00:01:27.135 --> 00:01:35.317
+That reversal matters. Grouped times, daily normalization and correlated directions can all change what the comparison measures.
+
+13
+00:01:35.587 --> 00:01:45.647
+To identify the mechanism, track allocation priority, restoration and inventories alongside orders. Then measure the next price from a stated baseline.
+
+14
+00:01:46.187 --> 00:01:53.190
+The key observation comes before the test order. Who traded, and who is still ready to sell at almost no premium?

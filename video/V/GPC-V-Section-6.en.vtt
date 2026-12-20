@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:06.635
+So far we have sent an order into a frozen market. A measured return can include many other trades.
+
+2
+00:00:07.175 --> 00:00:12.349
+Give our task a fair random direction. Every unit of the task shares that direction.
+
+3
+00:00:12.619 --> 00:00:19.411
+Add independent background trades with fair signs. Their net quantity grows on the scale of the square root of their count.
+
+4
+00:00:19.951 --> 00:00:27.729
+Multiply the final price change from the midpoint by the task sign. Average first over the two possible task directions.
+
+5
+00:00:27.999 --> 00:00:35.691
+The common midpoint cancels. We get half the price difference between adding and subtracting the task around the same background flow.
+
+6
+00:00:36.231 --> 00:00:43.325
+Compare task size to the typical background imbalance. With equal units the unit size cancels from this ratio.
+
+7
+00:00:43.865 --> 00:00:49.531
+When the ratio is tiny, most comparisons take place away from the sharp bend at the origin.
+
+8
+00:00:49.801 --> 00:00:57.954
+The averaged response is then approximately linear in task size at a given background scale. Its slope still depends on that scale.
+
+9
+00:00:58.494 --> 00:01:05.312
+At comparable sizes we average the signed power curve over a Gaussian shift. The whole transition matters here.
+
+10
+00:01:05.582 --> 00:01:12.228
+When the task dominates the background but remains small relative to the market, we recover the mechanical power.
+
+11
+00:01:12.768 --> 00:01:22.184
+These limits require adequate price resolution and feasible clearing on both sides. We must also control the approximation errors at the measurement scale.
+
+12
+00:01:22.454 --> 00:01:28.524
+If task signs depend on background orders, the symmetric comparison needs a new justification.
+
+13
+00:01:29.064 --> 00:01:36.927
+A linear response in small signed returns can therefore coexist with square root mechanical impact in the very same market.

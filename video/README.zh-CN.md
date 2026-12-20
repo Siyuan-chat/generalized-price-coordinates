@@ -1,4 +1,4 @@
-# GPC I · II · III · IV · 视频课程
+# GPC I · II · III · IV · V · 视频课程
 
 [English](README.md) · 简体中文
 
@@ -45,6 +45,22 @@
 | 线性买盘的两条临界线 | § 4.2–4.3 | [02:07](IV/GPC-IV-Section-4.mp4) | [02:01](IV/GPC-IV-Section-4.zh.mp4) | [EN](IV/GPC-IV-Section-4.en.vtt) · [中](IV/GPC-IV-Section-4.zh.vtt) | [EN](IV/GPC-IV-Section-4.zh.en.vtt) · [中](IV/GPC-IV-Section-4.zh.zh.vtt) |
 | 多账户的收入分配 | § 5 | [01:55](IV/GPC-IV-Section-5.mp4) | [01:49](IV/GPC-IV-Section-5.zh.mp4) | [EN](IV/GPC-IV-Section-5.en.vtt) · [中](IV/GPC-IV-Section-5.zh.vtt) | [EN](IV/GPC-IV-Section-5.zh.en.vtt) · [中](IV/GPC-IV-Section-5.zh.zh.vtt) |
 | 均衡报价与放大上界 | § 6–7 | [03:20](IV/GPC-IV-Section-6.mp4) | [03:11](IV/GPC-IV-Section-6.zh.mp4) | [EN](IV/GPC-IV-Section-6.en.vtt) · [中](IV/GPC-IV-Section-6.zh.vtt) | [EN](IV/GPC-IV-Section-6.zh.en.vtt) · [中](IV/GPC-IV-Section-6.zh.zh.vtt) |
+
+## GPC V · 市场冲击的稳定指数
+
+[播放器](../site/index.zh.html#films-v) · [论文](../site/read-V.zh.html) · [教学算例](V/notes.md)
+
+| 课程 | 论文章节 | 英文版 | 中文版 | 英文版字幕 | 中文版字幕 |
+|---|---|---|---|---|---|
+| 市场冲击的稳定指数 | V | [03:19](V/GPC-V-Overview.mp4) | [03:22](V/GPC-V-Overview.zh.mp4) | [EN](V/GPC-V-Overview.en.vtt) · [中](V/GPC-V-Overview.zh.vtt) | [EN](V/GPC-V-Overview.zh.en.vtt) · [中](V/GPC-V-Overview.zh.zh.vtt) |
+| 从库存到价格 | § 1 | [01:48](V/GPC-V-Section-1.mp4) | [01:46](V/GPC-V-Section-1.zh.mp4) | [EN](V/GPC-V-Section-1.en.vtt) · [中](V/GPC-V-Section-1.zh.vtt) | [EN](V/GPC-V-Section-1.zh.en.vtt) · [中](V/GPC-V-Section-1.zh.zh.vtt) |
+| 拍卖前的账户与激励 | § 2 | [01:50](V/GPC-V-Section-2.mp4) | [01:44](V/GPC-V-Section-2.zh.mp4) | [EN](V/GPC-V-Section-2.en.vtt) · [中](V/GPC-V-Section-2.zh.vtt) | [EN](V/GPC-V-Section-2.zh.en.vtt) · [中](V/GPC-V-Section-2.zh.zh.vtt) |
+| 谁能成交？ | § 3–4 | [01:51](V/GPC-V-Section-3.mp4) | [01:41](V/GPC-V-Section-3.zh.mp4) | [EN](V/GPC-V-Section-3.en.vtt) · [中](V/GPC-V-Section-3.zh.vtt) | [EN](V/GPC-V-Section-3.zh.en.vtt) · [中](V/GPC-V-Section-3.zh.zh.vtt) |
+| 稳定性与其他幂次 | § 5.1–5.2 | [01:57](V/GPC-V-Section-4.mp4) | [01:44](V/GPC-V-Section-4.zh.mp4) | [EN](V/GPC-V-Section-4.en.vtt) · [中](V/GPC-V-Section-4.zh.vtt) | [EN](V/GPC-V-Section-4.zh.en.vtt) · [中](V/GPC-V-Section-4.zh.zh.vtt) |
+| 有限市场与转折尺度 | § 5.3 | [01:45](V/GPC-V-Section-5.mp4) | [01:32](V/GPC-V-Section-5.zh.mp4) | [EN](V/GPC-V-Section-5.en.vtt) · [中](V/GPC-V-Section-5.zh.vtt) | [EN](V/GPC-V-Section-5.zh.en.vtt) · [中](V/GPC-V-Section-5.zh.zh.vtt) |
+| 背景交易与带符号收益 | § 6 | [01:39](V/GPC-V-Section-6.mp4) | [01:31](V/GPC-V-Section-6.zh.mp4) | [EN](V/GPC-V-Section-6.en.vtt) · [中](V/GPC-V-Section-6.zh.vtt) | [EN](V/GPC-V-Section-6.zh.en.vtt) · [中](V/GPC-V-Section-6.zh.zh.vtt) |
+| 用交易规则检验幂律 | § 7–8 | [01:46](V/GPC-V-Section-7.mp4) | [01:36](V/GPC-V-Section-7.zh.mp4) | [EN](V/GPC-V-Section-7.en.vtt) · [中](V/GPC-V-Section-7.zh.vtt) | [EN](V/GPC-V-Section-7.zh.en.vtt) · [中](V/GPC-V-Section-7.zh.zh.vtt) |
+| 模拟与已发表的曲线 | § 9–10 | [01:55](V/GPC-V-Section-8.mp4) | [01:44](V/GPC-V-Section-8.zh.mp4) | [EN](V/GPC-V-Section-8.en.vtt) · [中](V/GPC-V-Section-8.zh.vtt) | [EN](V/GPC-V-Section-8.zh.en.vtt) · [中](V/GPC-V-Section-8.zh.zh.vtt) |
 
 ## GPC I
 

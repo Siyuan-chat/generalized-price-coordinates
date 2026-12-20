@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.551
+A buyer asks how much the price will move. We first have to say which price we are measuring from.
+
+2
+00:00:06.091 --> 00:00:12.672
+The midpoint can sit below the first ask. Crossing that gap and moving beyond the ask are different parts of the bill.
+
+3
+00:00:12.942 --> 00:00:20.068
+Here we measure mechanical impact above the first ask. Divide the extra shares bought by the capacity of one side.
+
+4
+00:00:20.608 --> 00:00:29.203
+Each seller begins below a target by some quantity. With quadratic inventory cost, a larger shortage raises the price needed for another sale.
+
+5
+00:00:29.743 --> 00:00:37.619
+Measure the price premium in units of cost curvature. A seller supplies the excess of that premium over its shortage, if positive.
+
+6
+00:00:37.889 --> 00:00:44.263
+For example, at a normalized premium of three tenths, a shortage of one tenth leaves two tenths available.
+
+7
+00:00:44.803 --> 00:00:52.202
+Sort the accounts. At any premium, the fraction with shortages below it tells us how fast supply can grow.
+
+8
+00:00:52.742 --> 00:00:58.600
+Integrate that fraction from zero to the current premium. The area is the total quantity available per account.
+
+9
+00:00:58.870 --> 00:01:06.570
+This is why a share coordinate is useful. We can read the same curve from price to quantity, or invert it from quantity to price.
+
+10
+00:01:07.110 --> 00:01:13.966
+If the active fraction grows linearly from zero, the area is a triangle. Doubling the base also doubles its height.
+
+11
+00:01:14.506 --> 00:01:19.306
+The area grows quadratically. Its inverse therefore grows as a square root.
+
+12
+00:01:19.846 --> 00:01:27.496
+If a positive fraction starts exactly at target, a rectangle dominates instead. Its area grows linearly in the premium.
+
+13
+00:01:28.036 --> 00:01:37.209
+With a zero lower endpoint, monotonicity also lets us reason backward. Square root impact forces a linear shortage tail in this quadratic model.
+
+14
+00:01:37.479 --> 00:01:44.454
+Assuming that tail would put the result into the inputs. We need to explain how the auction produces it.

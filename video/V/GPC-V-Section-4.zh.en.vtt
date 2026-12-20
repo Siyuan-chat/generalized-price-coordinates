@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:06.946
+We have derived a square root in one model. Which assumptions can we perturb without losing it?
+
+2
+00:00:07.486 --> 00:00:12.948
+First allow the initial shortage and the cash need to have different lower tail powers.
+
+3
+00:00:13.218 --> 00:00:17.268
+Now let the marginal costs of inventory and financing rise at different powers as well.
+
+4
+00:00:17.808 --> 00:00:24.983
+At a small inventory threshold, the seller has to pass two tests. The initial shortage must fit, and the task must be affordable.
+
+5
+00:00:25.253 --> 00:00:32.535
+Balancing marginal costs fixes the task scale. Multiplying the two tail probabilities gives the active fraction under the local assumptions.
+
+6
+00:00:33.075 --> 00:00:39.302
+Integration adds one to that power. Translating back into price units introduces the marginal inventory exponent in the numerator.
+
+7
+00:00:39.842 --> 00:00:47.612
+For the stability result we keep protected access and specify which changes are small. We control densities and marginal slopes near zero.
+
+8
+00:00:47.882 --> 00:00:55.408
+We need positive task density at zero, a positive inventory slope and financing slopes bounded away from zero across types.
+
+9
+00:00:55.948 --> 00:01:03.878
+Finally, replenishment offers must sometimes exceed the need at zero. Clipping the resulting shortage at zero makes full restoration robust.
+
+10
+00:01:04.148 --> 00:01:10.943
+Together these conditions characterize the stable square root region in the specified class. It is relatively open and dense.
+
+11
+00:01:11.483 --> 00:01:18.604
+Change the allowed perturbations and the conclusion changes. Continuous proportional restoration alone can exclude full resets.
+
+12
+00:01:18.874 --> 00:01:25.024
+With two linear tails the active fraction is quadratic. Depth is cubic, so impact follows a cube root.
+
+13
+00:01:25.564 --> 00:01:34.430
+Alternatively, let financing curvature vanish quadratically across types. Accounts with very low curvature can stay close to target even after large tasks.
+
+14
+00:01:34.700 --> 00:01:41.582
+With full restoration this example gives a two thirds power. Stability always refers to the changes we allow.
