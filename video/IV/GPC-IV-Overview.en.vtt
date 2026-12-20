@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:04.672
+An investor owns six shares at ten dollars each and owes forty dollars.
+
+2
+00:00:04.942 --> 00:00:09.647
+That leaves twenty dollars of equity. The position is worth three times that much.
+
+3
+00:00:10.187 --> 00:00:15.213
+Three is the leverage limit. Now someone else sells just one thousandth of a share.
+
+4
+00:00:15.483 --> 00:00:18.695
+How much must our investor sell to get back under the limit?
+
+5
+00:00:19.235 --> 00:00:23.065
+On this book the answer is just over four shares. Why so much?
+
+6
+00:00:23.605 --> 00:00:28.353
+Start with the bids. Every share sold pushes the next bid down by one dollar.
+
+7
+00:00:28.623 --> 00:00:33.478
+Imagine selling two shares continuously, starting at ten and finishing at eight.
+
+8
+00:00:34.018 --> 00:00:38.681
+The average fill is nine dollars. Eighteen dollars go toward debt repayment.
+
+9
+00:00:38.951 --> 00:00:42.909
+Multiplying both shares by the final bid would miss two dollars.
+
+10
+00:00:43.449 --> 00:00:49.349
+We need two measurements of the same price move. How many shares traded? How much cash changed hands?
+
+11
+00:00:49.619 --> 00:00:53.962
+These are the generalized price coordinates. The bid book gives us both.
+
+12
+00:00:54.502 --> 00:00:59.591
+A sale pays down debt, but the lower bid also marks down every share still held.
+
+13
+00:00:59.861 --> 00:01:05.953
+We track the contest between those effects with a margin balance. Below zero, leverage is too high.
+
+14
+00:01:06.493 --> 00:01:11.241
+When the lender checks every fill, forced sales consume part of the available bids.
+
+15
+00:01:11.511 --> 00:01:16.665
+Subtract those sales. What remains is the volume available to outside sellers.
+
+16
+00:01:17.205 --> 00:01:23.126
+A unique regular path exists exactly when that remainder grows strictly as the price falls.
+
+17
+00:01:23.666 --> 00:01:29.139
+Now change the rule. Allow a temporary breach, and stop at the first return to compliance.
+
+18
+00:01:29.409 --> 00:01:35.032
+The outside order goes first. It lowers the bid on all six shares without paying down our debt.
+
+19
+00:01:35.572 --> 00:01:40.683
+Watch the balance as we sell. At first the loss on the remaining shares dominates.
+
+20
+00:01:40.953 --> 00:01:44.954
+After roughly two shares, the account is even further from compliance.
+
+21
+00:01:45.494 --> 00:01:52.247
+With fewer shares exposed, debt repayment finally wins. The balance returns to zero near four shares.
+
+22
+00:01:52.787 --> 00:01:59.647
+Shrink the outside order toward zero. The sale approaches four shares. At exactly zero, nobody trades.
+
+23
+00:02:00.187 --> 00:02:05.269
+To see when this happens, measure how far selling the whole position would push the price down.
+
+24
+00:02:05.539 --> 00:02:10.415
+For linear bids and leverage three, the dividing lines are one half and two thirds.
+
+25
+00:02:10.955 --> 00:02:17.196
+At or below the first threshold the sale vanishes. Between the thresholds it has a positive limit.
+
+26
+00:02:17.466 --> 00:02:23.729
+From the second threshold onward, even selling everything fails to restore compliance after a small shock.
+
+27
+00:02:24.269 --> 00:02:28.804
+With several borrowers, another question matters. Who gets the better fills?
+
+28
+00:02:29.074 --> 00:02:34.355
+We rank accounts by cash needed per share to find the smallest possible cash injection.
+
+29
+00:02:34.895 --> 00:02:39.899
+Finally, let buyers choose their bids before they know the size of the outside sale.
+
+30
+00:02:40.169 --> 00:02:46.407
+With exponential outside volume and continuous checks, the regular equilibrium gives a sharp bound.
+
+31
+00:02:46.947 --> 00:02:52.099
+With three buyers, one extra outside share forces at most two more shares onto the book.
+
+32
+00:02:52.369 --> 00:02:58.608
+That bound belongs to continuous enforcement. Our four share jump required time to run a deficit.
+
+33
+00:02:59.148 --> 00:03:04.024
+So before asking how large the sale will be, ask when the lender checks the account.

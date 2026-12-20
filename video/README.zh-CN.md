@@ -1,6 +1,22 @@
-# GPC I · 视频课程
+# GPC I & IV · 视频课程
 
 [English](README.md) · 简体中文
+
+## GPC IV · 趋于零的订单与不消失的强制抛售
+
+[播放器](../site/index.zh.html#films-iv) · [论文](../site/read-IV.zh.html) · [教学算例](IV/notes.md)
+
+| 课程 | 论文章节 | 英文版 | 中文版 | 英文版字幕 | 中文版字幕 |
+|---|---|---|---|---|---|
+| 微小订单为何触发四股抛售？ | IV | [03:06](IV/GPC-IV-Overview.mp4) | [03:05](IV/GPC-IV-Overview.zh.mp4) | [EN](IV/GPC-IV-Overview.en.vtt) · [中](IV/GPC-IV-Overview.zh.vtt) | [EN](IV/GPC-IV-Overview.zh.en.vtt) · [中](IV/GPC-IV-Overview.zh.zh.vtt) |
+| 成交与资产负债表 | § 1–2 | [01:44](IV/GPC-IV-Section-1.mp4) | [01:44](IV/GPC-IV-Section-1.zh.mp4) | [EN](IV/GPC-IV-Section-1.en.vtt) · [中](IV/GPC-IV-Section-1.zh.vtt) | [EN](IV/GPC-IV-Section-1.zh.en.vtt) · [中](IV/GPC-IV-Section-1.zh.zh.vtt) |
+| 逐笔合规与外部深度 | § 3 | [01:55](IV/GPC-IV-Section-2.mp4) | [01:49](IV/GPC-IV-Section-2.zh.mp4) | [EN](IV/GPC-IV-Section-2.en.vtt) · [中](IV/GPC-IV-Section-2.zh.vtt) | [EN](IV/GPC-IV-Section-2.zh.en.vtt) · [中](IV/GPC-IV-Section-2.zh.zh.vtt) |
+| 首次恢复合规 | § 4.1 | [01:55](IV/GPC-IV-Section-3.mp4) | [01:51](IV/GPC-IV-Section-3.zh.mp4) | [EN](IV/GPC-IV-Section-3.en.vtt) · [中](IV/GPC-IV-Section-3.zh.vtt) | [EN](IV/GPC-IV-Section-3.zh.en.vtt) · [中](IV/GPC-IV-Section-3.zh.zh.vtt) |
+| 线性买盘的两条临界线 | § 4.2–4.3 | [02:07](IV/GPC-IV-Section-4.mp4) | [02:01](IV/GPC-IV-Section-4.zh.mp4) | [EN](IV/GPC-IV-Section-4.en.vtt) · [中](IV/GPC-IV-Section-4.zh.vtt) | [EN](IV/GPC-IV-Section-4.zh.en.vtt) · [中](IV/GPC-IV-Section-4.zh.zh.vtt) |
+| 多账户的收入分配 | § 5 | [01:55](IV/GPC-IV-Section-5.mp4) | [01:49](IV/GPC-IV-Section-5.zh.mp4) | [EN](IV/GPC-IV-Section-5.en.vtt) · [中](IV/GPC-IV-Section-5.zh.vtt) | [EN](IV/GPC-IV-Section-5.zh.en.vtt) · [中](IV/GPC-IV-Section-5.zh.zh.vtt) |
+| 均衡报价与放大上界 | § 6–7 | [03:20](IV/GPC-IV-Section-6.mp4) | [03:11](IV/GPC-IV-Section-6.zh.mp4) | [EN](IV/GPC-IV-Section-6.en.vtt) · [中](IV/GPC-IV-Section-6.zh.vtt) | [EN](IV/GPC-IV-Section-6.zh.en.vtt) · [中](IV/GPC-IV-Section-6.zh.zh.vtt) |
+
+## GPC I
 
 [中文主页](../site/index.zh.html#films) · [视频算例](I/notes.md) · [论文](../papers/I/paper.pdf)
 

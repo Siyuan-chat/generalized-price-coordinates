@@ -6,7 +6,7 @@
 
 两个市场的报价都从 100 美元涨到 110 美元。如果连续扫单期间没有补单，且每上涨一美元分别要买入 30 股和 60 股，那么两边的成交均价都是 105 美元，但需要的资金分别是 31,500 美元和 63,000 美元。
 
-[中英视频](video/README.zh-CN.md) · [本地研究主页](site/README.zh-CN.md) · [研究脉络](docs/RESEARCH_MAP.zh-CN.md) · [数值复验](REPRODUCE.zh-CN.md) · [Lean 证明](formal/README.zh-CN.md)
+[GPC I、IV 中英视频](video/README.zh-CN.md) · [本地研究主页](site/README.zh-CN.md) · [研究脉络](docs/RESEARCH_MAP.zh-CN.md) · [数值复验](REPRODUCE.zh-CN.md) · [Lean 证明](formal/README.zh-CN.md)
 
 ## 五篇工作论文
 

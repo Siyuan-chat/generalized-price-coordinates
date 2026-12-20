@@ -1,0 +1,105 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:07.127
+So far we have taken the bids as given. Now each buyer posts a schedule before outside volume is known.
+
+2
+00:00:07.397 --> 00:00:13.072
+Buyers pay their own bids on each fill. Their marginal values decline linearly with inventory.
+
+3
+00:00:13.612 --> 00:00:19.995
+Return to continuous enforcement. The buyers together supply the book, and compulsory sales take part of it.
+
+4
+00:00:20.535 --> 00:00:26.256
+How likely is a particular bid to trade? The outside order must reach the residual volume at that price.
+
+5
+00:00:26.526 --> 00:00:33.567
+For an exponential order size, the probability falls exponentially in that volume divided by mean order size.
+
+6
+00:00:34.107 --> 00:00:42.519
+Focus on a single buyer. Remove its own bid from external volume. What remains is rival demand net of forced sales.
+
+7
+00:00:42.789 --> 00:00:48.951
+On the regular branch this residual increases. The buyer earns a positive marginal surplus before the price floor.
+
+8
+00:00:49.491 --> 00:00:55.629
+Multiply the residual slope by that surplus. At an interior optimum the product equals the mean outside order.
+
+9
+00:00:55.899 --> 00:01:03.194
+At the floor, quantity is capped by capacity or by the point where marginal surplus runs out, whichever comes first.
+
+10
+00:01:03.734 --> 00:01:09.754
+Why trust a local condition? We can compute the profit lost by changing the whole schedule.
+
+11
+00:01:10.024 --> 00:01:15.800
+The exact loss splits into an endpoint term and a weighted integral. Both are nonnegative under the stated conditions.
+
+12
+00:01:16.070 --> 00:01:22.782
+The curve shown here penalizes changes in either direction. Only zero deviation gives zero penalty everywhere.
+
+13
+00:01:23.322 --> 00:01:30.438
+Now add the residuals across buyers. Every buyer removes its own bid once, so the total book is subtracted once.
+
+14
+00:01:30.708 --> 00:01:37.928
+Rearrange. Extra forced sales equal the number of rivals times extra outside volume, less all residual increases.
+
+15
+00:01:38.468 --> 00:01:44.721
+Those increases are nonnegative. With three buyers, one extra outside share can force at most two extra shares.
+
+16
+00:01:45.261 --> 00:01:52.981
+Can the bound be improved? Give each buyer unit slope, and let the common residual slope approach zero from above.
+
+17
+00:01:53.251 --> 00:01:59.649
+In this family of equilibria, total volume per outside share approaches the number of buyers. The bound is sharp.
+
+18
+00:02:00.189 --> 00:02:06.219
+The result covers executed orders within the price band. Beyond its capacity, bids can run out.
+
+19
+00:02:06.759 --> 00:02:14.176
+Consider three identical buyers. If each reaches a capacity of two shares at a price loss of two, the book holds six shares there.
+
+20
+00:02:14.716 --> 00:02:23.019
+In the capped example, two shares are compulsory. That leaves four for outside sellers. Capacity fixes where this branch ends.
+
+21
+00:02:23.289 --> 00:02:30.280
+Now change the timing. Suppose buyers have already committed one share of depth per dollar before the stressed borrower arrives.
+
+22
+00:02:30.820 --> 00:02:38.670
+At six shares and leverage three, the initial required sale rate is twelve divided by ten. That exceeds the posted depth of one.
+
+23
+00:02:39.210 --> 00:02:46.980
+External volume would decrease from the start. The old book cannot support a regular path with the new borrower.
+
+24
+00:02:47.520 --> 00:02:52.927
+We are back at the opening example. The initial margin deficit is twelve thousandths of a dollar.
+
+25
+00:02:53.467 --> 00:03:01.184
+One dollar of new cash raises this balance by three. An immediate deposit of just four thousandths of a dollar prevents the sale.
+
+26
+00:03:01.724 --> 00:03:09.508
+The four share jump came from a different contract. To compare outcomes, specify the book, the payment rule, and when compliance is tested.

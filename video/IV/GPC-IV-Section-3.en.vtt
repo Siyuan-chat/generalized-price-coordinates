@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.930
+Start at the leverage limit. An outside seller trades first. Our borrower then sells alone.
+
+2
+00:00:06.200 --> 00:00:12.120
+We freeze the book throughout. There are no new deposits, no recovery in price, and no replenishment.
+
+3
+00:00:12.660 --> 00:00:19.051
+After the outside order, the borrower starts partway down the book. The earlier receipts belong to someone else.
+
+4
+00:00:19.321 --> 00:00:25.349
+To find the cash actually received, subtract the area already swept from the total area under the bids.
+
+5
+00:00:25.889 --> 00:00:32.279
+Add the proceeds to initial net cash. Mark the unsold shares at the bid reached after both sales.
+
+6
+00:00:32.549 --> 00:00:37.788
+This gives a margin balance for every possible stopping point. We start below zero.
+
+7
+00:00:38.328 --> 00:00:44.309
+The lender allows us to keep trading through the deficit. The first return to zero ends the sale.
+
+8
+00:00:44.849 --> 00:00:49.893
+If the balance stays negative through the last share, the inventory runs out without a cure.
+
+9
+00:00:50.433 --> 00:00:55.821
+To analyze a tiny order, draw a hypothetical curve with the outside sale removed.
+
+10
+00:00:56.091 --> 00:01:00.753
+This curve asks what the balance would be if the borrower sold alone from the top.
+
+11
+00:01:01.293 --> 00:01:08.303
+At every fixed sale size, a positive outside order pushes that curve lower. Every fill gets a worse price.
+
+12
+00:01:08.573 --> 00:01:14.963
+So a point that merely touches zero cannot guarantee a cure. Look for strictly positive balances.
+
+13
+00:01:15.503 --> 00:01:20.032
+If there are none, no positive outside order can be cured under this protocol.
+
+14
+00:01:20.302 --> 00:01:26.712
+Otherwise, choose any point with positive slack. A sufficiently small price disturbance preserves its sign.
+
+15
+00:01:27.252 --> 00:01:33.813
+Starting below zero, the actual balance must cross zero by that point. Move the point toward the left edge.
+
+16
+00:01:34.083 --> 00:01:39.593
+That edge gives the limiting sale. In our example the edge sits four shares from the origin.
+
+17
+00:01:40.133 --> 00:01:47.121
+Exactly at zero, the account is already compliant. The hypothetical curve never becomes an actual trade.
+
+18
+00:01:47.391 --> 00:01:52.992
+This difference between zero and a tiny positive order is the jump we wanted to explain.

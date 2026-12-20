@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:06.571
+A position worth sixty, backed by twenty in equity, is exactly at a leverage limit of three.
+
+2
+00:00:07.111 --> 00:00:13.181
+Above the trigger price the account has room to absorb losses. At the trigger that room disappears.
+
+3
+00:00:13.721 --> 00:00:21.435
+Write the leverage limit minus one as kappa. A price drop costs kappa times the remaining position in shares, per dollar.
+
+4
+00:00:21.705 --> 00:00:28.176
+Selling one share contributes the current bid to the balance. At the boundary those two changes must cancel.
+
+5
+00:00:28.716 --> 00:00:33.632
+Divide by the bid. This gives the required sale per dollar of further decline.
+
+6
+00:00:33.902 --> 00:00:39.440
+The position shrinks as we sell. Integrating that feedback gives a power of the price ratio.
+
+7
+00:00:39.710 --> 00:00:46.015
+For example, with leverage three, a fall from ten to eight leaves sixty four percent of the starting shares.
+
+8
+00:00:46.555 --> 00:00:52.604
+Add compulsory sales across accounts. Subtract the result from all bids consumed at that price.
+
+9
+00:00:52.874 --> 00:00:57.656
+The difference measures how many outside shares could have traded along a compliant path.
+
+10
+00:00:58.196 --> 00:01:04.865
+Imagine drawing a horizontal line at the incoming outside quantity. We need exactly one intersection.
+
+11
+00:01:05.134 --> 00:01:11.354
+Strict increase guarantees this for every order in range. Inverting the curve then gives the price loss.
+
+12
+00:01:11.894 --> 00:01:17.858
+Test every interval. Total depth there must strictly exceed the compulsory volume over that interval.
+
+13
+00:01:18.128 --> 00:01:25.479
+An isolated zero slope can pass. A flat stretch cannot, because many prices would fit the same outside sale.
+
+14
+00:01:26.019 --> 00:01:30.788
+Now keep the book fixed but pay every share the terminal price. What changes?
+
+15
+00:01:31.058 --> 00:01:37.705
+The borrower loses the premium on early fills. To meet the same leverage limit, more shares must be sold.
+
+16
+00:01:37.975 --> 00:01:46.064
+On the common solvent range, the shaded proceeds correction measures exactly how much extra selling is required after scaling.
+
+17
+00:01:46.604 --> 00:01:53.422
+Continuous checks can work only while outside volume keeps increasing. What if we allow a shortfall along the way?

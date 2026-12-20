@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.844
+Suppose we know only that the bid fell from ten to eight. Can we reconstruct the debt repaid?
+
+2
+00:00:06.114 --> 00:00:11.332
+We need the resting bids between those prices. Hold them fixed throughout a continuous sale.
+
+3
+00:00:11.872 --> 00:00:17.409
+Measure the price loss from the top bid. Depth tells us how many shares trade per dollar of loss.
+
+4
+00:00:17.679 --> 00:00:23.494
+Integrate depth over the decline. We get total shares sold, counting sales as positive.
+
+5
+00:00:24.034 --> 00:00:28.440
+In the signed coordinate the same move points downward, so its sign reverses.
+
+6
+00:00:28.710 --> 00:00:33.629
+For the second coordinate, weight each small quantity by its own bid before adding it up.
+
+7
+00:00:34.169 --> 00:00:39.408
+On the linear book, the rectangle under eight contributes sixteen. The triangle adds two.
+
+8
+00:00:39.678 --> 00:00:44.724
+Only the seller who actually receives those early fills can use that extra cash.
+
+9
+00:00:45.264 --> 00:00:51.996
+Now separate outside volume from sales by constrained accounts. Together they exhaust the traded quantity.
+
+10
+00:00:52.266 --> 00:00:58.290
+An account earns the current bid times its own sale. Its share balance falls by the same quantity.
+
+11
+00:00:58.830 --> 00:01:03.440
+Add net cash to the market value of the shares left. This gives marked equity.
+
+12
+00:01:03.710 --> 00:01:08.863
+At the instant of a fill, the cash received exactly offsets the shares handed over.
+
+13
+00:01:09.133 --> 00:01:13.454
+What changes equity is the new price applied to the remaining inventory.
+
+14
+00:01:13.994 --> 00:01:18.273
+Here is a check. Subtract our inventory from the signed share coordinate.
+
+15
+00:01:18.543 --> 00:01:22.992
+When we sell alone, both quantities fall equally. Their difference stays fixed.
+
+16
+00:01:23.262 --> 00:01:29.632
+The signed cash coordinate plus net cash works the same way. Only other sellers move these balances.
+
+17
+00:01:30.172 --> 00:01:35.486
+Now multiply equity by the leverage limit and subtract the remaining position value.
+
+18
+00:01:35.756 --> 00:01:41.997
+This margin balance tells us when the lender must intervene. Next we enforce it after every fill.
