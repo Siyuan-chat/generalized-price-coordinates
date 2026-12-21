@@ -10,6 +10,60 @@
 
 完整仓库解压后打开[中文首页](site/index.zh.html)。只需论文与证据时，可按[网站构建说明](site/README.zh-CN.md)生成独立的轻量阅读包。
 
+<!-- lessons -->
+## 双语视频课程
+
+五篇概览 · [字幕与算例](video/README.zh-CN.md)
+
+| 课程 | 中文 | English |
+|:---|:---:|:---:|
+| **I**　推动价格需要多少钱？ | [▶ 05:34](video/I/GPC-I-Overview.zh.mp4) | [▶ 06:08](video/I/GPC-I-Overview.mp4) |
+| **II**　什么样的往返交易才安全？ | [▶ 03:20](video/II/GPC-II-Overview.zh.mp4) | [▶ 03:28](video/II/GPC-II-Overview.mp4) |
+| **III**　收紧上限，谁会买不满？ | [▶ 03:30](video/III/GPC-III-Overview.zh.mp4) | [▶ 03:32](video/III/GPC-III-Overview.mp4) |
+| **IV**　微小订单为何触发四股抛售？ | [▶ 03:24](video/IV/GPC-IV-Overview.zh.mp4) | [▶ 03:31](video/IV/GPC-IV-Overview.mp4) |
+| **V**　市场冲击的稳定指数 | [▶ 03:32](video/V/GPC-V-Overview.zh.mp4) | [▶ 03:30](video/V/GPC-V-Overview.mp4) |
+
+<details>
+<summary>展开 34 节分课</summary>
+
+| **I.1**　从预算反推价格 | [▶ 03:05](video/I/GPC-I-Section-1.zh.mp4) | [▶ 03:50](video/I/GPC-I-Section-1.mp4) |
+| **I.2**　订单簿深度与两种坐标 | [▶ 02:54](video/I/GPC-I-Section-2.zh.mp4) | [▶ 03:35](video/I/GPC-I-Section-2.mp4) |
+| **I.3**　最优执行 | [▶ 02:19](video/I/GPC-I-Section-3.zh.mp4) | [▶ 02:58](video/I/GPC-I-Section-3.mp4) |
+| **I.4**　期权对冲与反馈 | [▶ 02:41](video/I/GPC-I-Section-4.zh.mp4) | [▶ 03:22](video/I/GPC-I-Section-4.mp4) |
+| **I.5**　策略性出清 | [▶ 02:19](video/I/GPC-I-Section-5.zh.mp4) | [▶ 02:56](video/I/GPC-I-Section-5.mp4) |
+| **I.6**　理论的适用边界 | [▶ 02:26](video/I/GPC-I-Section-6.zh.mp4) | [▶ 02:55](video/I/GPC-I-Section-6.mp4) |
+| **II.1**　持仓闭合与相对成本 | [▶ 02:08](video/II/GPC-II-Section-1.zh.mp4) | [▶ 02:25](video/II/GPC-II-Section-1.mp4) |
+| **II.2**　局部临界恢复率 | [▶ 02:05](video/II/GPC-II-Section-2.zh.mp4) | [▶ 02:18](video/II/GPC-II-Section-2.mp4) |
+| **II.3**　临界点与时间分配 | [▶ 02:00](video/II/GPC-II-Section-3.zh.mp4) | [▶ 02:13](video/II/GPC-II-Section-3.mp4) |
+| **II.4**　固定区域的回路检验 | [▶ 02:01](video/II/GPC-II-Section-4.zh.mp4) | [▶ 02:11](video/II/GPC-II-Section-4.mp4) |
+| **II.5**　隐藏状态与储能检验 | [▶ 02:11](video/II/GPC-II-Section-5.zh.mp4) | [▶ 02:20](video/II/GPC-II-Section-5.mp4) |
+| **II.6**　固定期限与混合衰减 | [▶ 02:36](video/II/GPC-II-Section-6.zh.mp4) | [▶ 02:48](video/II/GPC-II-Section-6.mp4) |
+| **III.1**　统一出清与对手坐标 | [▶ 01:55](video/III/GPC-III-Section-1.zh.mp4) | [▶ 01:59](video/III/GPC-III-Section-1.mp4) |
+| **III.2**　开场、进场与买满 | [▶ 01:58](video/III/GPC-III-Section-2.zh.mp4) | [▶ 02:09](video/III/GPC-III-Section-2.mp4) |
+| **III.3**　第四位买家带来的变化 | [▶ 01:58](video/III/GPC-III-Section-3.zh.mp4) | [▶ 02:07](video/III/GPC-III-Section-3.mp4) |
+| **III.4**　改报规则与有限供给算例 | [▶ 01:49](video/III/GPC-III-Section-4.zh.mp4) | [▶ 02:04](video/III/GPC-III-Section-4.mp4) |
+| **III.5**　多买家的标量检验 | [▶ 01:39](video/III/GPC-III-Section-5.zh.mp4) | [▶ 01:50](video/III/GPC-III-Section-5.mp4) |
+| **III.6**　容量设计与约束人数 | [▶ 01:46](video/III/GPC-III-Section-6.zh.mp4) | [▶ 01:58](video/III/GPC-III-Section-6.mp4) |
+| **III.7**　从已知上限反演开场量 | [▶ 01:57](video/III/GPC-III-Section-7.zh.mp4) | [▶ 02:05](video/III/GPC-III-Section-7.mp4) |
+| **III.8**　容量边界与百分之一的削减 | [▶ 02:19](video/III/GPC-III-Section-8.zh.mp4) | [▶ 02:31](video/III/GPC-III-Section-8.mp4) |
+| **IV.1**　成交与资产负债表 | [▶ 01:56](video/IV/GPC-IV-Section-1.zh.mp4) | [▶ 01:55](video/IV/GPC-IV-Section-1.mp4) |
+| **IV.2**　逐笔合规与外部深度 | [▶ 02:01](video/IV/GPC-IV-Section-2.zh.mp4) | [▶ 02:09](video/IV/GPC-IV-Section-2.mp4) |
+| **IV.3**　首次恢复合规 | [▶ 02:07](video/IV/GPC-IV-Section-3.zh.mp4) | [▶ 02:15](video/IV/GPC-IV-Section-3.mp4) |
+| **IV.4**　线性买盘的两条临界线 | [▶ 02:11](video/IV/GPC-IV-Section-4.zh.mp4) | [▶ 02:22](video/IV/GPC-IV-Section-4.mp4) |
+| **IV.5**　多账户的收入分配 | [▶ 01:57](video/IV/GPC-IV-Section-5.zh.mp4) | [▶ 02:11](video/IV/GPC-IV-Section-5.mp4) |
+| **IV.6**　均衡报价与放大上界 | [▶ 03:22](video/IV/GPC-IV-Section-6.zh.mp4) | [▶ 03:31](video/IV/GPC-IV-Section-6.mp4) |
+| **V.1**　从库存到价格 | [▶ 01:55](video/V/GPC-V-Section-1.zh.mp4) | [▶ 02:01](video/V/GPC-V-Section-1.mp4) |
+| **V.2**　拍卖前的账户与激励 | [▶ 01:52](video/V/GPC-V-Section-2.zh.mp4) | [▶ 02:02](video/V/GPC-V-Section-2.mp4) |
+| **V.3**　谁能成交？ | [▶ 01:49](video/V/GPC-V-Section-3.zh.mp4) | [▶ 02:02](video/V/GPC-V-Section-3.mp4) |
+| **V.4**　稳定性与其他幂次 | [▶ 01:59](video/V/GPC-V-Section-4.zh.mp4) | [▶ 02:16](video/V/GPC-V-Section-4.mp4) |
+| **V.5**　有限市场与转折尺度 | [▶ 01:47](video/V/GPC-V-Section-5.zh.mp4) | [▶ 01:59](video/V/GPC-V-Section-5.mp4) |
+| **V.6**　背景交易与带符号收益 | [▶ 01:39](video/V/GPC-V-Section-6.zh.mp4) | [▶ 01:46](video/V/GPC-V-Section-6.mp4) |
+| **V.7**　用交易规则检验幂律 | [▶ 01:42](video/V/GPC-V-Section-7.zh.mp4) | [▶ 01:51](video/V/GPC-V-Section-7.mp4) |
+| **V.8**　模拟与已发表的曲线 | [▶ 01:58](video/V/GPC-V-Section-8.zh.mp4) | [▶ 02:13](video/V/GPC-V-Section-8.mp4) |
+
+</details>
+<!-- /lessons -->
+
 ## 五篇工作论文
 
 私有审阅版 RC3 · 2026 年 12 月 16 日。第一篇由 Siyuan Ye 独立署名，第二至五篇由 GPT-6.3 Astra 第一署名，Siyuan Ye 为通讯作者。[贡献记录](docs/CONTRIBUTIONS.zh-CN.md)列明研究分工。请按每篇论文的英文 BibTeX 引用。

@@ -87,6 +87,7 @@ def light_doc(path, s):
             return f'[{text}]({prefix}{paper[1]}{lang}.html)'
         return m[0]
 
+    s = re.sub(r'<!-- lessons -->.*?<!-- /lessons -->\n\n', '', s, flags=re.S)
     s = MD.sub(replace, s)
     if path.startswith('README'):
         note = ('轻量阅读包 · [打开中文主页](index.zh.html)。完整构建和视频请使用完整仓库。' if lang else
