@@ -4,7 +4,7 @@ English · [简体中文](MEMO.zh-CN.md)
 
 *As told by Siyuan Ye · Interviewed by ChatGPT · Written and translated by Codex*
 
-*A research memo on Generalized Price Coordinates (GPC)*
+> In the five papers on Generalized Price Coordinates (GPC), Siyuan Ye and his AI collaborators explore how to measure price changes in shares and cash. In this interview, Ye describes how they chose their questions, where a physical analogy misled them and how he decided when to change course.
 
 ChatGPT opened the interview by asking whether, as a PhD student and later as a postdoc, I’d already been in the habit of borrowing a physical picture from another field and trying a different set of variables.
 
@@ -142,15 +142,23 @@ Ye recalls that **GPT-6.2** participated in the early discussions of price and v
 
 **Gemini** reviewed the English drafts and raised mathematical objections. **Codex** integrated revisions, checked objections against the original proofs, ran numerical checks and inspected the finished manuscripts.
 
-[1]: https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/papers/I/paper.tex#L1028-L1035
+[1]: https://siyuan-chat.github.io/generalized-price-coordinates/site/read-I.html#page-10
 [3]: https://github.com/Siyuan-chat/market-crash-reachability/blob/41c039e9c44f0c22ef3b018a0980226256784241/paper/paper.tex#L233-L238
 [4]: https://github.com/Siyuan-chat/market-crash-reachability/blob/41c039e9c44f0c22ef3b018a0980226256784241/paper/paper.tex#L966-L970
 [2]: https://github.com/Siyuan-chat/market-crash-reachability/blob/41c039e9c44f0c22ef3b018a0980226256784241/paper/paper.tex#L123-L140
-[5]: https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/papers/I/paper.tex#L426-L434
-[6]: https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/papers/I/paper.tex#L2594-L2635
+[5]: https://siyuan-chat.github.io/generalized-price-coordinates/site/read-I.html#page-12
+[6]: https://siyuan-chat.github.io/generalized-price-coordinates/site/read-I.html#page-31
 [7]: https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/checks/I/run.py#L289-L304
-[10]: https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/papers/III/paper.tex#L535-L552
-[11]: https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/papers/III/paper.tex#L3696-L3750
+[10]: https://siyuan-chat.github.io/generalized-price-coordinates/site/read-III.html#page-1
+[11]: https://siyuan-chat.github.io/generalized-price-coordinates/site/read-III.html#page-52
 [14]: https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/checks/III/check_entry_blocks.py
-[15]: https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/docs/CONTRIBUTIONS.md
-[16]: https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/docs/STATUS.md
+[15]: CONTRIBUTIONS.md
+[16]: STATUS.md
+
+### Continue reading
+
+[GPC I](https://siyuan-chat.github.io/generalized-price-coordinates/site/read-I.html) · [GPC III · Four buyers](https://siyuan-chat.github.io/generalized-price-coordinates/site/read-III.html#page-52) · [Authorship and contributions by paper](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/main/docs/CONTRIBUTIONS.md) · [Research home](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html)
+
+### LaTeX sources at the time of the interview
+
+[GPC I · p. 10](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/papers/I/paper.tex#L1028-L1035) · [GPC I · p. 12](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/papers/I/paper.tex#L426-L434) · [GPC I · p. 31](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/papers/I/paper.tex#L2594-L2635) · [GPC III · p. 1](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/papers/III/paper.tex#L535-L552) · [GPC III · p. 52](https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/papers/III/paper.tex#L3696-L3750)

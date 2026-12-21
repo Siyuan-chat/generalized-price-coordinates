@@ -1,6 +1,7 @@
 """Run from the repository root with pypdf 5.9.0."""
 from pathlib import Path
 from html.parser import HTMLParser
+import json
 import re
 from pypdf import PdfReader
 
@@ -12,6 +13,12 @@ class Page(HTMLParser):
         super().__init__()
         self.links, self.ids, self.authors = [], set(), []
         self.feed(path.read_text())
+        # reader.js creates these anchors from the embedded paper at runtime.
+        reader = re.fullmatch(r'read-([IV]+)(?:\.zh)?\.html', path.name)
+        if reader:
+            data = path.with_name('pages-' + reader[1] + '.js').read_text()
+            _, sheets = json.loads(data.split('=', 1)[1].strip().rstrip(';'))
+            self.ids.update(f'page-{i+1}' for i in range(len(sheets)))
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -24,9 +31,11 @@ class Page(HTMLParser):
             self.authors.append(a['content'])
 
 pages = {p.resolve(): Page(p) for p in Path('site').glob('*.html')}
-assert len(pages) == 24
+assert len(pages) == 26
 for path, page in pages.items():
     for link in page.links:
+        if path.name in ("memo.html", "memo.zh.html") and link.startswith(("https://github.com/Siyuan-chat/generalized-price-coordinates/blob/", "https://github.com/Siyuan-chat/market-crash-reachability/blob/")):
+            continue
         name, _, fragment = link.partition('#')
         target = (path.parent / name).resolve() if name else path
         assert target.is_file() and Path.cwd() in target.parents, link

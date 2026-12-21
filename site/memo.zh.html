@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="../gpc.svg" type="image/svg+xml"><title>当推导可以交给 AI，研究者还要做什么？ · GPC</title>
-<style>body{max-width:42rem;margin:auto;padding:1.6rem 6% 5rem;background:#fbfcfa;color:#15333b;font:1.13rem/1.96 Georgia,serif;overflow-wrap:anywhere}nav{display:flex;justify-content:space-between;border-bottom:1px solid #abc;padding-bottom:1rem;font:600 1rem system-ui}a{color:#006b65;text-underline-offset:.18em}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.23;margin-top:1.3em}h2{font-size:1.65rem;line-height:1.35;margin-top:2em}em{color:#4d6768}hr{margin-top:3rem;border:0;border-top:1px solid #abc}</style>
+<style>body{max-width:42rem;margin:auto;padding:1.6rem 6% 5rem;background:#fbfcfa;color:#15333b;font:1.13rem/1.96 Georgia,serif;overflow-wrap:anywhere}nav{display:flex;justify-content:space-between;border-bottom:1px solid #abc;padding-bottom:1rem;font:600 1rem system-ui}a{color:#006b65;text-underline-offset:.18em}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.23;margin-top:1.3em}h2{font-size:1.65rem;line-height:1.35;margin-top:2em}em{color:#4d6768}hr{margin-top:3rem;border:0;border-top:1px solid #abc}.intro{border-left:3px solid #006b65;padding-left:1em;color:#345451}footer{margin-top:3em;border-top:1px solid #abc}footer p{font-size:1rem}</style>
 <nav><a href="index.zh.html">← GPC 研究主页</a><a href="memo.html">English</a></nav><main><h1>当推导可以交给 AI，研究者还要做什么？</h1>
 <p><em>Siyuan Ye 口述 · ChatGPT 采访 · Codex 整理撰稿</em></p>
-<p><em>广义价格坐标（GPC）研究备忘录</em></p>
+<p class="intro">广义价格坐标（GPC）系列的五篇论文探讨如何用交易所需的股数和金额度量价格变动。这次访谈里，Siyuan Ye 讲述他与 AI 怎样选定问题，物理类比在哪里误导了他们，以及他如何判断什么时候该换方向。</p>
 <p>采访一开始，ChatGPT 问我，读博士、做博后的时候，是不是就习惯从别的学科借一个物理图像，换一套变量来研究问题。</p>
 <p>我想了一下，还真没有。</p>
 <p>我做实验化学出身。要说当年受的训练跟后来研究金融数学有什么关系，我觉得最有意思的一点是，直到跟大模型一起做了相当多的数学推导以后，我才发觉，怎么又像是在做实验了？</p>
@@ -16,7 +16,7 @@
 <p>市场里最容易看清楚的约束，就在订单簿上。比如利弗莫尔说价格沿着阻力最小的方向运动。我就想，眼下有多少卖单压在那里，买方得吃掉多少，才能把价格再往上抬一点？从最微观的撮合规则出发，能不能把这种阻力写出来？</p>
 <p>我脑子里的图像有点像一颗上下运动的质点。多空双方都在给它施力，它能怎么动，又受订单簿和交易规则的限制。很自然地，我想到了弹簧振子。</p>
 <p>这些想法当时都很零碎。模型帮我理清了哪些假设能放在一起，又把它们写成了方程。这是它做的第一件很有分量的工作。</p>
-<p>用我们今天的记号来讲，假如连续扫单时，每股的边际价格冲击只取决于当时的报价，那么一段价格变化就可以分别用沿途成交的股数和金额来量。用股数作刻度，买一股就往前走一个单位。用金额作刻度，买一元就往前走一个单位。至于<a href="https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/papers/I/paper.tex#L1028-L1035">什么样的订单簿允许我们这样做</a>，后来成了广义价格坐标（GPC）第一篇论文里的一个问题。</p>
+<p>用我们今天的记号来讲，假如连续扫单时，每股的边际价格冲击只取决于当时的报价，那么一段价格变化就可以分别用沿途成交的股数和金额来量。用股数作刻度，买一股就往前走一个单位。用金额作刻度，买一元就往前走一个单位。至于<a href="read-I.zh.html#page-10">什么样的订单簿允许我们这样做</a>，后来成了广义价格坐标（GPC）第一篇论文里的一个问题。</p>
 <p>当时拿到公式，我就拿去研究市场崩盘了。</p>
 <h2>那只钟，什么时候应该停？</h2>
 <p>那段时间，几个市场的剧烈波动让我对市场的稳定性有些不放心。假如波动大到触发一批账户被动平仓，会不会引起更大的下跌？要是有机会提前看出来，对做交易的人当然有价值。</p>
@@ -36,16 +36,16 @@
 <h2>我开始拿着工具找题做</h2>
 <p>当初我想知道的是市场能不能崩盘。等看到这么简单的一套表示能描述那么丰富的变化，我开始怀疑，我们对这套工具本身的了解可能还很少。</p>
 <p>我想找一个公认难证、答案已经知道的定理，看看换个坐标，证明到底能简单多少。模型起初提议从已有的订单簿模型里找。我觉得太近了。我们的两个积分在那里本来就对应累计深度和成交成本，再算通一遍，能说明多少问题？</p>
-<p>最后我们在<a href="https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/papers/I/paper.tex#L426-L434">第一篇里保留了三个经典问题的推导</a>。其中一个涉及期权对冲。对冲者要根据股价调整持仓，调仓的交易又会改变股价。顺着这个问题往下做，Astra 算出一个让我很在意的价差。</p>
+<p>最后我们在<a href="read-I.zh.html#page-12">第一篇里保留了三个经典问题的推导</a>。其中一个涉及期权对冲。对冲者要根据股价调整持仓，调仓的交易又会改变股价。顺着这个问题往下做，Astra 算出一个让我很在意的价差。</p>
 <p>同一个一年期平值看涨期权，股价和行权价都是 100，外生波动率是 20%。普通的 Black-Scholes 模型算出 7.96557，我们的模型算出 10.44210。我问，为什么差这么多？</p>
 <p>Astra 补算了第三个价格，<strong>8.29210</strong>。</p>
-<p>我们为满足对冲条件调整了到期支付，同时又允许对冲交易推动股价。中间这个数，保留了调整后的支付，股价却仍按普通的 Black-Scholes 模型演化。这样，每次只改一个条件。前一步增加了约 0.33，后一步增加了约 2.15。按这个次序分解，在<a href="https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/papers/I/paper.tex#L2594-L2635">这组冲击很强的假设下</a>，价差的 86.82% 来自对冲反馈。Astra 又用<a href="https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/checks/I/run.py#L289-L304">直接积分</a>核对了一遍。</p>
+<p>我们为满足对冲条件调整了到期支付，同时又允许对冲交易推动股价。中间这个数，保留了调整后的支付，股价却仍按普通的 Black-Scholes 模型演化。这样，每次只改一个条件。前一步增加了约 0.33，后一步增加了约 2.15。按这个次序分解，在<a href="read-I.zh.html#page-31">这组冲击很强的假设下</a>，价差的 86.82% 来自对冲反馈。Astra 又用<a href="https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/checks/I/run.py#L289-L304">直接积分</a>核对了一遍。</p>
 <p>要是笼统地说我提问题，AI 推公式，就会漏掉这里最有意思的一步。我只问了价差的来由。该补哪一组对照，是 Astra 想到的。</p>
 <h2>推导越来越容易重做以后</h2>
 <p>我以前做实验，会换底物、催化剂、溶剂、温度。现在我会换一条市场规则，换一种表示，暂时固定一个原本会变的量，再让模型沿着新假设往下推。结果出来以后，我们有时讨论哪里算错了，有时讨论一开始的问题是不是就问错了。</p>
 <p><strong>对我来说，以逻辑推导为主要手段的研究，做起来已经很像一门实验科学。</strong></p>
 <p>变化最大的是我愿意尝试哪些事。一条假设有点可疑，改掉它就意味着重做后面几十页推导。过去，我很可能根本没有能力做这个比较。现在我可以要求模型重推，然后把两套结果摆在一起，看看哪些结论跟着假设变了，哪些留了下来。</p>
-<p>当然，模型推十遍，每遍都同意我，也不能算证明。<a href="https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/papers/III/paper.tex#L535-L552">第三篇</a>的早期稿里，我们以为给定各人的购买上限，开盘量就能决定最后成交多少。复核时才发现，老买家可能恰好在新买家入场时买满，给另一位买家留下同价增购的机会。我们构造了<a href="https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/papers/III/paper.tex#L3696-L3750">四位买家的反例</a>。开盘量和上限不动，只改后来的一笔增购，就得到不同的终端总量。<a href="https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/checks/III/check_entry_blocks.py">算出几个数</a>只是开始，还得证明这些交易确实可行，任何一位买家单方面改变选择都不能获益。</p>
+<p>当然，模型推十遍，每遍都同意我，也不能算证明。<a href="read-III.zh.html#page-1">第三篇</a>的早期稿里，我们以为给定各人的购买上限，开盘量就能决定最后成交多少。复核时才发现，老买家可能恰好在新买家入场时买满，给另一位买家留下同价增购的机会。我们构造了<a href="read-III.zh.html#page-52">四位买家的反例</a>。开盘量和上限不动，只改后来的一笔增购，就得到不同的终端总量。<a href="https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/checks/III/check_entry_blocks.py">算出几个数</a>只是开始，还得证明这些交易确实可行，任何一位买家单方面改变选择都不能获益。</p>
 <p>如果推导和证明可以大量交给模型，人最应该花心思的地方在哪里？我现在最看重两件事。问题本身值不值得问，以及凭什么觉得选的这个方法能解决它。</p>
 <p>比如最近重新考虑前两篇论文的结构时，我希望找到一个足够简单、从市场直觉就能引出来的工具定理，用它推出一系列结果。这里有个很容易陷进去的地方。你把目标结论告诉模型，它可以一路补引理、补条件，哪里接不上就再补一点。最后证明接上了，读者还是不知道，当初看到了市场里的什么现象，才会猜到背后有这么一个数学结构。</p>
 <p>我想要的恰好是最初那张图像。比如一笔交易同时改变现金和持仓，这两条变化轨迹有没有可能是同一个几何对象的不同投影？如果这个猜想有用，它应该帮助我们重新看懂已知结果，最好还能带我们找到原来没想到的问题。这是我们正在试的方向。</p>
@@ -57,7 +57,7 @@
 <p>坦白说，我对学术界靠署名排座次这件事一直很反感。就拿市场时钟来说，物理类比是我提的，怀疑它出了问题的也是我。把零碎想法写成方程、换掉假设以后再把推导做一遍，主要靠模型。哪一步最关键？少了其中哪一步，我们还能得到今天的结果？我没法给它们各打一个分，也不觉得打这个分对理解研究有什么帮助。</p>
 <p>可一旦要按这些分数分配职位、经费和声誉，大家就有理由争了。</p>
 <p>眼下尤其尴尬。假如一家期刊不接受 AI 署名，最后署名的只能是人。读者看到一个人独立署名，怎么知道研究里起主要作用的究竟是谁？如果对合作过程闭口不谈，成果带来的好处却可以全归到自己名下，那么在竞争激烈的环境里，沉默甚至可能是个人利益最大化的选择。我觉得这很可悲。</p>
-<p>我现在已经离开学术界，这几篇工作论文也没打算投期刊。我有余地按自己的想法处理。<a href="https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/docs/CONTRIBUTIONS.md">第一篇由我单独署名</a>，文末说明 Astra 主导了数学工作。第二至第五篇，我把 GPT-6.3 Astra 放在第一位，自己做通讯作者。我选了问题，参与构造方法，读过全文，检查了结论，也来来回回改了很多遍。我觉得这个通讯作者我当得起。文中的主张、证明、计算、引用和后续更正，都由我负责。<a href="https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/docs/STATUS.md">独立评审尚未完成</a>。</p>
+<p>我现在已经离开学术界，这几篇工作论文也没打算投期刊。我有余地按自己的想法处理。<a href="https://github.com/Siyuan-chat/generalized-price-coordinates/blob/main/docs/CONTRIBUTIONS.zh-CN.md">第一篇由我单独署名</a>，文末说明 Astra 主导了数学工作。第二至第五篇，我把 GPT-6.3 Astra 放在第一位，自己做通讯作者。我选了问题，参与构造方法，读过全文，检查了结论，也来来回回改了很多遍。我觉得这个通讯作者我当得起。文中的主张、证明、计算、引用和后续更正，都由我负责。<a href="https://github.com/Siyuan-chat/generalized-price-coordinates/blob/main/docs/STATUS.zh-CN.md">独立评审尚未完成</a>。</p>
 <p>这个排法也有它说不清楚的地方。光看论文首页，你不会知道最初一起讨论量价和市场时钟的是更早的模型。你也看不出，是谁先觉得价格恢复的假设有问题，谁把改过的方程重新推了一遍。</p>
 <p>真要在论文旁边多留一份东西，我愿意把它写得像一本实验记录。让后来的人看得见，当时究竟想弄明白什么，为什么选了这条路，在哪一步差点走偏，又凭什么改了主意。</p>
 <p>比如我最希望留下来的，是我们曾经停下来问过的那句话。</p>
@@ -69,6 +69,6 @@
 <p><strong>ChatGPT</strong> 通过语音访谈提问和追问。<strong>Codex</strong> 根据访谈、既往研究对话及论文材料组织全文，选取算例，核对数据与出处，执笔写成第一人称叙述。文中的“我”指 Siyuan Ye。具体措辞、段落安排和部分衔接性判断由 Codex 拟写。</p>
 <h3>文中回顾的研究</h3>
 <p><strong>Siyuan Ye</strong> 提出用交易所需的股数和金额度量价格变化，选择研究问题，提出并修正市场机制假设，审读论文、检查结论并决定研究取舍。他对五篇工作论文的主张、证明、计算、引用和更正承担责任。</p>
-<p>据 Siyuan Ye 回忆，<strong>GPT-6.2</strong> 参与了早期量价关系、广义坐标和市场时钟的讨论，将零散直觉写成方程，并在恢复机制改变后重新推导。<strong>GPT-6.3 Astra</strong> 在后续 GPC 研究中承担了主要的数学推导、证明构造、数值核验和论文起草工作，也参与提出假设、设计对照。各篇分别记录的贡献见<a href="https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/docs/CONTRIBUTIONS.md">五篇论文的贡献说明</a>。</p>
+<p>据 Siyuan Ye 回忆，<strong>GPT-6.2</strong> 参与了早期量价关系、广义坐标和市场时钟的讨论，将零散直觉写成方程，并在恢复机制改变后重新推导。<strong>GPT-6.3 Astra</strong> 在后续 GPC 研究中承担了主要的数学推导、证明构造、数值核验和论文起草工作，也参与提出假设、设计对照。各篇分别记录的贡献见<a href="https://github.com/Siyuan-chat/generalized-price-coordinates/blob/main/docs/CONTRIBUTIONS.zh-CN.md">五篇论文的贡献说明</a>。</p>
 <p><strong>Gemini</strong> 审读英文稿并提出数学异议。<strong>Codex</strong> 整合修订，逐项对照原证明复核异议，运行数值检查并核对成稿。</p>
-</main></html>
+</main><footer><h3>继续阅读</h3><p><a href="read-I.zh.html">GPC I</a> · <a href="read-III.zh.html#page-52">GPC III · 四位买家的反例</a> · <a href="https://github.com/Siyuan-chat/generalized-price-coordinates/blob/main/docs/CONTRIBUTIONS.zh-CN.md">逐篇署名与贡献</a> · <a href="index.zh.html">研究主页</a></p><h3>访谈引用的 LaTeX 源码快照</h3><p><a href="https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/papers/I/paper.tex#L1028-L1035">GPC I · 第 10 页</a> · <a href="https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/papers/I/paper.tex#L426-L434">GPC I · 第 12 页</a> · <a href="https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/papers/I/paper.tex#L2594-L2635">GPC I · 第 31 页</a> · <a href="https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/papers/III/paper.tex#L535-L552">GPC III · 第 1 页</a> · <a href="https://github.com/Siyuan-chat/generalized-price-coordinates/blob/056666c19ec92264f504b9d18705967cfa309616/papers/III/paper.tex#L3696-L3750">GPC III · 第 52 页</a></p></footer></html>

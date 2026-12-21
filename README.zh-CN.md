@@ -1,12 +1,22 @@
 # 广义价格坐标
 
-**人机合作访谈** · [当推导可以交给 AI，研究者还要做什么？](docs/MEMO.zh-CN.md)
-
-**[研究主页](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html)** · [English](README.md) · 简体中文
-
 **推动价格变动，需要多少交易？**
 
 两个市场的报价都从 100 美元涨到 110 美元。如果连续扫单期间没有补单，且每上涨一美元分别要买入 30 股和 60 股，那么两边的成交均价都是 105 美元，但需要的资金分别是 31,500 美元和 63,000 美元。
+
+**[研究主页](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html)** · [English](README.md) · 简体中文
+
+[阅读论文](#五篇工作论文) · [结果与证据](docs/RESULTS_AND_EVIDENCE.zh-CN.md)
+
+---
+
+**研究访谈** · **[当推导可以交给 AI，研究者还要做什么？](docs/MEMO.zh-CN.md)**
+
+交易停了，模型里的价格为什么还会自己往回走？Siyuan Ye 回顾了他和 AI 如何修改假设、重做推导，以及为什么做起金融数学研究，竟让他找回了在化学实验室做实验的感觉。
+
+[English](docs/MEMO.md) · [简体中文](docs/MEMO.zh-CN.md) · [逐篇署名与贡献](docs/CONTRIBUTIONS.zh-CN.md)
+
+---
 
 [GPC I–V 精修版 · 39 课中英文视频](video/README.zh-CN.md) · [本地研究主页](site/README.zh-CN.md) · [研究脉络](docs/RESEARCH_MAP.zh-CN.md) · [数值复验](REPRODUCE.zh-CN.md) · [Lean 证明](formal/README.zh-CN.md)
 
