@@ -121,3 +121,10 @@ $('#search').oninput=e=>{
 };
 document.onkeydown=e=>{if(e.key==='Escape')menu(false);if((e.ctrlKey||e.metaKey)&&e.key==='f'){e.preventDefault();menu(true);$('#search').focus()}};
 go(+location.hash.slice(6)||1,0,false);
+// Preserve an explicit paper link when changing viewport width reflows the sheets.
+let readerWidth=innerWidth;
+window.addEventListener('resize',()=>{
+ if(innerWidth===readerWidth)return;
+ readerWidth=innerWidth;
+ if(alignedTop!==null)go(at,0,false);
+});

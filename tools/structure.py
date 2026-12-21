@@ -1,6 +1,7 @@
 """Check both extracted distributions without requiring an HTTP server."""
 from collections import defaultdict
 from html.parser import HTMLParser
+import json
 import posixpath
 import re
 from urllib.parse import unquote, urlsplit
@@ -15,6 +16,12 @@ class Page(HTMLParser):
         super().__init__()
         self.ids, self.links, self.sections = set(), [], []
         self.feed(path.read_text())
+        # reader.js creates these anchors from the embedded paper at runtime.
+        reader = re.fullmatch(r'read-([IV]+)(?:\.zh)?\.html', path.name)
+        if reader:
+            data = path.with_name('pages-' + reader[1] + '.js').read_text()
+            _, sheets = json.loads(data.split('=', 1)[1].strip().rstrip(';'))
+            self.ids.update(f'page-{i+1}' for i in range(len(sheets)))
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)

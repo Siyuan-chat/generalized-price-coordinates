@@ -1,18 +1,28 @@
 # Generalized Price Coordinates
 
-**Human-AI research interview** · [When AI Can Do the Derivations, What Is Left for the Researcher?](docs/MEMO.md)
-
-**[Research website](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html)** · English · [简体中文](README.zh-CN.md)
-
-[Read the papers](#working-papers) · [Results and evidence](docs/RESULTS_AND_EVIDENCE.md) · [Status](docs/STATUS.md) · [Versions](docs/VERSIONS.md) · [Local site](site/README.md) · [GPC I–V · 39 revised lessons in English and Mandarin](video/README.md)
-
-Open the [home page](site/index.html) after extraction. The [site guide](site/README.md) also explains how to build a standalone reading edition.
-
 **How much trading does a price move require?**
 
 Two markets can quote the same price and require different amounts of cash to move it by one tick. These five papers ask what we can learn by measuring a price move in shares and cash, and what else we need to know about the market.
 
-[Human–AI collaboration](docs/CONTRIBUTIONS.md) · [Research map](docs/RESEARCH_MAP.md) · [All five citations](references.bib) · [Lean proofs](formal/THEOREMS.md) · [Numerical checks](REPRODUCE.md)
+**[Research website](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html)** · English · [简体中文](README.zh-CN.md)
+
+[Read the papers](#working-papers) · [Results and evidence](docs/RESULTS_AND_EVIDENCE.md)
+
+---
+
+**Research interview** · **[When AI Can Do the Derivations, What Is Left for the Researcher?](docs/MEMO.md)**
+
+Why did the price in our model drift back on its own after trading stopped? Siyuan Ye recalls how he and AI revisited the assumption behind that result, and why working through proofs began to feel like running experiments in his old chemistry lab.
+
+[English](docs/MEMO.md) · [简体中文](docs/MEMO.zh-CN.md) · [Authorship and contributions by paper](docs/CONTRIBUTIONS.md)
+
+---
+
+[Status](docs/STATUS.md) · [Versions](docs/VERSIONS.md) · [Local site](site/README.md) · [GPC I–V · 39 revised lessons in English and Mandarin](video/README.md)
+
+[Research map](docs/RESEARCH_MAP.md) · [All five citations](references.bib) · [Lean proofs](formal/THEOREMS.md) · [Numerical checks](REPRODUCE.md)
+
+Open the [home page](site/index.html) after extraction. The [site guide](site/README.md) also explains how to build a standalone reading edition.
 
 <!-- lessons -->
 ## Watch the five films
