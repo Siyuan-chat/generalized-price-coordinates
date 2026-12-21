@@ -15,3 +15,5 @@ GPT-6.3 Astra is the AI collaborator designation used in these manuscripts. It i
 | V | GPT-6.3 Astra, Siyuan Ye | Mathematical development and drafting. |
 
 The statements in I–IV also credit the AI collaborator with proof development, numerical implementation and drafting. I retains this disclosure under a sole human byline. The RC3 title pages of II–V identify Siyuan Ye as corresponding author. V credits mathematical development and drafting to GPT-6.3 Astra without assigning individual proof steps. See the author contributions at the end of each manuscript.
+
+GPT-6.2 participated in the early discussions of price, volume and the market clock. Gemini reviewed the manuscripts and raised mathematical questions. Codex integrated revisions, evaluated objections and ran checks. See the [research interview](MEMO.md).

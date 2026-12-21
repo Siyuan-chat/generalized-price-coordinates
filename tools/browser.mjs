@@ -104,7 +104,7 @@ try{
   await call('Page.enable');
   result.version=(await call('Browser.getVersion')).product;
   const html=fs.readdirSync(dir).filter(f=>f.endsWith('.html')).sort();
-  assert.equal(html.length,24);
+  assert.equal(html.length,26);
   for(const name of html){
     await size(390);
     await go(name+(name.startsWith('read-')?'#page-1':''));

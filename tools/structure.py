@@ -36,7 +36,7 @@ def validate(root, paths, light=False):
     docs = {p for p in paths if p.endswith('.md')}
     graph = defaultdict(set)
     replay = '重剪回看.html'
-    require(len(pages) == (24 if light else 25), 'unexpected page count')
+    require(len(pages) == (26 if light else 27), 'unexpected page count')
     require((replay in pages) == (not light), 'replay belongs only in the full edition')
     if not light:
         links = pages[replay].links
@@ -51,6 +51,8 @@ def validate(root, paths, light=False):
     counts = {'html': 0, 'markdown': 0}
 
     def add(path, url):
+        if posixpath.basename(path) in ("memo.html", "memo.zh.html") and url.startswith(("https://github.com/Siyuan-chat/generalized-price-coordinates/blob/", "https://github.com/Siyuan-chat/market-crash-reachability/blob/")):
+            return
         u = urlsplit(url)
         if path in docs and u.scheme in ('http', 'https', 'mailto'):
             return
@@ -85,7 +87,7 @@ def validate(root, paths, light=False):
 
     for lang in ('', '.zh'):
         home = prefix + 'index' + lang + '.html'
-        names = {prefix + n + lang + '.html' for n in ('index', 'verification', *PAPERS)}
+        names = {prefix + n + lang + '.html' for n in ('index', 'verification', 'memo', *PAPERS)}
         names.update(prefix + 'read-' + i + lang + '.html' for i in PAPERS)
         require(names <= pages.keys() and names - {home} <= graph[home], home)
         require(all(home in reach(p, names) for p in names), f'no way home: {lang}')

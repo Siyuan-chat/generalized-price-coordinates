@@ -1,5 +1,7 @@
 # Generalized Price Coordinates
 
+**Human-AI research interview** · [When AI Can Do the Derivations, What Is Left for the Researcher?](docs/MEMO.md)
+
 **[Research website](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html)** · English · [简体中文](README.zh-CN.md)
 
 [Read the papers](#working-papers) · [Results and evidence](docs/RESULTS_AND_EVIDENCE.md) · [Status](docs/STATUS.md) · [Versions](docs/VERSIONS.md) · [Local site](site/README.md) · [GPC I–V · 39 revised lessons in English and Mandarin](video/README.md)

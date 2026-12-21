@@ -24,9 +24,11 @@ class Page(HTMLParser):
             self.authors.append(a['content'])
 
 pages = {p.resolve(): Page(p) for p in Path('site').glob('*.html')}
-assert len(pages) == 24
+assert len(pages) == 26
 for path, page in pages.items():
     for link in page.links:
+        if path.name in ("memo.html", "memo.zh.html") and link.startswith(("https://github.com/Siyuan-chat/generalized-price-coordinates/blob/", "https://github.com/Siyuan-chat/market-crash-reachability/blob/")):
+            continue
         name, _, fragment = link.partition('#')
         target = (path.parent / name).resolve() if name else path
         assert target.is_file() and Path.cwd() in target.parents, link

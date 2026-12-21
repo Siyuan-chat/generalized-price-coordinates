@@ -3,7 +3,7 @@
 @@header@@<main class="wrap">
 <div class="hero"><div><small class="kicker">数理金融　/　工作论文</small><h1>广义<br/>价格坐标</h1>
 <p class="lead">推动价格变动，需要多少交易？</p><p>两个市场的报价可能相同。要让报价上移一档，所需资金却可能相差很大。</p>
-<div class="actions"><a class="btn dark" href="#papers">浏览论文 ↓</a><a class="btn" href="#films">▶ 观看 GPC I · 05:34</a><a class="btn" href="#films-ii">▶ 观看 GPC II · 03:20</a><a class="btn" href="#films-iii">▶ 观看 GPC III · 03:30</a><a class="btn" href="#films-iv">▶ 观看 GPC IV · 03:24</a><a class="btn" href="#films-v">▶ 观看 GPC V · 03:32</a></div>
+<p><a class="credit" href="memo.zh.html">人机合作访谈 · 当推导可以交给 AI，研究者还要做什么？ ↗</a></p><div class="actions"><a class="btn dark" href="#papers">浏览论文 ↓</a><a class="btn" href="#films">▶ 观看 GPC I · 05:34</a><a class="btn" href="#films-ii">▶ 观看 GPC II · 03:20</a><a class="btn" href="#films-iii">▶ 观看 GPC III · 03:30</a><a class="btn" href="#films-iv">▶ 观看 GPC IV · 03:24</a><a class="btn" href="#films-v">▶ 观看 GPC V · 03:32</a></div>
 <a class="credit" href="#people">Siyuan Ye · 研究方向　/　GPT-6.3 Astra · 数学推导与起草 ↘</a></div>
 <figure><svg aria-label="价格变动幅度和深度对现金需求的影响" id="plot" role="img" viewbox="0 0 520 340"></svg>
 <figcaption><small>图 01　/　从 100 美元涨到 110 美元</small><label>深度 <input id="depth" max="100" min="10" step="5" type="range" value="60"/><output id="d"></output> 股／美元</label><div aria-live="polite" id="value"></div></figcaption></figure></div>

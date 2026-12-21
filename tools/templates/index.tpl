@@ -2,7 +2,7 @@
 @@header@@<main class=wrap>
 <div class=hero><div><small class=kicker>Mathematical finance &nbsp; / &nbsp; Working papers</small><h1>Generalized<br>Price Coordinates</h1>
 <p class=lead>How much trading does a price move require?</p><p>Two markets can quote the same price. Moving it by one tick can take very different amounts of cash.</p>
-<div class=actions><a class="btn dark" href=#papers>Explore papers ↓</a><a class=btn href=#films>▶ Watch GPC I · 06:08</a><a class="btn" href="#films-ii">▶ Watch GPC II · 03:28</a><a class="btn" href="#films-iii">▶ Watch GPC III · 03:32</a><a class="btn" href="#films-iv">▶ Watch GPC IV · 03:31</a><a class="btn" href="#films-v">▶ Watch GPC V · 03:30</a></div>
+<p><a class="credit" href="memo.html">Human-AI research interview · When AI Can Do the Derivations, What Is Left for the Researcher? ↗</a></p><div class="actions"><a class="btn dark" href=#papers>Explore papers ↓</a><a class=btn href=#films>▶ Watch GPC I · 06:08</a><a class="btn" href="#films-ii">▶ Watch GPC II · 03:28</a><a class="btn" href="#films-iii">▶ Watch GPC III · 03:32</a><a class="btn" href="#films-iv">▶ Watch GPC IV · 03:31</a><a class="btn" href="#films-v">▶ Watch GPC V · 03:30</a></div>
 <a class=credit href=#people>Siyuan Ye · Research direction &nbsp; / &nbsp; GPT-6.3 Astra · Mathematics &amp; drafting ↘</a></div>
 <figure><svg id=plot viewBox="0 0 520 340" role=img aria-label="Cash required as the price move and book depth increase"></svg>
 <figcaption><small>Fig. 01 &nbsp; / &nbsp; A move from $100 to $110</small><label>Depth <input id=depth type=range min=10 max=100 step=5 value=60><output id=d></output> shares/$</label><div id=value aria-live=polite></div></figcaption></figure></div>

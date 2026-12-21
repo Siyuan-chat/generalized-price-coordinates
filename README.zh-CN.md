@@ -1,5 +1,7 @@
 # 广义价格坐标
 
+**人机合作访谈** · [当推导可以交给 AI，研究者还要做什么？](docs/MEMO.zh-CN.md)
+
 **[研究主页](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html)** · [English](README.md) · 简体中文
 
 **推动价格变动，需要多少交易？**
