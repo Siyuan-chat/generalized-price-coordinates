@@ -33,7 +33,7 @@ Five overviews · [Captions and examples](video/README.md)
 
 **06:08** · [Download MP4](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/I/GPC-I-Overview.mp4) · [Captions](video/I/GPC-I-Overview.en.vtt)
 
-https://github.com/user-attachments/assets/7890bb1c-54c0-479f-9420-919e1a602dce
+https://github.com/user-attachments/assets/d566fe23-1f37-4d87-8404-ec974d210b25
 
 0:00 The budget · 1:02 Generalized coordinates · 2:05 Market microstructure · 3:59 Necessary balances · 5:53 The answer
 
@@ -41,7 +41,7 @@ https://github.com/user-attachments/assets/7890bb1c-54c0-479f-9420-919e1a602dce
 
 **03:28** · [Download MP4](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/II/GPC-II-Overview.mp4) · [Captions](video/II/GPC-II-Overview.en.vtt)
 
-https://github.com/user-attachments/assets/855bbb84-841c-490f-8d70-86f0043536f0
+https://github.com/user-attachments/assets/3ba3cef8-7c6b-4e78-b539-abe992d3f726
 
 0:00 Two ledgers · 0:58 Read prices in shares · 1:51 Circulation per unit area · 2:35 Trading time by direction · 3:12 Which constraint binds?
 
@@ -49,7 +49,7 @@ https://github.com/user-attachments/assets/855bbb84-841c-490f-8d70-86f0043536f0
 
 **03:32** · [Download MP4](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/III/GPC-III-Overview.mp4) · [Captions](video/III/GPC-III-Overview.en.vtt)
 
-https://github.com/user-attachments/assets/8eb6f4fa-9572-4e14-b959-439ba07c9804
+https://github.com/user-attachments/assets/7e0bc3ed-b17f-4474-aa7b-04b1c857460c
 
 0:00 One price, five buyers · 0:50 Rivals as the price coordinate · 1:39 Entry and saturation · 2:26 First contact · 3:22 Recalculate the opening
 
@@ -57,7 +57,7 @@ https://github.com/user-attachments/assets/8eb6f4fa-9572-4e14-b959-439ba07c9804
 
 **03:31** · [Download MP4](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/IV/GPC-IV-Overview.mp4) · [Captions](video/IV/GPC-IV-Overview.en.vtt)
 
-https://github.com/user-attachments/assets/53b2be63-f3a6-4205-b259-a92da6b5e059
+https://github.com/user-attachments/assets/2764379d-0387-4df3-bac8-b095ec0b9127
 
 0:00 Opening balance · 0:35 The value of early fills · 1:31 The outside order · 2:23 Three regimes · 3:23 A jump at zero
 
@@ -65,7 +65,7 @@ https://github.com/user-attachments/assets/53b2be63-f3a6-4205-b259-a92da6b5e059
 
 **03:30** · [Download MP4](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/V/GPC-V-Overview.mp4) · [Captions](video/V/GPC-V-Overview.en.vtt)
 
-https://github.com/user-attachments/assets/61e84e8a-ad59-4be4-8e8f-d53b9552120d
+https://github.com/user-attachments/assets/8e87c5ea-8f7f-4919-8dac-ea3acc71338d
 
 0:00 Four times the order · 0:43 Count the active accounts · 1:41 Small needs after a reset · 2:47 Changing the class changes the answer · 3:22 Who traded last time?
 
