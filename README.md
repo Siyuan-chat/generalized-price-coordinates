@@ -1,5 +1,7 @@
 # Generalized Price Coordinates
 
+**Human-AI research interview** · [When AI Can Do the Derivations, What Is Left for the Researcher?](docs/MEMO.md)
+
 **[Research website](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html)** · English · [简体中文](README.zh-CN.md)
 
 [Read the papers](#working-papers) · [Results and evidence](docs/RESULTS_AND_EVIDENCE.md) · [Status](docs/STATUS.md) · [Versions](docs/VERSIONS.md) · [Local site](site/README.md) · [GPC I–V · 39 revised lessons in English and Mandarin](video/README.md)
@@ -13,21 +15,54 @@ Two markets can quote the same price and require different amounts of cash to mo
 [Human–AI collaboration](docs/CONTRIBUTIONS.md) · [Research map](docs/RESEARCH_MAP.md) · [All five citations](references.bib) · [Lean proofs](formal/THEOREMS.md) · [Numerical checks](REPRODUCE.md)
 
 <!-- lessons -->
-## Video lectures
+## Watch the five films
 
 Five overviews · [Captions and examples](video/README.md)
 
+### I · What does a price move cost?
+
+**06:08** · [Download MP4](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/I/GPC-I-Overview.mp4) · [Captions](video/I/GPC-I-Overview.en.vtt)
+
+https://github.com/user-attachments/assets/7890bb1c-54c0-479f-9420-919e1a602dce
+
+0:00 The budget · 1:02 Generalized coordinates · 2:05 Market microstructure · 3:59 Necessary balances · 5:53 The answer
+
+### II · When is a round trip safe?
+
+**03:28** · [Download MP4](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/II/GPC-II-Overview.mp4) · [Captions](video/II/GPC-II-Overview.en.vtt)
+
+https://github.com/user-attachments/assets/855bbb84-841c-490f-8d70-86f0043536f0
+
+0:00 Two ledgers · 0:58 Read prices in shares · 1:51 Circulation per unit area · 2:35 Trading time by direction · 3:12 Which constraint binds?
+
+### III · Who fails to fill after a cut?
+
+**03:32** · [Download MP4](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/III/GPC-III-Overview.mp4) · [Captions](video/III/GPC-III-Overview.en.vtt)
+
+https://github.com/user-attachments/assets/8eb6f4fa-9572-4e14-b959-439ba07c9804
+
+0:00 One price, five buyers · 0:50 Rivals as the price coordinate · 1:39 Entry and saturation · 2:26 First contact · 3:22 Recalculate the opening
+
+### IV · Why can a tiny order force four shares out?
+
+**03:31** · [Download MP4](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/IV/GPC-IV-Overview.mp4) · [Captions](video/IV/GPC-IV-Overview.en.vtt)
+
+https://github.com/user-attachments/assets/53b2be63-f3a6-4205-b259-a92da6b5e059
+
+0:00 Opening balance · 0:35 The value of early fills · 1:31 The outside order · 2:23 Three regimes · 3:23 A jump at zero
+
+### V · Stable exponents of market impact
+
+**03:30** · [Download MP4](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/V/GPC-V-Overview.mp4) · [Captions](video/V/GPC-V-Overview.en.vtt)
+
+https://github.com/user-attachments/assets/61e84e8a-ad59-4be4-8e8f-d53b9552120d
+
+0:00 Four times the order · 0:43 Count the active accounts · 1:41 Small needs after a reset · 2:47 Changing the class changes the answer · 3:22 Who traded last time?
+
+## Watch by section
+
 | Lesson | English | 中文 |
 |:---|:---:|:---:|
-| **I**　What does a price move cost? | [▶ 06:08](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=I&film=0#films) | [▶ 05:34](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=I&film=0#films) |
-| **II**　When is a round trip safe? | [▶ 03:28](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=II&film=0#films-ii) | [▶ 03:20](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=II&film=0#films-ii) |
-| **III**　Who fails to fill after a cut? | [▶ 03:32](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=III&film=0#films-iii) | [▶ 03:30](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=III&film=0#films-iii) |
-| **IV**　Why can a tiny order force four shares out? | [▶ 03:31](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=IV&film=0#films-iv) | [▶ 03:24](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=IV&film=0#films-iv) |
-| **V**　Stable exponents of market impact | [▶ 03:30](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=V&film=0#films-v) | [▶ 03:32](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=V&film=0#films-v) |
-
-<details>
-<summary>Show all 34 individual lessons</summary>
-
 | **I.1**　From budget to price | [▶ 03:50](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=I&film=1#films) | [▶ 03:05](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=I&film=1#films) |
 | **I.2**　Depth and the two coordinates | [▶ 03:35](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=I&film=2#films) | [▶ 02:54](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=I&film=2#films) |
 | **I.3**　Optimal execution | [▶ 02:58](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=I&film=3#films) | [▶ 02:19](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=I&film=3#films) |
@@ -63,7 +98,6 @@ Five overviews · [Captions and examples](video/README.md)
 | **V.7**　Testing powers against trading rules | [▶ 01:51](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=V&film=7#films-v) | [▶ 01:42](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=V&film=7#films-v) |
 | **V.8**　Simulations and published curves | [▶ 02:13](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=V&film=8#films-v) | [▶ 01:58](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=V&film=8#films-v) |
 
-</details>
 <!-- /lessons -->
 
 ## Working papers

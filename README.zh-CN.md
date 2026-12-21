@@ -1,5 +1,7 @@
 # 广义价格坐标
 
+**人机合作访谈** · [当推导可以交给 AI，研究者还要做什么？](docs/MEMO.zh-CN.md)
+
 **[研究主页](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html)** · [English](README.md) · 简体中文
 
 **推动价格变动，需要多少交易？**
@@ -11,21 +13,54 @@
 完整仓库解压后打开[中文首页](site/index.zh.html)。只需论文与证据时，可按[网站构建说明](site/README.zh-CN.md)生成独立的轻量阅读包。
 
 <!-- lessons -->
-## 双语视频课程
+## 五篇概览
 
 五篇概览 · [字幕与算例](video/README.zh-CN.md)
 
+### I · 推动价格需要多少钱？
+
+**05:34** · [下载原片](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/I/GPC-I-Overview.zh.mp4) · [字幕](video/I/GPC-I-Overview.zh.vtt)
+
+https://github.com/user-attachments/assets/e9375faf-50c4-441a-b237-2e98079c6d8d
+
+0:00 预算问题 · 0:59 广义坐标 · 1:56 市场微观结构 · 3:41 两个必要的余额 · 5:21 回到预算
+
+### II · 什么样的往返交易才安全？
+
+**03:20** · [下载原片](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/II/GPC-II-Overview.zh.mp4) · [字幕](video/II/GPC-II-Overview.zh.vtt)
+
+https://github.com/user-attachments/assets/9e0d5cf6-d916-4861-bf58-ce2f16ddd2a9
+
+0:00 报价与持仓 · 0:57 把报价变动换算成股数 · 1:49 单位面积环流 · 2:27 每个方向分到多少时间？ · 3:05 先核对交易约束
+
+### III · 收紧上限，谁会买不满？
+
+**03:30** · [下载原片](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/III/GPC-III-Overview.zh.mp4) · [字幕](video/III/GPC-III-Overview.zh.vtt)
+
+https://github.com/user-attachments/assets/90a697ce-bf96-40ae-b392-08558e1fc9cc
+
+0:00 五位买家，一个价格 · 0:48 用对手购买量度量价格变化 · 1:38 进场与买满 · 2:25 首次触及购买上限 · 3:21 重新求解开场量
+
+### IV · 微小订单为何触发四股抛售？
+
+**03:24** · [下载原片](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/IV/GPC-IV-Overview.zh.mp4) · [字幕](video/IV/GPC-IV-Overview.zh.vtt)
+
+https://github.com/user-attachments/assets/bdae0643-8a8e-4d52-a1d1-7730d39460ec
+
+0:00 初始资产负债表 · 0:35 较早成交的价值 · 1:28 外部卖单先成交 · 2:19 三种结果 · 3:16 零点的跳跃
+
+### V · 市场冲击的稳定指数
+
+**03:32** · [下载原片](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/V/GPC-V-Overview.zh.mp4) · [字幕](video/V/GPC-V-Overview.zh.vtt)
+
+https://github.com/user-attachments/assets/24f72c3a-f46f-4bf1-b605-cefdce7651f5
+
+0:00 订单变成四倍 · 0:43 数一数活跃账户 · 1:41 恢复后的小额需求 · 2:46 限制合同或成本类型，结论会变 · 3:23 上一次谁成交了？
+
+## 按章节观看
+
 | 课程 | 中文 | English |
 |:---|:---:|:---:|
-| **I**　推动价格需要多少钱？ | [▶ 05:34](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=I&film=0#films) | [▶ 06:08](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=I&film=0#films) |
-| **II**　什么样的往返交易才安全？ | [▶ 03:20](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=II&film=0#films-ii) | [▶ 03:28](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=II&film=0#films-ii) |
-| **III**　收紧上限，谁会买不满？ | [▶ 03:30](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=III&film=0#films-iii) | [▶ 03:32](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=III&film=0#films-iii) |
-| **IV**　微小订单为何触发四股抛售？ | [▶ 03:24](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=IV&film=0#films-iv) | [▶ 03:31](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=IV&film=0#films-iv) |
-| **V**　市场冲击的稳定指数 | [▶ 03:32](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=V&film=0#films-v) | [▶ 03:30](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=V&film=0#films-v) |
-
-<details>
-<summary>展开 34 节分课</summary>
-
 | **I.1**　从预算反推价格 | [▶ 03:05](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=I&film=1#films) | [▶ 03:50](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=I&film=1#films) |
 | **I.2**　订单簿深度与两种坐标 | [▶ 02:54](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=I&film=2#films) | [▶ 03:35](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=I&film=2#films) |
 | **I.3**　最优执行 | [▶ 02:19](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=I&film=3#films) | [▶ 02:58](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=I&film=3#films) |
@@ -61,7 +96,6 @@
 | **V.7**　用交易规则检验幂律 | [▶ 01:42](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=V&film=7#films-v) | [▶ 01:51](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=V&film=7#films-v) |
 | **V.8**　模拟与已发表的曲线 | [▶ 01:58](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=V&film=8#films-v) | [▶ 02:13](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=V&film=8#films-v) |
 
-</details>
 <!-- /lessons -->
 
 ## 五篇工作论文
