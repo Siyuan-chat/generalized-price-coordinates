@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.712
+Can a trading rule exclude a proposed power law over a finite range? First fix how we measure the response.
+
+2
+00:00:05.982 --> 00:00:12.883
+Reset to the same state for each quantity. Use the same baseline, sign convention and observation time.
+
+3
+00:00:13.423 --> 00:00:21.574
+Try a linear response. At quantities one and four the responses are one and four. Divide each by the square root of its quantity. We get one and two.
+
+4
+00:00:21.844 --> 00:00:28.818
+The midpoint of one and two is one point five. Use it as the coefficient. Each end is half a unit away.
+
+5
+00:00:29.358 --> 00:00:37.345
+Divide that half by one point five. Even the best fit has a worst relative error of one third.
+
+6
+00:00:37.615 --> 00:00:43.272
+In general, subtract the smallest ratio from the largest, then divide by their sum.
+
+7
+00:00:43.542 --> 00:00:51.076
+A tighter tolerance rules out this fit. To rule out the power itself, every allowed scenario must fail.
+
+8
+00:00:51.616 --> 00:00:56.730
+Consider a Paris call auction. Some additional quantity may trade before the clearing price changes at all.
+
+9
+00:00:57.000 --> 00:01:05.531
+Beyond that threshold, extra sell orders and displaced buy orders both absorb demand. Flat combined density gives a linear response in excess quantity.
+
+10
+00:01:06.071 --> 00:01:14.412
+For signed comparisons, suppose the price derivative is convex. Widening a centered interval cannot lower the average slope. It can stay the same.
+
+11
+00:01:14.682 --> 00:01:21.330
+With common feasible states and fair signs, quadrupling quantity then at least quadruples the response.
+
+12
+00:01:21.870 --> 00:01:30.720
+For a single active range in Uniswap version three, the terminal log price move has an explicit logarithmic formula in raw token units.
+
+13
+00:01:30.990 --> 00:01:38.969
+Check the next step boundary and the price limit first. Crossing either can invalidate the single step calculation.

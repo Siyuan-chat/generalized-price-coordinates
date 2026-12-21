@@ -1,0 +1,65 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:08.841
+Two dealers see the same quote after different trading histories. One market may recover faster over the next minute.
+
+2
+00:00:09.111 --> 00:00:14.973
+The visible quote does not identify the state. We keep the underlying memory variables in a separate vector.
+
+3
+00:00:15.513 --> 00:00:21.619
+Trading changes that state through a response map. Between trades, an internal drift draws the state back toward zero.
+
+4
+00:00:21.889 --> 00:00:30.761
+Read the quote displacement from the state. Take its dot product with the trading rate. Multiply stock by stock and add to get relative cost per unit time.
+
+5
+00:00:31.301 --> 00:00:39.537
+Assume positive recovery and convergence to zero without trading. Near zero, a stability function decreases along this passive motion.
+
+6
+00:00:39.807 --> 00:00:47.162
+Again we allow every finite horizon. Suppose a trade from zero has negative relative cost but leaves inventory.
+
+7
+00:00:47.702 --> 00:00:54.931
+Wait until the state is small. Then spread the opposite trade over a long enough interval. The extra cost cannot erase the entire gain.
+
+8
+00:00:55.471 --> 00:01:03.732
+This lets us test all paths starting from zero. How much cash could a trader still extract from any other state?
+
+9
+00:01:04.002 --> 00:01:13.434
+Suppose future costs are three, minus two, or zero if we do nothing. Change the signs. The most we can withdraw here is two. In general take the supremum.
+
+10
+00:01:13.974 --> 00:01:20.024
+The amount stored after a trade cannot exceed the previous amount plus the cost paid along the way.
+
+11
+00:01:20.294 --> 00:01:25.279
+Starting from zero storage, this inequality keeps every total cost nonnegative.
+
+12
+00:01:25.819 --> 00:01:33.762
+The horizontal axis now shows state. Touch the storage curve from below with a smooth test function. Use its slope at the contact point.
+
+13
+00:01:34.032 --> 00:01:41.635
+Optimizing over allowed trading directions gives the inequality on screen. The left side measures the largest possible imbalance under the cap.
+
+14
+00:01:42.175 --> 00:01:49.871
+The right side measures how much recovery can absorb. We check every lower test at each point with finite storage.
+
+15
+00:01:50.141 --> 00:01:57.072
+The paper proves necessity and sufficiency, allowing infinite storage away from reachable states. No full rank assumption is needed.
+
+16
+00:01:57.612 --> 00:02:08.004
+Each candidate storage function gives a worst-case ratio. Take the infimum over candidates, then multiply by the speed cap to get the critical infimum.
