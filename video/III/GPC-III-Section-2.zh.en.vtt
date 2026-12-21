@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:06.299
+Suppose one buyer values the first share above the opening price. Everyone else values it at that price or below.
+
+2
+00:00:06.569 --> 00:00:13.071
+The others cannot take a positive opening quantity. As they buy, their marginal values fall below the price.
+
+3
+00:00:13.611 --> 00:00:19.835
+Could everyone start at zero and build demand continuously? The top buyer already has a strictly positive valuation gap.
+
+4
+00:00:20.105 --> 00:00:28.092
+Near zero that gap bounds how much rivals can buy. Feeding the bound into the second buyer's condition forces the opening path to stay at zero.
+
+5
+00:00:28.632 --> 00:00:35.253
+A positive auction therefore needs an opening block. Let its size be the unknown we have to determine.
+
+6
+00:00:35.793 --> 00:00:44.372
+Focus on three buyers who have bought some but are still below capacity. For each one, quantity divided by marginal surplus gives the slope required from all rivals combined.
+
+7
+00:00:44.642 --> 00:00:52.659
+Give the first buyer one more share. The second counts it once as a rival purchase. The third counts it again.
+
+8
+00:00:53.199 --> 00:01:00.819
+With three interior buyers, divide by two to recover total depth. Subtract each ratio to recover the individual slope.
+
+9
+00:01:01.359 --> 00:01:09.471
+When a buyer fills, freeze its quantity and remove it from that sum. Keep testing whether total depth covers its required ratio.
+
+10
+00:01:10.011 --> 00:01:17.964
+A new entrant creates a different problem. Its quantity and marginal surplus both start at zero. Direct division gives zero over zero.
+
+11
+00:01:18.234 --> 00:01:26.761
+Factor out distance from the entry price. The remaining variable has a finite starting value selected by the incumbent equations.
+
+12
+00:01:27.301 --> 00:01:38.718
+With fixed caps, a later block is possible only at entry. Just after entry, exactly one earlier buyer must still be buying below the cap. Only that buyer can add the block.
+
+13
+00:01:38.988 --> 00:01:46.862
+If the first two limits each cover the target, such later jumps are excluded. Otherwise continuity after opening needs separate attention.
+
+14
+00:01:47.402 --> 00:01:56.167
+On the continuous branch, try an opening, advance through each event, and check the terminal total. A numerical solution still has to pass every sign test.

@@ -1,0 +1,181 @@
+WEBVTT
+
+1
+00:00:02.680 --> 00:00:05.580
+Both screens show a hundred dollars.
+
+2
+00:00:05.879 --> 00:00:08.896
+You want to buy until the price reaches a hundred and ten.
+
+3
+00:00:09.130 --> 00:00:11.690
+Which market takes less cash to move?
+
+4
+00:00:12.155 --> 00:00:13.949
+The quote alone won't tell you.
+
+5
+00:00:14.704 --> 00:00:18.040
+Open the two order books. Look just above the current price.
+
+6
+00:00:18.306 --> 00:00:22.139
+In market A, it takes thirty shares to lift the price by one dollar.
+
+7
+00:00:22.497 --> 00:00:25.831
+In market B, it takes sixty. That's twice the depth.
+
+8
+00:00:26.067 --> 00:00:30.629
+Keep each depth constant. Trade continuously, with no recovery between fills.
+
+9
+00:00:31.008 --> 00:00:33.939
+Now move both prices together.
+
+10
+00:00:34.182 --> 00:00:37.516
+Halfway up, we've bought a hundred and fifty shares in A,
+
+11
+00:00:37.614 --> 00:00:39.448
+and three hundred in B.
+
+12
+00:00:39.727 --> 00:00:43.712
+At the target, the totals are three hundred and six hundred shares.
+
+13
+00:00:44.467 --> 00:00:47.440
+Same price change. Twice the trading.
+
+14
+00:00:47.654 --> 00:00:50.039
+How much cash did we spend in market B?
+
+15
+00:00:50.504 --> 00:00:55.780
+Imagine paying the final price of a hundred and ten dollars for all six hundred shares.
+
+16
+00:00:56.069 --> 00:01:00.504
+That would cost sixty six thousand dollars. But did every share really cost that much?
+
+17
+00:01:00.771 --> 00:01:04.154
+But a hundred and ten is where we finished.
+
+18
+00:01:04.406 --> 00:01:07.789
+The first trades went through near a hundred.
+
+19
+00:01:08.089 --> 00:01:11.881
+Follow each fill. Its price sets the height of a thin strip.
+
+20
+00:01:12.114 --> 00:01:15.496
+The area under the line is the cash we paid.
+
+21
+00:01:15.794 --> 00:01:19.165
+The rectangle gives us sixty thousand dollars.
+
+22
+00:01:19.420 --> 00:01:22.795
+The triangle adds another three thousand.
+
+23
+00:01:23.058 --> 00:01:27.617
+That's sixty-three thousand dollars, at an average of a hundred and five.
+
+24
+00:01:27.909 --> 00:01:31.243
+In market A, the same average applies to half as many shares.
+
+25
+00:01:31.478 --> 00:01:33.978
+Thirty-one thousand, five hundred dollars.
+
+26
+00:01:34.843 --> 00:01:38.156
+Let's change the problem. Instead of naming a price, name a budget.
+
+27
+00:01:38.400 --> 00:01:41.686
+With forty thousand dollars, where does the buyer actually stop?
+
+28
+00:01:42.151 --> 00:01:46.265
+Start in the deeper book. Each dollar of price movement takes sixty shares.
+
+29
+00:01:46.610 --> 00:01:50.444
+Buy a quantity we call q. The last share costs a hundred, plus q divided by sixty.
+
+30
+00:01:50.734 --> 00:01:54.340
+The slope tells us how to convert quantity into a price change.
+
+31
+00:01:55.204 --> 00:02:01.158
+Now keep the budget at forty thousand dollars. The number of shares is unknown. Call it q.
+
+32
+00:02:01.394 --> 00:02:07.144
+The rectangle is a hundred dollars times the number of shares. We are no longer assuming six hundred shares.
+
+33
+00:02:07.432 --> 00:02:10.816
+The triangle has the same width, but its height is q divided by sixty.
+
+34
+00:02:11.085 --> 00:02:15.459
+Taking half the product gives the extra cost above the initial quote.
+
+35
+00:02:15.673 --> 00:02:19.395
+So the total payment grows faster than the quantity.
+
+36
+00:02:20.260 --> 00:02:23.619
+Draw a horizontal line at forty thousand dollars.
+
+37
+00:02:23.853 --> 00:02:27.575
+Where it meets the cost curve, the entire budget is spent.
+
+38
+00:02:27.872 --> 00:02:31.914
+The equation gives two roots. Only the positive one represents a purchase.
+
+39
+00:02:32.172 --> 00:02:35.546
+About three hundred and eighty-seven and a half shares.
+
+40
+00:02:35.806 --> 00:02:40.548
+The final quote is about a hundred and six dollars and forty-six cents.
+
+41
+00:02:41.413 --> 00:02:44.957
+Return to the shallower book and stop at the original target.
+
+42
+00:02:45.191 --> 00:02:48.447
+That leaves eight thousand five hundred dollars.
+
+43
+00:02:48.749 --> 00:02:52.507
+This example assumes continuous quantities, no fees and no outside trades.
+
+44
+00:02:52.805 --> 00:02:56.714
+It turns a statement about price into a test of available resources.
+
+45
+00:02:56.987 --> 00:03:00.838
+Next, we'll build both measuring scales without assuming constant depth.

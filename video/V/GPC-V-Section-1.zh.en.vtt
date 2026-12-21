@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.551
+A buyer asks how much the price will move. We first have to say which price we are measuring from.
+
+2
+00:00:06.091 --> 00:00:13.172
+The midpoint can sit below the first ask. Crossing that gap and moving beyond the ask are different parts of the bill.
+
+3
+00:00:13.442 --> 00:00:21.068
+Here we measure mechanical impact above the first ask. Divide the extra shares bought by the capacity of one side.
+
+4
+00:00:21.608 --> 00:00:30.203
+Each seller begins below a target by some quantity. With quadratic inventory cost, a larger shortage raises the price needed for another sale.
+
+5
+00:00:30.743 --> 00:00:39.119
+Measure the price premium in units of cost curvature. A seller supplies the excess of that premium over its shortage, if positive.
+
+6
+00:00:39.389 --> 00:00:47.930
+Take a premium of zero point three. One seller has a gap of zero point one and supplies zero point two. The other has a gap of zero point three and sells nothing. The average is zero point one.
+
+7
+00:00:48.470 --> 00:00:57.286
+Raise the premium a little more. Both sellers now increase supply. Both count, including the one at the threshold. The right slope is one.
+
+8
+00:00:57.826 --> 00:01:07.147
+Shade the area under that fraction, from zero to the current premium. Its area gives the supply per seller.
+
+9
+00:01:07.417 --> 00:01:15.117
+This is why a share coordinate is useful. We can read the same curve from price to quantity, or invert it from quantity to price.
+
+10
+00:01:15.657 --> 00:01:22.513
+If the active fraction grows linearly from zero, the area is a triangle. Doubling the base also doubles its height.
+
+11
+00:01:23.053 --> 00:01:27.853
+The area grows quadratically. Its inverse therefore grows as a square root.
+
+12
+00:01:28.393 --> 00:01:36.043
+If a positive fraction starts exactly at target, a rectangle dominates instead. Its area grows linearly in the premium.
+
+13
+00:01:36.583 --> 00:01:45.756
+With a zero lower endpoint, monotonicity also lets us reason backward. Square root impact forces a linear shortage tail in this quadratic model.
+
+14
+00:01:46.026 --> 00:01:53.001
+Assuming that tail would put the result into the inputs. We need to explain how the auction produces it.

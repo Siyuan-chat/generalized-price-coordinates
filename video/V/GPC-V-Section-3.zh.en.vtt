@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.842
+Imagine two auctions with the same quota. We change only the way sellers gain access.
+
+2
+00:00:06.112 --> 00:00:12.071
+In the first auction we protect a fixed portion for proportional allocation. The rest follows the queue.
+
+3
+00:00:12.611 --> 00:00:18.783
+Even the last seller can secure a minimum fill by reporting full capacity. The guarantee scales with remaining capacity.
+
+4
+00:00:19.053 --> 00:00:27.053
+Near the inventory target that guarantee covers a small ideal sale. So the tail can be calculated without solving the entire queue.
+
+5
+00:00:27.593 --> 00:00:34.324
+To finish close to target, the seller must start close and face a sufficiently small cash need.
+
+6
+00:00:34.594 --> 00:00:42.522
+From round two onward, full resets supply the leading contribution. Partial resets combined with small needs contribute less at this scale.
+
+7
+00:00:43.062 --> 00:00:52.583
+The share of sellers ready to sell rises with the premium. Shade the area under this rising curve. Depth grows quadratically. Swap the axes and impact follows a square root.
+
+8
+00:00:53.123 --> 00:01:01.172
+In the first auction, some volume was reserved for proportional fills. Now remove that share and keep exactly the same queue order every round.
+
+9
+00:01:01.712 --> 00:01:08.260
+Suppose the quota per pair falls below the long run average sale without rationing. The front of the queue consumes the quota.
+
+10
+00:01:08.530 --> 00:01:14.466
+Far enough back, sellers rarely trade. Repeated replenishment brings many of them all the way back to target.
+
+11
+00:01:15.006 --> 00:01:23.351
+In the large market, long run limit, first divide the quota by average sales without a quota. Subtract the whole ratio from one.
+
+12
+00:01:23.891 --> 00:01:29.998
+These sellers respond immediately. The first order term in depth survives, giving linear mechanical impact.
+
+13
+00:01:30.538 --> 00:01:38.698
+In our common example almost half the sellers sit at target under fixed priority. Protected access gives a square root coefficient of one.
+
+14
+00:01:38.968 --> 00:01:47.118
+The same primitives deliver different powers because priority changes the inventory distribution before the test order arrives.

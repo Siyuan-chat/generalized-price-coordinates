@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.860
+Let every additional share lower the bid by a fixed amount. We call that slope magnitude gamma.
+
+2
+00:00:06.400 --> 00:00:10.955
+Multiply gamma by initial inventory. Divide by the opening bid. This gives the exposure ratio.
+
+3
+00:00:11.225 --> 00:00:19.221
+We stay in the positive price range, even after liquidation. For six shares at ten, with unit slope, exposure is sixty percent.
+
+4
+00:00:19.761 --> 00:00:25.661
+On a linear book, receipts are a trapezoid. Insert that area into the margin balance.
+
+5
+00:00:25.931 --> 00:00:31.542
+The result is quadratic in the shares sold. For leverage above two the curve bends upward.
+
+6
+00:00:32.082 --> 00:00:37.715
+First inspect the starting slope with the outside order removed. It changes sign at the first threshold.
+
+7
+00:00:37.985 --> 00:00:43.510
+Below that threshold the balance rises immediately. The forced sale shrinks in proportion to the outside order.
+
+8
+00:00:44.050 --> 00:00:49.645
+At the threshold the linear term disappears. The quadratic term must offset the initial shortfall.
+
+9
+00:00:49.915 --> 00:00:55.628
+The sale now scales with the square root of the order. It still vanishes, but more slowly.
+
+10
+00:00:56.168 --> 00:01:01.738
+Beyond the first threshold the account initially moves deeper into deficit. The second root becomes decisive.
+
+11
+00:01:02.278 --> 00:01:09.659
+For a cure after a small shock, that root must lie strictly before the last share. This gives the second threshold.
+
+12
+00:01:09.929 --> 00:01:19.082
+At leverage three the second threshold is exactly two thirds. At equality there is no cushion. Any positive outside sale leaves a deficit even after liquidation.
+
+13
+00:01:19.622 --> 00:01:26.544
+At leverage three, compare four, five, six and seven shares against a ten dollar bid with unit slope.
+
+14
+00:01:26.814 --> 00:01:33.217
+Four gives linear decay. Five gives square root decay. Six gives a jump. Seven gives no cure.
+
+15
+00:01:33.757 --> 00:01:41.527
+Start with six shares. After an outside sale of one thousandth of a share, the worst deficit comes just past two shares sold. It is about two dollars.
+
+16
+00:01:42.067 --> 00:01:48.135
+The first cure arrives after about four point zero zero eight shares. Just under two shares remain.
+
+17
+00:01:48.675 --> 00:01:58.679
+What if the sales overlap in time? The outside sale must start first and finish before required sales build up. The positive limit then persists under the stated stopping rule.
+
+18
+00:01:58.949 --> 00:02:07.849
+Precisely, forced volume by the end of the pulse must tend to zero, with trading continuing to the first cure or exhaustion.

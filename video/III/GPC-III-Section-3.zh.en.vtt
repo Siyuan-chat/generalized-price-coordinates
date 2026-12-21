@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:07.925
+What if the auction is very small? Hold entry prices and positive capacities fixed while shrinking the target.
+
+2
+00:00:08.195 --> 00:00:15.532
+As the opening shrinks, every purchase shrinks too. Divide all quantities by the opening block to keep their shapes visible.
+
+3
+00:00:16.072 --> 00:00:23.113
+In the limit the loss in marginal value from buying vanishes. A buyer's surplus reduces to distance from its entry price.
+
+4
+00:00:23.383 --> 00:00:32.124
+This turns the slope equations into a linear system between entries. A strictly negative limiting slope can persist at small positive supply.
+
+5
+00:00:32.664 --> 00:00:40.475
+Under the paper's valuation and capacity assumptions, two or three eligible buyers always admit a unique equilibrium for sufficiently small supply.
+
+6
+00:00:41.015 --> 00:00:49.882
+A fourth buyer can change the answer. Set the first buyer's valuation advantage to one. Let the next entry gaps be zero, one hundredth and three hundredths.
+
+7
+00:00:50.152 --> 00:00:58.591
+Measured from zero, zero point zero three is three times zero point zero one. The smaller distance is below the theorem's threshold of one fifteenth.
+
+8
+00:00:59.131 --> 00:01:04.743
+Just after buyer four arrives, total depth is too low to cover the first buyer's required rival slope.
+
+9
+00:01:05.013 --> 00:01:12.000
+The implied first schedule falls as price falls. No valid demand schedule can follow that path.
+
+10
+00:01:12.540 --> 00:01:18.574
+Now let the third buyer fill before the fourth arrives. This changes which equations must hold as equalities.
+
+11
+00:01:19.114 --> 00:01:28.064
+When the uncapped limiting slope is strictly negative, the feasible third limits run from just above zero through a maximum for small fixed supply.
+
+12
+00:01:28.334 --> 00:01:32.650
+At the maximum, buyer three fills up just as buyer four enters.
+
+13
+00:01:32.850 --> 00:01:36.420
+Is four a universal ceiling?
+
+14
+00:01:36.620 --> 00:01:44.100
+No. With sufficiently separated entries, the required ratios can draw closer before the next buyer arrives.
+
+15
+00:01:44.300 --> 00:01:53.690
+For any finite number of buyers, some markets admit them all without binding caps at small supply. Next, we check the four buyer example.

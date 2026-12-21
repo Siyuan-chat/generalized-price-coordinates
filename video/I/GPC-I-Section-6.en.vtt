@@ -1,0 +1,117 @@
+WEBVTT
+
+1
+00:00:03.292 --> 00:00:07.746
+Section six leaves us with three questions to ask of any new market.
+
+2
+00:00:09.000 --> 00:00:13.220
+First, is the quote enough? Check depth and which trades are possible.
+
+3
+00:00:15.000 --> 00:00:19.241
+Second, does the path matter? In several assets, test a small loop.
+
+4
+00:00:21.000 --> 00:00:24.516
+A return to the same quotes can leave inventory behind.
+
+5
+00:00:26.000 --> 00:00:29.964
+Third, how are trades settled? Revisit those six hundred shares.
+
+6
+00:00:32.000 --> 00:00:37.095
+In a sweep, every fill has its own price. We paid sixty-three thousand dollars.
+
+7
+00:00:38.000 --> 00:00:43.244
+At a uniform clearing price of a hundred and ten, the bill would be sixty-six thousand.
+
+8
+00:00:45.000 --> 00:00:49.049
+Same quantity. Same final price. Different settlement rules.
+
+9
+00:00:49.583 --> 00:00:51.947
+Now go back to the reversible book.
+
+10
+00:00:54.500 --> 00:01:02.989
+Here is a two asset example. The first quote determines the depth of the second book. Watch what happens when both quotes come back.
+
+11
+00:01:03.542 --> 00:01:09.804
+Consider two prices, both positive. Let the first share flow equal the first price change.
+
+12
+00:01:10.375 --> 00:01:15.123
+For the second asset, multiply its price change by the first price.
+
+13
+00:01:15.708 --> 00:01:19.539
+So the depth of the second book depends on the first quote.
+
+14
+00:01:20.125 --> 00:01:23.029
+Start both prices at one. Trace a square.
+
+15
+00:01:24.250 --> 00:01:28.839
+First increase the first price to two. Buy one share of the first asset.
+
+16
+00:01:29.417 --> 00:01:33.942
+Next raise the second price by one. At this depth, we buy two shares.
+
+17
+00:01:34.500 --> 00:01:38.215
+Bring the first price down. The first position is now flat.
+
+18
+00:01:38.792 --> 00:01:43.210
+Finally return the second price to one. Now we sell only one share.
+
+19
+00:01:43.792 --> 00:01:48.369
+Both quotes have returned. One share of the second asset remains.
+
+20
+00:01:49.583 --> 00:01:53.499
+The calculation is a line integral around the square.
+
+21
+00:01:54.083 --> 00:01:58.639
+The horizontal sides contribute nothing to the second share flow.
+
+22
+00:01:59.208 --> 00:02:05.712
+On the way up we buy two shares. On the way down we sell one. That leaves one share in the account.
+
+23
+00:02:06.292 --> 00:02:12.725
+A coordinate depending only on the two prices would have to give zero around every such loop.
+
+24
+00:02:13.292 --> 00:02:20.412
+Halve the side length. The leftover position falls to a quarter of a share. It shrinks with the area of the square.
+
+25
+00:02:21.625 --> 00:02:28.058
+This example demonstrates a failure of integrability. It doesn't establish a trading profit.
+
+26
+00:02:28.625 --> 00:02:35.808
+We still hold one share. To test for profit, close that position and account for settlement.
+
+27
+00:02:36.371 --> 00:02:40.710
+How fast must prices recover to rule out negative-cost round trips?
+
+28
+00:02:41.270 --> 00:02:45.390
+What information about queues or past trades must the state retain?
+
+29
+00:02:45.979 --> 00:02:50.013
+Those are questions the coordinate test helps us ask precisely.

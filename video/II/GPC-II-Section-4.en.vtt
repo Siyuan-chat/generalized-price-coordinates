@@ -1,0 +1,65 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:07.872
+Keep the whole price region fixed. This time the trader may choose any finite horizon. Assume positive recovery.
+
+2
+00:00:08.142 --> 00:00:13.359
+Draw a quote loop starting at the center. Give it a direction and mark distance along the curve.
+
+3
+00:00:13.899 --> 00:00:21.816
+At each point choose a candidate speed along the tangent. Add back the pull of recovery to find the move trading must supply.
+
+4
+00:00:22.086 --> 00:00:28.236
+Apply the inverse response. If the resulting share rate exceeds the cap, that speed is unavailable.
+
+5
+00:00:28.776 --> 00:00:36.957
+Take the largest feasible speed. Retain only loops with positive speed almost everywhere and finite total traversal time.
+
+6
+00:00:37.227 --> 00:00:42.978
+Why go as fast as possible? Changing speed leaves the oriented path integral unchanged.
+
+7
+00:00:43.518 --> 00:00:51.060
+The other cost grows with time away from the center. Even holding a displaced quote still takes a trade against recovery.
+
+8
+00:00:51.600 --> 00:00:58.290
+At maximum speed we pay the least recovery cost on this path. Add that charge to the signed circulation.
+
+9
+00:00:58.560 --> 00:01:11.225
+Safety requires and is guaranteed by a nonnegative sum on every retained loop. Reversing direction flips the circulation. Recompute the speed limit. Recovery cost stays nonnegative.
+
+10
+00:01:11.765 --> 00:01:20.682
+But a cheap quote loop may leave shares. With enough time, we can unwind them slowly near the center at arbitrarily small relative cost.
+
+11
+00:01:20.952 --> 00:01:29.852
+Now start with zero inventory instead. The quote is still off center. Wait for it to drift back, then close the last bit of the gap.
+
+12
+00:01:30.392 --> 00:01:37.411
+That argument uses the freedom to take more time. It cannot simply be applied when a deadline is fixed.
+
+13
+00:01:37.951 --> 00:01:45.259
+For the radial two asset family, ask whether we can even reach a candidate radius. Recovery can create a barrier.
+
+14
+00:01:45.529 --> 00:01:51.429
+At a radius where the greatest outward speed reaches zero, the trader cannot cross in finite time.
+
+15
+00:01:51.969 --> 00:01:59.350
+The exact threshold compares the strength of tangential cross impact with the weakest access speed along the way.
+
+16
+00:01:59.620 --> 00:02:08.537
+Take the smaller number in each row. Then compare those numbers across radii. The supremum over all radii gives the threshold.

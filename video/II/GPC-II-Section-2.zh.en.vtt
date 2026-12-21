@@ -1,0 +1,65 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:06.997
+Fix a deadline and a maximum trading speed. We ask whether some neighborhood of the opening quotes is safe.
+
+2
+00:00:07.537 --> 00:00:15.448
+Work with two assets and a smooth response. At the center each trade moves its own quote one for one, with no instantaneous cross effect.
+
+3
+00:00:15.988 --> 00:00:23.734
+Take a tiny rectangle in quote space. Divide its path cost by area and shrink it. The limit is the curl density.
+
+4
+00:00:24.004 --> 00:00:31.363
+The identity response makes this density zero at the center. Its gradient tells us how fast circulation first appears nearby.
+
+5
+00:00:31.903 --> 00:00:37.603
+Rotate the axes to put the gradient along the first coordinate. Call its length four times lambda.
+
+6
+00:00:37.873 --> 00:00:46.216
+Now take the gradient of a potential. Its contribution is the end value minus the start value. On a closed loop these cancel.
+
+7
+00:00:46.756 --> 00:00:55.043
+At second order, the part left over must reproduce the same curl. Two perpendicular components have coefficients constrained by this equation.
+
+8
+00:00:55.313 --> 00:01:02.774
+If both magnitudes were smaller than lambda, three times the first minus the second could never reach four times lambda.
+
+9
+00:01:03.314 --> 00:01:13.768
+Try lambda equal to one. Take one and minus one. Three minus negative one makes four. After factoring out lambda, the field has length equal to the squared distance.
+
+10
+00:01:14.038 --> 00:01:21.550
+The speed cap limits how much that field can reduce cost. Recovery contributes at the same quadratic scale.
+
+11
+00:01:22.090 --> 00:01:28.666
+Above the critical rate the surplus dominates higher order errors inside a small ball. The same ball works for every deadline.
+
+12
+00:01:29.206 --> 00:01:36.313
+To see why less recovery fails, draw a circle in cumulative shares, shifted so it passes through the origin.
+
+13
+00:01:36.583 --> 00:01:42.245
+Traverse it at full speed. Its tangent continually takes the most unfavorable direction for the residual field.
+
+14
+00:01:42.785 --> 00:01:48.546
+Shrink the circle and its duration together. Trading speed stays fixed and inventory closes exactly.
+
+15
+00:01:48.816 --> 00:01:55.519
+The leading cost is cubic in scale. Below the threshold its coefficient is negative. The endpoint correction is smaller by one power.
+
+16
+00:01:56.059 --> 00:02:03.491
+We can wait out the remaining time without trading. This proves the lower bound on every positive horizon, but leaves equality open.

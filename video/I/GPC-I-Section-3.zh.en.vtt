@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:02.680 --> 00:00:06.001
+Section three takes these ideas through three classic problems.
+
+2
+00:00:06.274 --> 00:00:14.206
+Trade two assets in three blocks. Together the blocks leave us flat in both assets. Then try the same blocks in reverse order.
+
+3
+00:00:14.553 --> 00:00:21.052
+The two leading costs have opposite signs unless both vanish. If neither can be negative, both must be zero.
+
+4
+00:00:21.343 --> 00:00:25.989
+Under the paper's assumptions, this forces a symmetric linear response.
+
+5
+00:00:26.369 --> 00:00:29.843
+Second, suppose that the price impact of a trade fades over time.
+
+6
+00:00:30.081 --> 00:00:33.214
+After a purchase, hold the inventory still. Watch the impact decay.
+
+7
+00:00:33.499 --> 00:00:36.905
+Track what remains at the end, and add back what decayed.
+
+8
+00:00:37.176 --> 00:00:40.112
+That sum must equal the signed quantity traded.
+
+9
+00:00:40.360 --> 00:00:43.758
+Third, consider a hedge. Every share bought also changes the quote.
+
+10
+00:00:44.059 --> 00:00:47.218
+For a pure trade, the share coordinate rises by exactly the increase in inventory.
+
+11
+00:00:47.452 --> 00:00:51.152
+The cash coordinate rises by exactly what leaves the cash account.
+
+12
+00:00:52.017 --> 00:00:55.396
+Let's solve the execution benchmark in the simplest case. Set the drift to zero.
+
+13
+00:00:55.655 --> 00:01:00.784
+We start three shares short. We must buy them back by time one.
+
+14
+00:01:01.044 --> 00:01:04.936
+Choose a recovery rate of one. The impact decays as fast as its current level.
+
+15
+00:01:05.231 --> 00:01:08.453
+The trader must replace that decay to hold impact constant.
+
+16
+00:01:08.687 --> 00:01:11.538
+Initial and terminal block trades are allowed in this example.
+
+17
+00:01:12.403 --> 00:01:15.175
+Fix the integral of the impact over the trading period.
+
+18
+00:01:15.423 --> 00:01:19.418
+Among paths with that integral, a constant interior level minimizes squared cost.
+
+19
+00:01:19.689 --> 00:01:23.936
+This follows by subtracting the mean and integrating the squared difference.
+
+20
+00:01:24.287 --> 00:01:28.638
+Call that constant level h. The remaining terminal impact must be three minus h.
+
+21
+00:01:28.928 --> 00:01:33.126
+To close our short position, we now need to choose just one number.
+
+22
+00:01:33.991 --> 00:01:38.674
+The running cost is h squared. The final cost is half the squared terminal impact.
+
+23
+00:01:38.964 --> 00:01:41.154
+Take the derivative. It vanishes at one.
+
+24
+00:01:41.438 --> 00:01:44.254
+The second derivative is three, so this is the unique minimum.
+
+25
+00:01:44.528 --> 00:01:47.903
+The interior level is one. The terminal level is two.
+
+26
+00:01:48.149 --> 00:01:51.506
+The minimum impact cost is three.
+
+27
+00:01:52.371 --> 00:01:56.235
+Translate the state back into trades. Buy one unit immediately.
+
+28
+00:01:56.470 --> 00:01:59.861
+Buy another unit steadily to offset decay.
+
+29
+00:02:00.155 --> 00:02:05.304
+At the end, impact goes from one to two. The change is one, so the final purchase is just one share.
+
+30
+00:02:05.565 --> 00:02:09.370
+Inventory has gone from minus three to zero, just as required.
+
+31
+00:02:09.627 --> 00:02:15.407
+A single block of three would have cost four and a half in impact alone.

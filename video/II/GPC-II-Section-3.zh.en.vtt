@@ -1,0 +1,65 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:07.700
+Set the speed cap and the critical rate to one. Just below and above one, the cost of a small circle has opposite signs.
+
+2
+00:00:08.240 --> 00:00:14.802
+Right at one the cubic coefficient vanishes. A zero leading term tells us nothing about the sign of the remainder.
+
+3
+00:00:15.342 --> 00:00:21.181
+Consider a symmetric response built from the linear matrix on screen. Near the center it is positive definite.
+
+4
+00:00:21.451 --> 00:00:27.184
+In the base model a quadratic endpoint account absorbs the entire gradient part. There is no higher order error.
+
+5
+00:00:27.724 --> 00:00:34.224
+The remaining cost rate is bounded below by zero at equality. This model is safe even at the critical rate.
+
+6
+00:00:34.764 --> 00:00:40.701
+Now multiply the linear perturbation by one plus a positive constant times squared displacement.
+
+7
+00:00:40.971 --> 00:00:47.165
+The change starts at third order. The response stays symmetric, with the same first and second derivatives at the center.
+
+8
+00:00:47.705 --> 00:00:55.355
+Keep speed at the limit. Above zero we spend more time than before. Below zero we spend less.
+
+9
+00:00:55.625 --> 00:01:02.673
+The adjustment averages to zero over a turn. Total time stays fixed, but inventory after the first pass no longer closes.
+
+10
+00:01:03.213 --> 00:01:11.358
+First reflect the direction pattern. Then traverse it backwards with the same timing adjustment. The second pass cancels the leftover shares.
+
+11
+00:01:11.628 --> 00:01:18.091
+This pair preserves the time budget and removes an error that could hide the negative contribution.
+
+12
+00:01:18.631 --> 00:01:24.654
+Set the perturbation coefficient to one. Compare costs divided by the fifth power of the scale at the same small size.
+
+13
+00:01:24.924 --> 00:01:33.174
+With equal time per angle, the scaled cost is about positive two hundred fifteen. Adjust the clock and it falls to negative seventy five.
+
+14
+00:01:33.714 --> 00:01:42.292
+Start a new experiment. Keep the weaker perturbation fixed and zoom in on the cost scale. Halve the trade scale. The sign turns negative.
+
+15
+00:01:42.562 --> 00:01:50.251
+One favorable test at a finite size cannot establish local safety. The proof controls the sign as the scale goes to zero.
+
+16
+00:01:50.791 --> 00:01:58.245
+Within this family, only the unperturbed response is locally safe at equality. The critical infimum alone misses that distinction.
