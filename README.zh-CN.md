@@ -17,43 +17,43 @@
 
 ### I · 推动价格需要多少钱？
 
-**[高清播放 · 05:34](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=I&film=0#films)** · [English](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=I&film=0#films) · [下载原片](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/I/GPC-I-Overview.zh.mp4) · [字幕](video/I/GPC-I-Overview.zh.vtt)
+**05:34** · [下载原片](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/I/GPC-I-Overview.zh.mp4) · [字幕](video/I/GPC-I-Overview.zh.vtt)
 
-[![▶ 推动价格需要多少钱？](video/I/GPC-I-Overview.zh.png)](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=I&film=0#films)
+https://github.com/user-attachments/assets/e9375faf-50c4-441a-b237-2e98079c6d8d
 
-[0:00 预算问题](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=I&film=0&t=0.0#films) · [0:59 广义坐标](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=I&film=0&t=62.542#films) · [1:56 市场微观结构](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=I&film=0&t=125.542#films) · [3:41 两个必要的余额](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=I&film=0&t=239.875#films) · [5:21 回到预算](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=I&film=0&t=353.698#films)
+0:00 预算问题 · 0:59 广义坐标 · 1:56 市场微观结构 · 3:41 两个必要的余额 · 5:21 回到预算
 
 ### II · 什么样的往返交易才安全？
 
-**[高清播放 · 03:20](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=II&film=0#films-ii)** · [English](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=II&film=0#films-ii) · [下载原片](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/II/GPC-II-Overview.zh.mp4) · [字幕](video/II/GPC-II-Overview.zh.vtt)
+**03:20** · [下载原片](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/II/GPC-II-Overview.zh.mp4) · [字幕](video/II/GPC-II-Overview.zh.vtt)
 
-[![▶ 什么样的往返交易才安全？](video/II/GPC-II-Overview.zh.png)](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=II&film=0#films-ii)
+https://github.com/user-attachments/assets/9e0d5cf6-d916-4861-bf58-ce2f16ddd2a9
 
-[0:00 报价与持仓](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=II&film=0&t=0.0#films-ii) · [0:57 把报价变动换算成股数](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=II&film=0&t=58.375#films-ii) · [1:49 单位面积环流](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=II&film=0&t=111.0#films-ii) · [2:27 每个方向分到多少时间？](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=II&film=0&t=155.75#films-ii) · [3:05 先核对交易约束](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=II&film=0&t=192.125#films-ii)
+0:00 报价与持仓 · 0:57 把报价变动换算成股数 · 1:49 单位面积环流 · 2:27 每个方向分到多少时间？ · 3:05 先核对交易约束
 
 ### III · 收紧上限，谁会买不满？
 
-**[高清播放 · 03:30](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=III&film=0#films-iii)** · [English](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=III&film=0#films-iii) · [下载原片](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/III/GPC-III-Overview.zh.mp4) · [字幕](video/III/GPC-III-Overview.zh.vtt)
+**03:30** · [下载原片](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/III/GPC-III-Overview.zh.mp4) · [字幕](video/III/GPC-III-Overview.zh.vtt)
 
-[![▶ 收紧上限，谁会买不满？](video/III/GPC-III-Overview.zh.png)](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=III&film=0#films-iii)
+https://github.com/user-attachments/assets/90a697ce-bf96-40ae-b392-08558e1fc9cc
 
-[0:00 五位买家，一个价格](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=III&film=0&t=0.0#films-iii) · [0:48 用对手购买量度量价格变化](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=III&film=0&t=50.5#films-iii) · [1:38 进场与买满](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=III&film=0&t=99.625#films-iii) · [2:25 首次触及购买上限](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=III&film=0&t=146.375#films-iii) · [3:21 重新求解开场量](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=III&film=0&t=202.0#films-iii)
+0:00 五位买家，一个价格 · 0:48 用对手购买量度量价格变化 · 1:38 进场与买满 · 2:25 首次触及购买上限 · 3:21 重新求解开场量
 
 ### IV · 微小订单为何触发四股抛售？
 
-**[高清播放 · 03:24](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=IV&film=0#films-iv)** · [English](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=IV&film=0#films-iv) · [下载原片](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/IV/GPC-IV-Overview.zh.mp4) · [字幕](video/IV/GPC-IV-Overview.zh.vtt)
+**03:24** · [下载原片](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/IV/GPC-IV-Overview.zh.mp4) · [字幕](video/IV/GPC-IV-Overview.zh.vtt)
 
-[![▶ 微小订单为何触发四股抛售？](video/IV/GPC-IV-Overview.zh.png)](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=IV&film=0#films-iv)
+https://github.com/user-attachments/assets/bdae0643-8a8e-4d52-a1d1-7730d39460ec
 
-[0:00 初始资产负债表](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=IV&film=0&t=0.0#films-iv) · [0:35 较早成交的价值](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=IV&film=0&t=35.25#films-iv) · [1:28 外部卖单先成交](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=IV&film=0&t=91.208#films-iv) · [2:19 三种结果](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=IV&film=0&t=143.042#films-iv) · [3:16 零点的跳跃](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=IV&film=0&t=203.75#films-iv)
+0:00 初始资产负债表 · 0:35 较早成交的价值 · 1:28 外部卖单先成交 · 2:19 三种结果 · 3:16 零点的跳跃
 
 ### V · 市场冲击的稳定指数
 
-**[高清播放 · 03:32](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=V&film=0#films-v)** · [English](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=V&film=0#films-v) · [下载原片](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/V/GPC-V-Overview.zh.mp4) · [字幕](video/V/GPC-V-Overview.zh.vtt)
+**03:32** · [下载原片](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/V/GPC-V-Overview.zh.mp4) · [字幕](video/V/GPC-V-Overview.zh.vtt)
 
-[![▶ 市场冲击的稳定指数](video/V/GPC-V-Overview.zh.png)](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=V&film=0#films-v)
+https://github.com/user-attachments/assets/24f72c3a-f46f-4bf1-b605-cefdce7651f5
 
-[0:00 订单变成四倍](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=V&film=0&t=0.0#films-v) · [0:43 数一数活跃账户](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=V&film=0&t=43.25#films-v) · [1:41 恢复后的小额需求](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=V&film=0&t=101.5#films-v) · [2:46 限制合同或成本类型，结论会变](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=V&film=0&t=167.75#films-v) · [3:23 上一次谁成交了？](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=V&film=0&t=202.0#films-v)
+0:00 订单变成四倍 · 0:43 数一数活跃账户 · 1:41 恢复后的小额需求 · 2:46 限制合同或成本类型，结论会变 · 3:23 上一次谁成交了？
 
 ## 按章节观看
 

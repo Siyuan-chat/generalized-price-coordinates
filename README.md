@@ -19,43 +19,43 @@ Five overviews · [Captions and examples](video/README.md)
 
 ### I · What does a price move cost?
 
-**[Watch in HD · 06:08](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=I&film=0#films)** · [中文](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=I&film=0#films) · [Download MP4](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/I/GPC-I-Overview.mp4) · [Captions](video/I/GPC-I-Overview.en.vtt)
+**06:08** · [Download MP4](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/I/GPC-I-Overview.mp4) · [Captions](video/I/GPC-I-Overview.en.vtt)
 
-[![▶ What does a price move cost?](video/I/GPC-I-Overview.png)](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=I&film=0#films)
+https://github.com/user-attachments/assets/7890bb1c-54c0-479f-9420-919e1a602dce
 
-[0:00 The budget](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=I&film=0&t=0.0#films) · [1:02 Generalized coordinates](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=I&film=0&t=62.542#films) · [2:05 Market microstructure](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=I&film=0&t=125.542#films) · [3:59 Necessary balances](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=I&film=0&t=239.875#films) · [5:53 The answer](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=I&film=0&t=353.698#films)
+0:00 The budget · 1:02 Generalized coordinates · 2:05 Market microstructure · 3:59 Necessary balances · 5:53 The answer
 
 ### II · When is a round trip safe?
 
-**[Watch in HD · 03:28](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=II&film=0#films-ii)** · [中文](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=II&film=0#films-ii) · [Download MP4](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/II/GPC-II-Overview.mp4) · [Captions](video/II/GPC-II-Overview.en.vtt)
+**03:28** · [Download MP4](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/II/GPC-II-Overview.mp4) · [Captions](video/II/GPC-II-Overview.en.vtt)
 
-[![▶ When is a round trip safe?](video/II/GPC-II-Overview.png)](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=II&film=0#films-ii)
+https://github.com/user-attachments/assets/855bbb84-841c-490f-8d70-86f0043536f0
 
-[0:00 Two ledgers](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=II&film=0&t=0.0#films-ii) · [0:58 Read prices in shares](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=II&film=0&t=58.375#films-ii) · [1:51 Circulation per unit area](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=II&film=0&t=111.0#films-ii) · [2:35 Trading time by direction](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=II&film=0&t=155.75#films-ii) · [3:12 Which constraint binds?](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=II&film=0&t=192.125#films-ii)
+0:00 Two ledgers · 0:58 Read prices in shares · 1:51 Circulation per unit area · 2:35 Trading time by direction · 3:12 Which constraint binds?
 
 ### III · Who fails to fill after a cut?
 
-**[Watch in HD · 03:32](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=III&film=0#films-iii)** · [中文](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=III&film=0#films-iii) · [Download MP4](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/III/GPC-III-Overview.mp4) · [Captions](video/III/GPC-III-Overview.en.vtt)
+**03:32** · [Download MP4](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/III/GPC-III-Overview.mp4) · [Captions](video/III/GPC-III-Overview.en.vtt)
 
-[![▶ Who fails to fill after a cut?](video/III/GPC-III-Overview.png)](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=III&film=0#films-iii)
+https://github.com/user-attachments/assets/8eb6f4fa-9572-4e14-b959-439ba07c9804
 
-[0:00 One price, five buyers](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=III&film=0&t=0.0#films-iii) · [0:50 Rivals as the price coordinate](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=III&film=0&t=50.5#films-iii) · [1:39 Entry and saturation](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=III&film=0&t=99.625#films-iii) · [2:26 First contact](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=III&film=0&t=146.375#films-iii) · [3:22 Recalculate the opening](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=III&film=0&t=202.0#films-iii)
+0:00 One price, five buyers · 0:50 Rivals as the price coordinate · 1:39 Entry and saturation · 2:26 First contact · 3:22 Recalculate the opening
 
 ### IV · Why can a tiny order force four shares out?
 
-**[Watch in HD · 03:31](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=IV&film=0#films-iv)** · [中文](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=IV&film=0#films-iv) · [Download MP4](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/IV/GPC-IV-Overview.mp4) · [Captions](video/IV/GPC-IV-Overview.en.vtt)
+**03:31** · [Download MP4](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/IV/GPC-IV-Overview.mp4) · [Captions](video/IV/GPC-IV-Overview.en.vtt)
 
-[![▶ Why can a tiny order force four shares out?](video/IV/GPC-IV-Overview.png)](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=IV&film=0#films-iv)
+https://github.com/user-attachments/assets/53b2be63-f3a6-4205-b259-a92da6b5e059
 
-[0:00 Opening balance](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=IV&film=0&t=0.0#films-iv) · [0:35 The value of early fills](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=IV&film=0&t=35.25#films-iv) · [1:31 The outside order](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=IV&film=0&t=91.208#films-iv) · [2:23 Three regimes](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=IV&film=0&t=143.042#films-iv) · [3:23 A jump at zero](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=IV&film=0&t=203.75#films-iv)
+0:00 Opening balance · 0:35 The value of early fills · 1:31 The outside order · 2:23 Three regimes · 3:23 A jump at zero
 
 ### V · Stable exponents of market impact
 
-**[Watch in HD · 03:30](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=V&film=0#films-v)** · [中文](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html?series=V&film=0#films-v) · [Download MP4](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/V/GPC-V-Overview.mp4) · [Captions](video/V/GPC-V-Overview.en.vtt)
+**03:30** · [Download MP4](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/V/GPC-V-Overview.mp4) · [Captions](video/V/GPC-V-Overview.en.vtt)
 
-[![▶ Stable exponents of market impact](video/V/GPC-V-Overview.png)](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=V&film=0#films-v)
+https://github.com/user-attachments/assets/61e84e8a-ad59-4be4-8e8f-d53b9552120d
 
-[0:00 Four times the order](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=V&film=0&t=0.0#films-v) · [0:43 Count the active accounts](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=V&film=0&t=43.25#films-v) · [1:41 Small needs after a reset](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=V&film=0&t=101.5#films-v) · [2:47 Changing the class changes the answer](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=V&film=0&t=167.75#films-v) · [3:22 Who traded last time?](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html?series=V&film=0&t=202.0#films-v)
+0:00 Four times the order · 0:43 Count the active accounts · 1:41 Small needs after a reset · 2:47 Changing the class changes the answer · 3:22 Who traded last time?
 
 ## Watch by section
 
