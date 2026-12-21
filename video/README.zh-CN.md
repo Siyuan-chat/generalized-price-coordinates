@@ -2,6 +2,8 @@
 
 [English](README.md) · 简体中文
 
+[在线打开](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html#films)
+
 [39 课逐题回看](../重剪回看.html) · 解压后选择普通话或英语，可直接跳到相应段落。
 
 在本地打开[播放器](../site/index.zh.html#films)。切换配音时，图表和片内字幕会跟到对应的句子。播放器下方可单独勾选原文、对照或同时显示两种语言。展开逐句稿，点时间即可回看。两种配音各有一对完整的中英文 VTT 字幕。配音使用本地 Kokoro 语音。

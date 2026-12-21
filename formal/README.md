@@ -4,7 +4,7 @@ English · [简体中文](README.zh-CN.md)
 
 [Theorem correspondence and limitations](THEOREMS.md) · [Proof modules](GPC) · [CI](../.github/workflows/lean.yml)
 
-This library covers 39 named results in the five private RC3 papers. It separates statements proved from model primitives, reductions with explicit hypotheses and narrower cases. The manuscript references are checked against the source at this revision.
+This library covers 39 named results in the five RC3 working papers. It separates statements proved from model primitives, reductions with explicit hypotheses and narrower cases. The manuscript references are checked against the source at this revision.
 
 | Paper | Count | Starting point |
 |---|---:|---|

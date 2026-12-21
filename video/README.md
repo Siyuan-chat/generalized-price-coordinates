@@ -2,6 +2,8 @@
 
 English · [简体中文](README.zh-CN.md)
 
+[Open online](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.html#films)
+
 [Replay all 39 lessons by topic](../重剪回看.html) · Open the extracted page and select Mandarin or English to jump to the relevant passage.
 
 Open the [player](../site/index.html#films) locally. Change the voice to switch narration, charts and on-screen text at the corresponding sentence. Select either or both caption languages below the film. Open the transcript and choose a time to revisit a line. Each voice has two full VTT tracks. Narration uses local Kokoro voices.

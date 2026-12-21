@@ -2,6 +2,8 @@
 
 [English](README.md) · 简体中文
 
+[在线打开](https://siyuan-chat.github.io/generalized-price-coordinates/site/index.zh.html)
+
 下载完整仓库，解压后用现代浏览器打开 [中文主页](index.zh.html) 或 [English](index.html)。GitHub 仓库页面默认显示 HTML 源码。保持各文件夹的相对位置不变。
 
 论文页提供中文摘要和双语目录，英文正文沿用原论文的矢量页面。支持查找英文原文、跳页、缩放、引用返回、深色模式。搜索按 PDF 文本行匹配，跨行和数学符号可能搜不到。公式使用本地 KaTeX 0.16.22。
