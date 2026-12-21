@@ -31,7 +31,7 @@
 
 **05:34** · [下载原片](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/I/GPC-I-Overview.zh.mp4) · [字幕](video/I/GPC-I-Overview.zh.vtt)
 
-https://github.com/user-attachments/assets/e9375faf-50c4-441a-b237-2e98079c6d8d
+https://github.com/user-attachments/assets/8c9ac7e7-7795-437c-96d8-3c9c9e78bd5b
 
 0:00 预算问题 · 0:59 广义坐标 · 1:56 市场微观结构 · 3:41 两个必要的余额 · 5:21 回到预算
 
@@ -39,7 +39,7 @@ https://github.com/user-attachments/assets/e9375faf-50c4-441a-b237-2e98079c6d8d
 
 **03:20** · [下载原片](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/II/GPC-II-Overview.zh.mp4) · [字幕](video/II/GPC-II-Overview.zh.vtt)
 
-https://github.com/user-attachments/assets/9e0d5cf6-d916-4861-bf58-ce2f16ddd2a9
+https://github.com/user-attachments/assets/fef9e9f1-b343-4c73-938f-a4cb682ff932
 
 0:00 报价与持仓 · 0:57 把报价变动换算成股数 · 1:49 单位面积环流 · 2:27 每个方向分到多少时间？ · 3:05 先核对交易约束
 
@@ -47,7 +47,7 @@ https://github.com/user-attachments/assets/9e0d5cf6-d916-4861-bf58-ce2f16ddd2a9
 
 **03:30** · [下载原片](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/III/GPC-III-Overview.zh.mp4) · [字幕](video/III/GPC-III-Overview.zh.vtt)
 
-https://github.com/user-attachments/assets/90a697ce-bf96-40ae-b392-08558e1fc9cc
+https://github.com/user-attachments/assets/b179734a-8325-49d3-8263-720d50d5da4a
 
 0:00 五位买家，一个价格 · 0:48 用对手购买量度量价格变化 · 1:38 进场与买满 · 2:25 首次触及购买上限 · 3:21 重新求解开场量
 
@@ -55,7 +55,7 @@ https://github.com/user-attachments/assets/90a697ce-bf96-40ae-b392-08558e1fc9cc
 
 **03:24** · [下载原片](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/IV/GPC-IV-Overview.zh.mp4) · [字幕](video/IV/GPC-IV-Overview.zh.vtt)
 
-https://github.com/user-attachments/assets/bdae0643-8a8e-4d52-a1d1-7730d39460ec
+https://github.com/user-attachments/assets/22cc0807-a5b7-4dca-bb03-a50a80d7fc98
 
 0:00 初始资产负债表 · 0:35 较早成交的价值 · 1:28 外部卖单先成交 · 2:19 三种结果 · 3:16 零点的跳跃
 
@@ -63,7 +63,7 @@ https://github.com/user-attachments/assets/bdae0643-8a8e-4d52-a1d1-7730d39460ec
 
 **03:32** · [下载原片](https://github.com/Siyuan-chat/generalized-price-coordinates/raw/refs/heads/main/video/V/GPC-V-Overview.zh.mp4) · [字幕](video/V/GPC-V-Overview.zh.vtt)
 
-https://github.com/user-attachments/assets/24f72c3a-f46f-4bf1-b605-cefdce7651f5
+https://github.com/user-attachments/assets/53a4f1a0-a6e9-495c-808a-88aa7b4e994e
 
 0:00 订单变成四倍 · 0:43 数一数活跃账户 · 1:41 恢复后的小额需求 · 2:46 限制合同或成本类型，结论会变 · 3:23 上一次谁成交了？
 
